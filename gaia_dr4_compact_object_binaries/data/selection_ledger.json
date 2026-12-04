@@ -1,0 +1,97 @@
+{
+  "metadata": {
+    "gaia_dr4_main_two_body_rows": 5901111,
+    "gaia_dr4_main_two_body_distinct_sources": 5668798,
+    "gaia_dr4_asb1_main_rows": 253233,
+    "gaia_dr4_asb1_supp_rows": 8778,
+    "gaia_dr3_asb1_rows": 33467,
+    "dpac_bh_rows": 126,
+    "dpac_bh_confidence_counts": {"solid_1": 26, "uncertain_2": 29, "refuted_unreliable_3": 71},
+    "dpac_bh_point_m2_counts": {"solid_1": 26, "uncertain_2": 15, "refuted_unreliable_3": 45, "total": 86},
+    "query_table_precedence_note": "Discovery script 23 queried main+main and supp+supp separately for Track A and appended rows without source-ID deduplication (returning main 110657, main 992818, and supp 450450). Metadata harvester 19 keyed dicts by source_id preferring main before supp independently for orbit and mass; 450450 has two main orbits (SB1 2067.20 d, OrbitalAlternative 2122.53 d) plus supp AstroSpectroSB1 (2114.93 d), so its archived finalist metadata carries main OrbitalAlternative and main m1=1.013882 rather than supp m1=1.005946. All 12 Campbell-modeled targets match their main catalog (solution_type, P, e) tuples; script 29 initializes its preliminary clipped fit with catalog P_cat and e_cat (e_cat clipped to [0.02, 0.90], preliminary period bounds [0.75, 1.45]*P_cat, fixed eccentricity bounds) before centering final Campbell MCMC period bounds on the clipped fit P0."
+  },
+  "tracks": {
+    "track_A_asb1_dwarfs": {
+      "query_hits": 3,
+      "relaxed_triage_additions": 1,
+      "ids": {
+        "1106573382943852032": "primary_survivor_tier1",
+        "992818111793927040": "excluded_evolved_subgiant_triage (M_G0=3.667, Teff=5928K, logg=3.887)",
+        "4504502502541695104": "demoted_in_rejection_log (outliers + unconstrained WD+MS)",
+        "1635907555050148992": "relaxed_fluxratio_upper_0.108_separated_borderline"
+      }
+    },
+    "track_B_white_dwarfs": {
+      "query_hits": 4,
+      "ids": {
+        "3985781052856829440": "primary_survivor_wd",
+        "2909342818326298112": "excluded_in_dr3_nss",
+        "3431656505612377856": "rejected_in_rejection_log (galactic_plane_blend_jitter)",
+        "4453059858143432960": "demoted_in_rejection_log (Yan2024_DWD_candidate_GF21_m1)"
+      }
+    },
+    "track_C1_mdwarfs": {
+      "query_hits": 10,
+      "ids": {
+        "3529448096281322368": "primary_survivor_mdwarf",
+        "2820326936759269760": "primary_survivor_mdwarf",
+        "3953192181044704896": "primary_survivor_mdwarf",
+        "1854241667792418304": "raw_vetted_dropped_low_lat_extinction_triage",
+        "517611939345861120": "excluded_bright_triage (G=11.39)",
+        "2930206773028155520": "excluded_bright_triage (G=8.20)",
+        "5862464543272587136": "excluded_bright_triage (G=9.27)",
+        "453489245850916992": "excluded_bright_triage (G=7.37)",
+        "5338115591264494464": "excluded_bright_triage (G=8.17)",
+        "4251889946664794112": "excluded_bright_triage (G=8.96)"
+      }
+    },
+    "track_C2_high_snr_fgk": {
+      "query_solution_types": ["Orbital", "OrbitalAlternative"],
+      "post_filter_hits": 24,
+      "all_24_solution_type": "Orbital",
+      "ids": {
+        "3723361785181985280": "primary_survivor_fgk (earlier_vetted_overlap)",
+        "3715719801411960320": "primary_survivor_fgk (new6_batch)",
+        "5382685703794320768": "primary_survivor_fgk (new6_batch)",
+        "5400670862165771008": "primary_survivor_fgk (new6_batch)",
+        "1162338825994552960": "rejected_in_rejection_log (new6_batch_LS10_blend)",
+        "4621487687849776768": "separated_borderline (new6_batch_4.48arcsec_gaia_nbr)",
+        "4274206214370247936": "raw_vetted_85rows_dropped_discretionary_low_lat_triage (new6_batch)",
+        "3985781052856829440": "overlap_with_track_B_WD",
+        "3431656505612377856": "overlap_with_track_B_WD_rejected",
+        "1893760349071675264": "not_shortlisted_prioritized_other_high_b_dwarfs",
+        "6021246460545889024": "not_shortlisted_low_b_or_unvetted",
+        "4513420881871172608": "not_shortlisted_low_b_or_unvetted",
+        "5873127297824999424": "not_shortlisted_low_b_or_unvetted",
+        "4098488760011641216": "not_shortlisted_low_b_or_unvetted",
+        "2060395974867025536": "not_shortlisted_low_b_or_unvetted",
+        "1760331859964918016": "not_shortlisted_low_b_or_unvetted",
+        "5334186692600305024": "not_shortlisted_low_b_or_unvetted",
+        "3523290556288065664": "not_shortlisted_low_b_or_unvetted",
+        "1976285499975087744": "not_shortlisted_low_b_or_unvetted",
+        "1764275503232987776": "not_shortlisted_period_5987d_exceeds_baseline",
+        "4766943592916569216": "not_shortlisted_low_b_or_unvetted",
+        "4618898819002244224": "not_shortlisted_low_b_or_unvetted",
+        "3156103910847294976": "not_shortlisted_low_b_or_unvetted",
+        "4533607915343935872": "not_shortlisted_low_b_or_unvetted"
+      }
+    },
+    "earlier_fg_comparison_pool": {
+      "ids": {
+        "4483329000943305344": "rejected_in_rejection_log (m1=1.15Msun_FG_dwarf_2.00yr_near_alias)"
+      }
+    },
+    "exploratory_multiple_orbits": {
+      "query_hits": 6,
+      "solution_types": {"SB1TrendSB1": 4, "OrbitalAlternativeAcceleration": 1, "OrbitalAlternativeJerk": 1},
+      "ids": {
+        "2927344572460253824": "rejected_in_rejection_log (SB1TrendSB1_uninformative_projected_f_spec)",
+        "2905742295702323712": "SB1TrendSB1_not_shortlisted",
+        "5452153157673345664": "SB1TrendSB1_not_shortlisted",
+        "4614234209641846144": "OrbitalAlternativeAcceleration_not_shortlisted",
+        "5640825637852070016": "OrbitalAlternativeJerk_not_shortlisted",
+        "3007952759182039296": "SB1TrendSB1_not_shortlisted"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "fig0_page1_hero.pdf": {
+    "sha256": "9d635e94e9f18d76251247ac8b966e0c613cde65d7fc88110754caebe90d741a",
+    "bytes": 218557
+  },
+  "fig0_page1_hero.png": {
+    "sha256": "0b0549ded30b51c571c15fdbf23ed4d48cc2db10901c647cfffdd775c64218d1",
+    "bytes": 682153
+  },
+  "fig1_cmd_and_orbits.pdf": {
+    "sha256": "fbd7de1789b779e88458bbd878a9bf54d6f14f8fcc5d50776989acf66e0f81af",
+    "bytes": 46947
+  },
+  "fig1_cmd_and_orbits.png": {
+    "sha256": "49764de28141805a4663bdec972d9df978d4f79186a82486a3526e99430ce193",
+    "bytes": 160816
+  },
+  "fig2_flagship_joint_1106573382943852032.pdf": {
+    "sha256": "a1b1afc670841599961ab3a80b992d29f9523196f512c9f06347c07de91ca754",
+    "bytes": 90724
+  },
+  "fig2_flagship_joint_1106573382943852032.png": {
+    "sha256": "3dd938161db9d3abf832a7ab9cf669593cfbac06920bcc0c5a5af3e4b333e17f",
+    "bytes": 321994
+  },
+  "fig3_flagship_astrometry_four.pdf": {
+    "sha256": "2236aa9fd3e5e7e7f72c0b7bc426f1d31515138ba98577655fc98bcf55c85655",
+    "bytes": 55463
+  },
+  "fig3_flagship_astrometry_four.png": {
+    "sha256": "2c87adb8d7f41d39e3236ebfdec541f29f40178dbddcca3cccbe44c4a54af836",
+    "bytes": 232584
+  },
+  "fig4_highsnr_and_impostors.pdf": {
+    "sha256": "effe535f77c7a1fe784315ef5e84e649721f44b31f829c19679c4f133e9a66cf",
+    "bytes": 64573
+  },
+  "fig4_highsnr_and_impostors.png": {
+    "sha256": "b5411cc61c4444432d16afc1774806ab04b0d5f52ac70759bcb7297b67541ec1",
+    "bytes": 206349
+  }
+}

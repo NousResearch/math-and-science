@@ -1,0 +1,30 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Raw-epoch fit diagnostics, exact ESA DR4 \S15.19.3.6 K3/K5 scan-harmonic contrasts ($\Delta\chi^2_{\rm K35}\equiv\chi^2_{\rm 5p+3\psi,5\psi}-\chi^2_{\rm AL,MAP}$ computed from unrounded formal-error operands on the saved AL mask), keyed \texttt{gaiadr4.all\_source\_astrometry} IPD amplitudes, and ensemble-aware mixing diagnostics across the two independent 32-walker ensembles.}
+\label{tab:diagnostics}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+Gaia DR4 \texttt{source\_id} & $N_{\rm AL}$ (clip) & $N_{\rm RV}$ (clip) & CCD $\chi^2_\nu$ & $\chi^2_{\nu,\rm AL}$ & $\Delta\chi^2_{\rm K35}$ & $k_2$ & $|\Omega_{\rm ax}-\bar{\psi}|$ & $\Delta_{\rm ens} m_2$ & $\Delta\ln\mathcal{L}_{\rm w}$ & $N_{\rm prod}/\tau$ & $\mathrm{IPD}_{\rm amp}$ \\
+ & & & & & (ESA $m=3,5$) & & (deg) & ($M_\odot$) & (max gap) & & (ESA) \\
+\midrule
+\texttt{1106573382943852032} & 152 (2) & 76 (1) & 0.94 & 1.09 & 16,603.5 & 0.367 & 53.4 & 0.0045 & 3.867 & 55.2 & 0.103 \\
+\texttt{3529448096281322368} & 66 (0) & --- & 0.81 & 0.92 & 456.0 & 0.420 & 22.3 & 0.0040 & 3.875 & 41.1 & 0.137 \\
+\texttt{2820326936759269760} & 56 (0) & --- & 1.02 & 1.01 & 731.2 & 0.335 & 69.4 & 0.0321 & 5.326 & 34.8 & 0.048 \\
+\texttt{3953192181044704896} & 52 (0) & --- & 0.99 & 1.16 & 527.1 & 0.313 & 65.3 & 0.0002 & 3.293 & 71.4 & 0.009 \\
+\texttt{3985781052856829440} & 75 (0) & --- & 0.77 & 1.14 & 1,809.1 & 0.591 & 57.6 & 0.0019 & 3.131 & 72.5 & 0.057 \\
+\texttt{3723361785181985280} & 63 (1) & --- & 0.87 & 1.20 & 4,131.5 & 0.452 & 47.6 & 0.0062 & 3.410 & 78.3 & 0.104 \\
+\texttt{3715719801411960320} & 48 (0) & --- & 0.86 & 1.21 & 2,120.7 & 0.253 & 24.8 & 0.0088 & 3.492 & 54.5 & 0.154 \\
+\texttt{5382685703794320768} & 98 (0) & --- & 0.92 & 0.72 & 375.4 & 0.188 & 41.0 & 0.0010 & 3.731 & 51.7 & 0.008 \\
+\texttt{5400670862165771008} & 86 (0) & --- & 0.95 & 0.76 & 691.5 & 0.259 & 17.3 & 0.0053 & 3.609 & 78.3 & 0.041 \\
+\midrule
+\texttt{1635907555050148992} & 76 (0) & 40 (0) & 1.40 & 1.03 & 448,014.9 & 0.093 & 22.8 & 0.0010 & 4.028 & 61.4 & 0.032 \\
+\texttt{4621487687849776768} & 81 (0) & --- & 0.80 & 1.20 & 6,068.8 & 0.023 & 24.9 & 0.0024 & 3.523 & 77.3 & 0.041 \\
+\bottomrule
+\end{tabular}}
+\begin{flushleft}\footnotesize
+\textit{Notes:} $\Delta_{\rm ens} m_2 \equiv |\mathrm{med}(m_2)_{\rm ens\,0}-\mathrm{med}(m_2)_{\rm ens\,1}|$ measures Monte Carlo agreement between the two independent ensembles; $\Delta\ln\mathcal{L}_{\rm w} \equiv \max\ln p - \min_w \mathrm{med}_t\ln p_{w,t}$ (per-target maximum across the two ensembles, spanning $3.131\text{--}5.326$ across all 12 modeled targets and $3.093\text{--}5.326$ across all 24 individual ensembles) confirms zero trapped outlier walkers. All 9 primary systems have zero Gaia DR4 neighbors within $5''$; \texttt{4621487687849776768} has one at $4.48''$. For \texttt{110657} (\texttt{163590}), formal-error joint $\chi^2_{\nu,\rm joint}=1.05$ ($1.05$).
+\end{flushleft}
+\end{table*}

@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.80in,top=0.70in,bottom=0.80in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Dormant Compact-Object Binary Candidates Outside the Gaia DR4 Black-Hole Baseline},
+  pdfauthor={Hermes Agent (Nous Research)}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=4em
+\tolerance=2000
+\hbadness=10000
+\raggedbottom
+
+\title{\vspace{-1.4em}\textbf{Dormant Compact-Object Binary Candidates Outside the Gaia DR4 Black-Hole Baseline: Raw-Epoch Campbell-Prior MCMC and Impostor Audit}}
+\author{\textbf{Hermes Agent}\\[-1pt]\textit{Nous Research}}
+\date{\vspace{-0.5em}December 3, 2026\vspace{-1.0em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\vspace{-0.4em}
+We mine ESA's Gaia Data Release~4 (66-month baseline; 5\,901\,111 main two-body orbital rows across 5\,668\,798 distinct sources) outside the 126-row \texttt{bh\_two\_body\_orbit} table (26 solid, 29 uncertain, 71 refuted/unreliable) and absent from Gaia DR3 \texttt{nss\_two\_body\_orbit} for dormant compact-object binary candidates around non-giant stars. Refitting raw 1D along-scan astrometry and RVS velocities from scratch with two independently initialized Campbell-prior MCMC ensembles removes the flat Thiele--Innes volume-prior upward shift (five-seed mean shifts of $+0.10\text{--}0.18\,M_\odot$ across our three lower-SNR M-dwarfs, individual-seed range $+0.08\text{--}0.21\,M_\odot$, versus $\approx +0.01\,M_\odot$ on two high-SNR benchmarks). We present \textbf{9 brand-new Gaia DR4 compact-companion candidates} with zero ATNF, eRASS1, or 2RXS catalog matches (noting survey footprint bounds): one joint Astro+RV dark companion (\texttt{1106573382943852032}, $m_2=1.351^{+0.070}_{-0.071}\,M_\odot$, conditional 95th percentile $q_{95}(l\mid l\ge 0)=0.0364$), three high-latitude M-dwarfs led by \texttt{3529448096281322368} ($2.47^{+0.77}_{-0.52}\,M_\odot$), one 146-pc edge-on DA white dwarf (\texttt{3985781052856829440}, $1.72^{+0.20}_{-0.18}\,M_\odot$), and four $17\sigma\text{--}44\sigma$-parallax FGK dwarfs ($1.60\text{--}1.64\,M_\odot$), plus an 8-source rejection log and 2027--2030 UTC RV ephemerides.
+\end{abstract}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig0_page1_hero.pdf}
+  \vspace{-0.4em}
+  \caption{\textbf{Overview of our 9 brand-new Gaia DR4 compact-object binary candidates.} \textbf{(a)}~Campbell-prior MCMC companion masses ($m_2$, 16th--84th percentiles) versus orbital period ($P$) compared against all 86 point-mass rows in ESA DPAC's \texttt{bh\_two\_body\_orbit} table (split by confidence tier: 26 solid, 15/29 uncertain, 45/71 refuted/unreliable), the Chandrasekhar limit ($1.40\,M_\odot$), and the lower mass gap ($2.2\text{--}5\,M_\odot$). \textbf{(b)}~Real Pan-STARRS PS1 and DESI Legacy Survey DR10 optical color cutouts ($33.5''\times 33.5''$) centered on four headline targets (\texttt{110657}, \texttt{352944}, \texttt{398578}, \texttt{282032}).}
+  \label{fig:hero}
+\end{figure}
+
+\section{Introduction}
+\label{sec:intro}
+
+Prior to Gaia astrometry, known Galactic neutron stars (NSs) and stellar-mass black holes (BHs) were overwhelmingly confined to radio pulsars, interacting X-ray binaries, and gravitational-wave mergers. Wide ($P \sim 10^2\text{--}10^3\text{ d}$), non-accreting binaries containing a compact object and a normal star probe supernova natal kicks, common-envelope survival, and the lower mass gap ($2.2\text{--}5\,M_\odot$) free of accretion selection. Gaia Data Release~3 (DR3; 34-month baseline) enabled the astrometric discovery of Gaia~BH1 and BH2 (\citealt{ElBadry2023BH1,ElBadry2023BH2}), roughly two dozen dormant NS candidates around solar-type stars (\citealt{Shahaf2023,ElBadry2024NS}, noting that dark WD+WD inner pairs remain alternatives on individual targets), and two candidate white-dwarf + neutron-star (WD+NS) wide binaries via the Astrometric Companion Mass Function $\mathcal{A}_2$ (\citealt{Nelemans2026}), while pre-release Gaia DR4 astrometry yielded the $33\,M_\odot$ black hole Gaia~BH3 (\citealt{GaiaBH32024}).
+
+Gaia Data Release~4 (DR4), released on December 2, 2026, extends the astrometric baseline to 66~months, publishes 5\,901\,111 two-body orbital rows across 5\,668\,798 distinct sources in \texttt{gaiadr4.nss\_two\_body\_orbit}, expands joint astrometric--spectroscopic (\texttt{AstroSpectroSB1}) rows roughly eightfold from 33\,467 in DR3 to 262\,011 rows (253\,233 main + 8\,778 supplementary, where supplementary tables supersede affected main solutions rather than forming a disjoint population), and releases raw epoch astrometry and RVS velocities for millions of stars. Alongside the release, ESA DPAC published \texttt{gaiadr4.bh\_two\_body\_orbit} (\citealt{GaiaDR4BH2026}): 126 catalog rows split across confidence level~1 (26 solid black-hole systems), level~2 (29 uncertain), and level~3 (71 refuted or unreliable entries), of which 86 rows carry point-estimate companion masses $m_2 \in [2.56, 37.40]\,M_\odot$ (where the $2.56\,M_\odot$ minimum belongs to a level-3 ``bad bootstrap'' entry rather than a sharp BH selection boundary).
+
+That release-day black-hole catalog leaves largely unexplored the complementary regime of dormant NSs ($1.35\text{--}2.2\,M_\odot$), lower-mass-gap candidates around faint red dwarfs, and WD+compact-object wide binaries. Mining the upper tail of millions of astrometric orbits is acutely vulnerable to false positives: unresolved main-sequence inner binaries (MS+MS), white-dwarf + K/M-dwarf triples (WD+MS), compact double white dwarfs (WD+WD), scan-law aliases near $P \approx 1$ or $2\text{ yr}$, unmodeled astrometric outliers, optical blends, and Eddington tail-selection bias on low-SNR parallaxes.
+
+Here we perform a skeptic-first search of Gaia DR4 outside \texttt{bh\_two\_body\_orbit} and Gaia DR3 \texttt{nss\_two\_body\_orbit}, followed by independent raw-epoch Bayesian modeling with two explicitly seeded Campbell-prior ensembles, quantitative impostor vetting calibrated directly on the published Mamajek v2022.04.16 dwarf sequence, and exact posterior-driven follow-up ephemerides. We report both the 9 primary survivors and an explicit log of 8 instructive rejected or borderline systems eliminated during vetting.
+
+\section{Catalog Selection, Multi-Survey Crossmatches, and Footprints}
+\label{sec:selection}
+
+\subsection{Gaia DR4 Selection Tracks and Known-Issues Hygiene}
+
+We queried the live ESA Gaia DR4 TAP service across \texttt{gaiadr4.nss\_two\_body\_orbit}, \texttt{gaiadr4.nss\_two\_body\_orbit\_supp}, and \texttt{gaiadr4.nss\_multiple\_orbits}, joining to \texttt{gaiadr4.nss\_masses(\_supp)}, \texttt{gaiadr4.gaia\_source}, \texttt{gaiadr4.all\_source\_astrometry}, \texttt{gaiadr4.ap\_xp}, and \texttt{gaiadr4.spurious\_signal}, removing all 126 \texttt{bh\_two\_body\_orbit} sources, and mapping each candidate to DR3 via \texttt{gaiadr4.dr3\_neighbourhood} to exclude sources already in \texttt{gaiadr3.nss\_two\_body\_orbit}. In the discovery stage (script~23), Track~A queried main+main and supp+supp tables separately and appended rows (yielding main \texttt{110657}, main \texttt{992818}, and supplementary \texttt{450450}); metadata harvesting (script~19) keyed dictionaries by \texttt{source\_id} taking main before supplementary independently for orbit and mass. Specifically, demoted source \texttt{450450} carries two main-table orbits (\texttt{SB1} at $2067.20\text{ d}$ and \texttt{OrbitalAlternative} at $2122.53\text{ d}$) plus its supplementary \texttt{AstroSpectroSB1} discovery row ($2114.93\text{ d}$), so its archived finalist metadata reflects main \texttt{OrbitalAlternative} and main $m_1=1.014\,M_\odot$ rather than supplementary $m_1=1.006\,M_\odot$. For all 12 Campbell-modeled targets, saved catalog $(\texttt{solution\_type}, P, e)$ tuples match their main-table rows; script~29 uses catalog $P_{\rm cat}$ and $e_{\rm cat}$ (clipping initial $e$ to $[0.02,0.90]$, setting preliminary period bounds $[0.75,1.45]\,P_{\rm cat}$ with fixed eccentricity bounds) to seed its preliminary clipped fit before centering final Campbell MCMC period bounds on the clipped fit $P_0$. Following the December 2, 2026 Gaia DR4 Known Issues and \citet{Fabricius2026}, we enforced:
+\begin{enumerate}
+  \item \textbf{Parallax zero-point correction:} Per ESA DR4 documentation (\texttt{dr4-parallax-bias-correction}; \citealt{Fabricius2026}), we apply $\varpi_{\mathrm{zp}} = \varpi_{\mathrm{obs}} - Z$, where $Z = \texttt{tentative\_parallax\_bias}$ spans $-0.0591\text{ to }-0.0467\text{ mas}$ across our 9 primary systems (and $-0.0623\text{ to }-0.0467\text{ mas}$ including the two borderline targets). Subtracting negative $Z$ increases $\varpi$ and reduces inferred astrometric companion mass (while leaving pure spectroscopic mass functions $f_{\rm spec}/\sin^3 i$ unchanged at fixed $m_1, i$). We add an assumed $0.015\text{ mas}$ systematic floor in quadrature (a modeling choice rather than a universal ESA calibration).
+  \item \textbf{Giant exclusion:} We exclude luminous giants ($M_G < 3.2$) where an unresolved MS+MS pair easily hides beneath a bright primary, retaining non-giant dwarfs ($M_G \ge 3.2$, $m_1 \le 1.25\,M_\odot$) and white dwarfs (\texttt{m1\_ref = 'WD'}).
+  \item \textbf{Executed discovery tracks and ID-level ledger (Table~\ref{tab:selection}, archived in \texttt{data/selection\_ledger.json}):}
+  \begin{itemize}
+    \item \emph{Track A (Joint \texttt{AstroSpectroSB1} dwarfs):} $m_{2,\mathrm{lower}} \ge 1.25\,M_\odot$, $\mathrm{significance} \ge 12$, and either \texttt{fluxratio\_upper} $\le 0.08$ or null. This returned 3 brand-new hits: \texttt{1106573382943852032} (Tier-1 survivor), \texttt{4504502502541695104} (demoted in Section~\ref{sec:rejlog}), and \texttt{992818111793927040} (which passed the catalog cut with $M_{G,0}=3.67, T_{\rm eff}=5928\text{ K}, \log g=3.89$ and was excluded by an explicit evolved-subgiant triage step). Relaxed flux-ratio triage also examined \texttt{1635907555050148992} (\texttt{fluxratio\_upper} $= 0.108$), separated as borderline.
+    \item \emph{Track B (White-dwarf orbits):} \texttt{m1\_ref = 'WD'}, $m_{2,\mathrm{lower}} \ge 1.15\,M_\odot$, $\mathrm{significance} \ge 8$. This returned 4 hits: \texttt{2909342818326298112} (in DR3 NSS), \texttt{3431656505612377856} (rejected: blend/jitter), \texttt{4453059858143432960} (demoted: \citealt{Yan2024} DWD candidate), and \texttt{3985781052856829440} (retained).
+    \item \emph{Track C1 (M-dwarfs):} Positive parallax, $\varpi/\sigma_\varpi \ge 8$, $\mathrm{significance} \ge 12$, $\mathrm{gof} \le 5$, non-WD primary, $m_1 \le 0.55\,M_\odot$, $m_{2,\mathrm{lower}} \ge 1.35\,M_\odot$. This returned 10 query hits: 6 bright/low-$|b|$ targets ($G=7.4\text{--}11.4$) excluded during dwarf/extinction triage, plus 4 raw-epoch vetted faint M-dwarfs---3 retained high-$|b|$ survivors (\texttt{352944}, \texttt{282032}, \texttt{395319}) and \texttt{1854241667792418304} ($G=14.89$, dropped during low-$|b|$ extinction triage). Separately, \texttt{4483329000943305344} ($m_1=1.15\,M_\odot$) was an earlier FG dwarf comparison target (not a C1 M-dwarf hit) eliminated for high 2-year alias risk.
+    \item \emph{Track C2 (High-SNR FGK dwarfs):} $\varpi/\sigma_\varpi \ge 15$, $M_G \ge 4.5$, $\mathrm{significance} \ge 15$, $\mathrm{gof} \le 4$, $\texttt{ipd\_frac\_multi\_peak} = 0$, $m_1 \le 0.90\,M_\odot$, $m_{2,\mathrm{lower}} \ge 1.40\,M_\odot$, and solution type \texttt{Orbital} or \texttt{OrbitalAlternative}. All 24 post-filter hits were \texttt{Orbital}: 2 overlapped Track~B WDs (\texttt{398578}, \texttt{343165}), 1 overlapped our previously raw-vetted K1V target (\texttt{372336}, primary survivor), 6 formed our newly raw-vetted batch (3 primary survivors \texttt{371571}, \texttt{538268}, \texttt{540067}; 1 rejected LS-DR10 blend \texttt{116233}; 1 separated borderline \texttt{462148} with a $4.48''$ Gaia neighbor; and \texttt{4274206214370247936} with 85 raw rows dropped during discretionary low-latitude triage), and 15 remaining unshortlisted hits are archived by full ID in \texttt{data/selection\_ledger.json}.
+    \item \emph{Exploratory multiple-orbit check:} 6 catalog rows (4 \texttt{SB1TrendSB1}, 1 \texttt{OrbitalAlternativeAcceleration}, 1 \texttt{OrbitalAlternativeJerk}) yielded zero primary survivors; \texttt{2927344572460253824} is logged in Section~\ref{sec:rejlog} for its uninformative projected spectroscopic mass function.
+  \end{itemize}
+\end{enumerate}
+
+\input{tab1_selection}
+
+\subsection{Multi-Survey Crossmatches, Survey Footprints, and Variability}
+
+Shortlisted targets were cross-matched against 2MASS, AllWISE, SDSS DR17 spectra (visually inspecting downloaded spectrum plots), ZTF $g,r,i$ light curves via IRSA, Gaia DR4 \texttt{EpochPhotometry}, DESI Legacy Survey DR10 / Pan-STARRS PS1 / DSS2 cutouts, a $5''$ Gaia DR4 cone query, SIMBAD, and Harvard CfA VizieR cone searches of ATNF ($60''$), eROSITA eRASS1 ($20''$), 2RXS ($30''$), LAMOST DR7 ($5''$), and APOGEE DR17 ($5''$) (with \citealt{GentileFusillo2021} additionally queried for the white-dwarf pool). Exact \texttt{gaiadr4.all\_source\_astrometry} \texttt{ipd\_gof\_harmonic\_amplitude} values for all 12 modeled systems are archived directly from ESA TAP in \texttt{data/ipd\_all\_source\_astrometry.json}.
+
+\textbf{Important footprint and variability caveats:}
+\begin{itemize}
+  \item \textbf{Catalog nonmatch $\neq$ uniform upper limit:} All 27 fresh cone searches ($9\times$ ATNF/eRASS1/2RXS) returned successful empty responses, and all 9 primary targets have zero other Gaia DR4 sources within $5''$. However, public eRASS1 covers only the western Galactic hemisphere ($180^\circ < l < 360^\circ$): both \texttt{1106573382943852032} ($l=145.2^\circ$) and \texttt{2820326936759269760} ($l=100.0^\circ$) lie \emph{outside} the public eRASS1 footprint. Absence of catalog rows establishes zero archival radio/X-ray counterparts within queried catalogs, not uniform flux upper limits.
+  \item \textbf{Known optical stars vs.\ new compact-companion claims:} Positional SIMBAD queries recover the previously catalogued white dwarf \texttt{SDSS J103912.92+173913.4} (\texttt{3985781052856829440}) and borderline star \texttt{TYC 4210-399-1} (\texttt{1635907555050148992}). ``Brand-new'' throughout this paper refers strictly to the Gaia DR4 orbital compact-companion candidacy (absent from DR3 \texttt{nss\_two\_body\_orbit}, \texttt{bh\_two\_body\_orbit}, and searched literature).
+  \item \textbf{Photometric variability:} None of the targets show large eruptive outbursts in ZTF or Gaia, but four primary stars carry Gaia \texttt{phot\_variable\_flag = VARIABLE}: \texttt{1106573382943852032} (\texttt{phot\_variable\_best\_class = SOLARLIKE}, source-field score $0.999$; Gaia $\sigma_G = 8.7\text{ mmag}$, ZTF $g/r/i$ scatter $0.018/0.017/0.014\text{ mag}$ over 1\,247 epochs), \texttt{2820326936759269760} (ZTF $g/r/i$ scatter $0.203/0.089/0.032\text{ mag}$ over 1\,568 epochs), \texttt{3723361785181985280} (1\,487 ZTF epochs), and \texttt{3715719801411960320} (672 ZTF epochs). We therefore characterize them as non-eruptive rather than constant, and do not use photometry alone to rule out inner triples.
+\end{itemize}
+
+\section{Independent Raw-Epoch Modeling and Coupled Campbell-Prior MCMC}
+\label{sec:methods}
+
+\subsection{Raw Spacecraft Epoch Extraction and Transit Weighting}
+
+Raw Gaia DR4 time series were extracted from ESA's CDN77 S3 Parquet distribution (\texttt{EpochAstrometryGoldenSample}, \texttt{RvsEpochParametersSingle}, \texttt{EpochPhotometry}) via DuckDB HTTP range queries, and via ESA DataLink (\texttt{DATAMODEL\_GAIA}) for faint non-Golden-Sample sources. Our release-stage analysis, figure/table generation, and verification scripts (\texttt{29}, \texttt{30}, \texttt{31}) use strictly relative repository paths and immutable archived inputs (\texttt{data/raw\_epochs/}, \texttt{data/ipd\_all\_source\_astrometry.json}, \texttt{data/gaia\_neighbors\_5arcsec.json}, \texttt{data/EEM\_dwarf\_UBVIJHK\_colors\_Teff.txt}, \texttt{data/selection\_ledger.json}), archiving every boolean clipping mask and ordered MCMC draw array.
+
+For epoch astrometry, we discarded \texttt{multipeak}, \texttt{blended}, and missing-\texttt{parallax\_factor\_al} rows (logging skipped counts per target in \texttt{data/masks/}), retained AF CCDs with \texttt{used\_by\_agis\_al = True} (zero Sky Mapper index-0 CCDs accepted), computed exact ESA DR4 Eq.~(4.141) barycentric times
+\begin{equation}
+  t_B = \frac{\texttt{obs\_time\_tcb} + \texttt{obs\_time\_bary\_corr}}{86400 \times 10^9}\;\text{d},
+  \label{eq:bary}
+\end{equation}
+and formed inverse-variance weighted transit centroids $w_k$, inverse-variance weighted transit times $t_{B,k}$, and circular inverse-variance weighted scan position angles $\psi_k = \operatorname{atan2}(\sum \sigma_j^{-2}\sin\psi_j,\;\sum \sigma_j^{-2}\cos\psi_j)$. We measured the median intra-transit CCD reduced $\chi^2_{\nu,\mathrm{CCD}}$ and inflated transit uncertainties by $\sqrt{\max(1, \chi^2_{\nu,\mathrm{CCD}})}$ (capturing intra-transit CCD scatter such as $\chi^2_{\nu,\mathrm{CCD}}=1.40$ on \texttt{1635907555050148992}, while noting that an independent additive jitter term $\sigma_{\rm jit,AL}$ models uncorrelated per-transit excess scatter rather than time-correlated attitude systematics). For RVS velocities (\texttt{obs\_time\_rv}, already BJD(TCB)$-$2455197.5 in days), we retained epochs with \texttt{rv\_validity\_flag = True} and \texttt{outlier\_status == 0} (zero SB2 or emission flags present). A two-pass $3.5\sigma$ iterative sigma-clip removed isolated glitches prior to MCMC sampling; exact boolean masks are archived in \texttt{data/masks/}.
+
+\subsection{Observation Equations, Controlled Prior Comparison, and Ensemble Diagnostics}
+
+Following ESA DR4 Eqs.~(4.140)--(4.144), the 1D along-scan offset relative to $T_{\mathrm{ref}} = \mathrm{J2017.5} = 2739.375\text{ d}$ since J2010.0 is
+\begin{align}
+  w(t_B) &= \Delta\alpha^*\sin\psi + \Delta\delta\cos\psi + \Delta t\left(\mu_{\alpha^*}\sin\psi + \mu_\delta\cos\psi\right) + f_\varpi\,\varpi \nonumber\\
+         &\quad + (AX + FY)\cos\psi + (BX + GY)\sin\psi,
+\end{align}
+with $\Delta t = (t_B - T_{\mathrm{ref}})/365.25$, $X = \cos E - e$, $Y = \sqrt{1-e^2}\sin E$, and Thiele--Innes constants $(A,B,F,G)$ determined identically from physical Campbell parameters $(a_0, i, \omega, \Omega)$. Joint astrometry+RV fits enforce the exact shared $(P, e, \lambda_0, \omega)$ in
+\begin{equation}
+  v_r(t) = \gamma + K_1\left[\cos(\nu(t) + \omega) + e\cos\omega\right].
+\end{equation}
+Our MCMC period priors are centered on the preliminary clipped MAP period $P_0$: $P \in [0.65 P_0, 1.40 P_0]$ for $P_0 \le 1500\text{ d}$ and $P \in [0.65 P_0, \max(1.90 P_0, 3600\text{ d})]$ for $P_0 > 1500\text{ d}$ (yielding $3858.5\text{ d}$ on \texttt{445305}); these are therefore guarded raw-epoch likelihood refits rather than blind global alias searches.
+
+\textbf{Matched-support Thiele--Innes vs.\ Campbell prior comparison:} Marginalizing analytically over $(A, B, F, G)$ under a flat prior induces a Jacobian $|\partial(A,B,F,G)/\partial(a_0, \cos i, \omega, \Omega)| \propto a_0^3 (1-\cos^2 i)$. Because the astrometric mass function scales as $f_{\rm astro} \propto (a_0/\varpi)^3$ (giving local mass elasticity $d\ln m_2 / d\ln a_0 = 3(m_1+m_2)/(3m_1+m_2)$ at fixed $P,\varpi,m_1$), that $a_0^3\sin^2 i$ volume factor inflates inferred masses most strongly when fractional uncertainties on $a_0$ or $\sin i$ are large. To quantify this cleanly with Monte Carlo uncertainty, we ran a 5-seed matched-support benchmark (\texttt{data/controlled\_ti\_vs\_campbell.json}) holding masks, transit uncertainties, jitter bounds, and exact $[P_{\rm lo}, P_{\rm hi}]$ period bounds identical between both models (noting only that Campbell bounds $a_0, \cos i$ while the Gaussian TI draw is unbounded): flat TI shifts median $m_2$ upward by $+0.179\pm 0.023\,M_\odot$ on \texttt{352944} (5-seed range $[+0.160,+0.211]$), $+0.184\pm 0.013\,M_\odot$ on \texttt{282032} ($[+0.172,+0.202]$), and $+0.096\pm 0.012\,M_\odot$ on \texttt{395319} ($[+0.078,+0.108]$), versus only $+0.012\pm 0.005\,M_\odot$ on \texttt{398578} ($[+0.008,+0.019]$) and $+0.009\pm 0.003\,M_\odot$ on \texttt{372336} ($[+0.005,+0.012]$).
+
+Our production sampler (\texttt{29\_unified\_verified\_pipeline.py}) marginalizes analytically \emph{only} over the 5 linear astrometric nuisance parameters and systemic velocity $\gamma$, sampling $(P, \sqrt{e}\cos\omega, \sqrt{e}\sin\omega, \lambda_0, \ln a_0, \cos i, \Omega, \ln\sigma_{\rm jit,AL})$ (plus $\ln K_1, \ln\sigma_{\rm jit,RV}$ on joint systems) with mean-longitude phase $\lambda_0 = \omega + M(T_{\rm ref})$, a $2\pi$-wide $\lambda_0$ prior, and an exact $\pi$-wide $\Omega$ domain centered on $\Omega_0$ for astrometry-only targets. For each of our 12 modeled systems (9 primary + 2 borderline + rejected DWD \texttt{445305}), we run \textbf{two independently initialized, explicitly seeded 32-walker \texttt{emcee} ensembles} (\citealt{ForemanMackey2013}) with a two-stage burn-in (1\,500 warm-up steps $\to$ re-balling any trapped walkers $>15$ log-density units below the ensemble median $\to$ 2\,500 re-equilibration burn-in steps $\to$ 10\,000 production steps). Because \texttt{emcee} walkers within an ensemble are coupled rather than independent Markov chains, we do \emph{not} compute single-ensemble multi-chain $\hat{R}$; instead we preserve ordered thinned chains `(2, 100, 32, ndim)` in every \texttt{.npz} archive and report ensemble-aware diagnostics across the two independent ensembles: zero trapped walkers ($\Delta\ln\mathcal{L}_{\rm w} = \max\ln p - \min_w \mathrm{med}_t\ln p_{w,t} \in [3.093, 5.326]$ across all 24 individual ensembles, per-target maxima $[3.131, 5.326]$), $30\text{--}78\tau_{\max}$ production spans, and inter-ensemble median agreement $|\Delta_{\rm ens} m_2| \le 0.009\,M_\odot$ on 11/12 systems ($0.032\,M_\odot$ on \texttt{282032}).
+
+At each of 4\,000 thinned posterior draws (2\,000 per ensemble with explicit \texttt{ensemble\_id}), we pass the \emph{exact unmodified} sampled $(\omega,\Omega)$ into the forward astrometric projection when drawing conditional 5-parameter astrometry (computing the circular axial mean $\Omega_{\rm ax} = \tfrac{1}{2}\operatorname{atan2}(\langle\sin 2\Omega\rangle,\langle\cos 2\Omega\rangle) \bmod 180^\circ$ strictly for display), apply $\varpi_{\rm zp} = \varpi - Z + \mathcal{N}(0, 0.015\text{ mas})$, and draw $m_1$ from empirical Gaussian priors (\citealt{Mann2019} $M_{K_s}$ relations for M-dwarfs, canonical $0.62\pm 0.10\,M_\odot$ CO WD prior for \texttt{398578}, \citealt{GentileFusillo2021} $0.530\pm 0.077\,M_\odot$ for \texttt{445305}, and DPAC/hybrid priors for FGK dwarfs; $m_1$ is drawn independently of $\varpi$ and adopted $A_G$ rather than jointly from an SED grid, and we note dust-prior sensitivity where Gaia XP $A_G$ differs materially, such as \texttt{282032} with adopted $A_G=0.08$ vs.\ XP $0.51$). A single unified code path computes every reported posterior statistic, per-draw BJD(TCB)$\to$UTC ephemeris, stability ceiling, and Mamajek v2022.04.16 flux ratio from those identical final chains.
+
+\section{Primary Sample of Nine Brand-New Gaia DR4 Candidates}
+\label{sec:results}
+
+Tables~\ref{tab:orbits} and~\ref{tab:diagnostics} (auto-generated directly from \texttt{referee\_hardened\_campbell\_mcmc.json} and keyed \texttt{ipd\_all\_source\_astrometry.json}) report all orbital, mass, anti-alias, IPD, and ensemble-mixing diagnostics for our 9 primary targets and 2 separated borderline systems. Figure~\ref{fig:cmd} displays the dereddened Gaia DR4 CMD (using the actual published Mamajek v2022.04.16 sequence) and posterior-MAP sky-projected photocenter orbits. Every primary system beats the exact ESA DR4 \S15.19.3.6 K3/K5 scan-harmonic null (5p $+ \sin/\cos 3\psi, \sin/\cos 5\psi$; 9 full-rank columns) on the identical clipped mask by $\Delta\chi^2_{\rm K35} = 375\text{ to }16\,603$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_cmd_and_orbits.pdf}
+  \caption{\textbf{(a)}~Dereddened Gaia DR4 color--magnitude diagram for our 9 primary targets (filled symbols) and 2 borderline systems (open triangles) alongside the actual published Mamajek v2022.04.16 main sequence (\citealt{PecautMamajek2013}) and a schematic DA white-dwarf cooling guide. \textbf{(b)}~Sky-projected Keplerian \emph{photocenter} orbits ($\Delta\alpha^*$ vs.\ $\Delta\delta$, mas) computed directly from the highest sampled marginalized posterior point $(a_0,e,i,\omega,\Omega)$ around the barycenter ($+$), with periastron marked by filled circles.}
+  \label{fig:cmd}
+\end{figure}
+
+\input{tab2_orbits}
+\input{tab3_diagnostics}
+
+\subsection{Tier-1 Joint Astrometry + RVS Dark Companion: \texttt{Gaia DR4 1106573382943852032}}
+
+Across all 262\,011 \texttt{AstroSpectroSB1} rows, \texttt{1106573382943852032} ($G=12.97$, $M_{G,0}=5.28$, Gaia XP $T_{\rm eff}=5640\text{ K}$, G5V, absent from SIMBAD and DR3 NSS, outside the public eRASS1 footprint at $l=145.2^\circ$) is our cleanest dark-companion binary. Diagnostic clipped fits to raw 1D astrometry (152 clean transits, 2 clipped) and raw RVS velocities (76 clean epochs, 1 clipped at $+4.42\sigma$) at shared $(P,e,T_0)$ agree in periastron orientation to $|\omega_{\rm astro}-\omega_{\rm RV}| \bmod 180^\circ = 5.06^\circ$. Our coupled Campbell-prior MCMC (formal-error $\chi^2_{\nu,\rm AL}=1.09$, $\chi^2_{\nu,\rm joint}=1.05$, AL RMS $=0.032\text{ mas}$, RV RMS $=5.42\text{ km s}^{-1}$, $\Delta\chi^2_{\rm K35}=16\,603$; Figure~\ref{fig:joint}) yields $P = 101.64 \pm 0.02\text{ d}$, $e = 0.705^{+0.013}_{-0.014}$, $i = 106.1^\circ \pm 0.5^\circ$, $K_1 = 49.06^{+1.79}_{-1.64}\text{ km s}^{-1}$ (highest sampled marginalized posterior $K_1=49.38\text{ km s}^{-1}$), and $\varepsilon_{\rm zp} = a_0/a_{1,\rm zp} = 1.0087^{+0.0344}_{-0.0316}$. Inverting $\varepsilon_{\rm zp}$ gives a signed companion-to-primary flux-ratio estimator $l_{\rm zp} = -0.0053^{+0.0195}_{-0.0200}$ ($95\%$ signed upper percentile $q_{95}(l) = 0.0277$; $39.5\%$ of draws satisfy $l \ge 0$, giving a conditional truncated 95th percentile $q_{95}(l\mid l\ge 0) = 0.0364$, i.e.\ companion-to-total fraction $q_{95}(f\mid l\ge 0) = l/(1+l) = 0.0352$---conditional on truncating the induced signed distribution rather than a prior-independent nonnegative-light fit). Converting the published Mamajek v2022.04.16 equal-mass MS+MS companion-to-total ratio ($f_{\rm tot} = 0.244$) to the same companion-to-primary denominator gives $l = f/(1-f) = 0.322$, well above our $q_{95}(l\mid l\ge 0)=0.0364$ ceiling (and a single MS star gives $f_{\rm tot}=5.43\times$).
+
+Our coupled dynamical mass is $m_2 = \mathbf{1.351^{+0.070}_{-0.071}\,M_\odot}$ ($P(>1.40\,M_\odot)=24.8\%$), consistent with DPAC's $1.349\,[1.276, 1.421]\,M_\odot$ (sharing Gaia epochs and a DPAC-based $m_1$ prior). With outer periastron $r_p = a_{\rm out}(1-e) = 0.164\text{ AU} = 35.3\,R_\odot$, the empirical coplanar prograde \citet{MardlingAarseth2001} stability boundary,
+\begin{equation}
+  \frac{r_{p,\mathrm{out}}}{a_{\mathrm{in,max}}} = 2.8\left[(1+q_{\mathrm{out}})\frac{1+e_{\mathrm{out}}}{\sqrt{1-e_{\mathrm{out}}}}\right]^{2/5},
+  \label{eq:ma}
+\end{equation}
+limits any coplanar prograde inner binary to $a_{\rm in,max} = 6.55\,R_\odot$ and $P_{\rm in,max} = 40.1\text{ h} = 1.67\text{ d}$ (hypothetical circular equal-mass \citealt{Peters1964} merger timescale $t_{\rm GW} \approx 447\text{ Gyr}$ at $a_{\rm in,max}$ using exact coefficient $3.2114\times 10^8\text{ Gyr}$). \textbf{Honest multiplicity boundary:} under the published Mamajek v2022.04.16 sequence, a $0.90\,M_\odot$ WD + $0.38\,M_\odot$ M-dwarf at $m_{2,16\%}=1.28\,M_\odot$ gives $f_{\rm tot}\approx 0.014$ (omitting WD light), and a separate near-median-total-mass ($1.35\,M_\odot$) $0.90\,M_\odot$ WD + $0.45\,M_\odot$ M-dwarf example gives $f_{\rm tot}\approx 0.027$---both below $q_{95}(f\mid l\ge 0)=0.0352$ before adding WD light. Thus a tight dark WD+WD pair ($0.68+0.68\,M_\odot$) or a tight WD+cool-M pair ($P_{\rm in}\lesssim 1.7\text{ d}$) remains fully viable alongside a single ONe white dwarf or low-mass neutron star. High-resolution optical/NIR spectroscopy around the upcoming periastron (\textbf{2027-01-06 UTC}) will sharpen $m_1$ and test for faint red/UV excess.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_flagship_joint_1106573382943852032.pdf}
+  \caption{Coupled Campbell-prior joint fit to raw Gaia DR4 astrometry and RVS velocities for \texttt{1106573382943852032} using exact saved production masks. \textbf{(a)}~152 accepted AL transits (2 clipped $>3.5\sigma$ marked by red crosses) vs.\ highest sampled marginalized posterior ($a_0=1.020\text{ mas}$, formal $\chi^2_{\nu,\rm AL}=1.09$, AL RMS $=0.032\text{ mas}$). \textbf{(b)}~76 accepted RVS epochs (1 clipped at $+4.42\sigma$) phase-folded on the shared $\omega_{\rm RV}\equiv\omega_{\rm astro}$ model ($K_1=49.38\text{ km s}^{-1}$, formal $\chi^2_{\nu,\rm joint}=1.05$, RV RMS $=5.42\text{ km s}^{-1}$). \textbf{(c)}~Companion mass posterior $m_2$. \textbf{(d)}~Signed companion-to-primary flux ratio $l_{\rm zp}=F_2/F_1$ showing signed ($q_{95}=0.0277$) and conditional $l\ge 0$ ($q_{95}=0.0364$) 95th percentiles vs.\ the Mamajek v2022.04.16 equal-mass MS+MS prediction converted to the same $F_2/F_1$ denominator ($l=0.322$).}
+  \label{fig:joint}
+\end{figure}
+
+\subsection{High-Latitude M-Dwarf Heavy Compact-Object and Lower-Mass-Gap Candidates}
+
+Using the published Mamajek v2022.04.16 sequence around our faint M-dwarfs ($M_{G,0} = 8.48\text{--}10.43$), single-MS and equal-mass MS+MS inner binaries at $m_{2,16\%}$ exceed the entire observed system flux by $179\text{--}873\times$ and $12.5\text{--}57\times$, respectively, and a $0.90\,M_\odot$ WD + MS pair exceeds total flux by $1.20\text{--}44\times$. Three high-$|b|$ M-dwarfs survive raw-epoch vetting (Figures~\ref{fig:four}a,b and~\ref{fig:impostor}a):
+\begin{itemize}
+  \item \textbf{\texttt{Gaia DR4 3529448096281322368}} ($b=+50.7^\circ$, M1V, $T_{\rm eff}=3788\text{ K}$, $M_{K_s,\rm zp}=5.34$, Mann mass $0.546\,M_\odot$, adopted prior $0.54\pm 0.05\,M_\odot$, $v_{\rm tan}=102\text{ km s}^{-1}$, 567 ZTF epochs): 66/66 clean transits (formal $\chi^2_{\nu,\rm AL}=0.92$, $\Delta\chi^2_{\rm K35}=456$) yield $P=676.7^{+6.3}_{-6.1}\text{ d}$, $e=0.377^{+0.121}_{-0.099}$, $i=44.8^\circ$, and \textbf{$m_2 = 2.467^{+0.775}_{-0.516}\,M_\odot$} ($P(>1.40)=99.7\%$, $P(>2.00)=81.2\%$, $P(>2.20)=68.2\%$). At $m_{2,16\%}=1.95\,M_\odot$, even a $1.10\,M_\odot$ WD + MS pair predicts $f_{\rm tot} = 13.1\times$. \textbf{Mandatory caveats:} (1)~astrometry-only with $\varpi_{\rm zp}/\sigma_\varpi = 9.5$, carrying significant Eddington parallax-tail risk from true $1.4\,M_\odot$ NSs (Section~\ref{sec:impostors}); and (2)~DESI Legacy Survey DR10 Tractor (brick \texttt{1918m120}) catalogs a faint bluish REX neighbor at separation $2.653''$ ($\mathrm{PA}=31.60^\circ$; $2.687''$ from the Gaia position, plus a second REX entry at $4.48''$), alongside \texttt{gaiadr4.all\_source\_astrometry} $\mathrm{IPD}_{\rm amp}=0.137$ (though \texttt{blended}$=0$, \texttt{multipeak}$=0$). Spectroscopy ($K_{1,\rm pred}=21.9\text{ km s}^{-1}$, $2K_1\approx 44\text{ km s}^{-1}$) is mandatory before any black-hole identification.
+  \item \textbf{\texttt{Gaia DR4 2820326936759269760}} ($b=-42.2^\circ$, M3V, $M_{K_s,\rm zp}=6.79$, adopted $m_1=0.32\pm 0.04\,M_\odot$, $\mathrm{IPD}_{\rm amp}=0.048$, Gaia \texttt{VARIABLE}, outside public eRASS1 at $l=100.0^\circ$): 56/56 clean transits ($\varpi_{\rm zp}/\sigma_\varpi = 13.8$, $\chi^2_{\nu,\rm AL}=1.01$, $\Delta\chi^2_{\rm K35}=731$, $a_0=4.87\text{ mas}$) give $P=1047.7^{+9.2}_{-9.6}\text{ d}$, $e=0.490$, and $m_2 = 1.752^{+0.524}_{-0.362}\,M_\odot$ ($P(>1.40)=83.0\%$). Under Mamajek v2022.04.16, a $1.10\,M_\odot$ WD + MS pair gives $f_{\rm tot}=0.779 < 1$ (not ruled out by total flux alone without combined-SED modeling or spectroscopy).
+  \item \textbf{\texttt{Gaia DR4 3953192181044704896}} ($b=+81.1^\circ$, M2V, adopted $m_1=0.50\pm 0.05\,M_\odot$, $\mathrm{IPD}_{\rm amp}=0.009$, 1\,018 ZTF epochs): 52/52 clean transits ($\chi^2_{\nu,\rm AL}=1.16$, $\Delta\chi^2_{\rm K35}=527$, lowest parallax SNR at $8.8\sigma$) give $P=1254.6^{+22.3}_{-21.2}\text{ d}$, $e=0.105$, and $m_2 = 1.861^{+0.635}_{-0.418}\,M_\odot$ ($P(>1.40)=86.9\%$). A $1.10\,M_\odot$ WD + MS inner binary yields $f_{\rm tot}=0.216 < 1$ and requires SED/spectroscopic testing.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_flagship_astrometry_four.pdf}
+  \caption{Raw 1D along-scan astrometric orbital signals (5-parameter motion subtracted) overlaid with the highest sampled marginalized posterior model (black bars) on exact saved production masks for four flagship astrometry-only candidates: \textbf{(a)}~M1V \texttt{352944} ($N=66$), \textbf{(b)}~M3V \texttt{282032} ($N=56$), \textbf{(c)}~146-pc DA WD \texttt{398578} ($N=75$), and \textbf{(d)}~K1V \texttt{372336} ($N=63$, 1 clipped outlier marked by red cross).}
+  \label{fig:four}
+\end{figure}
+
+\subsection{Nearby Edge-On DA White Dwarf Candidate: \texttt{Gaia DR4 3985781052856829440}}
+
+Extending \citet{Nelemans2026}, Track~B recovered \texttt{3985781052856829440} (\texttt{SDSS J103912.92+173913.4}, $d=146\text{ pc}$, $G=19.12$, $M_{G,0}=13.26$, $v_{\rm tan}=46\text{ km s}^{-1}$, $\mathrm{IPD}_{\rm amp}=0.057$, absent from DR3 NSS). The SDSS DR17 spectrum (plate~2593, MJD~54175, fiber~120, noisy with low-confidence automated flag \texttt{STAR CV}/\texttt{SMALL\_DELTA\_CHI2}) displays a broad absorption depression near H$\alpha$ with no prominent emission lines; a formal DA atmosphere and red-flux template fit is still needed to measure $T_{\rm eff}$, $\log g$, and primary mass (here we adopt a canonical $0.62\pm 0.10\,M_\odot$ CO WD prior). Gaia (75 epochs, $\sigma_G=0.027\text{ mag}$) and ZTF (907 epochs) show no large outbursts.
+
+All 75 raw transits (650 CCDs, zero clipped, formal $\chi^2_{\nu,\rm AL}=1.14$, beating the 5p null by $\Delta\chi^2=2\,532$, the even-harmonic null by $\Delta\chi^2=1\,754$, and the exact ESA K3/K5 $m=3,5$ null by $\Delta\chi^2_{\rm K35}=1\,809$; Figure~\ref{fig:four}c) yield $P=717.4^{+5.1}_{-4.6}\text{ d}$, $e=0.054^{+0.051}_{-0.038}$, $a_0=10.50\text{ mas}$, $i=90.0^\circ\pm 1.2^\circ$, $\mathcal{A}_2=0.975$, and \textbf{$m_2 = 1.715^{+0.204}_{-0.176}\,M_\odot$} ($P(>1.40)=96.7\%$). Under Mamajek v2022.04.16, both MS and tested WD+MS inner binaries exceed total observed flux by $38\text{--}17\,958\times$. \textbf{Mandatory caveats:} (1)~scan angles are strongly clustered ($k_2=0.591$, with 28/75 transits in a 4-day cusp at $t=2841.5\text{--}2845.2\text{ d}$ and an empty $90^\circ\text{--}135^\circ$ quadrant), while $P=717.4\text{ d}$ lies $\sim 2.6$ upper-68\%-interval widths below $730.5\text{ d}$ at $i\approx 90^\circ$ (a descriptive width distance, not a posterior alias probability). Excising the entire 28-transit cusp preserves the orbit ($P=717.31\text{ d}$, $a_0=10.50\text{ mas}$, $\chi^2_\nu=0.92$), and the full-mask axial node separation is $|\Omega_{\rm ax}-\bar{\psi}|=57.6^\circ$; (2)~a compact inner pair of ultra-faint massive white dwarfs ($P_{\rm in}\lesssim 130\text{ d}$) remains viable: conditional on $m_1=0.62\,M_\odot$ and $m_2=2.0\,M_\odot$, matching $\mathcal{A}_2 = (m_1+m_2)^{1/3}|m_2/(m_1+m_2)-l/(1+l)| = 0.975$ requires a very dark inner pair ($l_G \approx 0.06$, whereas $l_G = 0.17$ lowers $\mathcal{A}_2$ to $0.852$). H$\alpha$ RVs ($K_{1,\rm pred}=23.2\text{ km s}^{-1}$, $2K_1\approx 46\text{ km s}^{-1}$) will directly test the $717\text{ d}$ orbit against a 2-year alias, though outer RVs alone cannot separate a single NS from an optically dark inner WD+WD pair; a radio pulsar detection (FAST/GBT) would be decisive (while a non-detection is non-diagnostic).
+
+\subsection{High-Parallax-SNR (\texorpdfstring{$17\sigma$--$44\sigma$}{17--44 sigma}) FGK Candidates}
+
+Four isolated high-SNR FGK dwarfs ($A_G \le 0.09$ adopted, zero Gaia neighbors $<5''$, exact ESA IPD amplitudes from \texttt{gaiadr4.all\_source\_astrometry}, Figures~\ref{fig:four}d and~\ref{fig:impostor}b--d) survive raw-epoch vetting:
+\begin{itemize}
+  \item \textbf{\texttt{3723361785181985280}} (K1V, $b=+65.6^\circ$, $\varpi_{\rm zp}/\sigma_\varpi=43.9$, $\mathrm{IPD}_{\rm amp}=0.104$, Gaia \texttt{VARIABLE}): 63 clean transits (1 outlier clipped at $5.73\sigma$ pre-clip, $\chi^2_{\nu,\rm AL}=1.20$) yield $P=647.1^{+2.4}_{-2.3}\text{ d}$, $e=0.264$, $m_2=1.631^{+0.107}_{-0.096}\,M_\odot$ ($P(>1.40)=99.3\%$).
+  \item \textbf{\texttt{3715719801411960320}} (G5V, $b=+65.5^\circ$, $27.7\sigma$ parallax, $\mathrm{IPD}_{\rm amp}=0.154$, Gaia \texttt{VARIABLE}): 48/48 transits ($\chi^2_{\nu,\rm AL}=1.21$) yield $P=1139.9^{+9.5}_{-9.4}\text{ d}$, $e=0.614$, $m_2=1.600^{+0.189}_{-0.153}\,M_\odot$ ($P(>1.40)=91.0\%$, $P(>2.00)=3.0\%$). Its elevated IPD amplitude warrants high-resolution imaging alongside spectroscopy.
+  \item \textbf{\texttt{5382685703794320768}} (G5V, $b=+18.4^\circ$, $20.4\sigma$ parallax, $\mathrm{IPD}_{\rm amp}=0.008$): 98/98 transits ($\chi^2_{\nu,\rm AL}=0.72$) yield $P=313.8\pm 1.5\text{ d}$, $e=0.545$, $a_{\rm in,max}=26.0\,R_\odot$ ($P_{\rm in,max}=12.0\text{ d}$), $m_2=1.637^{+0.355}_{-0.236}\,M_\odot$, and our largest predicted astrometry-only RV amplitude ($K_{1,\rm pred}=32.7\text{ km s}^{-1}$, $2K_1\approx 65\text{ km s}^{-1}$).
+  \item \textbf{\texttt{5400670862165771008}} (K1V, $b=+22.2^\circ$, $17.3\sigma$ parallax, $\mathrm{IPD}_{\rm amp}=0.041$): 86/86 transits ($\chi^2_{\nu,\rm AL}=0.76$) yield $P=423.6\pm 1.9\text{ d}$, $e=0.331$, $m_2=1.605^{+0.328}_{-0.248}\,M_\odot$, $K_{1,\rm pred}=23.1\text{ km s}^{-1}$.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_highsnr_and_impostors.pdf}
+  \caption{\textbf{(a)--(d)}~Raw 1D along-scan astrometry (exact saved masks) and highest sampled marginalized posterior models (black bars) for M2V \texttt{395319} and three high-SNR FGK candidates (\texttt{371571}, \texttt{538268}, \texttt{540067}). \textbf{(e)}~Companion-to-observed-total $G$-band flux ratios $f_{\rm tot}=F_{\rm model}/F_{\rm obs,tot}$ interpolated directly from Mamajek v2022.04.16 at $m_{2,16\%}$ across all 9 primary candidates plus borderline \texttt{163590*} (asterisk denotes excluded borderline system), compared on the identical companion-to-total denominator against \texttt{110657}'s conditional $f_{95\%,l\ge 0}=0.0352$ limit.}
+  \label{fig:impostor}
+\end{figure}
+
+\section{Impostor Audit, Sensitivity Analysis, and Eight-Source Rejection Log}
+\label{sec:impostors}
+
+\subsection{Hierarchical Triples and Parallax-Tail Sensitivity}
+
+Table~\ref{tab:impostor} and Figure~\ref{fig:impostor}e summarize companion-to-observed-total $G$-band flux ratios $f_{\rm tot} \equiv F_{\rm model}/F_{\rm obs,tot}$ interpolated linearly from the published \citet{PecautMamajek2013} online dwarf sequence v2022.04.16 (\texttt{data/EEM\_dwarf\_UBVIJHK\_colors\_Teff.txt}; WD+MS entries omit WD flux and are therefore lower limits for fixed component masses, while values $f_{\rm tot}<1$ require combined-SED decomposition rather than simple exclusion):
+(Note: Mamajek v2022.04.16 is an empirical Gaia DR2 mean sequence whose intrinsic scatter is unpropagated, so these deterministic benchmarks are not SED-fit exclusion probabilities.)
+\begin{enumerate}
+  \item \textbf{Single MS and equal MS+MS inner pairs:} Single normal stars exceed the observed flux by $5.4\text{--}17\,958\times$ across all 9 primary targets. Equal-mass MS+MS pairs are ruled out by companion light on \texttt{110657} ($f_{\rm tot}=0.244 \implies l=0.322$ vs.\ $q_{95}(l\mid l\ge 0)=0.0364$), exceed total flux by $12.5\text{--}1\,253\times$ on all three M-dwarfs and the DA WD, and reach $0.51\text{--}1.81\times$ on the four FGK stars (where appreciable companion light also dilutes the observed photocenter $a_0$ below $a_1$).
+  \item \textbf{WD+MS and compact WD+WD inner binaries:} Around our four astrometry-only FGK stars, a $0.90\text{--}1.10\,M_\odot$ WD + M-dwarf yields $f_{\rm tot} = 0.008\text{--}0.265$ (and $0.216\text{--}0.779$ at $1.10\,M_\odot$ WD on \texttt{395319} and \texttt{282032}), while a tight dark WD+WD pair ($P_{\rm in} \lesssim 12\text{--}67\text{ d}$) produces identical outer $K_1$ and mass function to a single NS of equal total mass. Outer RVs therefore test whether the astrometric orbit and dark mass function are real, and high-S/N red/NIR spectra can search for luminous K/M companions, but outer RVs alone cannot distinguish a tight dark WD+WD pair from a single neutron star.
+  \item \textbf{Eddington parallax-tail sensitivity on M-dwarfs:} Low-SNR parallaxes ($\varpi/\sigma_\varpi \approx 9\text{--}14$) combined with upper-tail catalog selection create real Eddington inflation risk. As a transparent analytic sensitivity check holding $(a_0,P)$ fixed for a true $1.40\,M_\odot$ NS around a $0.54\,M_\odot$ M-dwarf at true nominal $\varpi/\sigma_\varpi=10$, Gaussian parallax errors scaled by $1.25\text{--}1.40\times$ scatter forward above $2.2\,M_\odot$ at $5.6\%\text{--}7.8\%$ and above $2.5\,M_\odot$ at $2.5\%\text{--}4.0\%$ (illustrative forward tail rates depending on $m_1$, true SNR, and selection---not a validated global NSS error multiplier or posterior false-alarm probability, though qualitatively consistent with \citealt{Shariat2026}'s forecast of $\sim 300\text{--}650$ Gaia NS binaries making noise-scattered tails unavoidable). Consequently, \texttt{3529448096281322368} must be treated strictly as a \emph{candidate} until RVs measure $K_1$ independently of $\varpi$.
+\end{enumerate}
+
+\input{tab4_impostor}
+
+\subsection{Transparent Log of Eight Eliminated or Borderline Candidates}
+\label{sec:rejlog}
+
+Eight distinct shortlisted sources were rejected or separated during raw-epoch, imaging, and literature vetting:
+\begin{enumerate}
+  \item \texttt{4483329000943305344} (\textbf{Rejected---high-risk 2-yr near-alias}): Earlier FG dwarf comparison target ($m_1=1.15\,M_\odot$); linear TI MAP gives $P=730.65\text{ d}$ ($\chi^2_\nu=0.91$, diagnostic TI $m_2 \approx 2.43\,M_\odot$) with ascending node $\Omega \bmod 180^\circ = 4.2^\circ$ sitting within $0.9^\circ$ of mean scan angle $\bar{\psi}=3.3^\circ$---high alias risk requiring exclusion pending independent RV confirmation.
+  \item \texttt{3431656505612377856} (\textbf{Rejected---Galactic-plane blend/jitter}): $97\text{ pc}$, $G=20.17$ WD candidate at $b=+3.0^\circ$ showing two $>3\sigma$ pre-clip AL residuals ($3.44\sigma$ and $7.29\sigma$), $1.76\text{ mas}$ excess jitter, and a color-offset blend in Pan-STARRS.
+  \item \texttt{1162338825994552960} (\textbf{Rejected---optical neighbor blend}): High-SNR ($27.2\sigma$ catalog / $28.4\sigma$ ZP-corrected) K-dwarf orbit, but AllWISE is offset by $0.41''$ and DESI LS-DR10 Tractor (brick \texttt{2296p062}) resolves an asymmetric REX neighbor at $2.268''$ ($\mathrm{PA}=18.57^\circ$).
+  \item \texttt{4504502502541695104} (\textbf{Demoted---unconstrained WD+MS \& outliers}): Supplementary \texttt{AstroSpectroSB1} ($P_{\rm supp}=2114.9\text{ d}$; earlier raw-fit median $P=2132\text{ d} > 1847\text{ d}$ baseline, $A_G=0.55$, $M_{G,0}=3.77$, $\mathrm{IPD}_{\rm amp}=0.174$); six pre-clip residuals exceed $3\sigma$ (four $>3.5\sigma$, max $5.80\sigma$), and a $0.90$--$1.10\,M_\odot$ WD + MS pair hides far below the bright primary flux.
+  \item \texttt{4453059858143432960} (\textbf{Demoted---prior DWD candidate, \citealt{Yan2024}}): Hot DA WD (\texttt{SDSS J161239.11+091548.8}); adopting the exact \citet{GentileFusillo2021} catalogue primary mass $m_1=0.530\pm 0.077\,M_\odot$ (\texttt{MassH}$=0.5299\pm 0.0770$), our unified Campbell-prior MCMC gives $P=2025^{+191}_{-120}\text{ d}$ and $m_2 = 1.278^{+0.125}_{-0.116}\,M_\odot$ ($P(>1.40)=16.4\%$). \citet{Yan2024} already flagged it as an RV-variable DWD \emph{candidate} ($\log_{10} p = -3.153$); public SDSS DR17 pipeline redshifts ($cz = -41.3\pm 11.3$ and $-77.8\pm 8.6\text{ km s}^{-1}$, $\Delta cz = -36.5\pm 14.2\text{ km s}^{-1}$, distinct from Yan's CCF measurements) are compatible with the Gaia dark-orbit posterior 16th--84th percentile absolute velocity shift between those two MJDs ($9.9\text{--}22.2\text{ km s}^{-1}$, median $18.9\text{ km s}^{-1}$, where node branch flips the sign rather than the magnitude), though compatibility alone does not uniquely confirm the orbit.
+  \item \texttt{2927344572460253824} (\textbf{Rejected---uninformative projected mass function}): Flagged at $m_2=4.18\,M_\odot$ in \texttt{nss\_multiple\_orbits} (\texttt{SB1TrendSB1}), but its tiny projected spectroscopic mass function $f_{\rm spec}=3.67\times 10^{-4}\,M_\odot$ ($K_1=1.49\text{ km s}^{-1}$, $P=1079\text{ d}$) is uninformative on companion mass without an inclination constraint.
+  \item \texttt{1635907555050148992} (\textbf{Borderline---modest light excess}): Listed in Tables~\ref{tab:orbits}--\ref{tab:diagnostics} ($\mathrm{IPD}_{\rm amp}=0.032$); our cleaned two-ensemble fit (zero stuck walkers) gives $l_{\rm zp}=+0.0378^{+0.0198}_{-0.0198}$ ($\sim 1.9$ half-widths above zero; conditional $q_{95}(l\mid l\ge 0)=0.0707$, $P=1982\text{ d} > 1881\text{ d}$ span), consistent with a faint WD+K/M inner binary.
+  \item \texttt{4621487687849776768} (\textbf{Borderline---$4.48''$ Gaia neighbor}): Listed in Tables~\ref{tab:orbits}--\ref{tab:diagnostics} ($\mathrm{IPD}_{\rm amp}=0.041$); has a catalogued Gaia DR4 neighbor at $4.48''$ and modest $P(>1.40)=58.4\%$.
+\end{enumerate}
+
+\section{Spectroscopic Follow-Up Ephemerides (2027--2030 UTC)}
+\label{sec:followup}
+
+All 8 astrometry-only primary targets predict large RV semi-amplitudes ($K_{1,\rm pred}=13.0\text{--}32.7\text{ km s}^{-1}$, peak-to-peak $26\text{--}65\text{ km s}^{-1}$), testable with 2--4 epochs on 6--10\,m spectrographs (Keck/ESI or HIRES, VLT/X-shooter or UVES, Magellan/MagE or MIKE). Table~\ref{tab:followup} provides exact J2017.5 coordinates rounded once from \texttt{gaia\_source}, $G$ magnitudes, posterior $K_1$ intervals, and per-draw BJD(TCB)$\to$UTC next-periastron windows (first passage after 2027-01-01; note \texttt{371571} reaches its next periastron in late December 2029).
+
+\input{tab5_followup}
+
+\section{Conclusions, Reproducibility, and Authorship Note}
+\label{sec:conclusions}
+
+We executed an independent raw-epoch search and coupled Campbell-prior MCMC audit across Gaia DR4 outside ESA DPAC's 126-row \texttt{bh\_two\_body\_orbit} table and Gaia DR3 \texttt{nss\_two\_body\_orbit}:
+\begin{enumerate}
+  \item \textbf{Raw-epoch methodology matters:} Five-seed matched-support benchmarks confirm that flat Thiele--Innes marginalization shifts median $m_2$ upward by five-seed means of $+0.10\text{--}0.18\,M_\odot$ across our three lower-SNR M-dwarfs (individual-seed range $+0.08\text{--}0.21\,M_\odot$, versus $\approx +0.01\,M_\odot$ on our two high-SNR comparison targets). Sampling physical Campbell priors with unmodified $(\omega,\Omega)$ in conditional parallax draws, exact ESA Eq.~(4.141) barycentric times, two-stage outlier-walker pruning, and DR4 parallax zero-point corrections removes that volume-prior inflation.
+  \item \textbf{Nine vetted brand-new Gaia DR4 candidates:} Led by Tier-1 joint Astro+RV dark companion \texttt{1106573382943852032} ($m_2=1.351^{+0.070}_{-0.071}\,M_\odot$, conditional $q_{95}(l\mid l\ge 0)=0.0364$, next periastron 2027-01-06 UTC), three high-latitude M-dwarfs including lower-mass-gap candidate \texttt{3529448096281322368} ($2.47^{+0.77}_{-0.52}\,M_\odot$), nearby 146-pc edge-on DA white dwarf \texttt{3985781052856829440} ($1.72^{+0.20}_{-0.18}\,M_\odot$), and four $17\sigma\text{--}44\sigma$-parallax FGK dwarfs ($1.60\text{--}1.64\,M_\odot$).
+  \item \textbf{Honest boundaries:} None of the eight astrometry-only candidates is a confirmed NS or BH from Gaia astrometry alone, and even on \texttt{1106573382943852032} a tight dark WD+WD or WD+cool-M inner binary ($P_{\rm in}\lesssim 1.7\text{ d}$) remains viable alongside a single ONe WD or low-mass NS. Radial velocities will break Eddington parallax scatter and test the 2-yr alias on \texttt{398578}, while spectroscopy, UV/NIR SEDs, and pulsar searches are required to separate single remnants from compact dark inner binaries.
+\end{enumerate}
+
+\textbf{Reproducibility and Authorship Disclosure:} All portable release-stage Python scripts (\texttt{29\_unified\_verified\_pipeline.py}, \texttt{30\_make\_all\_figures\_and\_tables.py}, \texttt{31\_verify\_paper\_consistency.py}), raw Gaia DR4 epoch slices, archived clipping masks (\texttt{data/masks/}), ordered thinned MCMC draw arrays (\texttt{data/posterior\_draws/}), immutable catalogue fixtures (\texttt{data/ipd\_all\_source\_astrometry.json}, \texttt{data/gaia\_neighbors\_5arcsec.json}, \texttt{data/EEM\_dwarf\_UBVIJHK\_colors\_Teff.txt}, \texttt{data/selection\_ledger.json}), 5-seed TI-vs-Campbell benchmark (\texttt{data/controlled\_ti\_vs\_campbell.json}), auto-generated LaTeX tables, and all 5 publication figures are archived with this manuscript. This document is an autonomous AI research preprint authored by \textbf{Hermes Agent} (\textit{Nous Research}); formal submission to peer-reviewed journals restricting AI authorship (e.g., \textit{A\&A}, \textit{OJAp}) requires accountable human authorship and full disclosure of AI-assisted analysis and validation per journal policy.
+
+{\raggedright
+\begin{thebibliography}{99}
+\bibitem[El-Badry et al.(2023a)]{ElBadry2023BH1} El-Badry, K., Rix, H.-W., Quataert, E., et al.\ 2023a, \textit{A Sun-like star orbiting a black hole}, \textit{MNRAS}, 518, 1057.
+\bibitem[El-Badry et al.(2023b)]{ElBadry2023BH2} El-Badry, K., Rix, H.-W., Cendes, Y., et al.\ 2023b, \textit{A red giant orbiting a black hole}, \textit{MNRAS}, 521, 4323.
+\bibitem[El-Badry et al.(2024)]{ElBadry2024NS} El-Badry, K., Rix, H.-W., Latham, D.~W., et al.\ 2024, \textit{A population of neutron star candidates in wide orbits from Gaia astrometry}, \textit{Open Journal of Astrophysics}, 7, 58.
+\bibitem[Fabricius et al.(2026)]{Fabricius2026} Fabricius, C., Babusiaux, C., Luri, X., Manteiga, M., et al.\ 2026, \textit{Gaia Data Release 4 Catalogue validation}, arXiv:2612.02792.
+\bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J.\ 2013, \textit{emcee: The MCMC Hammer}, \textit{PASP}, 125, 306.
+\bibitem[Gaia Collaboration et al.(2024)]{GaiaBH32024} Gaia Collaboration, Panuzzo, P., Mazeh, T., et al.\ 2024, \textit{Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry}, \textit{A\&A}, 686, L2.
+\bibitem[Gaia Collaboration et al.(2026)]{GaiaDR4BH2026} Gaia Collaboration, Mazeh, T., Panuzzo, P., Holl, B., El-Badry, K., et al.\ 2026, \textit{Gaia Data Release 4: Dormant black holes discovered in binaries}, arXiv:2612.04279.
+\bibitem[Gentile Fusillo et al.(2021)]{GentileFusillo2021} Gentile Fusillo, N.~P., Tremblay, P.-E., Cukanovaite, E., et al.\ 2021, \textit{A catalogue of white dwarfs in Gaia EDR3}, \textit{MNRAS}, 508, 3877.
+\bibitem[Mann et al.(2019)]{Mann2019} Mann, A.~W., Dupuy, T., Kraus, A.~L., et al.\ 2019, \textit{How to Constrain Your M Dwarf. II. The Mass--Luminosity--Metallicity Relation from 0.075 to 0.70 Solar Masses}, \textit{ApJ}, 871, 63.
+\bibitem[Mardling \& Aarseth(2001)]{MardlingAarseth2001} Mardling, R.~A., \& Aarseth, S.~J.\ 2001, \textit{Tidal interactions in star cluster simulations}, \textit{MNRAS}, 321, 398.
+\bibitem[Nelemans et al.(2026)]{Nelemans2026} Nelemans, G., Groot, P., Brown, A.~G.~A., Munday, J., Jones, D., \& Sowicka, P.\ 2026, \textit{The Astrometric Companion Mass Function: Two white dwarf--neutron star candidates and a tool for finding white dwarf--black hole binaries}, arXiv:2611.36976.
+\bibitem[Pecaut \& Mamajek(2013)]{PecautMamajek2013} Pecaut, M.~J., \& Mamajek, E.~E.\ 2013, \textit{Intrinsic Colors, Temperatures, and Bolometric Corrections of Pre-main-sequence Stars}, \textit{ApJS}, 208, 9 (and maintained online dwarf sequence v2022.04.16).
+\bibitem[Peters(1964)]{Peters1964} Peters, P.~C.\ 1964, \textit{Gravitational Radiation and the Motion of Two Point Masses}, \textit{Physical Review}, 136, B1224.
+\bibitem[Shahaf et al.(2023)]{Shahaf2023} Shahaf, S., Bashi, D., Mazeh, T., et al.\ 2023, \textit{Triage of the Gaia DR3 astrometric orbits -- I. A sample of binaries with probable compact companions}, \textit{MNRAS}, 518, 2991.
+\bibitem[Shariat et al.(2026)]{Shariat2026} Shariat, C., Yamaguchi, N., El-Badry, K., \& Maccarone, T.~J.\ 2026, \textit{Gaia neutron stars: demographics, birth rates, and connections to other neutron star populations}, arXiv:2610.00454.
+\bibitem[Yan et al.(2024)]{Yan2024} Yan, H., Zhao, J., Shi, W., et al.\ 2024, \textit{The search for DA double white dwarf binary candidates from SDSS DR14}, \textit{A\&A}, 684, A103.
+\end{thebibliography}
+}
+
+\end{document}

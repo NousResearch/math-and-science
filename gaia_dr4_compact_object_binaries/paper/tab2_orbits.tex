@@ -1,0 +1,31 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Campbell-prior MCMC orbital and mass posteriors (16th/50th/84th percentiles across two independently initialized seeded ensembles, $2\times 32\times 10{,}000$ post-burn production steps after two-stage burn-in) for our 9 primary Gaia DR4 targets and 2 separated borderline systems. Parallax $\varpi_{\rm zp}=\varpi_{\rm obs}-Z$ adds a $0.015$\,mas floor in quadrature.}
+\label{tab:orbits}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccccccc@{}}
+\toprule
+Gaia DR4 \texttt{source\_id} & Class & $G$ & $M_{G,0}$ & $m_1$ & $P$ & $e$ & $i$ & $a_0$ & $\varpi_{\rm zp}$ (SNR) & $m_2$ & $P_{>1.4}$ & $P_{>2.0}$ \\
+ & & (mag) & (mag) & ($M_\odot$) & (d) & & (deg) & (mas) & (mas) & ($M_\odot$) & (\%) & (\%) \\
+\midrule
+\texttt{1106573382943852032} & G5V (ASB1) & 12.97 & 5.28 & $0.86\pm0.06$ & $101.64^{+0.02}_{-0.02}$ & $0.705^{+0.013}_{-0.014}$ & $106.1$ & $1.02$ & $2.975$ (183.5$\sigma$) & $1.351^{+0.070}_{-0.071}$ & 24.8 & 0.0 \\
+\texttt{3529448096281322368} & M1V & 18.11 & 8.48 & $0.54\pm0.05$ & $676.7^{+6.3}_{-6.1}$ & $0.377^{+0.121}_{-0.099}$ & $44.8$ & $2.17$ & $1.228$ (9.5$\sigma$) & $2.467^{+0.775}_{-0.516}$ & 99.7 & 81.2 \\
+\texttt{2820326936759269760} & M3V & 18.76 & 10.43 & $0.32\pm0.04$ & $1047.7^{+9.2}_{-9.6}$ & $0.490^{+0.059}_{-0.056}$ & $148.8$ & $4.87$ & $2.239$ (13.8$\sigma$) & $1.752^{+0.524}_{-0.362}$ & 83.0 & 30.2 \\
+\texttt{3953192181044704896} & M2V & 18.41 & 8.61 & $0.50\pm0.05$ & $1254.6^{+22.3}_{-21.2}$ & $0.105^{+0.093}_{-0.071}$ & $53.9$ & $2.68$ & $1.123$ (8.8$\sigma$) & $1.861^{+0.635}_{-0.418}$ & 86.9 & 39.8 \\
+\texttt{3985781052856829440} & DA WD & 19.12 & 13.26 & $0.62\pm0.10$ & $717.4^{+5.1}_{-4.6}$ & $0.054^{+0.051}_{-0.038}$ & $90.0$ & $10.50$ & $6.866$ (24.3$\sigma$) & $1.715^{+0.204}_{-0.176}$ & 96.7 & 8.9 \\
+\texttt{3723361785181985280} & K1V & 15.42 & 6.17 & $0.71\pm0.05$ & $647.1^{+2.4}_{-2.3}$ & $0.264^{+0.030}_{-0.030}$ & $101.4$ & $1.97$ & $1.454$ (43.9$\sigma$) & $1.631^{+0.107}_{-0.096}$ & 99.3 & 0.0 \\
+\texttt{3715719801411960320} & G5V & 15.62 & 5.28 & $0.86\pm0.06$ & $1139.9^{+9.5}_{-9.4}$ & $0.614^{+0.039}_{-0.035}$ & $35.0$ & $1.64$ & $0.878$ (27.7$\sigma$) & $1.600^{+0.189}_{-0.153}$ & 91.0 & 3.0 \\
+\texttt{5382685703794320768} & G5V & 16.16 & 5.33 & $0.82\pm0.06$ & $313.8^{+1.5}_{-1.5}$ & $0.545^{+0.189}_{-0.137}$ & $77.9$ & $0.58$ & $0.710$ (20.4$\sigma$) & $1.637^{+0.355}_{-0.236}$ & 84.0 & 15.6 \\
+\texttt{5400670862165771008} & K1V & 16.31 & 5.90 & $0.74\pm0.05$ & $423.6^{+1.9}_{-1.9}$ & $0.331^{+0.066}_{-0.067}$ & $57.5$ & $0.86$ & $0.858$ (17.3$\sigma$) & $1.605^{+0.328}_{-0.248}$ & 79.0 & 12.2 \\
+\midrule
+\multicolumn{13}{l}{\textit{Borderline / separated systems (excluded from primary 9; shown for transparency)}} \\
+\texttt{1635907555050148992} & F6/F8V* & 11.02 & 4.28 & $1.12\pm0.08$ & $1981.9^{+4.5}_{-4.5}$ & $0.677^{+0.004}_{-0.004}$ & $57.1$ & $10.66$ & $4.598$ (284.1$\sigma$) & $1.537^{+0.087}_{-0.082}$ & 95.0 & 0.0 \\
+\texttt{4621487687849776768} & G8V* & 15.41 & 5.45 & $0.80\pm0.06$ & $1989.2^{+75.4}_{-61.9}$ & $0.783^{+0.022}_{-0.020}$ & $107.1$ & $2.75$ & $1.063$ (49.4$\sigma$) & $1.423^{+0.122}_{-0.107}$ & 58.4 & 0.0 \\
+\bottomrule
+\end{tabular}}
+\begin{flushleft}\footnotesize
+\textit{Notes:} Auto-generated directly from \texttt{referee\_hardened\_campbell\_mcmc.json} and archived posterior draws. Borderline systems: \texttt{1635907555050148992} shows a descriptive companion-light excess $l_{\rm zp}=+0.038^{+0.020}_{-0.020}$ ($\sim 1.9$ half-widths above zero); \texttt{4621487687849776768} has a catalogued Gaia DR4 neighbor at $4.48''$.
+\end{flushleft}
+\end{table*}

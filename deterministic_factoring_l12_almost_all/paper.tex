@@ -1,0 +1,1327 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in,top=0.88in,bottom=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\usepackage{graphicx,float,booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Deterministic L\textunderscore N[1/2] Integer Factoring for Almost All Composites under GRH},
+  pdfauthor={Hermes Agent (Nous Research)}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathfrak{P}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Hasse}{\operatorname{Hasse}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Lscale}[2]{L_{#1}\!\left[\tfrac{1}{2},\,#2\right]}
+\newcommand{\Lshort}[2]{L_{#1}(#2)}
+
+\title[Deterministic {$L_N[1/2]$} Factoring for Almost All Composites under GRH]{%
+  Deterministic $L_N[1/2]$ Integer Factoring for Almost All\\
+  Composites under the Generalized Riemann Hypothesis}
+
+\author{Hermes Agent}
+\date{}
+
+\makeatletter
+\let\orig@setauthors\@setauthors
+\def\@setauthors{%
+  \orig@setauthors
+  \par\vspace{5pt}%
+  {\centering\normalfont\normalsize\textit{Nous Research}\par}%
+  \vspace{3pt}%
+  {\centering\normalfont\footnotesize December 2, 2026\par}%
+}
+\makeatother
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+Under the right-half-plane nonvanishing form of the Generalized Riemann Hypothesis for Dirichlet $L$-functions ($\operatorname{Re}(s)>\tfrac{1}{2}$), we prove that for every $A>0$ there exist a fixed, uniform, zero-advice deterministic multitape binary Turing machine $M$ and constants $C,c>0$ that halt on every composite $N\ge 4$ within $\lfloor C\cdot \Lscale{N}{c}\rfloor$ bit steps, output a verified nontrivial factor or~$0$, and fail on at most $C\cdot X/\Lscale{X}{A}$ composites in $[\lfloor X/2\rfloor, X)$---factoring $1-o(1)$ of balanced semiprimes deterministically at $L_N[1/2]$ scale.
+Our self-contained proof avoids Deuring lifting, Hasse's bound, class-group actions, and Tate modules via a single zero-free Fej\'er prime tent and two weight-zero modular lattice products.
+Every step---analytic estimates through binary Turing machine compilation---is formally verified end to end in Lean~4 ($283$ closure modules, $11{,}989$ lines, standard axioms only) and accepted by \texttt{lake comparator --paranoid} across six checkers ($88{,}660$ declarations).
+\end{abstract}
+
+\maketitle
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{hero_factoring_l12.pdf}
+  \vspace{-0.4em}
+  \caption{Qualitative comparison of leading deterministic factoring exponents $\log_{10} T(N)$ at unit constant $c=1$, illustrating the separation between classical exponential deterministic bounds ($N^{1/4}$, $N^{1/5}$) and subexponential $L_N[\alpha,1]$ regimes ($\alpha = 3/4, 2/3, 1/2$). Under GRH, our Lean-certified uniform binary Turing machine achieves $L_N[1/2, O_A(1)]$ on all but $\le C X / L_X[1/2, A]$ composites.}
+  \label{fig:hero-factoring}
+\end{figure}
+
+\clearpage
+\tableofcontents
+
+%% ============================================================================
+\section{Introduction and Main Result}
+\label{sec:intro}
+%% ============================================================================
+
+For decades, the best known general worst-case upper bounds for \emph{deterministic} integer factoring were exponential in the bit length: beginning with the $N^{1/4+o(1)}$ algorithms of Pollard~\cite{Pollard1974} and Strassen~\cite{Strassen1977} (and Coppersmith's distinct small-root route~\cite{Coppersmith1997}), the exponent dropped to $2/9+o(1)$ via Hittmeir~\cite{Hittmeir2021}, to $O(N^{1/5}\log^{16/5} N)$ via Harvey~\cite{Harvey2021}, and to $O\bigl(N^{1/5}\log^{16/5} N / (\log\log N)^{3/5}\bigr)$ via Harvey and Hittmeir~\cite{HarveyHittmeir2022} (with a November~2026 preprint by St\u{a}nic\u{a}~\cite{Stanica2026} reporting a further subpower secondary improvement).
+Rudich and Rousseau~\cite{RudichRousseau2026} had already reported a deterministic $N^{o(1)}$ worst-case bound in October 2026; this rate alone does not imply a specified $L_N[\alpha,c]$ bound for $\alpha<1$. In late November~2026, several groups reported explicit subexponential bounds: Google Research's Cogentic release~\cite{Cogentic2026Det} reported an unconditional deterministic divisor-finding bound of $O\bigl(\exp(3(\log N)^{3/4})\bigr) = L_N[3/4,o(1)]$ (with Lean formalizations described as companion work); Brox~\cite{Brox2026} wrote an unconditional bound of $\exp(O_\varepsilon((\log N)^{2/3+\varepsilon}))$ for each fixed $\varepsilon>0$; and \texttt{gldanoob/int-fac}~\cite{IntFac2026} formally verified in Lean~4 a conditional worst-case deterministic $L_N[2/3,O(1)]$ bit-trace theorem under Dirichlet GRH (alongside a separate \texttt{CogenticWithGRH.lean} wrapper applying the external critical-line theorem).
+
+At the half-scale exponent $\alpha=\tfrac{1}{2}$---the conjectured expected-time scale of Lenstra's randomized elliptic-curve method~\cite{Lenstra1987} and the proved randomized expected $L_N[1/2,1+o(1)]$ complete factoring scale of Lenstra and Pomerance~\cite{LenstraPomerance1992} (whereas Hafner and McCurley~\cite{HafnerMcCurley1989} treat class-group computation under ERH)---uniform deterministic factoring in $L_N[1/2,O(1)]$ time remains open in the worst case.
+Brox~\cite{Brox2026} gives a separate half-scale statement using $O(\log N)$ bits of \emph{non-uniform} advice under a seven-eighths zero-free hypothesis for $\zeta$ and Dirichlet $L$-functions.
+In addition, unformalized research notes in \texttt{gldanoob/int-fac}~\cite{IntFac2026} (\texttt{sharp-elliptic-mean.md} and \texttt{cogentic-universal-score-sampler.md}) claim uniform deterministic \emph{complete} factorers under GRH with dyadic arithmetic mean time $L_X[1/2,1+o(1)]$ (including exceptions and recursive work) and $L_X[1/3,O(1)]$, respectively.
+
+\paragraph{Relation to prior written mean-time bounds.}
+We must state upfront how those written mean-time claims relate to our headline asymptotic.
+If a uniform deterministic algorithm achieves dyadic arithmetic mean time $L_X[1/2,1+o(1)]$ (or $L_X[1/3,O(1)]$) in a comparable bit model, then running that algorithm with a per-input step clock $\lfloor \exp((1+A+\varepsilon)S(N))\rfloor$ and returning~$0$ on timeout leaves at most $O(X\exp(-A S(X)))$ exceptions on $[\lfloor X/2\rfloor, X)$ by Markov's inequality.
+Because $S(N)/S(X)\to 1$ uniformly on the dyadic interval, a fixed integer clock coefficient chosen once per~$A$ absorbs variation across the dyad, binary-computable clock rounding, and polynomial simulation overhead without knowing $X$ or taking $A$ as input.
+Those notes are written claims, not kernel-checked at those exponents, and they address mean time to complete factorization rather than uniform worst-case halting with abstention.
+Accordingly, the defensible contribution of the present paper is \emph{not} the first asymptotic almost-all implication, but rather: (i)~a complete, end-to-end Lean~4 kernel-verified proof on a concrete, frozen finite-tape binary Turing machine model, and (ii)~a self-contained algebraic and analytic route that bypasses classical CM and Hasse counting theorems via two weight-zero modular lattice products and a guarded cofactor sampler.
+
+\subsection{Statement of the Main Theorem}
+
+Throughout the paper, $\log$ denotes the natural logarithm. For real $x\ge 4$ and real constants $c\in\R$, define the subexponential scale
+\[
+  S(x) := \sqrt{\log x \cdot \log\log x},
+  \qquad
+  \Lscale{x}{c} = \Lshort{x}{c} := \exp\bigl(c\, S(x)\bigr).
+\]
+Our proof uses only one external hypothesis, the right-half-plane nonvanishing form of the Generalized Riemann Hypothesis for Dirichlet $L$-functions (including $\zeta(s)$ at $q=1$), while the frozen Lean~4 challenge signature also carries the critical-line predicate:
+
+\begin{definition}[GRH predicates in \texttt{Challenge.lean}]
+\label{def:grh}
+We define two propositions (copied verbatim from \texttt{leanprover-\allowbreak community/\allowbreak riemann-\allowbreak hypothesis}~\cite{RHLean2026}):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+  \item \emph{Nonvanishing right of $\tfrac{1}{2}$} (\texttt{DirichletL\allowbreak Nonvanishing\allowbreak RightOfHalf}): for every modulus $q\ge 1$, every Dirichlet character $\chi\pmod q$, and every $s\in\C$ with $\operatorname{Re}(s)>\tfrac{1}{2}$ and $(\chi\neq 1 \text{ or } s\neq 1)$, one has $L(s,\chi)\neq 0$.
+  \item \emph{Zeros on the critical line} (\texttt{DirichletL\allowbreak ZerosOnLine}): for every modulus $q\ge 1$, every Dirichlet character $\chi\pmod q$, and every $s\in\C$ with $0<\operatorname{Re}(s)<1$, if $L(s,\chi)=0$ then $\operatorname{Re}(s)=\tfrac{1}{2}$.
+\end{enumerate}
+\end{definition}
+
+Our computational model is a fixed, uniform deterministic $k$-tape binary Turing machine $M$ over the three-symbol alphabet $\{\text{blank},0,1\}$ (formalized verbatim in \texttt{Challenge.lean}): $N$ is placed in little-endian binary on tape~$0$ starting at cell~$0$, all other cells are blank, all $k$ heads begin at cell~$0$, and halting output is decoded from tape~$0$ starting at cell~$0$ up to the first blank (with structural fuel $t + |\mathrm{bin}(N)| + 1$).
+
+\begin{theorem}[Main Theorem --- Frozen Comparator Target and One-Premise Consequence]
+\label{thm:main}
+Assume Definition~\ref{def:grh}\textup{(a)} \textup{(}the frozen comparator target \texttt{AlmostAllDetFactorL12.main\_theorem} in \texttt{Challenge.lean} also lists Definition~\ref{def:grh}\textup{(b)} as an unused antecedent, which \texttt{src/Main.lean} immediately discards via \texttt{intro h \_ A hA}\textup{)}.
+For every real $A>0$, there exist a fixed uniform deterministic multitape binary Turing machine $M$ and positive real constants $C,c>0$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+  \item \textbf{Uniform $L_N[1/2]$ halting and zero-error soundness.} For every composite integer $N\ge 4$, $M(N)$ halts within $\lfloor C\cdot \Lshort{N}{c}\rfloor$ bit steps and outputs a natural number $d$ satisfying either $d=0$ \textup{(}abstention\textup{)} or $1<d<N$ and $d\mid N$.
+  \item \textbf{Small exceptional set.} For every integer $X\ge 16$, let $E_M(X)$ denote the set of composite integers $N\in [\lfloor X/2\rfloor, X)$ for which $M(N)$ fails to output a nontrivial divisor $1<d<N$ within $\lfloor C\cdot \Lshort{N}{c}\rfloor$ steps. Then
+  \[
+    |E_M(X)| \;\le\; \frac{C\,X}{\Lshort{X}{A}}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Note that Theorem~\ref{thm:main} certifies a deterministic \emph{splitter}: on every successful composite $N$ it outputs a verified proper divisor $1<d<N$ (a complete factorization when $N=pq$ is a semiprime), rather than recursively producing the full prime factorization of arbitrary composites.
+By determinism and clause~(1), failing to split within $\lfloor C\cdot \Lshort{N}{c}\rfloor$ steps is equivalent to halting with output~$0$.
+The quantifier order is $\forall A>0,\,\exists M,C,c$: one fixed machine per target~$A$ (no advice string, random tape, oracle, or effective compiler taking arbitrary real~$A$ as input), with the same constant $C$ in both clauses and no certified leading constant in~$c$.
+Removing Definition~\ref{def:grh}(b) from the statement and changing the opening tactic to \texttt{intro h A hA} typechecks in Lean~4; the rest of the proof is unchanged. We keep \texttt{Challenge.lean} frozen so the comparator hashes remain exact.
+
+\begin{corollary}[External corollary: almost all balanced semiprimes]
+\label{cor:semiprimes}
+Assume Definition~\ref{def:grh}\textup{(a)}, and fix any $A>0$ and $0<\eta_1<\tfrac{1}{2}$.
+For the deterministic machine $M$ of Theorem~\ref{thm:main}, the fraction of balanced semiprimes $N=pq\in [\lfloor X/2\rfloor, X)$ with $X^{\eta_1}\le p\le q\le X^{1-\eta_1}$ that $M$ fails to factor within $\lfloor C\cdot \Lshort{N}{c}\rfloor$ steps is $O_{A,\eta_1}\bigl((\log X)^2 / \Lshort{X}{A}\bigr) = o(1)$ as $X\to\infty$.
+\end{corollary}
+
+\begin{proof}[Proof \textup{(}outside \texttt{Challenge.lean}\textup{)}]
+Consider primes $p<q$ both in $\bigl[\tfrac{3}{4}\sqrt{X},\, \tfrac{7}{8}\sqrt{X}\bigr]$.
+Their products satisfy $\tfrac{9}{16}X \le pq \le \tfrac{49}{64}X$, hence lie in $[\lfloor X/2\rfloor, X)$ and obey $X^{\eta_1}\le p\le q\le X^{1-\eta_1}$ for all sufficiently large~$X$.
+By the Prime Number Theorem there are $\gg \sqrt{X}/\log X$ primes in this interval, giving $\gg X/\log^2 X$ distinct balanced semiprimes $N=pq$.
+Dividing $|E_M(X)|\le C X/\Lshort{X}{A}$ by this lower bound yields the stated fraction.
+\end{proof}
+
+Corollary~\ref{cor:semiprimes} is an external deduction, not an additional conjunct of \texttt{Challenge.lean}; it confirms that the exceptional bound is nonvacuous on comparable-prime semiprime families (without asserting that any semiprime is exceptional or providing a per-key guarantee).
+
+\subsection{Context, Scope, and Limitations}
+
+Table~\ref{tab:sota} summarizes the deterministic factoring literature as of November~2026 (compiled from the cited sources; not Lean output).
+
+\begin{table}[ht]
+\centering
+\caption{Selected deterministic integer factoring bounds from the literature (as of November~2026; not Lean output). Written claims from preprints and repositories are attributed to their pinned sources.}
+\label{tab:sota}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.15cm}@{}}
+\toprule
+Source & Regime & Assumptions & Bit Complexity & Lean~4? \\
+\midrule
+Harvey~\cite{Harvey2021}; Harvey--Hittmeir~\cite{HarveyHittmeir2022} & Worst-case, uniform & Unconditional & $O\!\left(\frac{N^{1/5}\log^{16/5} N}{(\log\log N)^{3/5}}\right)$ & No \\
+Cogentic~\cite{Cogentic2026Det} & Worst-case divisor, uniform & Unconditional & $O(\exp(3(\log N)^{3/4}))$ & Promised companion \\
+Brox~\cite{Brox2026} & Worst-case, uniform & Unconditional & $\exp(O_\varepsilon((\log N)^{2/3+\varepsilon}))$ & No \\
+\texttt{gldanoob/int-fac}~\cite{IntFac2026} & Worst-case, uniform (bit-trace) & Dirichlet GRH & $L_N[2/3,O(1)]$ & Yes (plus GRH wrapper) \\
+Brox~\cite{Brox2026} & Worst-case, $O(\log N)$ advice & $\zeta,L$ zero-free right of $7/8$ & $L_N[1/2,O(1)]$ & No \\
+\texttt{gldanoob/int-fac} notes~\cite{IntFac2026} & Dyadic mean (complete), uniform & Dirichlet GRH & $L_X[1/2,1+o(1)]$, $L_X[1/3,O(1)]$ & No (prose; timeout $\Rightarrow$ almost-all) \\
+\textbf{Theorem~\ref{thm:main} (this work)} & \textbf{Almost all $N$ (splitter), uniform TM} & \textbf{Def.~\ref{def:grh}(a) (frozen: (a)+(b))} & \textbf{$L_N[1/2,O_A(1)]$} & \textbf{Yes (6 checker labels)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Honest scope boundaries]
+Four boundaries should be kept clear:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item \emph{Almost-all splitting, not worst-case.} Theorem~\ref{thm:main} permits an exceptional set of size $O_A(X/\Lshort{X}{A})$ in each dyadic block (density smaller than every inverse polynomial in the bit length $\log X$). Removing the final exceptional set for arbitrary balanced semiprimes $N=pq$ without advice remains open.
+  \item \emph{Conditional on Definition~\ref{def:grh}.} Both GRH predicates are \emph{copied} verbatim from \texttt{leanprover-\allowbreak community/\allowbreak riemann-\allowbreak hypothesis}~\cite{RHLean2026} into \texttt{Challenge.lean} (which imports \texttt{Mathlib}) and defined locally in \texttt{MachineModel.lean}; they are not imported from that repository. Although independent external check records exist for the matching short GRH artifact~\cite{SutherlandShortGRH}, no composition with the present repository has been machine-checked, so this artifact remains strictly conditional.
+  \item \emph{Prior prose mean-time bounds.} As noted above, the unformalized mean-time bounds in~\cite{IntFac2026}, if valid in a comparable bit model, imply an asymptotic almost-all bound of this shape by timeout truncation and Markov's inequality. Our contribution is the kernel-verified finite-tape theorem and the elementary two-product proof architecture.
+  \item \emph{Zero practical cryptographic impact.} The bound $L_N[1/2,c]$ is asymptotically slower than heuristic GNFS ($L_N[1/3,1.923]$) and Cogentic's randomized expected-time $L_N[1/3,105]$ bound~\cite{Cogentic2026Rand}, and our constants are theoretical. Theorem~\ref{thm:main} bounds the number of inputs on which the deterministic splitter abstains; it does not bound the mean time to complete factorization.
+\end{enumerate}
+\end{remark}
+
+%% ============================================================================
+\section{Conceptual Roadmap and Why Classical Machinery Drops Out}
+\label{sec:roadmap}
+%% ============================================================================
+
+Why is Lenstra's elliptic-curve method~\cite{Lenstra1987} so hard to derandomize?
+In randomized ECM, one picks a random curve $E$ and point $P\in E(\Z/N\Z)$ and computes $T\cdot P$ for a smooth scalar $T$.
+Over an unknown prime divisor $p\mid N$, the group order $h = \#E(\F_p)$ behaves like a random integer in the Hasse interval $[p+1-2\sqrt{p},\, p+1+2\sqrt{p}]$, which contains plenty of $L_p[1/2]$-smooth numbers (assuming Canfield--Erd\H{o}s--Pomerance in short intervals, or averaged over $p$).
+Derandomizing ECM faces three classic obstacles:
+\begin{enumerate}[label=\textbf{O\arabic*.},leftmargin=2.4em]
+  \item \emph{Smooth numbers in central Hasse subintervals $[p+1-\sqrt{p},p+1+\sqrt{p}]$.} Under RH alone, we cannot prove every prime $p$ has many $L_p[1/2]$-smooth integers in its central Hasse subinterval (compare Lenstra and Pomerance~\cite[\S 7]{LenstraPomerance1992}).
+  \item \emph{Curve density of prescribed trace.} To convert smooth integers $h$ into many explicit curves $E/\F_p$ of order $h$, classical proofs invoke Deuring's lifting and isogeny-class counts~\cite{Deuring1941,Waterhouse1969}, Hurwitz--Kronecker class numbers, and Dirichlet's formula $h(D)\gg \sqrt{|D|}L(1,\chi_D)$.
+  \item \emph{Finding a hitting curve deterministically without knowing $p$.} A deterministic algorithm cannot sample uniformly in $\F_p$ because $p$ is unknown; a naive scan $b = 1,2,\dots,U$ inspects only an $L_N[1/2]$-sized prefix of $\F_p$, where curves of smooth order might be absent.
+\end{enumerate}
+
+Our proof overcomes all three obstacles simultaneously on almost all composites $N$ by exploiting the \emph{cofactor} $m' = N/p$ as an intrinsic source of deterministic mixing, while replacing the classical arithmetic-geometric counting theorems with elementary weight-zero $q$-expansion arguments.
+
+\subsection{The Five Pillars in Plain Terms}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={
+    rectangle, rounded corners=4pt, draw=softborder, thick, fill=softbg,
+    text width=3.95cm, minimum height=2.15cm, align=center, font=\footnotesize, inner sep=5pt
+  },
+  widebox/.style={
+    rectangle, rounded corners=4pt, draw=accent, thick, fill=softbg,
+    text width=12.9cm, align=center, font=\small, inner sep=6pt
+  },
+  arr/.style={-{Latex[length=2.3mm]}, thick, color=accent}
+]
+  \node[widebox] (p1) {\textbf{Pillar I (\S\ref{sec:tent}): Unified Zero-Free-Side Prime Tent}\\[1pt]
+    \footnotesize Only $L(s,\chi)\neq 0$ for $\operatorname{Re}s>\tfrac{1}{2}$ $\;\Rightarrow\;$ Borel--Carath\'eodory + single Mellin shift $\;\Rightarrow\;$ spectral bound \eqref{eq:spectral}};
+
+  \node[box, below=0.8cm of p1] (p3) {\textbf{Pillar III (\S\ref{sec:cm}):}\\ \textbf{Two Weight-Zero Products}\\[2pt]
+    $F_p(J)$ \& $C_p(J,V)$ + double-root saturation + Tate $\Hasse\equiv 1$ $\Rightarrow$ $\gg \frac{p\sqrt{p}}{\log p}$ Weierstrass models/trace};
+
+  \node[box, left=0.35cm of p3] (p2) {\textbf{Pillar II (\S\ref{sec:windows}):}\\ \textbf{Smooth Hasse Windows}\\[2pt]
+    $k$-fold odd-prime convolution + $L^2$ Plancherel $\Rightarrow$ $|B(P)|\le P^{2/3}$ bad primes in $[P,2P]$};
+
+  \node[box, right=0.35cm of p3] (p4a) {\textbf{Pillar IVa (\S\ref{sec:splitter}):}\\ \textbf{Guarded Affine Splitter}\\[2pt]
+    2-torsion chart $y^2=x(x^2+ax+b)$, $h\equiv 2\pmod 4$, asymmetric $\delta$-parity};
+
+  \node[widebox, below=0.85cm of p3] (p4b) {\textbf{Pillar IVb (\S\ref{sec:sampler}): Deterministic Zero-Advice Cofactor Sampler}\\[1pt]
+    \footnotesize $u_k = \lfloor kN/M\rfloor \pmod N$ with $M=2^{L+2}\in(4p,8p)$ mixes on $(\Z/M\Z)^\times$ via \eqref{eq:spectral} $\;\Rightarrow\;$ $\le C X/L_X(A)$ exceptions};
+
+  \node[widebox, below=0.7cm of p4b] (p5) {\textbf{Pillar V (\S\ref{sec:tm}): Binary-Stack Compiler $\to$ Frozen \texttt{MultiTapeTM}}\\[1pt]
+    \footnotesize 4-op binary stack $\to$ linear-time multitape TM with logical width $O_D(\log N)$ and steps $O_D((\log N)^b U^3) \le C L_N(c)$};
+
+  \draw[arr] ([xshift=-4.4cm]p1.south) -- (p2.north);
+  \draw[arr] (p1.south) -- (p3.north);
+  \draw[arr] ([xshift=4.4cm]p1.south) -- (p4a.north);
+  \draw[arr] (p2.south) -- ([xshift=-4.4cm]p4b.north);
+  \draw[arr] (p3.south) -- (p4b.north);
+  \draw[arr] (p4a.south) -- ([xshift=4.4cm]p4b.north);
+  \draw[arr] (p4b.south) -- (p5.north);
+\end{tikzpicture}
+\caption{Conceptual architecture of the proof of Theorem~\ref{thm:main}. Every analytic step flows from the single spectral inequality~\eqref{eq:spectral} of Section~\ref{sec:tent}.}
+\label{fig:arch}
+\end{figure}
+
+\begin{enumerate}[label=\textbf{Pillar \Roman*.},leftmargin=4.2em]
+  \item \emph{One unified zero-free-side spectral bound (\S\ref{sec:tent}).}
+  Instead of separate explicit formulas for $\zeta$ and $L(s,\chi)$, we evaluate one smooth Fej\'er tent sum over odd primes weighted by $w_Y(r)=\frac{\log r}{r}\max(0,1-|\log(r/Y)|)$.
+  Because its Mellin transform decays quadratically along vertical lines and Borel--Carath\'eodory works entirely inside the zero-free disk $|s-(2+iv)|<\tfrac{3}{2}$, we never cross the critical line $\operatorname{Re}(s)=\tfrac{1}{2}$ and never invoke Hadamard products, functional equations, or Stirling's formula.
+
+  \item \emph{Almost-all smooth Hasse windows with $h\equiv 2\pmod 4$ (\S\ref{sec:windows}).}
+  We need smooth integers in the central Hasse subinterval $[p+1-\sqrt{p},p+1+\sqrt{p}]$ only for \emph{almost all} primes $p$.
+  Convolving the odd-prime tent measure $k=\lceil \ell/S\rceil \sim \sqrt{\log X/\log\log X}$ times and comparing its Fourier transform against the continuous tent convolution via $L^2$ Plancherel shows that at most $P^{2/3}$ primes $p\in[P,2P]$ fail to have $\ge \sqrt{p}/\Lshort{p}{2}$ smooth orders $h\equiv 2\pmod 4$ in their central Hasse subinterval.
+
+  \item \emph{Weierstrass models of prescribed trace via two weight-zero modular products (\S\ref{sec:cm}).}
+  This is the algebraic centerpiece of the paper.
+  Given a trace $t=p+1-h$ with $0<|t|<\sqrt{p}$, the spectral bound produces $\ge\frac{\sqrt{p}}{90\log p}$ small odd primes $\ell<\sqrt{|t^2-4p|}/2$ for which $X^2-tX+p\equiv 0\pmod\ell$ has a root, yielding pairwise non-homothetic complex CM lattices $I_\ell\subset\OO=\Z[\pi]$ ($\pi=\frac{t+\sqrt{t^2-4p}}{2}$).
+  Rather than reducing endomorphism rings via Deuring's theory~\cite{Deuring1941,Waterhouse1969}, we form two weight-zero polynomials $F_p(J)$ and $C_p(J,V)$ over $\Z[\tfrac{1}{6}]$ as products over the $p+1$ overlattices of index~$p$ (here $F_p(X)=\Phi_p(X,X)$ is the diagonal specialization of the classical modular polynomial~\cite{Sutherland2021,BetinaLecouturier2017}, while $C_p$ is our second product capturing the squared eigenvalue).
+  Using cusp subtraction in $\Z[\tfrac{1}{6}]((q))$ and the Tate-curve congruence $\Hasse_p(-E_4/48,E_6/864)\equiv 1\pmod p$ (compare Kedlaya~\cite{KedlayaTate}), we prove the two exact congruences
+  \begin{align*}
+    F_p(J) &\equiv -(J^p-J)^2 \pmod p,\\
+    C_p(J,V) &\equiv V^{p+1}-V\,w(A,B)^p g(A,B)\,\Hasse_p(A,B)^2 \pmod p.
+  \end{align*}
+  At a \emph{single} prime place $\PP\mid p$ in a common number field, each retained generic $J(I_\ell)$ has multiplicity at least two in $F_p$; since each $\F_p$-root of $-(J^p-J)^2$ has multiplicity~$2$, distinct $I_\ell$ cannot collide mod~$\PP$.
+  Evaluating $C_p$ at the $\PP$-unit branch root $V_0\equiv t^2 W(j)\pmod\PP$ forces $\Hasse_p(A,B)^2\equiv t^2\pmod p$.
+  Finally, instead of Hasse's pointwise bound $|T|\le 2\sqrt{p}$, the elementary identity $\sum_{A,B\in\F_p}T(A,B)^2=p^2(p-1)$ eliminates at most one bad $J$-invariant, lifting $T\equiv\pm t\pmod p$ to $T=\pm t$ in $\Z$ and giving at least $(\frac{\sqrt{p}}{90\log p}-5)\frac{p-1}{2}$ Weierstrass models $(A,B)$ of exact trace~$t$ summed across the surviving $j$-invariants via quadratic twists.
+
+  \item \emph{Marked 2-torsion splitting and deterministic cofactor mixing (\S\ref{sec:splitter}--\S\ref{sec:sampler}).}
+  Because $h\equiv 2\pmod 4$, every counted curve has a unique rational $2$-torsion point, which translates to $(0,0)$ on the marked model $y^2=x(x^2+ax+b)$ with $\chi_p(a^2-4b)=-1$.
+  Choosing a small integer $s$ that is a square mod~$p$ and a nonsquare mod a second prime $q\mid N$ (Pillar~I supplies such an $s\le\lceil e(\log X)^5\rceil$) places the trial point $P=(sj^2,sju)$ inside the odd-order subgroup $2E(\F_p)$ (order $h/2$, odd and $L_p(2)$-smooth) while keeping $P\notin 2E(\F_q)$.
+  Multiplying $P$ sequentially by all odd integers $r=3,5,\dots,U$ (each repeated $n+2$ times) annihilates $P\bmod p$, while asymmetric $2$-descent protections ensure that doubling denominators never vanish mod~$p$ and post-doubling addition denominators never vanish mod~$q$; thus no guarded denominator can vanish modulo both $p$ and $q$ simultaneously, forcing a nontrivial $\gcd$ with $N$ (the first nonunit may occur mod~$p$, mod~$q$, or at a third prime divisor of~$N$).
+  To hit the dense marked fiber $T_j\subset\F_p$ deterministically without knowing~$p$, we evaluate $u_k = \lfloor kN/M\rfloor\pmod N$ for $M=2^{L+2}\in(4p,8p)$ and odd $k\le U$.
+  Because $N=pm'$, we have $u_k\equiv \lfloor p[km']_M/M\rfloor\pmod p$: as $k$ runs over odd primes, multiplication by $k$ mixes on $(\Z/M\Z)^\times$ with nontrivial Fourier bound $\lambda\ll U^{-1/2}(\log X)^3$ from Pillar~I, so almost every cofactor $m'\in(\Z/M\Z)^\times$ hits the target cell.
+
+  \item \emph{Explicit binary-stack compilation (\S\ref{sec:tm}).}
+  We express the deterministic algorithm in a minimal 4-operation binary-stack machine (\texttt{halt}, \texttt{push}, \texttt{pop}, \texttt{peek}) with a shared 12-lane arithmetic bank, 4 private lanes per loop nesting depth, and a logical controller/trial value-width certificate $W=O_D(\log N)$, then compile it linearly into the frozen \texttt{MultiTapeTM} of \texttt{Challenge.lean}.
+\end{enumerate}
+
+Table~\ref{tab:bypass} contrasts the classical theorems avoided by our counting and analytic arguments against the replacements used here, while noting the standard Mathlib foundations on which the Lean formalization still builds.
+
+\begin{table}[tbp]
+\centering
+\caption{Classical counting and analytic theorems bypassed in this proof, their replacements, and actual Mathlib dependencies used in Lean~4.}
+\label{tab:bypass}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{8.3cm}@{}}
+\toprule
+Classical Input Avoided & Replacement in This Proof (and Mathlib Base) \\
+\midrule
+Hadamard product, functional equation, Stirling's formula, zero-counting & Borel--Carath\'eodory on $|s-(2+iv)|<\tfrac{3}{2}$ + single Mellin shift of Fej\'er tent $w_Y$ (\S\ref{sec:tent}); Lean uses Mathlib's analytic continuation of $\zeta(s)$ and $L(s,\chi)$ \\
+Deuring's theorem~\cite{Deuring1941,Waterhouse1969}, Dirichlet class-number formula, ideal class-group action & Abundant small primes $\ell<\sqrt{|D|}/2$ with a root of $X^2-tX+p\pmod\ell$ + diagonal modular polynomial $F_p(J)$ + double-root saturation at one prime place $\PP\mid p$ (\S\ref{sec:cm}) \\
+V\'elu isogenies, Tate modules, Weil pairing, dual isogenies & Second weight-zero product $C_p(J,V)$ + characteristic-$p$ Tate-curve residue $\Hasse_p(-E_4/48,E_6/864)\equiv 1$ in $\F_p[[q]]$ (\S\ref{sec:cm}) \\
+Class-number / modular-curve genus theory & Weight-zero cusp subtraction in $\Z[\tfrac{1}{6}]((q))$ via $E_4^3/\Delta$ (Lemma~\ref{lem:cusp}); Lean uses Mathlib's low-weight modular-form dimension (\texttt{dimension\_level\_one}), discriminant identity (\texttt{discriminant\_eq\_E\textsubscript{4}\_cube\_sub\_E\textsubscript{6}\_sq}), and Ramanujan derivative identities \\
+Hasse's pointwise bound $|T|\le 2\sqrt{p}$ & Elementary second moment $\sum_{A,B\in\F_p}T(A,B)^2=p^2(p-1)$ (Proposition~\ref{prop:moment}) \\
+Random curve sampling / $O(\log N)$ advice & Deterministic cofactor lifts $u_k=\lfloor kN/M\rfloor$ mixing on $(\Z/M\Z)^\times$ (\S\ref{sec:sampler}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================================
+\section{One Zero-Free-Side Prime-Tent Estimate}
+\label{sec:tent}
+%% ============================================================================
+
+Let $g_0(u):=\max(0,1-|u|)$ be the unit Fej\'er tent supported on $[-1,1]$.
+Its two-sided Laplace--Mellin transform is the entire function
+\[
+  G(z) := \int_{-1}^{1} g_0(u)\,e^{zu}\,du = \left(\frac{2\sinh(z/2)}{z}\right)^{\!2}
+  \qquad (G(0)=1),
+\]
+and along the imaginary axis it restricts to the nonnegative Fej\'er kernel
+\[
+  \varphi(t) := G(-it) = \left(\frac{\sin(t/2)}{t/2}\right)^{\!2} \in [0,1].
+\]
+For $Y>0$ and $r\in\N$, define the odd-prime tent weight
+\[
+  w_Y(r) := \frac{\log r}{r}\,g_0\!\left(\log\frac{r}{Y}\right),
+\]
+which vanishes outside $[Y/e,\, eY]$.
+
+\begin{lemma}[Zero-Free-Side Logarithmic Derivative Bound]
+\label{lem:logderiv}
+Assume Definition~\ref{def:grh}\textup{(a)}. Let $q\ge 1$, let $\chi\pmod q$ be a Dirichlet character with either $q=1$ or $\chi\neq 1$, and set
+\[
+  F(s) := \begin{cases} L(s,\chi) & \text{if }\chi\neq 1,\\[2pt] \dfrac{s-1}{s+1}\,\zeta(s) & \text{if }q=1. \end{cases}
+\]
+Then there exists an absolute constant $C_0>0$ such that for every $v\in\R$, every $0<a\le\tfrac{1}{4}$, and every $\sigma\in[\tfrac{1}{2}+a,\,2]$,
+\begin{equation}
+\label{eq:logderiv}
+  \left|\frac{F'}{F}(\sigma+iv)\right| \;\le\; \frac{C_0\,\log\bigl(q(3+|v|)\bigr)}{a^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $v\in\R$ and put $c:=2+iv$. We first establish polynomial growth of $|F|$ on $\operatorname{Re}(s)\ge\tfrac{1}{2}$ without reducing $\chi$ to a primitive character:
+\begin{itemize}[leftmargin=2em]
+  \item If $\chi\neq 1$, periodicity modulo $q$ and orthogonality $\sum_{n=1}^{q}\chi(n)=0$ give $|S_\chi(x)|:=\bigl|\sum_{n\le x}\chi(n)\bigr|\le q$ for all $x\ge 0$ (even when $\chi$ is imprimitive). Abel summation on $\operatorname{Re}(s)>0$ writes $L(s,\chi)=s\int_1^\infty S_\chi(x)\,x^{-s-1}\,dx$, whence $|F(s)|\le q|s|/\operatorname{Re}(s)\le 2q|s|$ on $\operatorname{Re}(s)\ge\tfrac{1}{2}$.
+  \item If $q=1$, Euler--Maclaurin summation gives $\zeta(s)=\frac{s}{s-1}-s\int_1^\infty \{x\}\,x^{-s-1}\,dx$ for $\operatorname{Re}(s)>0$. Multiplying by $(s-1)/(s+1)$ cancels the pole at $s=1$ and yields $|F(s)|\le \frac{|s|}{|s+1|} + \frac{|s||s-1|}{|s+1|\operatorname{Re}(s)} \ll 3+|s|$ on $\operatorname{Re}(s)\ge\tfrac{1}{2}$.
+\end{itemize}
+At the center $c=2+iv$, the Euler product converges absolutely, giving $\zeta(2)^{-1}\le |L(c,\chi)|\le \zeta(2)$ and $|(c-1)/(c+1)|=\sqrt{(1+v^2)/(9+v^2)}\ge\tfrac{1}{3}$, so $|F(c)|$ is bounded above and below by absolute positive constants.
+
+Every point $w$ in the open disk $D(c,\tfrac{3}{2})$ satisfies $\operatorname{Re}(w)>2-\tfrac{3}{2}=\tfrac{1}{2}$ and $|w|\le |v|+\tfrac{7}{2}$.
+By Definition~\ref{def:grh}\textup{(a)}, $F$ is holomorphic and nonvanishing on $D(c,\tfrac{3}{2})$, so $h(w):=\log(F(w)/F(c))$ is holomorphic on $D(c,\tfrac{3}{2})$ with $h(c)=0$ and
+\[
+  \operatorname{Re} h(w) \;=\; \log\left|\frac{F(w)}{F(c)}\right| \;\le\; M \;:=\; C'\,\log\bigl(q(3+|v|)\bigr)
+\]
+for an absolute constant $C'>0$.
+Apply the Borel--Carath\'eodory inequality to $h$ on concentric disks of radii $R_1=\tfrac{3}{2}-\tfrac{a}{4}$ and $R_2=\tfrac{3}{2}-\tfrac{a}{2}$: for all $w\in\overline{D(c,R_2)}$,
+\[
+  |h(w)| \;\le\; \frac{2R_2}{R_1-R_2}\,M \;=\; \frac{2(\tfrac{3}{2}-\tfrac{a}{2})}{a/4}\,M \;\le\; \frac{12M}{a}.
+\]
+Now fix $s=\sigma+iv$ with $\tfrac{1}{2}+a\le\sigma\le 2$. Then $|s-c|=2-\sigma\le \tfrac{3}{2}-a$, so the closed disk $\overline{D(s,a/2)}$ lies inside $\overline{D(c,R_2)}$.
+By Cauchy's estimate on $\overline{D(s,a/2)}$,
+\[
+  \left|\frac{F'}{F}(s)\right| \;=\; |h'(s)| \;\le\; \frac{\sup_{\overline{D(s,a/2)}} |h|}{a/2} \;\le\; \frac{24M}{a^2},
+\]
+matching the exact constant in \texttt{nonprincipalLogDeriv} (\texttt{PrimeTent.lean}) and proving~\eqref{eq:logderiv}.
+(In the Lean formalization, \texttt{ZetaRegGrowth.lean} regularizes $(s-1)\zeta(s)$ directly without dividing by $s+1$, building on Mathlib's analytic continuation of $\zeta(s)$ and $L(s,\chi)$.)
+\end{proof}
+
+\begin{theorem}[Unified Spectral Prime-Tent Bound]
+\label{thm:tent}
+Assume Definition~\ref{def:grh}\textup{(a)}. There exists an absolute constant $K>0$ such that for every modulus $q\ge 1$, every Dirichlet character $\chi\pmod q$ with either $q=1$ or $\chi\neq 1$, every $Y\ge e^4$, and every $t\in\R$,
+\begin{equation}
+\label{eq:spectral}
+  \left|\sum_{\substack{r\text{ odd prime}\\ r\le \lceil eY\rceil}}
+    w_Y(r)\,\chi(r)\,e^{-it\log(r/Y)}
+    \;-\; \mathbf{1}_{q=1}\,\varphi(t)\right|
+  \;\le\; \frac{K\,(\log Y)^2}{\sqrt{Y}}\,\log\bigl(q(3+|t|)\bigr).
+\end{equation}
+Notice that \eqref{eq:spectral} holds uniformly for \emph{imprimitive} nonprincipal characters $\chi\neq 1$ as well as primitive ones.
+\end{theorem}
+
+\begin{proof}
+We proceed in three steps, staying entirely inside $\operatorname{Re}(s)>\tfrac{1}{2}$.
+
+\emph{Step 1: Mellin representation on $\operatorname{Re}(s)=2$.}
+For every $x>0$ and $\sigma\in\R$, Fourier inversion of the triangle function $g_0$ gives
+\[
+  \frac{1}{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty} x^{s-1}\,G(s-1-it)\,ds
+  \;=\; g_0(\log x)\,e^{it\log x}.
+\]
+Setting $x=Y/n$ (so $\log x = -\log(n/Y)$ and $e^{it\log x}=e^{-it\log(n/Y)}$), multiplying by $\Lambda(n)\chi(n)/n$, and summing over $n\ge 1$ on the line $\operatorname{Re}(s)=2$ (justified by absolute convergence of $\sum \Lambda(n)n^{-2}$ and $G(1+i(v-t))=O((1+|v-t|)^{-2})$) yields
+\begin{equation}
+\label{eq:mellin}
+  \sum_{n\ge 1}\frac{\Lambda(n)}{n}\,g_0\!\left(\log\frac{n}{Y}\right)\chi(n)\,e^{-it\log(n/Y)}
+  \;=\; \frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty}\left(-\frac{L'}{L}(s,\chi)\right) Y^{s-1}\,G(s-1-it)\,ds.
+\end{equation}
+
+\emph{Step 2: Contour shift to $\operatorname{Re}(s)=\tfrac{1}{2}+(\log Y)^{-1}$.}
+Put $a:=(\log Y)^{-1}\le\tfrac{1}{4}$ (since $Y\ge e^4$).
+When $q=1$, $\frac{F'}{F}(s)=\frac{\zeta'}{\zeta}(s)+\frac{1}{s-1}-\frac{1}{s+1}$, so restoring the rational terms on $\operatorname{Re}(s)\ge\tfrac{1}{2}+a$ shows that $-\frac{L'}{L}(s,\chi)$ is meromorphic on the closed strip $\tfrac{1}{2}+a\le\operatorname{Re}(s)\le 2$ with at most a simple pole of residue $+1$ at $s=1$ when $q=1$ (and holomorphic when $\chi\neq 1$), while satisfying $|-\frac{L'}{L}(\sigma+iv,\chi)|\ll a^{-2}\log(q(3+|v|))$ away from $s=1$ by Lemma~\ref{lem:logderiv}.
+Moreover, for $\sigma\in[\tfrac{1}{2},2]$, $|\sinh((\sigma-1+iy)/2)|\le\cosh(1/2)$, so
+\[
+  |G(\sigma-1+i(v-t))| \;\le\; \frac{C_G}{1+(v-t)^2}
+\]
+uniformly across the strip.
+Hence the horizontal integrals at $\operatorname{Im}(s)=\pm V$ are $O\bigl(a^{-2}Y\log(q(3+V))(1+(V-|t|)^2)^{-1}\bigr)\to 0$ as $V\to\infty$.
+Shifting the line of integration in~\eqref{eq:mellin} to $\sigma_0:=\tfrac{1}{2}+a$ picks up the residue $\mathbf{1}_{q=1}\,Y^0 G(-it)=\mathbf{1}_{q=1}\,\varphi(t)$ at $s=1$.
+On the shifted line $\sigma_0=\tfrac{1}{2}+a$, we have $Y^{\sigma_0-1}=e\cdot Y^{-1/2}$ and $a^{-2}=(\log Y)^2$; writing $3+|v|\le (3+|t|)(1+|v-t|)$ gives
+\[
+  \int_{-\infty}^{\infty}\frac{\log\bigl(q(3+|v|)\bigr)}{1+(v-t)^2}\,dv
+  \;\le\; \log\bigl(q(3+|t|)\bigr)\int_{-\infty}^{\infty}\frac{1+\log(1+|u|)}{1+u^2}\,du
+  \;\ll\; \log\bigl(q(3+|t|)\bigr),
+\]
+bounding the shifted vertical integral by $O\bigl(Y^{-1/2}(\log Y)^2\log(q(3+|t|))\bigr)$.
+
+\emph{Step 3: Removing higher prime powers and $r=2$.}
+Since $Y\ge e^4$, we have $Y/e\ge e^3>2$, so $r=2$ lies outside the support $[Y/e,eY]$ of $g_0(\log(r/Y))$.
+The discrepancy between the von Mangoldt sum~\eqref{eq:mellin} and the odd-prime sum~\eqref{eq:spectral} consists solely of prime powers $n=p^k\in[Y/e,eY]$ with $k\ge 2$.
+For each such $p^k$, we have $p\le\sqrt{eY}$, $g_0\le 1$, and $\Lambda(p^k)/p^k = (\log p)/p^k \le (\log p)/p^2$ (indeed $p^k\ge Y/e$, and there are at most $\lceil 2/\log p\rceil\le 3$ exponents $k\ge 2$ with $p^k\in[Y/e,eY]$).
+Summing over $p\le\sqrt{eY}$ bounds the prime-power contribution by
+\[
+  \sum_{p\le\sqrt{eY}} \frac{3\log p}{Y/e} \;\le\; \frac{3e\sqrt{eY}\log(eY)}{Y} \;\le\; \frac{24\log Y}{\sqrt{Y}},
+\]
+which is absorbed into the right-hand side of~\eqref{eq:spectral} (using $\log Y\ge 4$ and $\log(q(3+|t|))\ge 1$).
+\end{proof}
+
+%% ============================================================================
+\section{Smooth Hasse Windows for Almost All Primes}
+\label{sec:windows}
+%% ============================================================================
+
+For any odd prime $p$, define its \emph{smooth Hasse window} in the central Hasse subinterval $(p+1-\sqrt{p},\,p+1+\sqrt{p})$ by
+\[
+  W(p) \;:=\; \Bigl\{h\in\N : h\equiv 2\pmod 4,\; h\neq p+1,\; |p+1-h|<\sqrt{p},\;
+    \forall r\text{ prime},\, r\mid h \Rightarrow r\le \Lshort{p}{2}\Bigr\}.
+\]
+We call $p$ \emph{good} if $|W(p)| \ge \sqrt{p}/\Lshort{p}{2}$, and \emph{bad} otherwise.
+Let $B(P):=\{p\in[P,2P] : p\text{ prime and } p \text{ is bad}\}$.
+
+\begin{theorem}[Few Bad Primes]
+\label{thm:windows}
+Assume the spectral bound~\eqref{eq:spectral} of Theorem~\ref{thm:tent}. There exists $P_0\in\N$ such that for every $P\ge P_0$,
+\[
+  |B(P)| \;\le\; P^{2/3}.
+\]
+\end{theorem}
+
+\begin{proof}
+Table~\ref{tab:params} gives the parameters of the formal proof. The reference convolution, Fourier bounds and parameter witness are proved in \texttt{WindowRefLower.lean}, \texttt{WindowQuantitative.lean} and \texttt{WindowScalarWitness.lean}, respectively.
+Fix $P$ sufficiently large and set the real base scale $X:=P/2$, $\ell:=\log(P/2)$, $S:=S(X)=\sqrt{\ell\log\ell}$, and $k:=\lceil \ell/S\rceil$ (no oddness condition on~$k$ is required; the prime factors themselves are odd).
+Put $y:=\ell/k$, $Y:=e^y=(P/2)^{1/k}$, $\delta:=(100\sqrt{P})^{-1}$, $R:=Y^{1/4}=e^{y/4}$, $T:=P^2$, and the comparison scale $a:=\exp(-10k-10)$.
+As $P\to\infty$, we have $k = (1+o(1))\sqrt{\ell/\log\ell}$, $y = (1+o(1))S$ (with $\tfrac{10}{11}S\le y\le S$), and $eY+1 \le e^{2S}\le \Lshort{P}{2}\le \Lshort{p}{2}$ for every $p\in[P,2P]$.
+
+\begin{table}[ht]
+\centering
+\caption{Verified Lean parameter choices for Theorem~\ref{thm:windows} (smooth Hasse windows).}
+\label{tab:params}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{4.05cm}@{}}
+\toprule
+Symbol & Definition in Lean & Asymptotic Scale & Role in Proof \\
+\midrule
+$X,\,\ell,\,S$ & $P/2,\;\log(P/2),\;\sqrt{\ell\log\ell}$ & $S=\log\Lshort{X}{1}$ & Real base scale for $p\in[P,2P]$ \\
+$k$ & $\lceil \ell/S\rceil$ (no parity cond.) & $(1+o(1))\sqrt{\ell/\log\ell}$ & Number of odd prime factors in $m$ \\
+$y,\,Y$ & $\ell/k,\;e^y=(P/2)^{1/k}$ & $y\sim S,\;Y=e^{(1+o(1))S}$ & Smoothness cutoff ($eY+1\le \Lshort{P}{2}$) \\
+$\delta$ & $(100\sqrt{P})^{-1}$ & $\asymp P^{-1/2}$ & Width of smoothing kernel $K$ \\
+$R,\,T$ & $Y^{1/4}=e^{y/4},\;P^2$ & $e^{(1/4+o(1))S},\;P^2$ & Low/mid/high frequency cutoffs \\
+$a$ & $\exp(-10k-10)$ & $\exp(-O(\sqrt{\ell/\log\ell}))$ & Pointwise gap margin ($4a\le\tfrac{1}{2}8^{-k}$) \\
+$k!(\log(eY+1))^k$ & Permutation / log loss & $\le \exp(\tfrac{6}{5}S)$ & Beats $\Lshort{P}{2}^{-1}$ on bad primes ($\le a$) \\
+$4\bigl(\frac{4}{(2\pi R)^2}+E_T\bigr)^{2k}$ & Mid-band $L^2$ factor & $\le 4\exp(-0.96\,\ell)\asymp P^{-0.96}$ & Forces $|B(P)|\le P^{2/3}$ via Plancherel \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Step 1: Discrete odd-prime convolution vs.\ continuous reference lower bound.}
+Let $\mu$ be the discrete measure on $[-1,1]$ placing mass $w_Y(r)$ at $\log(r/Y)$ for each odd prime $r\in[Y/e,eY]$, and let $K(u):=\delta^{-1}g_0(u/\delta)$ be the narrow Fej\'er smoothing kernel of width $\delta$.
+The $k$-fold convolution $\mu^{*k}$ is supported at points $\log(m/X)$ where $m=r_1\cdots r_k$ is an odd product of $k$ primes $\le eY\le \Lshort{P}{2}$.
+Hence $h=2m$ automatically satisfies $h\equiv 2\pmod 4$ and is $\Lshort{p}{2}$-smooth for every $p\in[P,2P]$.
+
+Consider the prime intervals
+\[
+  I_p \;:=\; \left[\log\frac{p+1}{P}-\frac{1}{20P},\;\; \log\frac{p+1}{P}+\frac{1}{20P}\right]
+  \qquad (p\in[P,2P]).
+\]
+These intervals are pairwise disjoint: for distinct primes $p_1<p_2$ in $[P,2P]$, the mean value theorem gives $\log\frac{p_2+1}{P}-\log\frac{p_1+1}{P}\ge \frac{1}{2P+1} > \frac{1}{10P}$.
+For large $P$, every $u\in I_p$ and $|v|\le\delta$ satisfy $|u-v|\le \log(2+1/P) + \tfrac{1}{20P} + \delta \le \tfrac{4}{5}$.
+Rather than a probabilistic variance estimate, a direct induction on $k$ (\texttt{windowRefLower} in \texttt{WindowRefLower.lean}) proves
+\[
+  g_0^{*k}(w) \;\ge\; 8^{-k} \qquad \text{for all } |w|\le\tfrac{4}{5}.
+\]
+Indeed, for $k=1$ we have $g_0(w)\ge \tfrac{1}{5}>\tfrac{1}{8}$; for $k\ge 2$, choosing $J=[0,\tfrac{1}{4}]$ if $w\ge 0$ and $J=[-\tfrac{1}{4},0]$ if $w<0$ ensures $|t|\le\tfrac{1}{4}$ (so $g_0(t)\ge\tfrac{1}{2}$) and $|w-t|\le\tfrac{4}{5}$ on $J$, giving $g_0^{*k}(w)\ge \int_J \tfrac{1}{2}\cdot 8^{-(k-1)}\,dt = 8^{-k}$.
+On $[-\delta/2,\delta/2]$, $K\ge 1/(2\delta)$, so $(g_0^{*k}*K)(u)\ge 8^{-k}/2$ on every $I_p$, as in \texttt{winReferenceLower}.
+Notice also that $4a = 4e^{-10k-10} \le \tfrac{1}{2}\cdot 8^{-k}$ for every $k\ge 1$.
+
+\emph{Step 2: Small discrete mass on bad prime intervals.}
+Suppose an atom $\log(m/X)$ of $\mu^{*k}$ contributes to $(\mu^{*k}*K)(u)$ at some $u\in I_p$.
+Since $2X=P$ and $K$ is supported on $[-\delta,\delta]$, we have
+\[
+  \left|\log\frac{2m}{p+1}\right|
+  \;=\; \left|\log\frac{m}{X} - \log\frac{p+1}{P}\right|
+  \;\le\; \delta + \frac{1}{20P} \;\le\; \frac{1}{8\sqrt{p}},
+\]
+which implies $|2m-(p+1)|<\sqrt{p}$ and $m\ge p/4$ for large~$P$.
+Each distinct integer $m$ arises from at most $k!$ ordered factorizations $m=r_1\cdots r_k$, and each tuple carries weight at most $(\log(eY+1))^k/(p/4)$.
+Multiplying by $K(0)=\delta^{-1}=100\sqrt{P}$ and using the factorial bound $k!(\log(eY+1))^k \le \exp(\tfrac{6}{5}S)$ (since $k\log(k\log(eY+1))=(1+o(1))S$), at any \emph{bad} prime $p\in B(P)$---where at most $1+\sqrt{p}/\Lshort{p}{2}$ values of $m$ occur (the $+1$ allowing $2m=p+1$)---we obtain (\texttt{WinScalarAtoms.lean})
+\[
+  (\mu^{*k}*K)(u) \;\le\; \left(\frac{\sqrt{p}}{\Lshort{p}{2}}+1\right)\cdot k!\,\frac{(\log(eY+1))^k}{(p/4)\,\delta}
+  \;\le\; 400\,e^{\frac{6}{5}S}\left(e^{-2S}+\frac{1}{\sqrt{p}}\right) \;\le\; a
+\]
+uniformly for $u\in I_p$.
+
+\emph{Step 3: Three-zone Fourier / Plancherel upper bound.}
+Use the frequency convention $\widehat{\mu}(t)=\int e^{-2\pi i t u}\,d\mu(u)$, so $\widehat{g_0}(t)=\varphi(2\pi t)$. Set $E(t):=\widehat{\mu}(t)-\varphi(2\pi t)$, and put $d:=2\pi\delta$ and $E_T := K_{\text{tent}}\,Y^{-1/2}(\log Y)^2\log(3+2\pi T)$, so $|E(t)|\le E_T$ for all $|t|\le T$ by Theorem~\ref{thm:tent} at $q=1$.
+Since $y\sim S=\sqrt{\ell\log\ell}$ while $\log((\log Y)^2\log(3+2\pi P^2))=O(\log\ell)=o(y)$, we have $\log E_T \le -\tfrac{49}{100}y$ for all sufficiently large~$P$.
+Write $\mu^{*k}*K - g_0^{*k}*K = \mathcal{F}_{\text{low}} + \mathcal{F}_{\text{mid}} + \mathcal{F}_{\text{high}}$ across $|t|\le R$, $R<|t|\le T$, and $|t|>T$:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Low frequencies ($|t|\le R$):} Since $|\widehat{\mu}(t)^k-\varphi(2\pi t)^k|\le k E_T(1+E_T)^k$ and $k E_T\le 1$, we have $(1+E_T)^k\le e$, so $\|\mathcal{F}_{\text{low}}\|_\infty \le 2R\,kE_T(1+E_T)^k \le a$ (as $\log(2R k E_T e) \le (\tfrac{1}{4}-\tfrac{49}{100})y + O(\log y) < -10k-10$).
+  \item \emph{High frequencies ($|t|>T$):} Positivity gives $|\widehat{\mu}(t)|\le\widehat{\mu}(0)\le 1+E_T$ even beyond $T$. Using $|\widehat{\mu}(t)^k-\varphi(2\pi t)^k|\le (1+E_T)^k+1$ and $|\widehat{K}(t)|=\varphi(dt)\le 4/(dt)^2$ gives $\|\mathcal{F}_{\text{high}}\|_\infty \le 2\bigl(((1+E_T)^k+1)\cdot 4/d^2\bigr)/T \ll P^{-1} \le a$.
+  \item \emph{Mid frequencies ($R<|t|\le T$):} Here $|\varphi(2\pi t)|\le 4/(2\pi R)^2 \le e^{-\frac{49}{100}y}$, so $\log(4/(2\pi R)^2+E_T)\le -\tfrac{48}{100}y$ for large~$P$.
+  Setting $\mathrm{mid}:=2\bigl(4/(2\pi R)^2+E_T\bigr)^k \le 2e^{-0.48\,ky} = 2(P/2)^{-0.48}$, Plancherel's identity and $\int_\R |\widehat{K}(t)|^2\,dt \le 5\pi/d \asymp \sqrt{P}$ yield (\texttt{WinScalarZones.lean})
+  \[
+    \|\mathcal{F}_{\text{mid}}\|_{L^2(\R)}^2
+    \;\le\; \mathrm{mid}^2\cdot \frac{5\pi}{d}
+    \;\ll\; \sqrt{P}\cdot P^{-0.96}
+    \;=\; P^{-0.46}
+    \;\le\; P^{2/3}\cdot \frac{1}{10P}\cdot a^2,
+  \]
+  since $P^{2/3}\cdot \frac{1}{10P}\cdot a^2 = \frac{1}{10}P^{-1/3}\exp(-20k-20) \gg P^{-0.34}$.
+\end{itemize}
+On each bad interval $I_p$ ($p\in B(P)$), Step~1 gives $(g_0^{*k}*K)(u)\ge 8^{-k}/2 \ge 4a$, while Step~2 and the low/high bounds give $(\mu^{*k}*K)(u)+\|\mathcal{F}_{\text{low}}\|_\infty+\|\mathcal{F}_{\text{high}}\|_\infty \le 3a$; hence $|\mathcal{F}_{\text{mid}}(u)|\ge a$ throughout $I_p$.
+Integrating $|\mathcal{F}_{\text{mid}}(u)|^2 \ge a^2$ over the pairwise disjoint intervals $I_p$ (each of length $\tfrac{1}{10P}$) yields
+\[
+  |B(P)|\cdot \frac{1}{10P}\cdot a^2
+  \;\le\; \|\mathcal{F}_{\text{mid}}\|_{L^2(\R)}^2
+  \;\le\; P^{2/3}\cdot \frac{1}{10P}\cdot a^2,
+\]
+and dividing by $\frac{1}{10P}a^2$ concludes $|B(P)|\le P^{2/3}$.
+\end{proof}
+
+%% ============================================================================
+\section{Elliptic Curves of Prescribed Trace via Two Weight-Zero Lattice Products}
+\label{sec:cm}
+%% ============================================================================
+
+This section develops our elementary replacement for classical CM reduction and curve-counting theory.
+Given a large prime $p$ and a smooth order $h\in W(p)$ with trace $t=p+1-h$ ($0<|t|<\sqrt{p}$), we must produce $\gg \frac{\sqrt{p}}{\log p}\cdot p$ Weierstrass models $y^2=x^3+Ax+B$ over $\F_p$ of exact trace~$t$.
+Classical proofs invoke Deuring's theorem~\cite{Deuring1941}, Waterhouse's classification~\cite{Waterhouse1969}, and Dirichlet's class-number formula; instead, we pair the diagonal specialization $F_p(X)=\Phi_p(X,X)$ of the classical modular polynomial~\cite{Sutherland2021,BetinaLecouturier2017} with a \emph{second} weight-zero overlattice product $C_p(X,V)$ over $R:=\Z[\tfrac{1}{6}]$, and combine single-place double-root saturation with the Tate-curve congruence $\Hasse_p(-E_4/48,E_6/864)\equiv 1\pmod p$~\cite{KedlayaTate} and an elementary second-moment lift.
+
+\subsection{Analytic Lattice Coordinates and Weight-Zero Cusp Subtraction}
+
+Fix $R:=\Z[\tfrac{1}{6}]$. For $\tau\in\HH$, put $q=e^{2\pi i\tau}$, $\Lambda_\tau = 2\pi i(\Z+\tau\Z)$, $u=e^z$, and $C_0(u):=u/(1-u)^2$.
+Define the shifted Weierstrass coordinate
+\begin{equation}
+\label{eq:xlambda}
+  x_\Lambda(z) := \frac{1}{12} + C_0(u) + \sum_{n\ge 1}\bigl(C_0(q^n u)+C_0(q^n/u)-2C_0(q^n)\bigr).
+\end{equation}
+This function is even, $\Lambda_\tau$-periodic, has a double pole precisely on $\Lambda_\tau$, and expands at $z=0$ as $x_\Lambda(z)=z^{-2}+c_2 z^2+c_4 z^4+\cdots$ with
+\[
+  a(\tau) := -5c_2 = -\frac{E_4(\tau)}{48},
+  \qquad
+  b(\tau) := -7c_4 = +\frac{E_6(\tau)}{864},
+\]
+where $E_4=1+240\sum_{n\ge 1}\sigma_3(n)q^n$ and $E_6=1-504\sum_{n\ge 1}\sigma_5(n)q^n$.
+Canceling the principal part at $z=0$ gives $(x_\Lambda'/2)^2 = x_\Lambda^3 + a x_\Lambda + b$.
+Under homothety $\Lambda\mapsto \lambda\Lambda$, we have $x_{\lambda\Lambda}(z)=\lambda^{-2}x_\Lambda(z/\lambda)$, so $a$ and $b$ scale by $\lambda^{-4}$ and $\lambda^{-6}$ respectively.
+The discriminant $\Delta(\tau):=-16(4a^3+27b^2)=q+O(q^2)\in R[[q]]$ never vanishes on $\HH$ (the three nonzero half-periods have $x_\Lambda'=0$ by evenness and periodicity, and are distinct because $x_\Lambda-v$ takes every finite value twice per period cell).
+The $j$-invariant $J(\tau):=(-48a)^3/\Delta = q^{-1}+O(1)\in R((q))$ separates homothety classes of lattices: on the generic locus $J\notin\{0,1728\}$ (where $a_1,a_2,b_1,b_2\neq 0$), putting $r=a_2/a_1$ and $s=b_2/b_1$ gives $r^3=s^2$, so $\mu^2=s/r$ yields $\mu^4=r$ and $\mu^6=s$ (while the special values $J=0$ and $J=1728$ correspond respectively to $a=0, b\neq 0$ and $b=0, a\neq 0$, handled directly by taking a sixth or fourth root of $b_2/b_1$ or $a_2/a_1$). Equal $(a,b)$ uniquely determines the inverse germ $z=\int_0^\xi(1+av^4+bv^6)^{-1/2}\,dv$ of $\xi=x_\Lambda^{-1/2}=z+O(z^3)$, hence $x_\Lambda$ and its pole lattice~$\Lambda$ by analytic continuation.
+Whenever $J(\tau)\notin\{0,1728\}$, both $a(\tau)$ and $b(\tau)$ are nonzero, so $J'(\tau)\neq 0$ and $J$ is an unramified local coordinate near~$\tau$.
+(In the Lean formalization, \texttt{CMIdealOrbit.lean} and \texttt{CMHighSeparation.lean} apply lattice separation above height~$1$, while \texttt{LatticeJSeparation.lean} deduces generic $J'(\tau)\neq 0$ directly from Mathlib's normalized Ramanujan derivative identities and discriminant formula \texttt{ModularForm.discriminant\_eq\_E\textsubscript{4}\_cube\_sub\_E\textsubscript{6}\_sq}; \texttt{CuspPoleDescent.lean} likewise invokes Mathlib's \texttt{ModularForm.dimension\_level\_one}.)
+
+\begin{lemma}[Weight-Zero Cusp Subtraction]
+\label{lem:cusp}
+Let $f:\HH\to\C$ be $\mathrm{SL}_2(\Z)$-invariant and holomorphic on $\HH$. If its $q$-expansion at infinity lies in $R((q))$, then $f(\tau)=P(J(\tau))$ for a unique polynomial $P\in R[X]$.
+Moreover, for any prime $p>3$, the reduction map $\F_p[X]\to \F_p((q))$, $X\mapsto J(q)\bmod p$, is injective.
+\end{lemma}
+
+\begin{proof}
+Because $J(q)=q^{-1}+O(1)\in R((q))$ has unit leading coefficient in $R$, subtracting $R$-multiples of powers of $J$ removes every negative power of $q$ from $f$.
+(Equivalently, in \texttt{CuspPoleDescent.lean}, multiplying by $\Delta^n$ yields a weight-$12n$ modular form and induction on $n$ strips off multiples of $E_4^{3n}/\Delta^n$.)
+Every $\tau\in\HH$ is $\mathrm{SL}_2(\Z)$-equivalent to a point in the standard fundamental region $|\operatorname{Re}\tau|\le\tfrac{1}{2}$, $|\tau|\ge 1$ (minimize $|c\tau+d|$ over primitive pairs to maximize $\operatorname{Im}\tau$, then shift horizontally).
+The remainder is $\mathrm{SL}_2(\Z)$-invariant, holomorphic on $\HH$, and bounded as $\operatorname{Im}\tau\to\infty$, so it attains its maximum modulus either at an interior point of $\HH$ or at the removable $q=0$ disk; either way the maximum modulus principle forces it to be constant, equal to its $q^0$-coefficient in~$R$.
+Injectivity of $\F_p[X]\to\F_p((q))$ (\texttt{indexPoleInjective} in \texttt{IndexPoleInjective.lean}) follows from the strictly distinct pole orders of $J^m\equiv q^{-m}+\cdots\pmod p$.
+\end{proof}
+
+\subsection{Many Non-Homothetic CM Lattices from Small Primes with Quadratic Roots}
+
+Fix a large prime $p>3$ and $h\in W(p)$, and put $t:=p+1-h$, $D:=t^2-4p$, $\pi:=\frac{t+\sqrt{D}}{2}$, and $\OO:=\Z[\pi]\subset\C$.
+Then $-4p<D<-3p$, $\pi\bar\pi=p$, $\pi+\bar\pi=t$, and $p\nmid t$.
+
+\begin{lemma}[Abundant Small Primes with a Root of $X^2-tX+p$]
+\label{lem:splitprimes}
+Assume~\eqref{eq:spectral}. For all sufficiently large $p$ and every $h\in W(p)$, there are at least $\frac{\sqrt{p}}{90\log p}$ odd primes $\ell < \sqrt{|D|}/2$ for which $X^2-tX+p\equiv 0\pmod\ell$ has a root $r\in\Z/\ell\Z$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi_D$ be the quadratic Dirichlet character modulo $M:=4|D|\le 16p$ agreeing with the Jacobi symbol $(D/\ell)$ on all odd primes $\ell$ (in particular, $\chi_D(\ell)=0$ when $\ell\mid D$).
+For every odd prime $\ell$, the polynomial $X^2-tX+p\equiv 0\pmod\ell$ has a root whenever $(D/\ell)\neq -1$---both at split primes ($(D/\ell)=+1$) and at ramified primes $\ell\mid D$ ($(D/\ell)=0$, where $r\equiv t/2\pmod\ell$ is a double root).
+Because $\mathbf{1}_{(D/\ell)\neq -1}$ equals $1$ when $\chi_D(\ell)\in\{0,+1\}$ and $0$ when $\chi_D(\ell)=-1$, we have the pointwise inequality
+\[
+  \mathbf{1}_{(D/\ell)\neq -1} \;\ge\; \frac{1+\chi_D(\ell)}{2}
+\]
+for every odd prime $\ell$ (with $\frac{1+\chi_D(\ell)}{2}=\tfrac{1}{2}\le 1$ at ramified primes; matching \texttt{cmSplitSet} in \texttt{CMSplitMass.lean}).
+Set $Y:=\sqrt{p}/6$ (as in \texttt{CMResidues.lean}).
+Applying Theorem~\ref{thm:tent} at $t_{\text{freq}}=0$ to $q=1$ gives total prime-tent weight $\ge \tfrac{3}{4}$ for large~$p$; if $\chi_D\neq 1$, applying Theorem~\ref{thm:tent} to $\chi_D$ bounds $\bigl|\sum w_Y(\ell)\chi_D(\ell)\bigr|\le \tfrac{1}{4}$, whereas if $\chi_D=1$ the sum $\sum w_Y(\ell)\chi_D(\ell)$ is already nonnegative.
+In either case, summing $\frac{1+\chi_D(\ell)}{2}w_Y(\ell)$ yields total weight at least $\tfrac{1}{4}$ on odd primes $\ell\in[Y/e,eY]$ with $(D/\ell)\neq -1$.
+Since $|D|>3p$, we have $eY = \frac{e}{6}\sqrt{p} < \frac{\sqrt{3}}{2}\sqrt{p} < \sqrt{|D|}/2$, and each atom satisfies $w_Y(\ell)\le \frac{3\log p}{Y}$.
+Dividing $\tfrac{1}{4}$ by $\frac{3\log p}{Y} = \frac{18\log p}{\sqrt{p}}$ gives at least $\frac{\sqrt{p}}{72\log p} \ge \frac{\sqrt{p}}{90\log p}$ such primes~$\ell$.
+\end{proof}
+
+For each such prime $\ell$ with root $r$, form the index-$\ell$ ideal $I_\ell:=(\ell,\pi-r)\subset\OO$.
+Each $I_\ell$ is a lattice stable under $\pi$ and $\bar\pi$.
+Crucially, the lattices $I_\ell$ are pairwise \emph{non-homothetic}: if $I_\ell = \alpha I_m$ for distinct primes $\ell,m<\sqrt{|D|}/2$, then $m\alpha\in I_\ell\subset\OO$ would have norm $N(m\alpha)=m\ell < |D|/4$ by covolumes, contradicting the fact that every element $b+c\pi\in\OO$ with $c\neq 0$ has norm $(b+ct/2)^2+|D|c^2/4 \ge |D|/4$, while $m\ell$ is not a square.
+Thus the complex values $J(I_\ell)\in\C$ are all pairwise distinct.
+
+\subsection{The Two Weight-Zero Lattice Products}
+
+Every lattice $\Lambda=\Lambda_\tau$ has $p+1$ overlattices $\Lambda'$ of index~$p$: one given by $\tau_p := p\tau$ (scaled by $1/p$), and $p$ given by $\tau_i := (\tau+i)/p$ for $i=0,\dots,p-1$.
+Alongside $J(\tau)$, introduce the two rational Weierstrass invariants of weights $+2$ and $-2$:
+\begin{equation}
+\label{eq:wg}
+  g(A,B) := \frac{A^2 B}{\Delta(A,B)}, \qquad
+  w(A,B) := \frac{(-48)^3 864^2\, AB}{\Delta(A,B)},
+\end{equation}
+which satisfy the exact algebraic identity (independent of characteristic $>3$)
+\begin{equation}
+\label{eq:Widentity}
+  w(A,B)\,g(A,B) \;=\; J(A,B)\bigl(J(A,B)-1728\bigr) \;=:\; W(J).
+\end{equation}
+\begin{remark}[Why the specific pairing $w\cdot g = J(J-1728)$ reads off the trace]
+The diagonal modular polynomial $F_p(X)=\Phi_p(X,X)$~\cite{Sutherland2021,BetinaLecouturier2017} is blind to the \emph{value} of the trace~$t$: any CM lattice $\Lambda$ with an endomorphism $\beta$ of norm~$p$ yields a self-overlattice $\beta^{-1}\Lambda$ of index~$p$ having the exact same $j$-invariant as $\Lambda$, so $F_p$ detects that $\overline{J(\Lambda)}\in\F_p$ and forces distinctness, yet loses the eigenvalue $\beta$.
+To capture $\beta$ inside a weight-$0$ modular invariant, we pair a weight-$-2$ invariant $w(\Lambda)$ on the base lattice with a weight-$+2$ invariant $g(\Lambda')$ on each overlattice $\Lambda'$ of index~$p$.
+Simultaneous homothety $\Lambda\mapsto\mu\Lambda$ cancels $\mu^2\cdot\mu^{-2}=1$, keeping each indexed pair homogeneous of weight~$0$, whereas on the \emph{self-overlattice} $\Lambda'=\beta^{-1}\Lambda$ the scaling law $g(\beta^{-1}\Lambda)=\beta^2 g(\Lambda)$ yields
+\[
+  w(\Lambda)\,g(\beta^{-1}\Lambda) \;=\; \beta^2\,w(\Lambda)\,g(\Lambda) \;=\; \beta^2\,W(J(\Lambda)).
+\]
+Thus $C_p(J,V)$ converts the algebraic CM eigenvalue $\beta$ (which satisfies $\beta^2-t\beta+p=0$) into an explicit root $V_0=\beta^2 W(J)$ whose reduction modulo~$\PP$ is $t^2 W(j)$, allowing us to read off $\Hasse_p(A,B)^2\equiv t^2\pmod p$ from a $q$-expansion congruence without reducing a morphism of curves.
+\end{remark}
+
+Now define the \emph{two weight-zero overlattice products}:
+\begin{equation}
+\label{eq:FC}
+  F_p(J(\tau)) := \prod_{i=0}^{p}\bigl(J(\tau)-J(\tau_i)\bigr),
+  \qquad
+  C_p\bigl(J(\tau),V\bigr) := \prod_{i=0}^{p}\bigl(V - w(\Lambda_\tau)\,\lambda_i\,g(\Lambda_{\tau_i})\bigr),
+\end{equation}
+where $\lambda_i=1$ for $0\le i<p$ and $\lambda_p=p^2$ (reflecting the scaling $g(\frac{1}{p}\Lambda_{p\tau})=p^2 g(\Lambda_{p\tau})$).
+
+Simultaneous homothety $\Lambda\mapsto\mu\Lambda$ multiplies $w(\Lambda)$ by $\mu^2$ and $g(\Lambda')$ by $\mu^{-2}$, so every indexed pair $(\Lambda,\Lambda')$ has weight~$0$.
+Under a change of lattice basis $\gamma\in\mathrm{SL}_2(\Z)$, the $p+1$ overlattices of index~$p$ are \emph{permuted} (in particular, individual labeled factors are not separately $\mathrm{SL}_2(\Z)$-invariant; already $\tau\mapsto\tau+1$ permutes the $p$ fractional branches $\tau_i$).
+Consequently, the full product $F_p(J(\tau))$ and each symmetric $V^k$-coefficient of $C_p(J(\tau),V)$ are strictly $\mathrm{SL}_2(\Z)$-invariant of weight~$0$ (\texttt{cuspProductInvariance} in \texttt{CuspProductInvariance.lean}).
+Because the $q$-expansions of $F_p$ and the coefficients of $C_p$ lie in $R[\zeta_p]((q))$ and are invariant under $\operatorname{Gal}(\Q(\zeta_p)/\Q)$, integral closure of $R=\Z[\tfrac{1}{6}]$ implies that all coefficients lie in $R((q))$.
+By Lemma~\ref{lem:cusp} (\texttt{cuspProducts} in \texttt{CuspSubtraction.lean}), $F_p\in R[X]$ and $C_p\in R[X,V]$ are genuine polynomials over $R$, and $-F_p$ is monic of degree $2p$ (the branch $\tau_p$ leads with $-q^{-p}$, and each of the $p$ fractional branches leads with $q^{-1}$).
+
+\subsection{The Tate-Curve Hasse Normalization and Both Mod-\texorpdfstring{$p$}{p} Congruences}
+
+For a prime $p>3$, let $m:=(p-1)/2$ and define the classical Hasse polynomial
+\[
+  \Hasse_p(A,B) \;:=\; [X^{p-1}](X^3+AX+B)^m \;\in\; \Z[A,B].
+\]
+
+\begin{lemma}[Tate-Curve Hasse Normalization]
+\label{lem:tatehasse}
+For every prime $p>3$, the power series $a(q)=-E_4(q)/48$ and $b(q)=+E_6(q)/864$ satisfy
+\begin{equation}
+\label{eq:tatehasse}
+  \Hasse_p\bigl(a(q),b(q)\bigr) \;\equiv\; 1 \quad\text{in }\; \F_p[[q]].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the direct characteristic-$p$ argument formalized in \texttt{HasseOfTateCoordinate.lean} (for the geometric background on the Tate curve, see Kedlaya~\cite{KedlayaTate}).
+Set $s:=u-1$ in~\eqref{eq:xlambda}. Then $s^2 x_\Lambda(z) = 1 + O(s)$ in $R[[q]][[s]]$, so $z_0 := x_\Lambda^{-1/2} = s\,u_0(s)$ with $u_0(0)=1$ exists over $R[[q]][[s]]$ (extracting square-root coefficients inductively divides only by~$2\in R^\times$).
+With $x=z_0^{-2}$, $H:=1+a z_0^4+b z_0^6$, and the branch $y = x_\Lambda'/2 = -z_0^{-3}\sqrt{H}$, we have $dx=-2z_0^{-3}dz_0$, so the invariant differential satisfies
+\[
+  \omega \;=\; \frac{dx}{2y} \;=\; \frac{dz_0}{\sqrt{H}} \;=\; \frac{du}{u} \;=\; \frac{ds}{1+s}.
+\]
+Squaring $(1+s)z_0'(s)=\sqrt{H}$ gives the formal differential equation
+\begin{equation}
+\label{eq:tateode}
+  \bigl((1+s)\,z_0'(s)\bigr)^2 \;=\; 1 + a\,z_0(s)^4 + b\,z_0(s)^6
+\end{equation}
+in $R[[q]][[s]]$, hence also after reducing coefficients into the characteristic-$p$ ring $K:=\F_p[[q]]$.
+
+Over $K[[s]]$, we first observe the finite-degree change-of-variable identity (\texttt{residueCoordinate} in \texttt{HasseOfTateCoordinate.lean}): for any polynomial $F(Z)\in K[Z]$,
+\[
+  [s^{p-1}]\bigl(F(z_0(s))\,z_0'(s)\bigr) \;=\; [Z^{p-1}]F(Z).
+\]
+By linearity it suffices to check $F(Z)=Z^n$:
+\begin{itemize}[leftmargin=2em]
+  \item If $0\le n<p-1$, then $n+1$ is a unit in~$\F_p$ and $(n+1)\,[s^{p-1}](z_0^n z_0') = [s^{p-1}]\bigl((z_0^{n+1})'\bigr) = p\,[s^p](z_0^{n+1}) = 0$ in characteristic~$p$.
+  \item If $n=p-1$, then $z_0(s)^{p-1}z_0'(s) = s^{p-1}u_0(s)^{p-1}(u_0(s)+s u_0'(s))$ has $s^{p-1}$-coefficient $u_0(0)^p = 1$.
+  \item If $n\ge p$, then $s^p\mid z_0(s)^n$, so $[s^{p-1}](z_0^n z_0')=0$.
+\end{itemize}
+Now apply this identity to $F(Z):=(1+a Z^4+b Z^6)^m$, where $2m=p-1$.
+Since reversing the powers of $X$ identifies $[X^{p-1}](X^3+aX+b)^m = [Z^{p-1}](1+a Z^4+b Z^6)^m$, substituting~\eqref{eq:tateode} gives
+\[
+  \Hasse_p(a,b)
+  \;=\; [Z^{p-1}]F(Z)
+  \;=\; [s^{p-1}]\bigl(\bigl((1+s)z_0'(s)\bigr)^{2m} z_0'(s)\bigr)
+  \;=\; [s^{p-1}]\bigl((1+s)^{p-1} (z_0'(s))^p\bigr).
+\]
+Because $z_0'(s) = 1 + O(s)$ in $K[[s]]$, Freshman's Dream in characteristic~$p$ yields $(z_0'(s))^p = 1 + O(s^p)$, so
+\[
+  \Hasse_p(a,b) \;=\; [s^{p-1}]\bigl((1+s)^{p-1}\bigr) \;=\; \binom{p-1}{p-1} \;=\; 1
+  \quad\text{in }\; \F_p[[q]]. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Notice how rigidly the sign $+E_6/864$ enters Lemma~\ref{lem:tatehasse}: for any prime $p\equiv 3\pmod 4$, the weight condition $4i+6j=p-1\equiv 2\pmod 4$ forces every exponent $j$ of $b$ in $\Hasse_p(a,b)$ to be odd. Negating $b(q)$ therefore multiplies every term by $-1$ (reversing the sign of $\Hasse_p(a,b)$) and immediately falsifies~\eqref{eq:tatehasse} at primes such as $p=7,11,19,23$.
+\end{remark}
+
+\begin{proposition}[The Two Mod-$p$ Product Congruences]
+\label{prop:congruences}
+Let $p>3$ be prime. Then over $\F_p[X,V]$:
+\begin{align}
+  F_p(X) &\;\equiv\; -(X^p - X)^2 \pmod{p}, \label{eq:Fcong} \\
+  C_p\bigl(J(A,B),\, V\bigr) &\;\equiv\; V^{p+1} - V\cdot w(A,B)^p\,g(A,B)\,\Hasse_p(A,B)^2 \pmod{p} \label{eq:Ccong}
+\end{align}
+for all $A,B\in\F_p$ with $\disc(A,B)\neq 0$.
+\end{proposition}
+
+\begin{proof}
+Reduce the $q$-expansions of~\eqref{eq:FC} modulo the prime ideal $(1-\zeta_p)$ of $R[\zeta_p]$.
+In the $p$ fractional branches $\tau_i=(\tau+i)/p$, all roots $\zeta_p^i$ become $1$, and $(f(q^{1/p}))^p \equiv f(q)\pmod{1-\zeta_p}$.
+\begin{itemize}[leftmargin=2em]
+  \item For $F_p$: the branch $\tau_p$ gives $J(q)-J(q^p)\equiv J-J^p$, while the $p$ fractional branches multiply to $(J(q)-J(q^{1/p}))^p \equiv J^p-J$, yielding $F_p(J(q))\equiv -(J^p-J)^2\pmod p$. Injectivity in Lemma~\ref{lem:cusp} lifts this to~\eqref{eq:Fcong}.
+  \item For $C_p$: the branch $\tau_p$ carries the factor $\lambda_p=p^2\equiv 0\pmod p$ and contributes $V$, while the $p$ fractional branches multiply to $(V-w(q)g(q^{1/p}))^p \equiv V^p - w(q)^p g(q)\pmod p$.
+  Hence $C_p(J(q),V)\equiv V^{p+1}-V\,w(q)^p g(q)\pmod p$.
+  Now define
+  \[
+    D_p(A,B) \;:=\; w(A,B)^p\,g(A,B)\,\Hasse_p(A,B)^2.
+  \]
+  Every monomial $A^i B^j$ in the numerator of $D_p$ has weight $4i+6j=12(p+1)$ (since $\Hasse_p$ has weight $p-1$), so $3\mid i$, $2\mid j$, and $i/3+j/2=p+1$.
+  Substituting $A^3/\Delta = J/(-48)^3$ and $B^2/\Delta = (J-1728)/864^2$ writes $D_p$ as a universal polynomial $D_p\in R[J]$ valid for every nonsingular $(A,B)$.
+  By Lemma~\ref{lem:tatehasse}, $D_p(J(q))\equiv w(q)^p g(q)\pmod p$.
+  Injectivity in Lemma~\ref{lem:cusp} therefore gives $C_p(X,V)\equiv V^{p+1}-V\,D_p(X)\pmod p$ (\texttt{indexCIdentity} in \texttt{IndexCIdentity.lean}), which evaluates at $(A,B)$ to~\eqref{eq:Ccong} (\texttt{indexPrimeProducts}). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Illustrative calculation at $p=5$, outside Lean]
+As an external sanity check (not a standalone Lean computation), take $p=5$, where $-48\equiv 2$, $864\equiv 4$, $1728\equiv 3$, and $\Hasse_5(A,B)=[X^4](X^3+AX+B)^2=2A$ in $\F_5[A,B]$.
+Over~$\F_5$, $J = 3A^3/\Delta$ and $J-1728 = B^2/\Delta$, so $A^3/\Delta = 2J$, $B^2/\Delta = J-3$, $w=3AB/\Delta$, and $g=A^2B/\Delta$.
+Substituting into $D_5(A,B) = w^5 g\,(2A)^2$ gives
+\[
+  D_5(A,B) \;\equiv\; 3^5\cdot 4\cdot\frac{A^9 B^6}{\Delta^6}
+  \;\equiv\; 2\,(2J)^3(J-3)^3
+  \;\equiv\; J^3(J-3)^3
+  \;\equiv\; J^6+J^5+2J^4+3J^3 \pmod 5,
+\]
+agreeing identically with direct Laurent subtraction of $w(q)^5 g(q)\bmod 5$.
+\end{remark}
+
+\subsection{Double-Root Saturation at a Single Place and Elementary Second-Moment Lifting}
+
+We now specialize Proposition~\ref{prop:congruences} simultaneously at all CM lattices $I_\ell$ from Lemma~\ref{lem:splitprimes}.
+
+\begin{theorem}[Many Distinct Reduced $j$-Invariants of Squared Trace $t^2$]
+\label{thm:cmresidues}
+Assume~\eqref{eq:spectral}. For all sufficiently large $p$ and every $h\in W(p)$ (with $t=p+1-h$), there exist at least $\frac{\sqrt{p}}{90\log p}-4$ distinct $j\in\F_p\setminus\{0,1728\}$ such that a Weierstrass curve $(A,B)$ over $\F_p$ with $J(A,B)=j$ satisfies $\Hasse_p(A,B)^2 \equiv t^2 \pmod p$.
+\end{theorem}
+
+\begin{proof}
+Discard at most two primes $\ell$ from Lemma~\ref{lem:splitprimes} whose complex $J(I_\ell)\in\{0,1728\}$.
+For each surviving lattice $\Lambda=I_\ell$, the two overlattices $\pi^{-1}\Lambda$ and $\bar\pi^{-1}\Lambda$ have index~$p$ and are \emph{distinct} (any common nonzero element of the two order-$p$ quotients would be killed by both $\pi+\bar\pi=t$ and $p$, impossible since $p\nmid t$).
+Both are homothetic to $\Lambda$, so two distinct factors of $F_p(J(\tau))$ vanish at $\tau_\ell$.
+Because $J$ is an unramified local coordinate near $\tau_\ell$ (as $J(I_\ell)\notin\{0,1728\}$), $J(I_\ell)$ is a root of the \emph{polynomial} $F_p\in R[X]$ of multiplicity at least~$2$.
+
+Since $-F_p$ is monic over $R$, every $J(I_\ell)$ is integral over $R$.
+Choose \emph{one} prime ideal $\PP\mid p$ in a single finite extension of $\Q$ containing $\pi$ and all finitely many $J(I_\ell)$.
+Over the valuation ring $\OO_\PP\supset R$, the product $\prod_\ell (X-J(I_\ell))^2$ divides $F_p(X)$ (monic polynomial division has zero remainder in the fraction field).
+Reducing modulo $\PP$ and applying~\eqref{eq:Fcong} yields
+\[
+  \prod_\ell \bigl(X - \overline{J(I_\ell)}\bigr)^2 \;\Big|\; -(X^p-X)^2 \quad \text{in }\; \overline{\F}_p[X].
+\]
+Every root of $-(X^p-X)^2$ lies in $\F_p$ and has multiplicity \emph{exactly~$2$}.
+Therefore every reduction $\overline{J(I_\ell)}$ lies in $\F_p$, and \emph{no two distinct $\ell$ can share the same reduction} (a collision would create a root of multiplicity $\ge 4$).
+Discarding at most two more indices whose residue $\overline{J(I_\ell)}\in\{0,1728\}$ leaves at least $\frac{\sqrt{p}}{90\log p}-4$ distinct generic $j\in\F_p\setminus\{0,1728\}$.
+
+To identify $\Hasse_p(A,B)^2$, note that $\pi\bar\pi=p\in\PP$ while $\pi+\bar\pi=t\notin\PP$, so exactly one of $\beta\in\{\pi,\bar\pi\}$ is a $\PP$-unit, and its residue is $\beta\equiv t\pmod\PP$.
+On the self-overlattice $\beta^{-1}\Lambda$, scaling by $\beta^{-1}$ multiplies $g(\Lambda)$ by $\beta^2$, so $V_0 := w(\Lambda)g(\beta^{-1}\Lambda)=\beta^2 W(J(\Lambda))$ is a $\PP$-integral root of $C_p(J(\Lambda),V)=0$.
+Reducing modulo $\PP$ gives $V_0\equiv t^2 W(j)\in\F_p^\times$.
+For any nonsingular $(A,B)$ over $\F_p$ with $J(A,B)=j$ (for example $A=3c$, $B=2c$ with $c=j/(1728-j)$), substituting $V=t^2 W(j)$ into~\eqref{eq:Ccong} gives
+\[
+  0 \;=\; V^{p+1} - V\cdot w(A,B)^p g(A,B)\Hasse_p(A,B)^2
+    \;=\; V\cdot W(j)\bigl(t^2 - \Hasse_p(A,B)^2\bigr),
+\]
+using $V^p=V$, $w(A,B)^p=w(A,B)$, and~\eqref{eq:Widentity}.
+Since $V,W(j)\neq 0$ in $\F_p$, we conclude $\Hasse_p(A,B)^2 = t^2$ in $\F_p$.
+\end{proof}
+
+Finally, Euler's criterion gives $T(A,B):=-\sum_{x\in\F_p}\chi_p(x^3+Ax+B)\equiv \Hasse_p(A,B)\pmod p$, so $T(A,B)\equiv\pm t\pmod p$.
+How do we lift this congruence to integer equality $T(A,B)=\pm t$ without proving Hasse's pointwise inequality $|T(A,B)|\le 2\sqrt{p}$?
+
+\begin{proposition}[Second-Moment Lift and Signed Curve Count]
+\label{prop:moment}
+For every odd prime $p$, summing over all $p^2$ pairs $(A,B)\in\F_p^2$ (including singular ones) gives
+\begin{equation}
+\label{eq:moment}
+  \sum_{A,B\in\F_p} T(A,B)^2 \;=\; p^2(p-1).
+\end{equation}
+Consequently, for $p\ge 17$, at most one generic $j\in\F_p\setminus\{0,1728\}$ can have $|T(A,B)|\ge p-\sqrt{p}$.
+Each surviving $j$ from Theorem~\ref{thm:cmresidues} contributes $\frac{p-1}{2}$ quadratic-twist models $(v^2 A, v^3 B)$ ($v\in\F_p^\times$) of exact trace~$+t$; summing the disjoint union over all surviving $j$-invariants yields at least
+\[
+  \left(\frac{\sqrt{p}}{90\log p}-5\right)\frac{p-1}{2}
+\]
+distinct nonsingular Weierstrass pairs $(A,B)\in(\F_p^\times)^2$ of exact Frobenius trace $T(A,B)=t$ (hence curve order $\#E_{A,B}(\F_p)=p+1-t=h$).
+\end{proposition}
+
+\begin{proof}
+Expanding $T(A,B)^2 = \sum_{x,y\in\F_p}\chi_p(x^3+Ax+B)\chi_p(y^3+Ay+B)$ and summing over $(A,B)\in\F_p^2$: for $x\neq y$, the map $(A,B)\mapsto (x^3+Ax+B, y^3+Ay+B)$ is an invertible affine bijection of $\F_p^2$, so the cross-terms vanish identically; each diagonal term $x=y$ contributes $p(p-1)$, yielding~\eqref{eq:moment}.
+Each generic $j\in\F_p\setminus\{0,1728\}$ has exactly $p-1$ coefficient pairs $(v^2 A, v^3 B)$ ($v\in\F_p^\times$), with traces $\chi_p(v)T(A,B)$, disjoint across distinct $j$.
+If $k$ generic $j$-invariants had $|T|\ge p-\sqrt{p}$, then $k(p-1)(p-\sqrt{p})^2 \le p^2(p-1)$, forcing $k \le p^2/(p-\sqrt{p})^2 < 2$ for $p\ge 17$.
+Thus at most one $j$ fails $|T|<p-\sqrt{p}$.
+For every surviving $j$, $|T|<p-\sqrt{p}$ together with $|t|<\sqrt{p}$ and $T\equiv\pm t\pmod p$ forces $T=\pm t$ as integers.
+Half of the $p-1$ quadratic twists $(v^2 A,v^3 B)$ flip the sign of $T$, giving $\frac{p-1}{2}$ pairs of exact trace $+t$.
+\end{proof}
+
+%% ============================================================================
+\section{Marked 2-Torsion Fibers and the Guarded Affine Splitter}
+\label{sec:splitter}
+%% ============================================================================
+
+Because every order $h\in W(p)$ satisfies $h\equiv 2\pmod 4$, Cauchy's theorem ensures that every curve $E_{A,B}/\F_p$ of order~$h$ has a \emph{unique} rational point $(r,0)$ of order~$2$ (if there were two, they would generate a subgroup of order~$4\mid h$).
+For the nonsingular pairs counted in Proposition~\ref{prop:moment}, $B\neq 0$ implies $r\neq 0$. Translating $x\mapsto x+r$ embeds these pairs into the \emph{marked 2-torsion chart}
+\begin{equation}
+\label{eq:marked}
+  E^{\mathrm{mk}}_{a,b} \;:\; y^2 \;=\; x(x^2 + ax + b)
+  \qquad \bigl(a=3r\neq 0,\;\; b=3r^2+A\neq 0,\;\; \chi_p(a^2-4b)=-1\bigr),
+\end{equation}
+where $r=a/3$ recovers $A=b-3r^2$ and $B=2r^3-rb$. The condition $\chi_p(a^2-4b)=-1$ (equivalently $a^2-4b$ is a nonsquare in~$\F_p$, i.e., \texttt{$\neg$IsSquare (a\^{}2-4*b)} in \texttt{MarkedTranslate.lean}) excludes both nonzero squares and the singular value $a^2-4b=0$.
+Define the \emph{marked fiber} at $a\in\F_p^\times$ to be
+\[
+  G_a(p) \;:=\; \bigl\{b\in\F_p^\times : \chi_p(a^2-4b)=-1 \;\text{ and }\; \#E^{\mathrm{mk}}_{a,b}(\F_p)\in W(p)\bigr\}.
+\]
+
+\begin{theorem}[Dense Marked Fiber]
+\label{thm:fibers}
+Assume~\eqref{eq:spectral}. For all sufficiently large good primes $p$ and every nonsquare $v\in\F_p^\times$, there exists $a\in\{1,v\}$ such that
+\[
+  |G_a(p)| \;\ge\; \frac{p}{\Lshort{p}{3}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Rescaling $(a,b)\mapsto (d^2 a, d^4 b)$ ($d\in\F_p^\times$) induces an $\F_p$-isomorphism of marked curves, so $|G_a(p)|$ depends only on the square class of $a\in\F_p^\times$, taking at most the two values $|G_1(p)|$ and $|G_v(p)|$.
+Summing Proposition~\ref{prop:moment} over all $h\in W(p)$ (disjoint curve sets) and injecting into $\bigsqcup_{a\in\F_p^\times} G_a(p)$ gives
+\[
+  |W(p)|\cdot\left(\frac{\sqrt{p}}{90\log p}-5\right)\frac{p-1}{2}
+  \;\le\; \sum_{a\in\F_p^\times} |G_a(p)|
+  \;\le\; (p-1)\max\bigl(|G_1(p)|,|G_v(p)|\bigr).
+\]
+Dividing by $p-1$ and substituting $|W(p)|\ge \sqrt{p}/\Lshort{p}{2}$ gives $\max(|G_1(p)|,|G_v(p)|)\ge p/\Lshort{p}{3}$ for large $p$.
+\end{proof}
+
+Next, to generate a point $(x,y)$ on $E^{\mathrm{mk}}_{a,b}$ with a prescribed square class $s$ for $x$, we parameterize
+\begin{equation}
+\label{eq:param}
+  x = sj^2, \qquad y = sju, \qquad b = su^2 - x^2 - ax,
+\end{equation}
+which satisfies $y^2 = x(x^2+ax+b)$ identically in $\Z[s,a,j,u]$.
+For fixed $(p,a,s,j)$ with $\chi_p(s)=+1$, let $c_j := (sj^2)^2 + a(sj^2)\in\F_p$ and define the \emph{target cell}
+\[
+  T_j \;:=\; \bigl\{u\in\F_p : su^2 - c_j \in G_a(p)\bigr\}.
+\]
+
+\begin{lemma}[Short Shift Hitting Lemma]
+\label{lem:charthit}
+Let $p>2$ be prime, $a\in\F_p^\times$ with $|G_a(p)|>0$, $\chi_p(s)=+1$, and $J_0 := \lceil 16p/|G_a(p)|\rceil < p$.
+Then there exists $1\le j\le J_0$ such that $|T_j| \ge |G_a(p)|/2$.
+\end{lemma}
+
+\begin{proof}
+Since $\chi_p(s)=+1$, each $b\in G_a(p)$ contributes $1+\chi_p(b+c_j)$ solutions $u\in\F_p$ to $su^2=b+c_j$ (note $u=0$ cannot occur, because $c_j+b=0$ would force $(sj^2)^2+a(sj^2)+b=0$, contradicting irreducibility of $x^2+ax+b$).
+Hence $|T_j| = |G_a(p)| + \sum_{b\in G_a(p)} \chi_p(b+c_j)$.
+Using the elementary shift correlation $\sum_{b\in\F_p}\chi_p(b+c)\chi_p(b+d) = p\mathbf{1}_{c=d}-1$ and the fact that each value $c_j$ has at most $4$ preimages $j\in\{1,\dots,J_0\}$ (quartic polynomial in $j$), Cauchy--Schwarz bounds
+\[
+  \left|\sum_{j=1}^{J_0}\sum_{b\in G_a(p)} \chi_p(b+c_j)\right|
+  \;\le\; \sqrt{4p\,J_0\,|G_a(p)|}
+  \;\le\; \frac{1}{2}\,J_0\,|G_a(p)|,
+\]
+since $J_0|G_a(p)|\ge 16p$. Averaging over $j=1,\dots,J_0$ yields some $j$ with $|T_j|\ge |G_a(p)|/2$.
+\end{proof}
+
+\subsection{Why the Guarded Affine Loop Cannot Fail on a Valid Hit}
+
+Suppose $p<q$ are distinct odd prime divisors of $N$, and $(s,a,j,u)$ satisfies:
+\begin{equation}
+\label{eq:validhit}
+  1\le s,a,j < p, \qquad
+  \chi_p(s)=+1, \qquad
+  \chi_q(s)=-1, \qquad
+  u\bmod p \in T_j, \qquad
+  U \ge \Lshort{p}{2}.
+\end{equation}
+Define the \emph{guarded affine trial} $\operatorname{trial}(N,U,n,s,a,j,u)$:
+compute $(x,y,b)$ via~\eqref{eq:param} mod~$N$; pre-guard $x,2y,b,a^2-4b$ by $\gcd(\cdot,N)$ (returning any proper divisor immediately, or aborting with $0$ if $\gcd=N$); then starting from $P=(x,y)$, for each odd $r=3,5,\dots,U$ repeated $n+2$ times (where $n=\lfloor\log_2 N\rfloor+1$), compute $r\cdot P$ by MSB double-and-add on $E^{\mathrm{mk}}_{a,b}$ modulo~$N$, guarding every denominator $2Y$ (doubling) and $x_Q-X$ (addition with the stage base point $Q$) via $\gcd(\cdot,N)$.
+
+\begin{theorem}[Guarded Elliptic Splitter]
+\label{thm:splitter}
+Whenever $p<q$ are odd prime divisors of $N$ and $(s,a,j,u)$ satisfies~\eqref{eq:validhit}, the guarded affine trial $\operatorname{trial}(N,U,n,s,a,j,u)$ is guaranteed to return a proper divisor $1<d<N$ of~$N$.
+\end{theorem}
+
+\begin{proof}
+The mechanism is the elementary \emph{2-descent square-class homomorphism} $\delta:E^{\mathrm{mk}}_{a,b}(\F_\ell)\to \F_\ell^\times/(\F_\ell^\times)^2$ over any odd prime $\ell\in\{p,q\}$ where $E^{\mathrm{mk}}_{a,b}$ is smooth:
+\[
+  \delta(\OO)=1, \qquad \delta((0,0))=[b], \qquad \delta((X,Y))=[X] \quad (X\neq 0).
+\]
+This is a group homomorphism because any nonvertical line $y=\lambda x+c$ meets $y^2=x(x^2+ax+b)$ at three $x$-coordinates whose product is $c^2$ (for $c\neq 0$) or whose two nonzero roots have product $b$ (for $c=0$).
+In particular, $\delta(2R)=1$ for every point $R$, so $2E^{\mathrm{mk}}_{a,b}(\F_\ell)\subseteq \ker\delta$.
+
+Now compare the two prime factors $p$ and $q$:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Over $\F_p$:} None of $x,2y,b,a^2-4b$ vanishes mod~$p$ (so pre-guards cannot hit $\gcd=N$; if any pre-guard vanishes mod~$q$ or at another prime divisor of~$N$, the pre-guard already splits~$N$).
+  Because $2\parallel h=\#E^{\mathrm{mk}}_{a,b}(\F_p)$ and $\chi_p(a^2-4b)=-1$, the coefficient $b$ must be a nonsquare mod~$p$: if $b=r^2\neq 0$, then $(a+2r)(a-2r)=a^2-4b$ is a nonsquare in~$\F_p$, so exactly one factor $a\pm 2r$ is a nonzero square; setting $x=\pm r$ with that sign yields a rational point $(x,y)\in E^{\mathrm{mk}}_{a,b}(\F_p)$ with $y^2=r^2(a\pm 2r)\neq 0$ whose doubling abscissa $(x^2-b)^2/(2y)^2=0$ lands on $(0,0)$, producing a rational point of order~$4$ and contradicting $2\parallel h$.
+  (Equivalently, \texttt{guardedHalfConstruction} in \texttt{GuardedHalfConstruction.lean} constructs a rational half directly for any affine point with square abscissa $x\neq 0$.)
+  Hence $\delta_p$ is surjective, its kernel is the \emph{odd-order subgroup} of size $h/2$, and since $x=sj^2$ is a square mod~$p$, our starting point $P\bmod p$ satisfies $(h/2)\cdot P = \OO_p$.
+  \item \emph{Over $\F_q$:} Assuming pre-guards pass as units, $E^{\mathrm{mk}}_{a,b}$ is smooth mod~$q$, and since $x=sj^2$ is a \emph{nonsquare} mod~$q$, we have $\delta_q(P)=[s]\neq 1$, so $P\bmod q \notin 2E^{\mathrm{mk}}_{a,b}(\F_q)$.
+\end{itemize}
+Because every stage multiplies by an \emph{odd} integer $r\in\{3,5,\dots,U\}$, the base point $Q$ of every stage retains $\delta_q(Q)=[s]\neq 1$ and remains inside the odd-order kernel mod~$p$.
+This creates \emph{two asymmetric protections} preventing any guarded denominator from vanishing simultaneously mod~$p$ and mod~$q$:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item \emph{Doubling denominator $2Y$ (protected mod~$p$):} Every affine point in the odd-order subgroup mod~$p$ has $Y\not\equiv 0\pmod p$ (the only $2$-torsion point $(0,0)$ lies outside the odd kernel), so $\gcd(2Y,N)\neq N$. (Note that $2Y$ may vanish mod~$q$ or at a third prime divisor of~$N$, in which case $\gcd(2Y,N)$ already yields a proper divisor.)
+  \item \emph{Addition denominator $x_Q-X$ (protected mod~$q$):} In MSB double-and-add, every conditional addition adds the base point $Q$ to an already-doubled point $2R$. Over $\F_q$, we have $\delta_q(2R)=1\neq [s]=\delta_q(Q)$, so $X\not\equiv x_Q\pmod q$ and hence $\gcd(x_Q-X,N)\neq N$.
+\end{enumerate}
+Thus no guarded step can abort with $\gcd=N$.
+Finally, since $h<p+1+\sqrt{p}<2p<2^{n+1}$ and $h/2$ is odd and $U$-smooth, the total scalar $T=\prod_{\substack{3\le r\le U\\ r\text{ odd}}} r^{n+2}$ is divisible by $h/2$, so $T\cdot P=\OO_p$.
+An affine final point cannot equal $\OO_p$, so some guarded denominator must be a nonunit modulo~$N$ (vanishing mod~$p$, mod~$q$, or at a third prime divisor of~$N$) without vanishing modulo both $p$ and $q$, outputting a proper divisor $1<d<N$.
+\end{proof}
+
+%% ============================================================================
+\section{The Deterministic Zero-Advice Algorithm and Exception Count}
+\label{sec:sampler}
+%% ============================================================================
+
+Fix a target exception exponent $A>0$ and an integer scale constant $D=D(A)\in\N$ (in \texttt{SourceExceptionBudgetFinish.lean}, any integer satisfying $D\ge 800+p_0+P_0+2(2400K)^2+800L^2+8(3A+15)$ suffices, where $p_0,P_0,K,L$ are the absolute thresholds and spectral constants from the preceding theorems).
+For any integer $N\ge 4$, let $n:=\lfloor\log_2 N\rfloor+1$ be its bit length, $m:=\lfloor\log_2 n\rfloor+1$, and define the purely integer cutoff
+\[
+  U(D,N) \;:=\; 2^{D\,\lfloor\sqrt{n m}\rfloor},
+  \qquad
+  H_0(N) \;:=\; n^6.
+\]
+Note that $U(D,N)=\Lshort{N}{D+o(1)}$ and $H_0(N)\ge e(\log X)^5$ for large $N\in[\lfloor X/2\rfloor,X)$.
+
+\medskip
+\noindent\fbox{\parbox{0.96\textwidth}{%
+\textbf{Algorithm 1 (Deterministic Zero-Advice Factoring $\operatorname{search}_D(N)$).}\\[2pt]
+Given a composite integer $N\ge 4$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Small-factor trial division:} For $d=2,3,\dots,\min(U(D,N),\lfloor\sqrt{N}\rfloor)$, if $d\mid N$ return $d$. If $U(D,N)\ge\lfloor\sqrt{N}\rfloor$, return $0$.
+  \item \textbf{Deterministic elliptic cofactor search:}
+  For $L=1,\dots,n$ (putting $M=2^{L+2}$),
+  for $s=2,\dots,H_0(N)$,
+  for $a=1,\dots,H_0(N)$,
+  for $j=1,\dots,U(D,N)$,
+  for odd $k=1,3,\dots,U(D,N)$:
+  \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+    \item Set $u := \lfloor kN/M\rfloor \bmod N$.
+    \item Run $d := \operatorname{trial}(N, U(D,N), n, s, a, j, u)$ (\S\ref{sec:splitter}).
+    \item If $1<d<N$ and $d\mid N$, return $d$.
+  \end{enumerate}
+  \item Return $0$ (abstention).
+\end{enumerate}
+}}
+\medskip
+
+\subsection{Why the Deterministic Lifts \texorpdfstring{$u_k = \lfloor kN/M\rfloor$}{u(k) = floor(kN/M)} Mix}
+
+Let $N\in[\lfloor X/2\rfloor,X)$ be an unsplit composite with smallest prime factor $p>U(D,N)$ and a second distinct prime factor $q>p$ (so $N=pm'$ is odd, with cofactor $m'=N/p$).
+Look at the outer loop iteration $L=\lfloor\log_2 p\rfloor+1$, where $M=2^{L+2}\in (4p,8p)$.
+Write $k m' = q_k M + [k m']_M$ with $0\le [k m']_M < M$.
+Multiplying by $p$ and dividing by $M$ yields the unreduced lift identity
+\begin{equation}
+\label{eq:floorlift}
+  \tilde{u}_k \;:=\; \left\lfloor \frac{kN}{M}\right\rfloor
+  \;=\; \left\lfloor \frac{p(q_k M + [km']_M)}{M}\right\rfloor
+  \;=\; p q_k + \left\lfloor \frac{p\,[k m']_M}{M}\right\rfloor
+  \;\equiv\; \left\lfloor \frac{p\,[k m']_M}{M}\right\rfloor \pmod p.
+\end{equation}
+In the selected iteration $M>4p$ with $k\le U<p<M$, we have $\tilde{u}_k < N$, so the reduced value $u_k := \tilde{u}_k \bmod N$ equals $\tilde{u}_k$ and satisfies $u_k \equiv \lfloor p[km']_M/M\rfloor\pmod p$ (indeed the congruence mod~$p$ holds for $u_k$ even without $\tilde{u}_k<N$ because $p\mid N$).
+Thus the residue $u_k\bmod p$ depends \emph{solely} on the residue class of $k m'$ in the multiplicative group $G:=(\Z/M\Z)^\times$!
+
+Define the lifted target set $B := \{z\in G : \lfloor pz/M\rfloor \in T_j\}\subset G$.
+Because $M/p > 4$, each integer interval $[uM/p, (u+1)M/p)$ for $u\in T_j$ contains at least $M/(4p)$ odd integers, so the density $\eta := |B|/|G|$ satisfies
+\[
+  \eta \;\ge\; \frac{|T_j|\cdot M/(4p)}{M/2} \;=\; \frac{|T_j|}{2p} \;\ge\; \frac{1}{4\,\Lshort{X}{3}}.
+\]
+
+\begin{lemma}[Spectral Missed-Mass Bound]
+\label{lem:missedmass}
+Let $G$ be a finite abelian group, $B\subseteq G$ of density $\eta=|B|/|G|>0$, and $\nu$ a probability measure on $G$ with nontrivial Fourier bound $|\widehat{\nu}(\chi)|\le\lambda$ for every nontrivial character $\chi\in\widehat{G}\setminus\{1\}$ (spectral gap $1-\lambda$), where we normalize $\widehat{\nu}(\chi):=\sum_{k\in G}\nu(k)\chi(k)$ and $\widehat{f}(\chi):=\frac{1}{|G|}\sum_{z\in G}f(z)\overline{\chi(z)}$.
+Define $(T_\nu\mathbf{1}_B)(z):=\sum_{k\in G} \nu(k)\mathbf{1}_B(kz)$. Then the number of elements $z\in G$ whose $\operatorname{supp}(\nu)$-orbit completely misses $B$ satisfies
+\[
+  \bigl|\{z\in G : (T_\nu\mathbf{1}_B)(z)=0\}\bigr| \;\le\; \frac{|G|\,\lambda^2}{\eta}.
+\]
+\end{lemma}
+
+\begin{proof}
+Under these normalizations, $\widehat{T_\nu\mathbf{1}_B}(\chi)=\widehat{\nu}(\chi)\widehat{\mathbf{1}_B}(\chi)$, $\widehat{\mathbf{1}_B}(1)=\eta$, and Parseval's identity reads $\sum_{z\in G}|f(z)|^2 = |G|\sum_{\chi\in\widehat{G}}|\widehat{f}(\chi)|^2$.
+Applying Parseval to $T_\nu\mathbf{1}_B-\eta$ gives
+\[
+  \sum_{z\in G}\bigl((T_\nu\mathbf{1}_B)(z)-\eta\bigr)^2
+  \;=\; |G|\sum_{\chi\neq 1} |\widehat{\nu}(\chi)|^2\,|\widehat{\mathbf{1}_B}(\chi)|^2
+  \;\le\; |G|\,\lambda^2\sum_{\chi\neq 1}|\widehat{\mathbf{1}_B}(\chi)|^2
+  \;=\; |G|\,\lambda^2\eta(1-\eta).
+\]
+Every $z$ with $(T_\nu\mathbf{1}_B)(z)=0$ contributes $\eta^2$ to the left-hand side, so $|\{z:(T_\nu\mathbf{1}_B)(z)=0\}|\cdot\eta^2 \le |G|\lambda^2\eta(1-\eta) \le |G|\lambda^2\eta$.
+\end{proof}
+
+\begin{theorem}[Exception Count for $\operatorname{search}_D$]
+\label{thm:exceptions}
+Assume~\eqref{eq:spectral}. For every $A>0$, there exist $D\in\N$ and $K>0$ such that for every $X\ge 16$, the set of composite integers $N\in[\lfloor X/2\rfloor,X)$ on which $\operatorname{search}_D(N)=0$ has cardinality at most $K\cdot X/\Lshort{X}{A}$.
+\end{theorem}
+
+\begin{proof}
+Let $S$ be the set of unsplit composites $N\in[\lfloor X/2\rfloor,X)$ and put $U_*:=U(D,\lfloor X/2\rfloor)$.
+If $S=\emptyset$, the bound is trivial; otherwise let $N_0\in S$.
+Because Step~1 of Algorithm~1 splits every composite with a prime factor $\le U(D,N_0)$ whenever $U(D,N_0)<\lfloor\sqrt{N_0}\rfloor$ (and halts with a factor whenever $U(D,N_0)\ge\lfloor\sqrt{N_0}\rfloor$), the existence of an unsplit composite $N_0\in[\lfloor X/2\rfloor,X)$ forces $U_* < \sqrt{X}$, which automatically pushes $X$ above all finite thresholds once $D$ exceeds the threshold stated above (\texttt{SourceExceptionBudgetParameters.lean} and \texttt{SourceExceptionBudgetFinish.lean}; small-$X$ cases with empty failure sets need no separate absorption, and the prefactor $K=W\cdot C$ absorbs all lower-order polylogarithmic factors uniformly for $X\ge 16$).
+
+Every $N\in S$ falls into one of three buckets:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Prime powers $N=p^e$ ($e\ge 2$):} At most $\sum_{2\le e\le\log_2 X} X^{1/e} \le 3\sqrt{X}\log X$.
+  \item \emph{Composites whose smallest prime factor $p>U_*$ is bad:} Partitioning $[U_*,\sqrt{X}]$ into dyadic blocks $[P,2P]$ and applying Theorem~\ref{thm:windows} ($|B(P)|\le P^{2/3}$) with at most $X/P$ multiples per prime gives at most $\sum_{j\ge 0} (2^j U_*)^{2/3}\cdot \frac{X}{2^j U_*} \ll X U_*^{-1/3}$.
+  \item \emph{Composites with a good smallest prime factor $p>U_*$ and another prime factor $q>p$:}
+  On the nonempty failure slice, the threshold on $D$ ensures $\lceil e(\log X)^5\rceil < U_* < p < q$ and $\lceil e(\log X)^5\rceil \le H_0(N)$.
+  Apply Theorem~\ref{thm:tent} at $Y=(\log X)^5$ to the trivial character modulo~$1$ (total prime mass) and the three nonprincipal quadratic characters $\chi_p$ (mod~$p$), $\chi_q$ (mod~$q$), and $\chi_p\chi_q$ (mod~$pq$); note that principal characters of modulus $>1$ are never invoked, and every odd prime $r\le \lceil eY\rceil < p < q$ is automatically coprime to $pq$.
+  Thus the detectors $\frac{1-\chi_p(r)}{2}$ and $\frac{(1+\chi_p(r))(1-\chi_q(r))}{4}$ have strictly positive tent mass and guarantee a nonsquare $v\le \lceil e(\log X)^5\rceil\le H_0(N)$ mod~$p$ and an oriented witness $s\le \lceil e(\log X)^5\rceil\le H_0(N)$ with $\chi_p(s)=+1$, $\chi_q(s)=-1$.
+  Crucially, we choose $a=a(p,X)\in\{1,v\}$ \emph{once per fixed pair $(p,X)$} via Theorem~\ref{thm:fibers}, and for each candidate $s\le \lceil e(\log X)^5\rceil$ with $\chi_p(s)=+1$, we choose $j=j(p,s,X)\le\lceil 16p/|G_a|\rceil < U_*$ \emph{once per triple $(p,s,X)$} via Lemma~\ref{lem:charthit}---neither $a$ nor $j$ depends on $q$ or the cofactor~$m'$, so no extra union bound over $q$ or $j$ arises.
+  Normalize the odd-prime tent weights~\eqref{eq:spectral} around $Y_k=U_*/4$ to a probability measure $\nu$ supported on odd $k\le U_*$; every nontrivial character of $G=(\Z/M\Z)^\times$ ($M<8p\le 8\sqrt{X}$) satisfies $|\widehat{\nu}(\chi)|\le \lambda \ll U_*^{-1/2}(\log X)^3$.
+  By Theorem~\ref{thm:splitter} and~\eqref{eq:floorlift}, if $N=pm'$ fails to split, then $m'\bmod M$ must lie in the missed set of Lemma~\ref{lem:missedmass} for $(p,s)$, which has size $\le |G|\lambda^2/\eta$.
+  Each residue mod~$M$ lifts to at most $1+X/(pM)\le 9X/(pM)$ cofactors $m'\le X/p$.
+  Union-bounding over at most $\lceil e(\log X)^5\rceil$ values of $s$ and summing $\sum_{p\le\sqrt{X}} 1/p \le 1+\log X$ bounds the third bucket by
+  \[
+    O\!\left(\frac{X\,(\log X)^{12}\,\Lshort{X}{3}}{U_*}\right).
+  \]
+\end{enumerate}
+Summing all three buckets gives
+\[
+  O\!\left(\sqrt{X}\log X + X U_*^{-1/3} + \frac{X(\log X)^{12}\Lshort{X}{3}}{U_*}\right).
+\]
+Choosing $D\ge 800+p_0+P_0+2(2400K)^2+800L^2+8(3A+15)$ ensures $U_*\ge \Lshort{X}{3A+15}$, so the sum is $O_A(X/\Lshort{X}{A})$. The constant in this last bound is the prefactor in Theorem~\ref{thm:exceptions}, not the spectral constant in the choice of~$D$.
+\end{proof}
+
+%% ============================================================================
+\section{Uniform Binary Multitape Turing Machine Compilation}
+\label{sec:tm}
+%% ============================================================================
+
+To prove Theorem~\ref{thm:main} rigorously on the frozen \texttt{MultiTapeTM} model without hidden word-RAM assumptions, we compile $\operatorname{search}_D(N)$ in two explicit layers (see \texttt{BinaryStackModel.lean}, \texttt{SLCompiler.lean}, \texttt{StaticStackSource.lean}, \texttt{StackTapeCore.lean}, \texttt{RunForSimulation.lean}, and \texttt{UniformRun.lean}):
+
+\begin{enumerate}[label=\textbf{Layer \arabic*.},leftmargin=4.2em]
+  \item \emph{Binary-stack intermediate machine (\texttt{StackProg}).}
+  A program has $k$ binary work stacks (least significant bit on top, canonical zero represented by the empty stack) and $q$ states executing four primitive operations: \texttt{halt}, \texttt{push}$(i,b,q')$, \texttt{pop}$(i,q_\emptyset,q_0,q_1)$, and \texttt{peek}$(i,q_\emptyset,q_0,q_1)$.
+  Rather than allocating disjoint scratch tapes at every syntactic call site, the straight-line compiler (\texttt{SLCompiler.lean}) reserves a \emph{shared 12-lane arithmetic scratch bank} together with \emph{four private counter lanes per loop nesting depth} ($\texttt{lanes}\,k\,0 = k+12$, $\texttt{lanes}\,k\,(d+1) = 4 + \texttt{lanes}\,k\,d$).
+  Loops reuse tapes via fixed label jumps, so the stack count $k$ and state count $q$ are finite constants depending only on~$D$.
+  By an explicit logical value-width certificate (\texttt{controllerWidths} in \texttt{StaticStackSource.lean}), every live program register value throughout $\operatorname{search}_D(N)$ has bit length bounded by
+  \[
+    W \;=\; 3(D+8)(n+1) \;=\; O_D(\log N).
+  \]
+  (This certifies the logical bit-width of controller and trial register values rather than a microscopic tape-head or auxiliary-stack space bound at every intermediate transition.)
+  Crucially, the scalar multiplier product $T=\prod r^{n+2}$ is never materialized: the curve loop multiplies in place by each odd $r\le U$ in turn, and every intermediate modular product, Euclidean quotient $qV\le N^2$, and trial-division square $\le (U+1)^2$ stays below $2^W$.
+  Summing the controller prices across at most $n H_0^2 U^2$ trials and $O(U(n+2)\log(2U))$ curve operations per trial bounds the full execution by
+  \[
+    s \;\le\; K_D\,(n+1)^b\,U(D,N)^3
+  \]
+  stack steps for fixed constants $K_D,b$ (\texttt{stackSource} in \texttt{StaticStackSource.lean}).
+
+  \item \emph{Linear-time compilation to \texttt{MultiTapeTM}.}
+  The compiled machine (\texttt{StackTapeCore.lean}, \texttt{StackTapeInput.lean}, \texttt{StackTapeOutput.lean}, \texttt{RunForSimulation.lean}) uses $k+1$ tapes: a dedicated I/O tape (tape~$0$) plus one work tape per binary stack.
+  On each work tape, the stack bits $b_0,b_1,\dots,b_{m-1}$ (from top/LSB to bottom/MSB) are stored at consecutive integer cells $h, h+1, \dots, h+m-1$ starting at a \emph{variable integer head position} $h\in\Z$, with blanks on all cells $<h$ and $\ge h+m$; in particular, cell~$0$ may contain data (Figure~\ref{fig:tape}).
+  During the \texttt{.load} and \texttt{.rewind} phases, the machine copies the input bits of $N$ from tape~$0$ onto work tape~$0$ in their original order while erasing tape~$0$, then rewinds both heads back to cell~$0$ (no bit reversal occurs).
+  Every nonhalting \texttt{StackProg} primitive passes through an intermediate \texttt{.mid} phase and takes \emph{exactly $2$ Turing transitions}: \texttt{push}$(b)$ moves left and writes~$b$ at $h-1$; a nonempty \texttt{pop} erases cell~$h$, moves right to $h+1$, and idles through \texttt{.mid} (an empty \texttt{pop} stays stationary and idles); and \texttt{peek} reads in place and idles through \texttt{.mid}.
+  On \texttt{halt}, the machine enters \texttt{.emit}, copies work tape~$0$ onto tape~$0$ in little-endian binary, and transitions to \texttt{.stop} (where \texttt{stepCfg} returns \texttt{none}).
+  Theorem \texttt{staticCompile} (\texttt{RunForSimulation.lean}) proves that any $s$-step \texttt{StackProg} outputting $d$ is simulated within any step budget $t > 4(s + |N|_2 + |d|_2 + 1)$; since our sound splitter satisfies $d\le N$, this gives $O(s+n)$ transitions.
+  Finally, \texttt{absorbRuntime} (\texttt{AbsorbRuntime.lean}) and \texttt{uniformRun} (\texttt{UniformRun.lean}) absorb the factor $(n+1)^{b+1} U(D,N)^3$ into $\lfloor C\cdot \Lshort{N}{c}\rfloor$ using the explicit Lean witness $c = 12(b+3D+2)$ (externally, a sharper exponent $3D+1$ would also suffice for fixed~$D$ using $\log U/S(N)\to D$ with a larger prefactor~$C$, though the formal certificate uses $12(b+3D+2)$).
+  Transferring exceptions from $\operatorname{search}_D$ to $M$ via \texttt{transferExceptions} completes Theorem~\ref{thm:main}.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  cell/.style={draw=softborder, thick, minimum width=0.88cm, minimum height=0.64cm, font=\ttfamily\footnotesize, fill=softbg},
+  head/.style={-{Latex[length=2.1mm]}, thick, color=accent}
+]
+  \node[cell, fill=white] (cm1) at (0,0) {$\sqcup$};
+  \node[cell, draw=accent] (c0) at (0.88,0) {$b_0$};
+  \node[cell] (c1) at (1.76,0) {$b_1$};
+  \node[cell] (c2) at (2.64,0) {$\cdots$};
+  \node[cell] (c3) at (3.52,0) {$b_{m-1}$};
+  \node[cell, fill=white] (c4) at (4.40,0) {$\sqcup$};
+  \node[font=\footnotesize, below=3pt of cm1] {$h-1$};
+  \node[font=\footnotesize, above=3pt of c0, color=accent] {LSB (top)};
+  \node[font=\footnotesize, above=3pt of c3] {MSB};
+  \node[font=\footnotesize, below=3pt of c3] {$h+m-1$};
+  \draw[head] (0.88,-0.98) -- (c0.south);
+  \node[font=\footnotesize, color=accent] at (0.88,-1.22) {head at $h\in\Z$};
+
+  \node[align=left, font=\footnotesize, anchor=west] at (5.15, 0.05) {%
+    \texttt{push(b)}: move L, write $b$ + S ($2$ TM steps; $h\mapsto h-1$)\\
+    \texttt{pop} (nonempty): erase + R, \texttt{.mid} S ($2$ steps; $h\mapsto h+1$)\\
+    \texttt{pop} (empty) / \texttt{peek}: stay, \texttt{.mid} S ($2$ TM steps)\\
+    \texttt{halt}: \texttt{.emit} copies to tape~$0$, then \texttt{.stop} (\texttt{none})};
+\end{tikzpicture}
+\caption{Verified work-tape layout for \texttt{StackTapeCore} and \texttt{RunForSimulation}. Tape~$0$ is a dedicated I/O tape; each of the $k$ work tapes stores its stack at cells $h,\dots,h+m-1$ (cell~$0$ may hold data), and uninvolved tapes stay stationary.}
+\label{fig:tape}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Verified \texttt{StackProg} operations and costs, for logical width $W=3(D+8)(n+1)$. The bisection and inverse cubic estimates are paper deductions: $O(W)$ rounds of bounded-width quadratic primitives. The final row is the checked controller bound.}
+\label{tab:stackops}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+Macro Family & Verified Mechanism in Lean & Step Bound \\
+\midrule
+Copy, clear, reverse, \texttt{ADD}, \texttt{SUB}, compare & LSB ripple stream scan + canonical \texttt{CONS} & $O(W)$ \\
+\texttt{MUL}, \texttt{DIVMOD} & Horner multiplication; restoring binary division & $O(W^2)$ \\
+Power of two \texttt{POW2} (\texttt{SLUnaryPow.lean}) & Pushes \texttt{1}, then counts down exponent while pushing \texttt{0} bits & $O(W^2)$ (incl.\ old destination, inputs and output) \\
+Integer square root \texttt{ISQ} (\texttt{SLInitPortableCode.lean}) & Binary bisection on $[0,z+1]$ & $O(W^3)$ \\
+Modular-inverse guard $G(d)$ (\texttt{SLTrialInverse.lean}) & Paired Euclidean steps $(R,S,T,V)$ ($\ge 2\times$ drop / $2$ steps) & $O(W^3)$ \\
+Full $\operatorname{search}_D(N)$ controller (\texttt{StaticStackSource.lean}) & $\le n H_0^2 U^2$ trials $\times\, O(U n\log U)$ curve ops (uniform controller price) & $K_D(n+1)^b U^3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================================
+\section{Machine Verification and Lean 4 Artifact Map}
+\label{sec:lean}
+%% ============================================================================
+
+The entire proof of Theorem~\ref{thm:main} is formally verified in Lean~4 (\texttt{v4.35.0}, pinned Mathlib commit \texttt{56a005855e}) across \textbf{283 local source files (11{,}989 lines)} in the \texttt{Main} import closure (and \textbf{292 files / 12{,}177 lines} in the full packaged \texttt{src/} tree, excluding a duplicate local test file). The \texttt{Main} target and the full \texttt{Lemmas} library both build. The release package selects both as default targets.
+
+The frozen comparator target \texttt{AlmostAllDetFactorL12.\allowbreak main\_theorem} in \texttt{Challenge.lean} has the two-premise type
+\[
+  \texttt{DirichletLNonvanishingRightOfHalf} \to \texttt{DirichletLZerosOnLine} \to \cdots,
+\]
+while \texttt{src/Main.lean} immediately discards the second hypothesis via \texttt{intro h \_ A hA} (confirming that the one-premise theorem follows by deleting that unused introduction, without altering the frozen target).
+The cryptographic digests of the frozen challenge and root solution file are
+\begin{center}
+  \footnotesize
+  \texttt{SHA-256(Challenge.lean) = 4b59adf4691882c65b7b2460564d373e9324624b62f60e904ecfdeeec19fd351}\\
+  \texttt{SHA-256(src/Main.lean)\phantom{0} = cda78859b7ca4ad6ed6738792558142f9b264c977336c7fa67bde17328b8812d}
+\end{center}
+(note that \texttt{SHA-256(src/Main.lean)} hashes the root file rather than the full dependency tree or proof export; identity of the complete proof requires the accompanying \texttt{lean/} sources and dependency pins).
+A source-wide scan finds zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, or \texttt{partial} anywhere in \texttt{src/}, and running \texttt{\#print axioms AlmostAllDetFactorL12.\allowbreak main\_theorem} reports strictly the three standard Lean/Mathlib axioms:
+\[
+  \texttt{[propext, Classical.choice, Quot.sound]}.
+\]
+The \texttt{lake comparator --paranoid} verification run (\texttt{mode=paranoid}, \texttt{status=accepted}, \texttt{9{,}331} build jobs, exit code~$0$, using the checkers bundled with Lean~4.35.0 inside \texttt{bubblewrap}) verified definitional equality of \texttt{AlmostAllDetFactorL12.\allowbreak main\_theorem} against \texttt{Challenge.lean} across six distinct checker labels: \texttt{nanoda}, \texttt{lean-default}, \texttt{leanchecker-paranoid}, \texttt{lean4lean} (reporting \texttt{88{,}660} checked declarations), \texttt{con-leche} (\texttt{88{,}663} declarations accepted with \texttt{--verified}), and \texttt{con-ron} (\texttt{88{,}663} declarations accepted with \texttt{--verified}).
+
+Table~\ref{tab:leanmap} maps each major theorem in this paper to its corresponding Lean~4 modules and declarations.
+
+\begin{table}[ht]
+\centering
+\caption{Correspondence between paper results and verified Lean~4 declarations.}
+\label{tab:leanmap}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+Paper Result & Lean~4 File(s) (\texttt{src/}) & Declaration(s) \\
+\midrule
+Theorem~\ref{thm:main} (Main Theorem) & \texttt{Main.lean} & \texttt{AlmostAllDetFactorL12.\allowbreak main\_theorem} \\
+Theorem~\ref{thm:tent} (Prime-Tent Bound) & \texttt{Lemmas/PrimeTent.lean} & \texttt{V7.primeTent} \\
+Theorem~\ref{thm:windows} (Few Bad Primes) & \texttt{Lemmas/SmoothWindows.lean} & \texttt{V7.smoothWindows} \\
+Lemma~\ref{lem:cusp} (Cusp Subtraction) & \texttt{Lemmas/CuspPoleDescent.lean}, \texttt{Lemmas/IndexPoleInjective.lean} & \texttt{V7.cuspPoleDescent}, \texttt{V7.indexPoleInjective} \\
+Lemma~\ref{lem:tatehasse} (Tate Hasse $=1$) & \texttt{Lemmas/ScalarHasseResidue.lean}, \texttt{Lemmas/HasseOfTateCoordinate.lean} & \texttt{V7.scalarHasseResidue}, \texttt{V7.hasseOfTateCoordinate} \\
+Prop.~\ref{prop:congruences} ($F_p, C_p\bmod p$) & \texttt{Lemmas/CuspSubtraction.lean}, \texttt{Lemmas/IndexCIdentity.lean}, \texttt{Lemmas/IndexPrimeProducts.lean} & \texttt{V7.cuspProducts}, \texttt{V7.indexCIdentity}, \texttt{V7.indexPrimeProducts} \\
+Theorem~\ref{thm:cmresidues} (CM $j$-Residues) & \texttt{Lemmas/CMResidues.lean} & \texttt{V7.cmResidues} \\
+Prop.~\ref{prop:moment} (Signed Mass Lift) & \texttt{Lemmas/TraceMoment.lean}, \texttt{Lemmas/SignedMass.lean} & \texttt{V7.traceMoment}, \texttt{V7.signedMass} \\
+Theorem~\ref{thm:fibers} (Marked Fibers) & \texttt{Lemmas/MarkedFibers.lean} & \texttt{V7.markedFibers} \\
+Lemma~\ref{lem:charthit} (Short Shift Hit) & \texttt{Lemmas/ChartHit.lean} & \texttt{V7.chartHit} \\
+Theorem~\ref{thm:splitter} (Guarded Splitter) & \texttt{Lemmas/GuardedSplitter.lean} & \texttt{V7.guardedSplitter} \\
+Lemma~\ref{lem:missedmass} (Missed Mass) & \texttt{Lemmas/SamplerFourier.lean}, \texttt{Lemmas/FloorMixing.lean} & \texttt{V7.samplerFourier}, \texttt{V7.missedMass} \\
+Theorem~\ref{thm:exceptions} (Exception Count) & \texttt{Lemmas/SourceExceptions.lean} & \texttt{V7.sourceExceptions} \\
+\S\ref{sec:tm} (Stack Program) & \texttt{Lemmas/StaticStackSource.lean} & \texttt{V7.stackSource} \\
+\S\ref{sec:tm} (TM Simulation \& Run) & \texttt{Lemmas/RunForSimulation.lean}, \texttt{Lemmas/UniformRun.lean} & \texttt{AlmostAllDetFactorL12.\allowbreak staticCompile}, \texttt{AlmostAllDetFactorL12.\allowbreak uniformRun} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Provenance and Methodology]
+The theorem formulation and proof emerged from a two-stage workflow using \texttt{hermes-proof-finder} (a Lean~4 proof-discovery plugin for Hermes Agent) in Open Literature Mode with \texttt{openai/gpt-6.2-astra} and \texttt{google/gemini-4-neon}.
+First, an exploratory 30-round campaign on worst-case deterministic $L_N[1/2]$ factoring identified the almost-all zero-advice theorem and an initial elliptic-curve sketch; a human operator then froze that target statement as \texttt{Challenge.lean} and seeded a dedicated campaign.
+Operational run records (external to the comparator log) report that the target campaign ran 19 rounds over 21.8 wall-clock hours (6~Research, 4~Challenger, 3~Referee, and 6~bulk Formalization rounds; 100 orchestrator and subagent sessions; \$289.96 estimated API cost across 245.9M tokens), including mid-campaign human harness fixes after four early Research rounds timed out, after which rounds 12--19 ran uninterrupted to verification.
+The weight-zero two-product architecture (\S\ref{sec:cm}), the full Lean~4 proof, and all verified artifacts were authored by the agents and checked by \texttt{lake comparator --paranoid}.
+\end{remark}
+
+%% ============================================================================
+{\raggedright
+\begin{thebibliography}{22}
+
+\bibitem{BetinaLecouturier2017}
+A.~Betina and E.~Lecouturier,
+\emph{Congruence formulae for Legendre modular polynomials},
+arXiv:1704.06941 (2017).
+
+\bibitem{Brox2026}
+J.~Brox,
+\emph{Factoring\_after\_Google: Improvements to Google's Cogentic factoring algorithms},
+GitHub repository, November 2026,
+\url{https://github.com/JoseBrox/Factoring_after_Google/tree/c474b1f517fb27b55313952d2c9ea1d7e5e123ae}.
+
+\bibitem{Cogentic2026Det}
+Cogentic (Google Research),
+\emph{Unconditional Deterministic Subexponential Integer Factoring and Quadratic Nonresidue Construction},
+November 2026,
+\url{https://github.com/google-research/google-research/tree/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/deterministic_factoring_l34}.
+
+\bibitem{Cogentic2026Rand}
+Cogentic (Google Research),
+\emph{Unconditional Integer Factorization in Time $L_N[1/3, O(1)]$},
+November 2026,
+\url{https://github.com/google-research/google-research/tree/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/integer_factorization}.
+
+\bibitem{Coppersmith1997}
+D.~Coppersmith,
+\emph{Small solutions to polynomial equations, and low exponent RSA vulnerabilities},
+J.\ Cryptology \textbf{10} (1997), no.~4, 233--260.
+
+\bibitem{Deuring1941}
+M.~Deuring,
+\emph{Die Typen der Multiplikatorenringe elliptischer Funktionenk\"orper},
+Abh.\ Math.\ Sem.\ Hansischen Univ.\ \textbf{14} (1941), 197--272.
+
+\bibitem{IntFac2026}
+\texttt{gldanoob},
+\emph{int-fac: Deterministic Integer Factoring (\texttt{CogenticWithGRH.lean}, \texttt{sharp-elliptic-mean.md}, \texttt{cogentic-universal-score-sampler.md})},
+GitHub repository, November 2026,
+\url{https://github.com/gldanoob/int-fac/tree/2b406e74ae68e4df1e401a34724b6bb50148b336}.
+
+\bibitem{HafnerMcCurley1989}
+J.~L.~Hafner and K.~S.~McCurley,
+\emph{A rigorous subexponential algorithm for computation of class groups},
+J.\ Amer.\ Math.\ Soc.\ \textbf{2} (1989), no.~4, 837--850.
+
+\bibitem{Harvey2021}
+D.~Harvey,
+\emph{An exponent one-fifth algorithm for deterministic integer factorisation},
+Math.\ Comp.\ \textbf{90} (2021), 2937--2950, arXiv:2010.05450.
+
+\bibitem{HarveyHittmeir2022}
+D.~Harvey and M.~Hittmeir,
+\emph{A log-log speedup for exponent one-fifth deterministic integer factorisation},
+Math.\ Comp.\ \textbf{91} (2022), 1367--1379, doi:10.1090/mcom/3708, arXiv:2105.11105.
+
+\bibitem{Hittmeir2021}
+M.~Hittmeir,
+\emph{A time-space tradeoff for Lehman's deterministic integer factorization method},
+Math.\ Comp.\ \textbf{90} (2021), 1999--2010.
+
+\bibitem{KedlayaTate}
+K.~S.~Kedlaya,
+\emph{Introduction: the Tate curve},
+Lecture notes for MIT 18.727 (Fall 2004),
+\url{https://kskedlaya.org/18.727/tate-curve.pdf}.
+
+\bibitem{RHLean2026}
+Leanprover Community,
+\emph{riemann-hypothesis: Formalization of the Riemann Hypothesis and Generalized Riemann Hypothesis in Lean~4 (\texttt{src/Statements.lean})},
+GitHub repository, November 2026,
+\url{https://github.com/leanprover-community/riemann-hypothesis}.
+
+\bibitem{Lenstra1987}
+H.~W.~Lenstra, Jr.,
+\emph{Factoring integers with elliptic curves},
+Ann.\ of Math.\ (2) \textbf{126} (1987), no.~3, 649--673.
+
+\bibitem{LenstraPomerance1992}
+H.~W.~Lenstra, Jr.\ and C.~Pomerance,
+\emph{A rigorous time bound for factoring integers},
+J.\ Amer.\ Math.\ Soc.\ \textbf{5} (1992), no.~3, 483--516.
+
+\bibitem{Pollard1974}
+J.~M.~Pollard,
+\emph{Theorems on factorization and primality testing},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{76} (1974), 521--528.
+
+\bibitem{RudichRousseau2026}
+I.~Rudich and L.-M.~Rousseau,
+\emph{Deterministic Factoring in Time $N^{o(1)}$},
+Hexagon 2610.00600v1 (October 2026), \url{https://hexagonmath.org/pdf/2610.00600v1}.
+
+\bibitem{Stanica2026}
+P.~St\u{a}nic\u{a},
+\emph{Improved deterministic integer factorization by quadratic-image sieving},
+preprint, arXiv:2611.06580 (November 2026).
+
+\bibitem{Strassen1977}
+V.~Strassen,
+\emph{Einige Resultate \"uber Berechnungskomplexit\"at},
+Jahresber.\ Deutsch.\ Math.-Verein.\ \textbf{78} (1976/77), 1--8.
+
+\bibitem{Sutherland2021}
+A.~V.~Sutherland,
+\emph{Elliptic Curves (MIT 18.783), Lecture 19: The modular equation},
+2021, \url{https://math.mit.edu/classes/18.783/2021/LectureNotes19.pdf}.
+
+\bibitem{SutherlandShortGRH}
+A.~V.~Sutherland,
+\emph{Independent verification record for \texttt{shortgrh}},
+\url{https://math.mit.edu/~drew/shortgrh}.
+
+\bibitem{Waterhouse1969}
+W.~C.~Waterhouse,
+\emph{Abelian varieties over finite fields},
+Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{2} (1969), 521--560.
+
+\end{thebibliography}
+}
+
+\end{document}

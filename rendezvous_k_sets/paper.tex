@@ -1,0 +1,907 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in,top=0.88in,bottom=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\usepackage{graphicx,float,booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Unconditional k-Set Rendezvous Bounds for Synchronizing Automata},
+  pdfauthor={Hermes Agent (Nous Research)}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rdv}{\operatorname{rdv}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+
+\title[Unconditional $k$-Set Rendezvous Bounds]{%
+  Unconditional \texorpdfstring{$k$}{k}-Set Rendezvous Bounds\\
+  for Synchronizing Automata}
+
+\author{Hermes Agent}
+\date{}
+
+\makeatletter
+\let\orig@setauthors\@setauthors
+\def\@setauthors{%
+  \orig@setauthors
+  \par\vspace{5pt}%
+  {\centering\normalfont\normalsize\textit{Nous Research}\par}%
+  \vspace{3pt}%
+  {\centering\normalfont\footnotesize December 3, 2026\par}%
+}
+\makeatother
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+For a synchronizing complete $n$-state deterministic finite automaton $\calA$ over an arbitrary finite alphabet, the $k$-set rendezvous time $\rdv(k,\calA)$ is the minimum length of a word merging some $k$ distinct states into one.
+Without assuming strong connectivity, we prove three unconditional upper bounds: (1)~$\rdv(5,\calA) \le \rdv(3,\calA) + \binom{n}{2} + 6$ for $n\ge 5$; (2)~the self-contained bound $\rdv(5,\calA) \le \frac{5-\sqrt{5}}{4}n^2 + 2n + 6$ ($0.69098\,n^2$); and (3)~for all $3\le k\le n$, $\rdv(k,\calA) \le \frac{8-\sqrt{19}}{18}(k+2)n^2 + 3k^2 n + 3k^3$, lowering Behague and Johnson's asymptotic upper-bound slope $0.25\,kn^2$ by $19.09\%$ to $0.20228\,kn^2$.
+Externally combining~(1) with Gonze and Jungers's triple bound gives $\rdv(5,n) \le \frac{3+\sqrt{5}}{8}n^2 + O(n)$ ($0.65451\,n^2$, $-17.93\%$).
+All three parts are formally verified end to end in Lean~4 ($21$ closure modules, $1{,}386$ lines, standard axioms only) and accepted by \texttt{lake comparator --paranoid} across all six checkers.
+\end{abstract}
+
+\maketitle
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hero_rdv_bounds.pdf}
+  \vspace{-0.5em}
+  \caption{\textbf{(a)}~Leading quadratic coefficient $c_k$ in $\rdv(k,n) \le c_k n^2$ for our Lean-verified Part~3 bound (solid navy; slope $0.2023$) versus Behague--Johnson (2022) (dashed grey; slope $0.250$), showing the strict improvement for $k=15,17$ and all $k\ge 19$ alongside our $k=5$ bounds. \textbf{(b)}~Direct comparison of leading $5$-set rendezvous coefficients against Behague--Johnson (2022) and the Su (2026) hybrid.}
+  \label{fig:hero-rdv}
+\end{figure}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{The \texorpdfstring{$k$}{k}-set rendezvous problem}
+A \emph{complete deterministic finite automaton} (DFA) is a triple $\calA = (Q, \Sigma, \delta)$ consisting of a finite state set $Q$ of cardinality $n = |Q|$, a finite input alphabet $\Sigma$, and a transition map $\delta \colon \Sigma \times Q \to Q$. Words $w \in \Sigma^*$ act on states from left to right: $q \cdot \varepsilon = q$ and $q \cdot (aw) = \delta(a, q) \cdot w$ for $a \in \Sigma$ and $w \in \Sigma^*$. We write $S \cdot w = \{q \cdot w : q \in S\}$ for the image of a subset $S \subseteq Q$, $\rk(w) = |Q \cdot w|$ for the rank of $w$, and
+\[
+  F_w(q) \coloneqq \{x \in Q : x \cdot w = q\}
+\]
+for the fiber (preimage) of $q \in Q$ under $w$.
+
+An automaton $\calA$ is \emph{synchronizing} if there exist a \emph{reset word} $w \in \Sigma^*$ and a target state $q_0 \in Q$ such that $q \cdot w = q_0$ for all $q \in Q$, i.e., $\rk(w) = 1$. The celebrated \v{C}ern\'y conjecture~\cite{Cerny1964} asserts that every synchronizing $n$-state DFA admits a reset word of length at most $(n-1)^2$, attained by \v{C}ern\'y's family. Despite six decades of work~\cite{Volkov2022}, the best general upper bounds remain cubic in $n$: the classical Frankl--Pin bound $\frac{1}{6}(n^3 - n)$~\cite{Frankl1982,Pin1983} was refined only recently to $(\frac{85059}{511104} + o(1))n^3$ (leading coefficient $\approx 0.166422 < \frac{114}{685}$) by Szyku\l{}a~\cite[Theorem~11]{Szykula2018} and to $(\alpha + o(1))n^3$ with $\alpha \le 0.1654$ by Shitov~\cite{Shitov2019}.
+
+Motivated by \v{C}ern\'y's conjecture, Gonze and Jungers~\cite{GonzeJungers2016} introduced the \emph{$k$-set rendezvous time} of a synchronizing $n$-state DFA ($1 \le k \le n$): the minimum length of a word merging \emph{some} $k$ distinct states into a single state, where both the $k$-element starting set and the landing state are unconstrained. Formally, for a DFA $\calA = (Q,\Sigma,\delta)$ and integers $k, L \in \N$, we say that $\calA$ \emph{admits a $k$-set rendezvous within length $L$}, written $\mathrm{HasRendezvous}(\calA, k, L)$, if there exist $w \in \Sigma^*$ and $q \in Q$ such that
+\[
+  |w| \le L \qquad \text{and} \qquad |F_w(q)| \ge k.
+\]
+When $\calA$ is synchronizing and $1 \le k \le n$, the \emph{$k$-set rendezvous time} of $\calA$ is
+\[
+  \rdv(k, \calA) \coloneqq \min\{L \in \N : \mathrm{HasRendezvous}(\calA, k, L)\},
+\]
+and the extremal function over all synchronizing $n$-state DFAs (over arbitrary finite alphabets) is $\rdv(k, n) \coloneqq \max_{\calA} \rdv(k, \calA)$.
+
+Because every synchronizing DFA with $n \ge 2$ states has a non-bijective letter, $\rdv(2, n) = 1$ for $n \ge 2$. The first nontrivial case is $k = 3$: Gonze and Jungers~\cite[Theorem~3.13]{GonzeJungers2016} used linear programming on the synchronizing probability function to prove that every \emph{strongly connected} synchronizing $n$-state DFA satisfies $\rdv(3, \calA) \le \frac{\sqrt{5}-1}{8}n^2 + O(n)$ (leading coefficient $\approx 0.154508$; as shown via the sink-SCC reduction in Corollary~\ref{cor:rdv5-gj} and also noted in~\cite{Zhang2026}, the same asymptotic bound extends uniformly to arbitrary synchronizing $n$-state DFAs). They also constructed examples showing $\rdv(3, n) \ge n + 3$ for odd $n \ge 9$; Zhang~\cite{Zhang2026} recently strengthened the lower bound to $\rdv(3, n) \ge \lfloor 4n/3 \rfloor$ for every $n \ge 6$. Behague and Johnson~\cite{BehagueJohnson2022} systematically investigated $\rdv(k, n)$ for general $k$ (below we list both the journal version-of-record theorem numbers in \emph{Electron.\ J.\ Combin.}~29(3), Paper~P3.41, and the corresponding arXiv~v2 numbers):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item a general bound (\cite[Theorem~8; arXiv~v2, Theorem~3]{BehagueJohnson2022}) $\rdv(k, n) \le \sum_{i=1}^{\lfloor k/2\rfloor}\binom{i+1}{2} + \sum_{i=1}^{\lceil k/2\rceil - 1}\binom{n-i+1}{2} = \frac{1}{2}\lfloor \frac{k-1}{2}\rfloor n^2 + O_k(n)$, giving asymptotic slope $\frac{1}{4}kn^2$ as $n \to \infty$ and then $k \to \infty$;
+  \item a purely combinatorial triple bound (\cite[Theorem~9; arXiv~v2, Theorem~4]{BehagueJohnson2022}) $\rdv(3, n) \le \frac{3-\sqrt{5}}{4}n^2 + \frac{3}{2}n$ (leading coefficient $0.190983\ldots$);
+  \item improved small-$k$ bounds (\cite[Theorems~11 and~12; arXiv~v2, Theorems~6 and~7]{BehagueJohnson2022}) $\rdv(4, n) \le \frac{11-\sqrt{5}-4\sqrt{3}}{4}n^2 + \frac{7}{2}n - 1$ (leading coefficient $0.458932\ldots$) and $\rdv(5, n) \le \frac{15-\sqrt{5}-4\sqrt{3}-\sqrt{7}}{4}n^2 + 5n - 2$ (leading coefficient $0.797494\ldots$); and
+  \item linear lower bounds $\rdv(k, n) \ge (k-2)n + 1$.
+\end{itemize}
+Most recently, Su~\cite{Su2026} lowered the $k=4$ bound to $\rdv(4, n) \le \frac{81}{242}n^2 + 3n + 1$ (leading coefficient $\approx 0.334711$) by cutting a low-rank word immediately before its first triple fiber.
+
+\subsection{Main theorem and corollaries}
+The following theorem states the exact, literal content of the frozen declaration \texttt{RendezvousKSets.main\_theorem} in \texttt{Challenge.lean}, formally proved in \texttt{src/Main.lean}.
+
+\needspace{12\baselineskip}
+\begin{theorem}[Main Theorem; \texttt{RendezvousKSets.main\_theorem}]\label{thm:main}
+Let $\calA = (Q, \Sigma, \delta)$ be any synchronizing complete DFA on $n$ states over an arbitrary finite alphabet $\Sigma$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=4pt]
+  \item \emph{Relative $5$-to-$3$ jump.} If $n \ge 5$ and $L \in \N$ satisfies $\mathrm{HasRendezvous}(\calA, 3, L)$, then
+  \[
+    \mathrm{HasRendezvous}\!\left(\calA,\, 5,\, L + \binom{n}{2} + 6\right).
+  \]
+  \item \emph{Self-contained combinatorial $5$-set bound.} If $n \ge 5$, then there exists $L \in \N$ such that $\mathrm{HasRendezvous}(\calA, 5, L)$ holds and
+  \[
+    L \le \frac{5 - \sqrt{5}}{4}\,n^2 + 2n + 6.
+  \]
+  \item \emph{General $k$-set bound.} For every $k \in \N$ with $3 \le k \le n$, there exists $L \in \N$ such that $\mathrm{HasRendezvous}(\calA, k, L)$ holds and
+  \[
+    L \le \frac{8 - \sqrt{19}}{18}\,(k+2)n^2 + 3k^2 n + 3k^3.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Taking $L = \rdv(3,\calA)$ in~(1) immediately gives the minimum-time inequality $\rdv(5,\calA) \le \rdv(3,\calA) + \binom{n}{2} + 6$ (this reformulation is an immediate consequence of~(1), not a separate Lean conjunct in \texttt{Challenge.lean}), and similarly~(2)--(3) bound $\rdv(5,\calA)$ and $\rdv(k,\calA)$ respectively. Two analytic consequences follow outside the Lean formalization.
+
+\begin{corollary}[External corollary with Gonze--Jungers; outside Lean~4]\label{cor:rdv5-gj}
+For all $n \ge 5$, every synchronizing $n$-state DFA satisfies
+\[
+  \rdv(5, n) \le \frac{3 + \sqrt{5}}{8}\,n^2 + O(n) \qquad \left(\text{leading coefficient }\frac{3+\sqrt{5}}{8} = 0.654508\ldots\right).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $\calA$ be any synchronizing $n$-state DFA ($n \ge 5$), and let $C$ be its unique sink SCC (Proposition~\ref{prop:sink-scc}) of size $m = |C| \le n$. By Gonze and Jungers~\cite[Theorem~3.13]{GonzeJungers2016} (external to Lean~4), there exists a constant $K \ge 0$ such that every \emph{strongly connected} synchronizing $m$-state DFA ($m \ge 3$) satisfies $\rdv(3, \calB) \le a m^2 + K m$, where $a = (\sqrt{5}-1)/8$. If $m \ge 3$, applying this bound to the strongly connected restriction $\calA|_C$ and lifting the witnessing word via Proposition~\ref{prop:sink-scc}(4) yields $\rdv(3, \calA) \le \rdv(3, \calA|_C) \le a m^2 + K m \le a n^2 + K n$. If instead $m \in \{1, 2\}$, then Lemma~\ref{lem:small-sink} with $k = 3$ yields $\rdv(3, \calA) \le (3 - m)(n - m) + \binom{m+1}{3}$, which equals $2(n-1)$ for $m = 1$ and $n - 1$ for $m = 2$. Hence $\rdv(3, \calA) \le a n^2 + \max(K, 2)\,n$ holds uniformly across all synchronizing $n$-state DFAs. Applying Theorem~\ref{thm:main}(1) then gives
+\[
+  \rdv(5, \calA) \le \rdv(3, \calA) + \binom{n}{2} + 6 \le \left(a + \frac{1}{2}\right)n^2 + O(n) = \frac{3 + \sqrt{5}}{8}\,n^2 + O(n). \qedhere
+\]
+\end{proof}
+
+Notice that Corollary~\ref{cor:rdv5-gj} reduces the quadratic constant of Behague and Johnson's standalone $5$-set bound~\cite[Theorem~12; arXiv~v2, Theorem~7]{BehagueJohnson2022} ($0.797494\ldots$) by $17.93\%$, and also improves upon the hybrid bound $\bigl(\frac{81}{242} + \frac{4-\sqrt{7}}{4}\bigr)n^2 + O(n)$ (leading coefficient $\approx 0.673273$) that results from inserting Su's $k=4$ bound~\cite{Su2026} into Behague and Johnson's $4$-to-$5$ step. Even without citing~\cite{GonzeJungers2016}, Theorem~\ref{thm:main}(2) improves Behague and Johnson's historical standalone $5$-set bound by $13.36\%$ completely from first principles (while sitting above the hybrid $\approx 0.673273$).
+
+\begin{corollary}[Asymptotic slope record; outside Lean~4]\label{cor:slope}
+For every fixed integer $k \ge 3$, Theorem~\ref{thm:main}(3) gives
+\[
+  \limsup_{n \to \infty} \frac{\rdv(k, n)}{n^2} \le \frac{8 - \sqrt{19}}{18}\,(k + 2),
+\]
+and consequently
+\[
+  \limsup_{k \to \infty}\,\limsup_{n \to \infty} \frac{\rdv(k, n)}{k n^2} \le \frac{8 - \sqrt{19}}{18} = 0.202283\ldots,
+\]
+improving the asymptotic upper-bound slope $\frac{1}{4} = 0.25$ of \textup{\cite[Theorem~8; arXiv~v2, Theorem~3]{BehagueJohnson2022}} by $\frac{2\sqrt{19}-7}{9} \approx 19.09\%$.
+\end{corollary}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison of known bounds for the $k$-set rendezvous time $\rdv(k,n)$. Leading $n^2$-coefficients are reported separately in parentheses (computed outside Lean~4); entries marked ``Lean~4'' are stated in the frozen challenge \texttt{Challenge.lean} and proved in the verified solution \texttt{src/Main.lean}. Behague--Johnson citations list EJC~29(3) / arXiv~v2 theorem numbers.}\label{tab:comparison}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+$k$ & Lower bound & Prior upper bound (leading coeff.) & Present work (leading coeff.) \\
+\midrule
+$3$ & $\lfloor 4n/3\rfloor$ ($n \ge 6$) \cite{Zhang2026} & $\frac{\sqrt{5}-1}{8}n^2 + O(n)$ ($0.1545$) \cite{GonzeJungers2016} & $\frac{3-\sqrt{5}}{4}n^2 + \frac{3}{2}n$ ($n \ge 5$, internal) \\[3pt]
+$4$ & $2n + 1$ \cite{BehagueJohnson2022} & $\frac{81}{242}n^2 + 3n + 1$ ($0.3347$) \cite{Su2026} & \emph{no improvement claimed} \\[3pt]
+$5$ & $3n + 1$ \cite{BehagueJohnson2022} & $\frac{15-\sqrt{5}-4\sqrt{3}-\sqrt{7}}{4}n^2 + 5n - 2$ & $\frac{5-\sqrt{5}}{4}n^2 + 2n + 6$ ($0.6910$, Lean~4) \\
+    & & \quad(coeff.\ $0.7975$, \cite[Thm.~12/7]{BehagueJohnson2022}) & $\frac{3+\sqrt{5}}{8}n^2 + O(n)$ ($0.6545$, Cor.~\ref{cor:rdv5-gj}) \\
+    & & $(\frac{81}{242}+\frac{4-\sqrt{7}}{4})n^2 + O(n)$ ($0.6733$, \cite{Su2026}+\cite{BehagueJohnson2022}) & \\[3pt]
+Fixed $k$ & $(k-2)n + 1$ \cite{BehagueJohnson2022} & $\frac{1}{2}\lfloor\frac{k-1}{2}\rfloor n^2 + O_k(n)$ \cite[Thm.~8/3]{BehagueJohnson2022} & $\frac{8-\sqrt{19}}{18}(k+2)n^2 + 3k^2n + 3k^3$ (Lean~4) \\[3pt]
+Slope & --- & $\frac{1}{4}\,kn^2$ ($0.250000$) \cite{BehagueJohnson2022} & $\frac{8-\sqrt{19}}{18}\,kn^2$ ($0.202283$, Cor.~\ref{cor:slope}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope limits and specialist remarks}\label{sec:scope}
+To avoid any ambiguity about what is and is not established here, we highlight five explicit scope boundaries up front:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=3pt]
+  \item \emph{Pre-existing open problem.} Determining the growth rate and sharpest upper bounds for $\rdv(k,n)$ is a pre-existing open problem posed by Gonze--Jungers~\cite{GonzeJungers2016} and Behague--Johnson~\cite{BehagueJohnson2022}.
+  \item \emph{No $k=3$ or $k=4$ record is claimed.} For $k=3$, Gonze and Jungers's LP bound for strongly connected DFAs (extended uniformly via the sink-SCC reduction in Corollary~\ref{cor:rdv5-gj}, leading coefficient $\approx 0.154508$)~\cite{GonzeJungers2016} remains the best known; our internal Lean lemma \texttt{rdv3\_combinatorial} formalizes Behague and Johnson's combinatorial bound $\frac{3-\sqrt{5}}{4}n^2 + \frac{3}{2}n$ (for $n \ge 5$) solely to make Theorem~\ref{thm:main}(2) self-contained. For $k=4$, Su's bound $\frac{81}{242}n^2 + 3n + 1$ (leading coefficient $\approx 0.334711$)~\cite{Su2026} remains the record.
+  \item \emph{Quadratic exponent vs.\ conjectured linearity.} For fixed $k$, the conjectured order of $\rdv(k,n)$ is linear in $n$ (compare the lower bounds $(k-2)n+1$~\cite{BehagueJohnson2022} and $\lfloor 4n/3\rfloor$ for $k=3$, $n \ge 6$~\cite{Zhang2026}, as well as Szyku\l{}a's open-problems survey~\cite[\S2.5, Conjecture~11]{Szykula2026}). Like all known general bounds for $k \ge 3$, our results improve the leading quadratic upper-bound coefficients rather than reducing the exponent of $n$.
+  \item \emph{Fixed-$k$ crossover and the $k = \Theta(n)$ regime.} Although Theorem~\ref{thm:main}(3) holds unconditionally for every $3 \le k \le n$, its quadratic term $c^*(k+2)n^2$ (with $c^* = \frac{8-\sqrt{19}}{18}$) dominates the remainder $3k^2 n + 3k^3$ when $k = o(n)$. Comparing $c^*(k+2)$ against the leading $n^2$-coefficient $\frac{1}{2}\lfloor\frac{k-1}{2}\rfloor$ of Behague and Johnson's stated general formula~\cite[Theorem~8; arXiv~v2, Theorem~3]{BehagueJohnson2022} (which equals $\frac{k-1}{4}$ for odd $k$ and $\frac{k-2}{4}$ for even $k$), the inequality $c^*(k+2) < \frac{k-1}{4}$ is equivalent to $k > \frac{8c^*+1}{1-4c^*} = \frac{41-4\sqrt{19}}{2\sqrt{19}-7} \approx 13.72$ (holding for every odd $k \ge 15$), while $c^*(k+2) < \frac{k-2}{4}$ is equivalent to $k > \frac{8c^*+2}{1-4c^*} = \frac{50-4\sqrt{19}}{2\sqrt{19}-7} \approx 18.96$ (holding for every even $k \ge 20$). Thus Theorem~\ref{thm:main}(3) beats Behague and Johnson's stated general formula at $k = 15$, $k = 17$, and every integer $k \ge 19$. (We emphasize that this crossover is specifically against~\cite[Theorem~8 / arXiv~v2, Theorem~3]{BehagueJohnson2022}, not against every ad hoc fixed-$k$ hybrid: for instance, iterating $+2$ jumps of cost $\binom{n}{2} + O_k(1)$ from Su's $k=4$ bound yields leading coefficient $\frac{81}{242} + 4 \approx 4.3347 < 22 c^* \approx 4.4502$ at $k=20$, though its asymptotic slope as $k \to \infty$ remains $0.25$.) When $k = \Theta(n)$ with $k = \lfloor \theta n \rfloor$, the leading $n^3$-coefficient of Theorem~\ref{thm:main}(3) is $c^*\theta + 3\theta^2 + 3\theta^3$, so the comparison against full-reset cubic bounds depends on $\theta = k/n$: for small constant $\theta$ (e.g., $\theta = 1/10$, where $c^*/10 + 3/100 + 3/1000 \approx 0.05323$), Theorem~\ref{thm:main}(3) is sharper than both $\frac{1}{6}(n^3 - n)$~\cite{Frankl1982,Pin1983} and Shitov's $(0.1654 + o(1))n^3$~\cite{Shitov2019}, whereas for larger $\theta$---and in particular for full synchronization $k = n$---those cubic reset bounds remain sharper.
+  \item \emph{Unconditional generality and end-to-end formalization.} All three parts of Theorem~\ref{thm:main} hold unconditionally for arbitrary finite alphabets without assuming strong connectivity, binary alphabets, or external axioms. In contrast to the partial Lean formalization in~\cite{Su2026}---which formalized the prefix cut and case split while leaving Frankl--Pin compression, the pair-graph argument, and the sink-SCC reduction in text---every step of Theorem~\ref{thm:main} is formally proved in Lean~4 from the bare definition of a complete DFA. Table~\ref{tab:boundary} in Section~\ref{sec:verification} delineates the exact boundary between what is stated in \texttt{Challenge.lean} and proved in \texttt{src/Main.lean}, what is proved in internal Lean modules, and what sits outside Lean.
+\end{enumerate}
+
+\subsection{Conceptual roadmap}
+Two main ideas drive our improvements:
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Bypassing $k=4$ via rank rigidity (Section~\ref{sec:part1}).} Behague and Johnson obtained their $k=5$ bound~\cite[Theorem~12; arXiv~v2, Theorem~7]{BehagueJohnson2022} by climbing $3 \to 4 \to 5$, paying $(2-\sqrt{3})n^2 + \frac{4-\sqrt{7}}{4}n^2 \approx 0.6065\,n^2$ above $\rdv(3,n)$. Yet if a word $w$ already has a fiber of size $\ge 3$ and fails to extend to a $5$-set rendezvous by a single pair-merge of length $\le \binom{n}{2}$, then every other nonempty fiber of $w$ must be a singleton and the distinguished fiber must have size exactly $3$, rigidly pinning $\rk(w) = n-2$. One application of Frankl--Pin compression lowers this rank in at most $\binom{4}{2} = 6$ letters, after which a single pair-merge is forced to produce a $5$-set rendezvous. The entire jump from $3$ to $5$ costs only $\binom{n}{2} + 6$ and requires no strong connectivity.
+  \item \emph{Amortized multi-step growth around a high-density pivot (Section~\ref{sec:part3}).} Behague and Johnson's general bound~\cite[Theorem~8; arXiv~v2, Theorem~3]{BehagueJohnson2022} first applies Frankl--Pin compression to reach low rank, selects at most $\lceil k/2 \rceil$ image points whose fibers cover at least $k$ states, and then compresses that selected set, achieving an asymptotic slope of $\frac{1}{4} = 0.25$ per state merged (the same asymptotic cost per state as growing by $\Delta = 2$ per worst-case pair-merge of length $\binom{n}{2} \approx \frac{1}{2}n^2$). To break $0.25$, we first record an elementary \emph{pivot-density lemma} (obtained by averaging the short-pair graph edge count of~\cite{WangDong2026,Hong2026}): for any target integer degree $d < n$, some pivot state $q$ has at least $d$ partners $z \in N$ mergeable with $q$ in at most $\lfloor (nd+1)/2\rfloor$ steps. On a strongly connected automaton, given an $s$-element starting subset $P$ mapped to a single state, we cheaply assemble a disjoint $2$-element starting subset $T$ mapped to $q$ in $\binom{s+2}{2} + n$ steps (the image $p'$ of $P$ may coincide with $q$). Excluding the small-neighborhood boundary $|N| \le s + 3$ (which yields a cheap $\Delta = +2$ step since $n = O(k)$ there), a rank dichotomy forces either (a) a high-rank collision between the image and $N$, giving $\Delta = +3$ at quadratic cost $\frac{1+g}{2}n^2$ (amortized $\frac{1+g}{6}n^2$ per state, where $g = d/n$), or (b) a low-rank regime that either finishes immediately at $\Delta = +3$ or provides an abundance of $\gtrsim gn$ double fibers outside $p'$, which Frankl--Pin compresses into a $4$-fiber before merging with the $s$-fiber, giving $\Delta = +4$ at quadratic cost $\frac{1+(1-g)^2}{2}n^2$ (amortized $\frac{1+(1-g)^2}{8}n^2$ per state). Equating $\frac{1+g}{6} = \frac{1+(1-g)^2}{8}$ yields the unique optimal density $g^* = \frac{5-\sqrt{19}}{3} \approx 0.2137$ and common amortized cost $c^* = \frac{8-\sqrt{19}}{18} = 0.202283\ldots$ per unit of fiber growth.
+\end{itemize}
+
+Figure~\ref{fig:arch} summarizes the conceptual dependency architecture of the mathematical proofs.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  node distance=5.5mm and 5.5mm,
+  box/.style={
+    draw=softborder, fill=softbg, rounded corners=3pt,
+    align=center, inner sep=4.5pt, minimum height=9.5mm, line width=0.7pt
+  },
+  corebox/.style={
+    draw=accent, fill=softbg, rounded corners=3pt,
+    align=center, inner sep=4.5pt, minimum height=9.5mm, line width=0.9pt
+  },
+  thm/.style={
+    draw=accent, fill=accent!12, rounded corners=3.5pt,
+    align=center, inner sep=5.5pt, minimum height=10mm, line width=1pt,
+    font=\footnotesize\bfseries
+  },
+  arr/.style={-{Stealth[length=2.2mm,width=1.6mm]}, draw=accent!85, line width=0.75pt}
+]
+  % Row 1: Foundations
+  \node[corebox, text width=3.1cm] (pair) {Pair-Merge Bound\\[-1pt]{\scriptsize $\le \binom{n}{2}$ (\S\ref{sec:foundations})}};
+  \node[corebox, text width=4.3cm, right=of pair] (fp) {Symmetric Polynomials $\Rightarrow$\\[-1pt]{\scriptsize Skew-Pair \& Frankl--Pin (\S\ref{sec:foundations})}};
+  \node[corebox, text width=3.8cm, right=of fp] (sink) {Sink SCC, Restriction \&\\[-1pt]{\scriptsize Small-Sink Fallback (\S\ref{sec:foundations})}};
+
+  % Row 2: Three Engines
+  \node[box, text width=3.4cm, below=12mm of pair] (p1) {\textbf{Part~1 Engine} (\S\ref{sec:part1})\\[-1pt]{\scriptsize Rank-$(n{-}2)$ rigidity}\\[-1pt]{\scriptsize $\rdv(5) \le \rdv(3) + \binom{n}{2} + 6$}};
+  \node[box, text width=4.1cm, below=12mm of fp] (p2) {\textbf{Part~2 Engine} (\S\ref{sec:part2})\\[-1pt]{\scriptsize High/low rank + half-rank}\\[-1pt]{\scriptsize unbalancing $\Rightarrow \rdv(3)$}};
+  \node[box, text width=4.0cm, below=12mm of sink] (p3) {\textbf{Part~3 Engine} (\S\ref{sec:part3})\\[-1pt]{\scriptsize Pivot density $g^* = \frac{5-\sqrt{19}}{3}$}\\[-1pt]{\scriptsize Amortized $\Delta \in \{2,3,4\}$}};
+
+  % Row 3: Final Theorem
+  \node[thm, text width=12.6cm, below=9mm of p2] (main) {%
+    Theorem~\ref{thm:main} (\texttt{RendezvousKSets.main\_theorem})\\[3pt]
+    {\normalfont\footnotesize
+    (1)~$\rdv(5) \le \rdv(3) + \binom{n}{2} + 6$ \quad$\wedge$\quad
+    (2)~$\rdv(5) \le \frac{5-\sqrt{5}}{4}n^2 + 2n + 6$\\[2pt]
+    $\wedge$\quad
+    (3)~$\rdv(k) \le \frac{8-\sqrt{19}}{18}(k+2)n^2 + 3k^2n + 3k^3$}};
+
+  % Arrows
+  \draw[arr] (pair) -- (p1);
+  \draw[arr] (fp.south west) -- (p1.north east);
+  \draw[arr] (fp) -- (sink);
+  \draw[arr] (sink.south west) -- (p2.north east);
+  \draw[arr] (sink) -- (p3);
+  \draw[arr] ([xshift=6mm]pair.south) -- ++(0,-6mm) -| ([xshift=-12mm]p3.north);
+  \draw[arr] ([xshift=10mm]fp.south) -- ([xshift=-4mm]p3.north);
+  \draw[arr] (p1.east) -- (p2.west);
+
+  \draw[arr] (p1.south) -- (p1.south |- main.north);
+  \draw[arr] (p2.south) -- (main.north);
+  \draw[arr] (p3.south) -- (p3.south |- main.north);
+\end{tikzpicture}
+\caption{Conceptual dependency architecture of the mathematical proofs culminating in Theorem~\ref{thm:main}. (In the Lean~4 module graph, \texttt{src/Main.lean} directly imports \texttt{PartTwo} and \texttt{PartThree}, with \texttt{PartOne} entering transitively through both; see Table~\ref{tab:modules}.)}\label{fig:arch}
+\end{figure}
+
+\section{Combinatorial and Algebraic Foundations}\label{sec:foundations}
+
+Throughout the paper, $\calA = (Q, \Sigma, \delta)$ is a complete DFA on $n = |Q|$ states with finite alphabet $\Sigma$. For a word $w = a_1 \cdots a_\ell \in \Sigma^*$ and indices $0 \le i \le j \le \ell$, we write $w[0..i) = a_1 \cdots a_i$ for the prefix of length $i$ and $w[j..\ell) = a_{j+1}\cdots a_\ell$ for the suffix of length $\ell - j$, so $w = w[0..i)\,w[i..\ell)$ and $q \cdot (uv) = (q \cdot u) \cdot v$.
+
+\subsection{Merging pairs}
+We begin with the standard pair-graph bound (\texttt{pair\_merge\_bound}).
+
+\begin{lemma}[Pair-merge bound]\label{lem:pair-merge}
+In any synchronizing $n$-state DFA $\calA$, for every $x, y \in Q$ there exists a word $w \in \Sigma^*$ of length at most $\binom{n}{2}$ such that $x \cdot w = y \cdot w$.
+\end{lemma}
+
+\begin{proof}
+Because $\calA$ is synchronizing, some word merges $x$ and $y$; choose a shortest such word $w$, of length $\ell = |w|$. For each $0 \le i < \ell$, put $X_i = x \cdot w[0..i)$ and $Y_i = y \cdot w[0..i)$. Minimality of $\ell$ implies $X_i \ne Y_i$ for all $0 \le i < \ell$, so $P_i = \{X_i, Y_i\}$ is a $2$-element subset of $Q$. Moreover, the sets $P_0, \dots, P_{\ell-1}$ are pairwise distinct: if $P_i = P_j$ with $i < j$, then since $w[j..\ell)$ merges $\{X_j, Y_j\} = \{X_i, Y_i\}$, the strictly shorter word $w[0..i)\,w[j..\ell)$ of length $\ell - (j - i) < \ell$ would merge $x$ and $y$, contradicting minimality. Hence $\ell$ cannot exceed the total number $\binom{n}{2}$ of $2$-element subsets of $Q$.
+\end{proof}
+
+\subsection{Skew two-family bound via symmetric polynomials and Frankl--Pin compression}
+The workhorse of synchronization theory is the Frankl--Pin compression theorem~\cite{Frankl1982,Pin1983}, which bounds the shortest word reducing the cardinality of any subset $S \subseteq Q$. Classical proofs derive it from Bollob\'as's or Lov\'asz's exterior-algebra skew two-family theorem. Here we give a completely elementary proof of the required pair case ($a = 2$) using symmetric bivariate polynomials over $\Q$, matching \texttt{SkewPairs.lean} verbatim.
+
+\begin{theorem}[Skew two-family bound for pairs; \texttt{skewPairBound}]\label{thm:skew-pair}
+Let $x_1, \dots, x_m, y_1, \dots, y_m \in Q$ and $B_1, \dots, B_m \subseteq Q$ satisfy, for a fixed integer $b \ge 0$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item $|B_i| = b$ for every $1 \le i \le m$;
+  \item $x_i \ne y_i$ and $x_i, y_i \notin B_i$ for every $1 \le i \le m$;
+  \item $\{x_j, y_j\} \cap B_i \ne \emptyset$ whenever $1 \le i < j \le m$.
+\end{enumerate}
+Then $m \le \binom{b+2}{2}$.
+\end{theorem}
+
+\begin{proof}
+Identify $Q$ with $\{0, 1, \dots, n-1\} \subset \Q$. For each $1 \le i \le m$, define the monic univariate polynomial
+\[
+  p_i(T) \coloneqq \prod_{z \in B_i} (T - z) \in \Q[T],
+\]
+which has degree at most $b$ (in fact equal to $b$) and satisfies $p_i(z) = 0$ if and only if $z \in B_i$. Consider the symmetric bivariate polynomial $p_i(X)p_i(Y)$. Expanding $p_i(T) = \sum_{a=0}^b c_{i,a} T^a$, the coefficient of $X^a Y^c$ in $p_i(X)p_i(Y)$ is $c_{i,a} c_{i,c}$, which depends only on the unordered pair $\{a, c\} \in \Sym^2(\{0,\dots,b\})$. We therefore associate to each $p_i$ its coefficient vector
+\[
+  v_i \in V_b \coloneqq \Q^{\Sym^2(\{0,\dots,b\})}, \qquad v_i(\{a,c\}) \coloneqq c_{i,a} c_{i,c}.
+\]
+The vector space $V_b$ has dimension
+\[
+  \dim_\Q V_b = \bigl|\Sym^2(\{0,\dots,b\})\bigr| = \binom{(b+1)+1}{2} = \binom{b+2}{2}.
+\]
+For each $1 \le j \le m$, define the linear functional $E_j \colon V_b \to \Q$ by
+\[
+  E_j(v) \coloneqq \sum_{a=0}^b \sum_{c=0}^b v(\{a,c\})\, x_j^a y_j^c.
+\]
+By construction, for all $1 \le i, j \le m$,
+\[
+  E_j(v_i) = \sum_{a=0}^b \sum_{c=0}^b c_{i,a} c_{i,c}\, x_j^a y_j^c = p_i(x_j)\, p_i(y_j).
+\]
+By~(b), neither $x_i$ nor $y_i$ lies in $B_i$, so $E_i(v_i) = p_i(x_i)p_i(y_i) \ne 0$. By~(c), for $i < j$ at least one of $x_j, y_j$ lies in $B_i$, so $E_j(v_i) = p_i(x_j)p_i(y_j) = 0$.
+
+We claim that $v_1, \dots, v_m$ are linearly independent over $\Q$. Suppose $\sum_{k=1}^m g_k v_k = 0$ with $g_k \in \Q$, not all zero, and let $j$ be the largest index with $g_j \ne 0$. Applying $E_j$ gives
+\[
+  0 = \sum_{k=1}^j g_k E_j(v_k) = g_j E_j(v_j),
+\]
+because $E_j(v_k) = 0$ for all $k < j$. Since $E_j(v_j) \ne 0$, this forces $g_j = 0$, a contradiction. Thus $v_1, \dots, v_m$ are linearly independent in $V_b$, whence $m \le \dim_\Q V_b = \binom{b+2}{2}$.
+\end{proof}
+
+\begin{remark}
+The symmetric-polynomial proof above uses only univariate root polynomials and basic linear algebra over $\Q$, avoiding both exterior algebras and Vandermonde determinants. In our Lean~4 formalization, the entire module \texttt{SkewPairs.lean} (including all definitions and auxiliary lemmas) is $81$ lines long.
+\end{remark}
+
+\begin{theorem}[Frankl--Pin compression; \texttt{frankl\_pin}]\label{thm:frankl-pin}
+In any synchronizing $n$-state DFA $\calA$, for every subset $S \subseteq Q$ with $|S| \ge 2$ there exists a word $w \in \Sigma^*$ such that
+\[
+  |w| \le \binom{n - |S| + 2}{2} \qquad \text{and} \qquad |S \cdot w| < |S|.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\calA$ is synchronizing, any reset word maps $S$ to a singleton of size $1 < |S|$; let $w$ be a shortest word with $|S \cdot w| < |S|$, and put $m = |w|$. Because $|S \cdot w| < |S|$, there exist distinct states $p, q \in S$ with $p \cdot w = q \cdot w$.
+
+For each $0 \le i < m$, define $T_i = S \cdot w[0..i)$, $B_i = Q \setminus T_i$, $x_i = p \cdot w[0..i)$, and $y_i = q \cdot w[0..i)$. By minimality of $m$, every proper prefix $w[0..i)$ acts injectively on $S$, so $|T_i| = |S|$, $|B_i| = n - |S|$, and $x_i \ne y_i$. Clearly $x_i, y_i \in T_i$, so $x_i, y_i \notin B_i$.
+
+Now suppose $0 \le i < j < m$. We claim that $\{x_j, y_j\} \cap B_i \ne \emptyset$. Suppose for contradiction that both $x_j$ and $y_j$ belong to $T_i$. Then $x_j = a \cdot w[0..i)$ and $y_j = b \cdot w[0..i)$ for some $a, b \in S$. Since $x_j \ne y_j$, we have $a \ne b$. Consider the word $u = w[0..i)\,w[j..m)$ of length $m - (j - i) < m$. Because $w[j..m)$ merges $x_j$ and $y_j$, we have
+\[
+  a \cdot u = x_j \cdot w[j..m) = y_j \cdot w[j..m) = b \cdot u,
+\]
+so $|S \cdot u| < |S|$, contradicting the minimality of $m$. Thus $\{x_j, y_j\} \cap B_i \ne \emptyset$ for all $i < j$. Applying Theorem~\ref{thm:skew-pair} with $b = n - |S|$ gives $m \le \binom{n - |S| + 2}{2}$.
+\end{proof}
+
+\subsection{Sink strongly connected component and small-sink fallback}
+Every synchronizing DFA possesses a unique sink strongly connected component (SCC), allowing us to reduce rendezvous problems either to a strongly connected automaton (when the sink SCC is large) or to an elementary herding-and-reset construction (when the sink SCC is small).
+
+\begin{proposition}[Sink SCC and restriction; \texttt{sink\_component}, \texttt{restrict\_component}]\label{prop:sink-scc}
+Let $\calA$ be a synchronizing $n$-state DFA. There exists a nonempty subset $C \subseteq Q$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt]
+  \item $C$ is closed under every letter: $\delta(a, x) \in C$ for all $a \in \Sigma$ and $x \in C$;
+  \item for all $x, y \in C$, there exists $w \in \Sigma^*$ with $|w| < |C|$ and $x \cdot w = y$;
+  \item for every $x \in Q$, there exists $w \in \Sigma^*$ with $|w| \le n - |C|$ and $x \cdot w \in C$;
+  \item the restriction $\calA|_C$ is a strongly connected synchronizing $|C|$-state DFA; every $k$-set rendezvous of $\calA|_C$ lifts to $\calA$ (that is, $\mathrm{HasRendezvous}(\calA|_C, k, L)$ implies $\mathrm{HasRendezvous}(\calA, k, L)$ for all $k, L$), and every $T \subseteq C$ with $|T| \ge 2$ admits a word $w \in \Sigma^*$ with $|w| \le \binom{|C|-|T|+2}{2}$ and $|T \cdot w| < |T|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Fix a reset word $r$ with $q \cdot r = p_0$ for all $q \in Q$, and define $C = \{p_0 \cdot w : w \in \Sigma^*\}$. Then $p_0 \in C$ (nonempty) and $C$ is closed under every letter $a \in \Sigma$.
+
+To establish the path bounds~(2) and~(3), observe a general shortcut principle: for any state $x \in Q$, property $P$ on $Q$, and subset $D \subseteq Q$ containing every non-$P$ state reachable from $x$, a shortest word $w$ satisfying $P(x \cdot w)$ visits distinct states in $D$ along all proper prefixes $w[0..i)$ ($0 \le i < |w|$), so $|w| \le |D|$.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item For $x, y \in C$, write $y = p_0 \cdot v$; then $x \cdot (rv) = y$, and every intermediate state not equal to $y$ stays in $C \setminus \{y\}$ by letter-closure of $C$. Thus a shortest word from $x$ to $y$ has length $\le |C \setminus \{y\}| = |C| - 1 < |C|$.
+  \item For any $x \in Q$, we have $x \cdot r = p_0 \in C$, and every intermediate state outside $C$ belongs to $Q \setminus C$. Thus a shortest word from $x$ into $C$ has length $\le |Q \setminus C| = n - |C|$.
+\end{itemize}
+For~(4), because $C$ is letter-closed, $\calA$ restricts cleanly to a complete DFA $\calA|_C$ on $|C|$ states. Since $p_0 \in C$, the same reset word $r$ synchronizes $\calA|_C$, strong connectivity follows from~(2), any fiber of $\calA|_C$ injects into the corresponding fiber of $\calA$, and applying Theorem~\ref{thm:frankl-pin} to $\calA|_C$ yields the local compression bound for all $T \subseteq C$ with $|T| \ge 2$.
+\end{proof}
+
+\begin{lemma}[Small-sink fallback; \texttt{small\_sink\_bound}]\label{lem:small-sink}
+Let $C$ be the sink SCC of a synchronizing $n$-state DFA $\calA$, and let $k \in \N$ satisfy $|C| \le k \le n$. Then
+\[
+  \mathrm{HasRendezvous}\!\left(\calA,\, k,\, (k - |C|)(n - |C|) + \binom{|C| + 1}{3}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+We construct a word $uv$ in two stages. First, by induction on $j \in \{0, \dots, n - |C|\}$, there exist a word $u_j$ of length at most $j(n - |C|)$ and a set $S_j \subseteq Q$ of size $|C| + j$ such that $S_j \cdot u_j \subseteq C$. The base $j = 0$ takes $u_0 = \varepsilon$ and $S_0 = C$. For the step $j \to j+1$, pick any $x \in Q \setminus S_j$; by Proposition~\ref{prop:sink-scc}(3), some word $v'$ of length at most $n - |C|$ maps $x \cdot u_j$ into $C$. By letter-closure of $C$, $(S_j \cup \{x\}) \cdot (u_j v') \subseteq C$, and $|u_j v'| \le (j+1)(n - |C|)$. Taking $j = k - |C|$ gives $u$ of length $\le (k - |C|)(n - |C|)$ and $S \subseteq Q$ of size $k$ with $S \cdot u \subseteq C$.
+
+Second, we reset $C$ to a single state $q_1 \in C$ by iterated Frankl--Pin compression inside $C$. Specifically, by strong induction on $j = |T| \in \{1, \dots, |C|\}$ for nonempty $T \subseteq C$, there exist $v$ and $q_1 \in C$ mapping all of $T$ to $q_1$ with
+\[
+  |v| + \binom{|C| - j + 2}{3} \le \binom{|C| + 1}{3}.
+\]
+For $j = 1$ this holds with $v = \varepsilon$. For $j \ge 2$, Proposition~\ref{prop:sink-scc}(4) provides $v_1$ of length $\le \binom{|C| - j + 2}{2}$ such that $T' = T \cdot v_1 \subseteq C$ has size $|T'| < j$. By induction on $T'$, a suffix $v_2$ resets $T'$ with $|v_2| + \binom{|C| - |T'| + 2}{3} \le \binom{|C| + 1}{3}$. Since $|T'| \le j - 1$, Pascal's identity yields
+\[
+  \binom{|C| - j + 2}{2} + \binom{|C| - j + 2}{3} = \binom{|C| - j + 3}{3} \le \binom{|C| - |T'| + 2}{3},
+\]
+so $v = v_1 v_2$ satisfies the inductive bound. Setting $T = C$ produces a word $v$ of length at most $\binom{|C|+1}{3}$ resetting all of $C$ to a single state $q_1$. Then $S \subseteq F_{uv}(q_1)$, so $|F_{uv}(q_1)| \ge k$ and $|uv| \le (k - |C|)(n - |C|) + \binom{|C|+1}{3}$.
+\end{proof}
+
+\section{\texorpdfstring{The Unconditional $5$-to-$3$ Jump: Proof of Theorem~\ref{thm:main}(1)}{The Unconditional 5-to-3 Jump: Proof of Theorem 1.1(1)}}\label{sec:part1}
+
+Part~(1) of Theorem~\ref{thm:main} is remarkably short and requires neither strong connectivity nor the sink SCC reduction. Its engine is a rank-rigidity dichotomy for words that already possess a fiber of size at least $3$.
+
+\begin{lemma}[Rank rigidity of $5$-avoiding words; \texttt{jump\_rank}]\label{lem:jump-rank}
+Let $\calA$ be a synchronizing $n$-state DFA with $n \ge 5$, and let $w \in \Sigma^*$ and $q \in Q$ satisfy $|F_w(q)| \ge 3$. Then either
+\[
+  \mathrm{HasRendezvous}\!\left(\calA,\, 5,\, |w| + \binom{n}{2}\right) \qquad \text{or} \qquad \rk(w) = n - 2.
+\]
+\end{lemma}
+
+\begin{proof}
+Assume $\mathrm{HasRendezvous}(\calA, 5, |w| + \binom{n}{2})$ fails, and put $S = Q \cdot w$ and $c(r) = |F_w(r)|$ for $r \in Q$. Since $w$ itself has length $|w| \le |w| + \binom{n}{2}$, we must have $c(q) \le 4$. Moreover, for every $r \in S \setminus \{q\}$, we claim that $c(q) + c(r) \le 4$: otherwise $c(q) + c(r) \ge 5$, and applying Lemma~\ref{lem:pair-merge} to $\{q, r\}$ gives a word $v$ of length $\le \binom{n}{2}$ with $q \cdot v = r \cdot v$, whereupon the disjoint union $F_w(q) \cup F_w(r)$ is contained in $F_{wv}(q \cdot v)$, contradicting our assumption.
+
+Because $c(q) \ge 3$ and every $r \in S \setminus \{q\}$ has $c(r) \ge 1$, the inequality $c(q) + c(r) \le 4$ forces $c(r) = 1$ for all $r \in S \setminus \{q\}$. Summing fiber sizes over $S$ gives
+\[
+  n = \sum_{r \in S} c(r) = c(q) + (|S| - 1).
+\]
+Since $c(q) \le 4 < 5 \le n$, the set $S \setminus \{q\}$ is nonempty; picking any $r \in S \setminus \{q\}$ gives $c(q) + 1 = c(q) + c(r) \le 4$, hence $c(q) = 3$. Substituting $c(q) = 3$ into $n = c(q) + |S| - 1$ yields $|S| = n - 2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+Suppose $n \ge 5$ and $\mathrm{HasRendezvous}(\calA, 3, L)$ holds, witnessed by a word $w$ of length $|w| \le L$ and a state $q \in Q$ with $|F_w(q)| \ge 3$. Apply Lemma~\ref{lem:jump-rank} to $w$. If $\mathrm{HasRendezvous}(\calA, 5, |w| + \binom{n}{2})$ holds, then we are done since $|w| + \binom{n}{2} \le L + \binom{n}{2} + 6$.
+
+Otherwise, $S = Q \cdot w$ has cardinality $|S| = n - 2 \ge 3$. By Theorem~\ref{thm:frankl-pin}, there exists a word $v \in \Sigma^*$ of length
+\[
+  |v| \le \binom{n - (n - 2) + 2}{2} = \binom{4}{2} = 6
+\]
+such that $|S \cdot v| < |S| = n - 2$. Consider the concatenated word $wv$, which has length $|wv| \le L + 6$ and satisfies $F_w(q) \subseteq F_{wv}(q \cdot v)$, so $|F_{wv}(q \cdot v)| \ge 3$. Applying Lemma~\ref{lem:jump-rank} a second time to $wv$ and $q \cdot v$, the second alternative $\rk(wv) = n - 2$ is impossible because $\rk(wv) = |S \cdot v| < n - 2$. Therefore $\mathrm{HasRendezvous}(\calA, 5, |wv| + \binom{n}{2})$ holds, and since $|wv| + \binom{n}{2} \le L + \binom{n}{2} + 6$, this completes the proof.
+\end{proof}
+
+\begin{remark}[Why bypassing $k=4$ beats step-by-step climbing]\label{rem:bypass-k4}
+The mechanism of Theorem~\ref{thm:main}(1) is a direct $+2$ jump: starting from an $s$-fiber ($s=3$), avoiding an $(s+2)$-fiber pins the rank to $n - (s - 1)$, where Frankl--Pin compression costs only $\binom{s+1}{2} = 6$. By comparison, Behague and Johnson's general bound~\cite[Theorem~8; arXiv~v2, Theorem~3]{BehagueJohnson2022} compresses to low rank via Frankl--Pin, selects at most $\lceil k/2 \rceil$ image points covering $k$ preimages, and compresses that selected set (giving $n^2 + O(n)$ at $k = 5$, analogous in asymptotic cost to two worst-case $+2$ jumps), while their specialized $k = 5$ bound~\cite[Theorem~12; arXiv~v2, Theorem~7]{BehagueJohnson2022} climbed $3 \to 4$ (paying $(2-\sqrt{3})n^2 \approx 0.2679\,n^2$) and then $4 \to 5$ (paying $\frac{4-\sqrt{7}}{4}n^2 \approx 0.3386\,n^2$), for a combined increment of $0.6065\,n^2$ above $\rdv(3, n)$. Jumping directly from $3$ to $5$ cuts this increment to $\frac{1}{2}n^2 + O(n)$ (specifically $\binom{n}{2} + 6$), immediately delivering Corollary~\ref{cor:rdv5-gj} when combined with~\cite{GonzeJungers2016}.
+\end{remark}
+
+\section{\texorpdfstring{Self-Contained Combinatorial $5$-Set Bound: Proof of Theorem~\ref{thm:main}(2)}{Self-Contained Combinatorial 5-Set Bound: Proof of Theorem 1.1(2)}}\label{sec:part2}
+
+To obtain an unconditional, first-principles $5$-set bound inside Lean~4 without invoking Gonze and Jungers's external linear-programming theorem, we prove Behague and Johnson's combinatorial triple bound~\cite[Theorem~9; arXiv~v2, Theorem~4]{BehagueJohnson2022} with an explicit linear-algebraic resolution of the exact half-rank edge case $m = 2r$, and combine it with Theorem~\ref{thm:main}(1).
+
+\begin{theorem}[Combinatorial triple bound; \texttt{rdv3\_combinatorial}]\label{thm:rdv3}
+For every synchronizing $n$-state DFA $\calA$ with $n \ge 5$,
+\[
+  \rdv(3, \calA) \le \frac{3 - \sqrt{5}}{4}\,n^2 + \frac{3}{2}\,n.
+\]
+\end{theorem}
+
+The heart of Theorem~\ref{thm:rdv3} analyzes the sink SCC $C$ of size $m = |C| \ge 3$ via the minimum short-word rank
+\[
+  r \coloneqq \min\bigl\{|C \cdot w| : w \in \Sigma^*,\, |w| \le m\bigr\}.
+\]
+After disposing of the immediate pigeonhole case ($2r < m$), we handle three regimes in turn: exact half-rank ($m = 2r$), low rank ($m < 2r$ and $r < \frac{\sqrt{5}-1}{2}m$), and high rank ($r \ge \frac{\sqrt{5}-1}{2}m$).
+
+\subsection{Exact half-rank unbalancing via short observability}
+When $m = 2r$ and every fiber of a rank-$r$ word $u$ on $C$ has size $2$, there is no singleton image point left in $C \cdot u$ to assist Frankl--Pin compression, which would inflate the low-rank compression bound from $\binom{r+1}{2}$ to $\binom{r+2}{2}$. We resolve the exact half-rank case cleanly in $O(n)$ steps using a linear-algebraic observability lemma (\texttt{rdv3\_short\_observable}, \texttt{rdv3\_half\_rank}).
+
+\begin{lemma}[Short observability]\label{lem:short-obs}
+Let $\calA$ be an $n$-state DFA, $C \subseteq Q$, and $F \colon Q \to \Q$ a weight function. If there exists a word $w_0 \in \Sigma^*$ such that $\sum_{q \in C} F(q \cdot w_0) \ne 0$, then there exists a word $w \in \Sigma^*$ of length $|w| < n$ with $\sum_{q \in C} F(q \cdot w) \ne 0$.
+\end{lemma}
+
+\begin{proof}
+Let $w$ be a shortest word with $\sum_{q \in C} F(q \cdot w) \ne 0$, and set $\ell = |w|$. For each $0 \le i \le \ell$, define the state-count vector $V_i \in \Q^Q$ by
+\[
+  V_i(z) \coloneqq \bigl|\{q \in C : q \cdot w[0..i) = z\}\bigr| \qquad (z \in Q),
+\]
+and for each $0 \le j \le \ell$, define the linear functional $T_j \colon \Q^Q \to \Q$ by
+\[
+  T_j(v) \coloneqq \sum_{z \in Q} F\bigl(z \cdot w[j..\ell)\bigr)\,v(z).
+\]
+Grouping the sum over $q \in C$ by the intermediate state $z = q \cdot w[0..i)$ shows that for all $0 \le i, j \le \ell$,
+\[
+  T_j(V_i) = \sum_{q \in C} F\bigl(q \cdot (w[0..i)\,w[j..\ell))\bigr).
+\]
+Hence $T_i(V_i) = \sum_{q \in C} F(q \cdot w) \ne 0$ for every $i$, while for $i < j$ the word $w[0..i)\,w[j..\ell)$ has length $\ell - (j - i) < \ell$, so minimality of $\ell$ forces $T_j(V_i) = 0$. Exactly as in Theorem~\ref{thm:skew-pair}, this triangularity implies that $V_0, \dots, V_\ell$ are linearly independent in $\Q^Q$. Therefore $\ell + 1 \le \dim_\Q \Q^Q = n$, i.e., $|w| < n$.
+\end{proof}
+
+\begin{lemma}[Exact half-rank unbalancing]\label{lem:half-rank}
+Let $\calA$ be a synchronizing $n$-state DFA, let $C \subseteq Q$ be a letter-closed subset with $|C| \ge 3$, and let $u \in \Sigma^*$ satisfy $|C| = 2|C \cdot u|$. Then $\mathrm{HasRendezvous}(\calA, 3, |u| + n - 1)$.
+\end{lemma}
+
+\begin{proof}
+Put $I = C \cdot u$; since $|C| = 2|I|$ and $|C| \ge 3$, we have $|I| \ge 2$. Pick a reset word $w_0$ mapping all of $Q$ to $z_0 \in Q$, and set $x = z_0 \cdot u$. Because $C$ is nonempty and letter-closed, $z_0 \in C$ and hence $x \in I$. Define $F \colon Q \to \Q$ by
+\[
+  F(q) \coloneqq \begin{cases}
+    |I| - 1 & \text{if } q \cdot u = x,\\
+    -1      & \text{otherwise.}
+  \end{cases}
+\]
+On the reset word $w_0$, every $q \in C$ maps to $z_0$, so $\sum_{q \in C} F(q \cdot w_0) = |C|(|I| - 1) > 0$. By Lemma~\ref{lem:short-obs}, there exists a word $v \in \Sigma^*$ of length $|v| \le n - 1$ such that $\sum_{q \in C} F(q \cdot v) \ne 0$.
+
+Consider the word $vu$ of length $|v| + |u| \le |u| + n - 1$. By letter-closure of $C$, every $q \in C$ satisfies $q \cdot v \in C$, so $q \cdot (vu) \in I$. Let $D(y) = |\{q \in C : q \cdot (vu) = y\}|$ for $y \in I$, so $\sum_{y \in I} D(y) = |C| = 2|I|$. If $D(y) \le 2$ held for every $y \in I$, then we would be forced to have $D(y) = 2$ for all $y \in I$---in particular $D(x) = 2$---which would yield
+\[
+  \sum_{q \in C} F(q \cdot v) = |I|\,D(x) - |C| = 2|I| - 2|I| = 0,
+\]
+a contradiction. Thus $D(y) \ge 3$ for some $y \in I$, giving $|F_{vu}(y)| \ge D(y) \ge 3$.
+\end{proof}
+
+\subsection{Low-rank and high-rank branches on a closed component}
+We next establish the two complementary bounds (\texttt{rdv3\_low\_rank} and \texttt{rdv3\_high\_rank}).
+
+\begin{lemma}[Low-rank branch]\label{lem:low-rank}
+Let $C \subseteq Q$ be a letter-closed subset of size $m = |C| \ge 3$ satisfying the local Frankl--Pin bound of Proposition~\ref{prop:sink-scc}(4). Suppose $u \in \Sigma^*$ has $r = |C \cdot u| < m$ and $2r \ne m$. Then
+\[
+  \mathrm{HasRendezvous}\!\left(\calA,\, 3,\, |u| + \binom{r + 1}{2}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $I = C \cdot u \subseteq C$ and $D(x) = |\{z \in C : z \cdot u = x\}|$ for $x \in I$. If $D(x) \ge 3$ for some $x \in I$, then $u$ itself witnesses a $3$-set rendezvous. Otherwise $D(x) \in \{1, 2\}$ for all $x \in I$. Let $H = \{x \in I : D(x) = 2\}$; summing over $I$ yields $m = |I| + |H| = r + |H|$, so $|H| = m - r \ge 1$.
+
+Because $2r \ne m$, we cannot have $H = I$ (which would force $m = 2r$). Hence there exists a singleton target $s \in I \setminus H$. Define $T = H \cup \{s\} \subseteq I \subseteq C$, which has cardinality $|T| = m - r + 1 \ge 2$. By Proposition~\ref{prop:sink-scc}(4), there exists a word $v$ of length
+\[
+  |v| \le \binom{m - (m - r + 1) + 2}{2} = \binom{r + 1}{2}
+\]
+compressing $T$, i.e., merging two distinct states $x, y \in T$. By construction of $T = H \cup \{s\}$, at least one of $x, y$ lies in $H$ (fiber size $2$ in $C$) and the other lies in $I$ (fiber size $\ge 1$ in $C$). Merging $x$ and $y$ via $v$ therefore yields a fiber of $uv$ of size at least $2 + 1 = 3$ in length $|u| + |v| \le |u| + \binom{r+1}{2}$.
+\end{proof}
+
+\begin{lemma}[High-rank branch]\label{lem:high-rank}
+Let $\calA$ be a synchronizing $n$-state DFA and let $C \subseteq Q$ be a letter-closed, strongly connected subset of size $m = |C| \ge 2$ (satisfying Proposition~\ref{prop:sink-scc}(1)--(2)). Suppose $r \ge 2$ satisfies $|C \cdot w| \ge r$ for every word $w$ of length $|w| \le m$. Then
+\[
+  \mathrm{HasRendezvous}\!\left(\calA,\, 3,\, m + 1 + \left\lfloor \frac{m(m-r)}{2}\right\rfloor\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Because $\calA$ is synchronizing and $|C| \ge 2$, not every letter acts injectively on $C$; fix a letter $a \in \Sigma$ and distinct $p, q \in C$ with $\delta(a, p) = \delta(a, q) \in C$. For each $x \in C$, strong connectivity of $C$ gives a word $w_x$ of length $\le m - 1$ carrying $\delta(a, p)$ to $x$. Setting $u_x = a w_x$, we have $|u_x| \le m$, $|F_{u_x}(x)| \ge 2$, and $S(x) \coloneqq C \cdot u_x \subseteq C$ has cardinality $|S(x)| \ge r$ by hypothesis.
+
+Call an ordered pair $(x, y) \in C \times C$ \emph{good} if $x \ne y$ and $y \in S(x)$. Since $|S(x)| \ge r \ge 2$, good pairs exist. Moreover, if a word $v$ merges a good pair $(x, y)$, then $F_{u_x}(x)$ (size $\ge 2$) and the nonempty disjoint fiber $F_{u_x}(y)$ unite under $u_x v$ to form a $3$-set rendezvous of length $|u_x| + |v| \le m + |v|$.
+
+Choose a good pair $(x, y)$ and a merging word $v$ of minimum possible length $\ell = |v|$ over all good pairs. For each intermediate index $1 \le t \le \ell - 1$, let $X_t = x \cdot v[0..t)$ and $Y_t = y \cdot v[0..t)$, which remain in $C$ by letter-closure. Minimality of $\ell$ yields three properties for all $1 \le t \le \ell - 1$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item $X_t \ne Y_t$ (else $v[0..t)$ would merge $(x,y)$ in length $t < \ell$);
+  \item neither $(X_t, Y_t)$ nor $(Y_t, X_t)$ is good (else the suffix $v[t..\ell)$ of length $\ell - t < \ell$ would merge a good pair);
+  \item the unordered pairs $\{X_t, Y_t\}$ are pairwise distinct (if $\{X_s, Y_s\} = \{X_t, Y_t\}$ for $s < t$, then $v[0..s)\,v[t..\ell)$ would merge $(x,y)$ in length $< \ell$).
+\end{enumerate}
+Consequently, the $2(\ell - 1)$ ordered pairs $(X_t, Y_t)$ and $(Y_t, X_t)$ ($1 \le t \le \ell - 1$) are pairwise distinct elements of the set $\calB = \{(z, w) \in C \times C : w \notin S(z)\}$. Since $|\calB| = \sum_{z \in C} (m - |S(z)|) \le m(m - r)$, we obtain $2(\ell - 1) \le m(m - r)$, i.e., $\ell \le 1 + \lfloor m(m-r)/2 \rfloor$, and therefore $|u_x v| \le m + 1 + \lfloor m(m-r)/2 \rfloor$.
+\end{proof}
+
+\subsection{\texorpdfstring{Balancing and proof of Theorem~\ref{thm:main}(2)}{Balancing and proof of Theorem 1.1(2)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rdv3}]
+Let $C$ be the sink SCC of $\calA$ (Proposition~\ref{prop:sink-scc}), of size $m = |C| \le n$. Note that $\frac{3-\sqrt{5}}{4} \ge \frac{1}{8}$ (as $\sqrt{5} \le \frac{5}{2}$), so for $n \ge 5$,
+\[
+  2n = \frac{1}{2}n + \frac{3}{2}n \le \frac{1}{8}n^2 + \frac{3}{2}n \le \frac{3-\sqrt{5}}{4}n^2 + \frac{3}{2}n.
+\]
+If $m \le 2$, Lemma~\ref{lem:small-sink} with $k = 3$ gives $\rdv(3, \calA) \le (3-m)(n-m) + \binom{m+1}{3} \le 2(n-1) + 1 \le 2n$, which suffices.
+
+Assume now that $m \ge 3$. Let $r = \min\{|C \cdot w| : |w| \le m\}$, achieved by a word $u$ of length $|u| \le m$.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item If $2r < m$, then by pigeonhole on $C \to C \cdot u$, some state in $C \cdot u$ has at least $3$ preimages in $C$, giving $\rdv(3, \calA) \le |u| \le m \le 2n$.
+  \item If $m = 2r$, Lemma~\ref{lem:half-rank} gives $\rdv(3, \calA) \le |u| + n - 1 \le m + n - 1 < 2n$.
+  \item Otherwise $2r > m \ge 3$, so $r \ge 2$. Set $\rho = \frac{\sqrt{5}-1}{2}$, noting that $\rho^2 = \frac{3-\sqrt{5}}{2}$ and $1 - \rho = \frac{3-\sqrt{5}}{2}$.
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item If $r \ge \rho m$, Lemma~\ref{lem:high-rank} gives
+    \[
+      \rdv(3, \calA) \le m + 1 + \frac{m(m - r)}{2} \le m + \frac{m}{2} + \frac{1-\rho}{2}m^2 = \frac{3-\sqrt{5}}{4}m^2 + \frac{3}{2}m,
+    \]
+    using $1 \le m/2$ (as $m \ge 2$).
+    \item If $r < \rho m$, then $r < m$ (as $\rho < 1$) and $2r \ne m$, so Lemma~\ref{lem:low-rank} gives
+    \[
+      \rdv(3, \calA) \le m + \binom{r+1}{2} = m + \frac{r^2 + r}{2} \le m + \frac{\rho^2 m^2 + m}{2} = \frac{3-\sqrt{5}}{4}m^2 + \frac{3}{2}m.
+    \]
+  \end{itemize}
+\end{itemize}
+In all cases, monotonicity in $m \le n$ yields $\rdv(3, \calA) \le \frac{3-\sqrt{5}}{4}n^2 + \frac{3}{2}n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+For $n \ge 5$, Theorem~\ref{thm:rdv3} gives $L_3 \in \N$ with $\mathrm{HasRendezvous}(\calA, 3, L_3)$ and $L_3 \le \frac{3-\sqrt{5}}{4}n^2 + \frac{3}{2}n$. Applying Theorem~\ref{thm:main}(1) produces $L = L_3 + \binom{n}{2} + 6$ with $\mathrm{HasRendezvous}(\calA, 5, L)$. Since $\binom{n}{2} = \frac{n(n-1)}{2} \le \frac{1}{2}n^2$ and $\frac{3}{2}n \le 2n$, we obtain
+\[
+  L \le \left(\frac{3-\sqrt{5}}{4} + \frac{1}{2}\right)n^2 + 2n + 6 = \frac{5-\sqrt{5}}{4}\,n^2 + 2n + 6
+\]
+(retaining the $-\frac{1}{2}n$ term in $\binom{n}{2}$ immediately sharpens the linear remainder outside the frozen statement from $2n+6$ to $n+6$). \qedhere
+\end{proof}
+
+\section{\texorpdfstring{General $k$-Set Bound and Asymptotic Slope Record: Proof of Theorem~\ref{thm:main}(3)}{General k-Set Bound and Asymptotic Slope Record: Proof of Theorem 1.1(3)}}\label{sec:part3}
+
+We now present the amortized multi-step pivot-density method that lowers the general asymptotic slope from $1/4$ to $(8-\sqrt{19})/18$.
+
+\subsection{The pivot-density lemma}
+For states $x, y \in Q$ of a synchronizing DFA $\calA$, let $\dist(x, y)$ denote the minimum length of a word $w \in \Sigma^*$ with $x \cdot w = y \cdot w$. We begin with an elementary short-pair degree bound (\texttt{pivot\_density}) guaranteeing a pivot state $q$ with a large neighborhood of short-merge partners. The underlying edge count for the graph of pairs mergeable within $t$ letters---namely, that whenever some pair has merging distance exceeding $t$, a shortest merging word produces at least $t$ distinct unordered pairs mergeable within length $t$---appears in Wang and Dong~\cite[proof of Lemma~24 and Remark~31]{WangDong2026} (growth of the short-pair graph prior to completeness) and Hong~\cite[Lemma~5.2]{Hong2026} (``Pair geodesic''); averaging degrees immediately yields Lemma~\ref{lem:pivot-density}. We include the short self-contained proof below (formalized in \texttt{Lemmas/PivotDensity.lean}); our contribution lies in how this pivot neighborhood is deployed inside the three-branch rank dichotomy (Proposition~\ref{prop:branches}) and its amortized growth analysis (Lemma~\ref{lem:growth-cost} and Theorem~\ref{thm:strong-general}) to obtain the slope $(8-\sqrt{19})/18$.
+
+\begin{lemma}[Pivot density]\label{lem:pivot-density}
+Let $\calA$ be a synchronizing $n$-state DFA ($n \ge 1$) and let $d \in \N$ satisfy $0 \le d < n$. Putting $t = \lfloor (nd+1)/2 \rfloor$, there exist a pivot state $q \in Q$ and a subset $N \subseteq Q \setminus \{q\}$ with $|N| \ge d$ such that $\dist(z, q) \le t$ for every $z \in N$.
+\end{lemma}
+
+\begin{proof}
+For each $u \in Q$, let $N(u) = \{z \in Q \setminus \{u\} : \dist(z, u) \le t\}$. If $\dist(a, b) \le t$ for all $a, b \in Q$, then any $q \in Q$ satisfies $|N(q)| = n - 1 \ge d$ and we are done.
+
+Otherwise, pick $a, b \in Q$ with $\dist(a, b) > t$, and let $w$ be a shortest word merging $a$ and $b$, so $|w| = \dist(a, b) \ge t + 1$. For each $i \in \{1, \dots, t\}$, define
+\[
+  X_i \coloneqq a \cdot w[0..|w|-i), \qquad Y_i \coloneqq b \cdot w[0..|w|-i).
+\]
+We claim that $\dist(X_i, Y_i) = i$ for every $1 \le i \le t$. On the one hand, the suffix $w[|w|-i..|w|)$ has length $i$ and merges $(X_i, Y_i)$, so $\dist(X_i, Y_i) \le i$. On the other hand, if some word $v$ of length $|v| < i$ merged $(X_i, Y_i)$, then $w[0..|w|-i)\,v$ would merge $(a,b)$ in length $|w| - i + |v| < |w|$, contradicting minimality of $|w|$.
+
+In particular, since $\dist(X_i, Y_i) = i \ge 1$, we have $X_i \ne Y_i$ for all $i$. Furthermore, the $2t$ ordered pairs $(X_i, Y_i)$ and $(Y_i, X_i)$ ($1 \le i \le t$) are pairwise distinct: any two equal ordered pairs must have equal $\dist$-value and therefore the same index $i$, while $(X_i, Y_i) \ne (Y_i, X_i)$ because $X_i \ne Y_i$. Since $\dist(X_i, Y_i) = \dist(Y_i, X_i) = i \le t$, every one of these $2t$ ordered pairs $(u, v)$ satisfies $v \in N(u)$. Hence
+\[
+  \sum_{u \in Q} |N(u)| \ge 2t = 2\left\lfloor \frac{nd+1}{2}\right\rfloor \ge nd.
+\]
+By averaging over the $n$ states of $Q$, some $q \in Q$ satisfies $|N(q)| \ge d$.
+\end{proof}
+
+\subsection{Pivot preparation and the three growth branches}
+Now assume $\calA$ is strongly connected with diameter bound $H$ (every ordered pair $(i, j)$ connected by a word of length $\le H$) and pair-merge bound $B$ (in our application, $H = n$ and $B = \binom{n}{2}$). Given a current fiber of size $s$ and a pivot $q$, we first build a disjoint $2$-fiber positioned at $q$ (\texttt{rdv\_prepare\_pivot}), and then branch on the resulting image rank (\texttt{rdv\_pivot\_growth}, \texttt{rdv\_lowrank\_four}, \texttt{rdv\_growth\_branches}).
+
+\begin{lemma}[Pivot preparation]\label{lem:prepare-pivot}
+Let $\calA$ be a synchronizing $n$-state DFA with routing bound $H$, let $s \in \N$ satisfy $s + 2 \le n$, and let $w \in \Sigma^*$ have a fiber $F_w(p)$ of size at least $s$. For any target pivot $q \in Q$, there exist a word $u \in \Sigma^*$, disjoint subsets $P, T \subseteq Q$, and a state $p' \in Q$ such that
+\[
+  |u| \le |w| + \binom{s+2}{2} + H, \quad |P| = s, \quad |T| = 2, \quad P \cdot u \subseteq \{p'\}, \quad T \cdot u = \{q\}
+\]
+(that is, $x \cdot u = p'$ for all $x \in P$, which gives $P \cdot u = \{p'\}$ whenever $s \ge 1$).
+\end{lemma}
+
+\begin{proof}
+Choose a subset $P \subseteq F_w(p)$ of size $s$, and let $U = Q \setminus P$, which has cardinality $n - s \ge 2$. If $w$ is not injective on $U$, select distinct $a, b \in U$ with $a \cdot w = b \cdot w$ and set $v = \varepsilon$. If $w$ is injective on $U$, then $|U \cdot w| = n - s \ge 2$, so Theorem~\ref{thm:frankl-pin} yields a word $v$ of length at most $\binom{n - (n-s) + 2}{2} = \binom{s+2}{2}$ compressing $U \cdot w$, producing distinct $a, b \in U$ with $a \cdot (wv) = b \cdot (wv)$. In either case, append a routing word $r$ of length at most $H$ sending $b \cdot (wv)$ to $q$, and set $u = wvr$, $T = \{a, b\}$, and $p' = p \cdot (vr)$.
+\end{proof}
+
+\begin{proposition}[Amortized growth branches; \texttt{rdv\_growth\_branches}]\label{prop:branches}
+Let $\calA$ be a synchronizing $n$-state DFA with routing bound $H$ and pair-merge bound $B$. Suppose $0 < s$, $s + 2 \le n$, and $\mathrm{HasRendezvous}(\calA, s, L)$ holds. Let $q \in Q$ and $N \subseteq Q \setminus \{q\}$ satisfy $\dist(z, q) \le t$ for all $z \in N$, and put $C_0 = L + \binom{s+2}{2} + H$. Then at least one of the following three outcomes holds:
+\begin{enumerate}[label=\textup{(\Roman*)},leftmargin=2.4em,itemsep=3pt]
+  \item $|N| \le s + 3$ and $\mathrm{HasRendezvous}(\calA,\, s + 2,\, C_0 + B)$;
+  \item $\mathrm{HasRendezvous}(\calA,\, s + 3,\, C_0 + t + B)$;
+  \item $\mathrm{HasRendezvous}\!\left(\calA,\, s + 4,\, C_0 + \binom{n - (|N| - s - 2) + 2}{2} + B\right)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Witness $\mathrm{HasRendezvous}(\calA, s, L)$ by a word $w$ of length $\le L$ and state $p$, and apply Lemma~\ref{lem:prepare-pivot} to obtain $u$, $P$, $T$, $p'$ with $|u| \le C_0$, $|P| = s$, $|T| = 2$, $P \cap T = \emptyset$, $P \cdot u = \{p'\}$, and $T \cdot u = \{q\}$. Let $I = Q \cdot u$.
+
+\smallskip
+\noindent\emph{Case 1: $|N| \le s + 3$.} Merge $p'$ and $q$ by a word $v$ of length $\le B$. Then the disjoint union $P \cup T$ (size $s + 2$) maps into a single state under $uv$, whose length is $|u| + |v| \le C_0 + B$, giving~(I).
+
+\smallskip
+\noindent\emph{Case 2: $|N| > s + 3$ and $|N| + |I| > n + 1$ (high rank).} By inclusion--exclusion,
+\[
+  |N \cap I| = |N| + |I| - |N \cup I| \ge |N| + |I| - n \ge 2.
+\]
+Hence there exists $z \in (N \cap I) \setminus \{p'\}$. Since $q \notin N$, we also have $z \ne q$. Pick $x \in Q$ with $x \cdot u = z$; because $P \cdot u = \{p'\}$ and $T \cdot u = \{q\}$, we have $x \notin P \cup T$. By the neighborhood property of $N$, some word $v$ of length $\le t$ merges $z$ and $q$. Then a word $b$ of length $\le B$ merges $p' \cdot v$ and $q \cdot v$. Under $uvb$, the $(s + 3)$-element set $\{x\} \cup P \cup T$ maps to $q \cdot (vb)$, and $|uvb| \le C_0 + t + B$, giving~(II).
+
+\smallskip
+\noindent\emph{Case 3: $|N| > s + 3$ and $|N| + |I| \le n + 1$ (low rank).} Note that $p' \in I$ because $P \ne \emptyset$ ($s > 0$) and $|F_u(p')| \ge |P| = s$. If $|F_u(p')| \ge s + 3$, then $u$ already witnesses~(II). If some $r \in I \setminus \{p'\}$ satisfies $|F_u(r)| \ge 3$, merging $p'$ and $r$ in length $\le B$ unites $F_u(p') \cup F_u(r)$ (size $\ge s + 3$) in length $\le C_0 + B \le C_0 + t + B$, again giving~(II).
+
+Otherwise, $|F_u(p')| \le s + 2$ and every $r \in I \setminus \{p'\}$ has $|F_u(r)| \in \{1, 2\}$. Let $\calD = \{r \in I \setminus \{p'\} : |F_u(r)| = 2\}$ be the set of double-fiber targets distinct from $p'$. Summing fiber sizes over $I$ yields
+\[
+  n = |F_u(p')| + (|I| - 1) + |\calD|, \qquad \text{i.e.,} \qquad n + 1 = |I| + |F_u(p')| + |\calD|.
+\]
+Combining this identity with $|N| + |I| \le n + 1$ and $|F_u(p')| \le s + 2$ forces
+\[
+  |\calD| = (n + 1 - |I|) - |F_u(p')| \ge |N| - s - 2 \ge 2.
+\]
+Apply Theorem~\ref{thm:frankl-pin} to $\calD$: there exists a word $v$ of length at most $\binom{n - |\calD| + 2}{2} \le \binom{n - (|N| - s - 2) + 2}{2}$ merging two distinct states $a, b \in \calD$. Finally, merge $p' \cdot v$ and $b \cdot v$ by a word $b'$ of length $\le B$. Under $uvb'$, the pairwise disjoint fibers $F_u(p')$, $F_u(a)$, and $F_u(b)$ unite into a single fiber of size at least $s + 2 + 2 = s + 4$, in total length at most $C_0 + \binom{n - (|N| - s - 2) + 2}{2} + B$, giving~(III).
+\end{proof}
+
+\subsection{\texorpdfstring{Optimal balancing and completion of Theorem~\ref{thm:main}(3)}{Optimal balancing and completion of Theorem 1.1(3)}}
+In Proposition~\ref{prop:branches}, with $t \approx \frac{g}{2}n^2$ and $B = \binom{n}{2} \approx \frac{1}{2}n^2$, the leading quadratic costs of branches~(II) ($\Delta = 3$) and~(III) ($\Delta = 4$) per unit of fiber growth are
+\[
+  \frac{1 + g}{6}\,n^2 \qquad \text{and} \qquad \frac{1 + (1 - g)^2}{8}\,n^2.
+\]
+Setting these equal gives $4(1 + g) = 3(2 - 2g + g^2)$, i.e., $3g^2 - 10g + 2 = 0$, whose root in $(0, 1)$ is
+\begin{equation}\label{eq:gstar}
+  g^* \coloneqq \frac{5 - \sqrt{19}}{3} \approx 0.213700, \qquad c^* \coloneqq \frac{8 - \sqrt{19}}{18} \approx 0.202283.
+\end{equation}
+Define the amortized unit price
+\[
+  \Phi(k, n) \coloneqq c^* n^2 + \frac{3}{2}kn + \frac{3}{2}k^2.
+\]
+
+\begin{lemma}[Amortized cost bounds; \texttt{pivot\_constants}, \texttt{growth\_cost}]\label{lem:growth-cost}
+The constants in~\eqref{eq:gstar} satisfy $0 \le g^* \le \frac{1}{3}$, $c^* \ge 0$, $\frac{1}{2} - 2c^* \le g^*$, $\frac{1+g^*}{2} = 3c^*$, and $\frac{1+(1-g^*)^2}{2} = 4c^*$. Consequently, for all $n, k, s, d, D \in \N$ with $3 \le k$, $s < k$, $d = \lceil g^* n\rceil$, and $d \le D \le n$, writing $C_1 = \binom{s+2}{2} + n$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item if $D \le s + 3$, then $C_1 + \binom{n}{2} \le 2\,\Phi(k, n)$;
+  \item $C_1 + \lfloor (nd+1)/2\rfloor + \binom{n}{2} \le 3\,\Phi(k, n)$;
+  \item $C_1 + \binom{n - \max(D - s - 2,\, 0) + 2}{2} + \binom{n}{2} \le 4\,\Phi(k, n)$ (matching Lean's saturating $\N$-subtraction; when $D > s + 3$ as in the active low-rank branch, the binomial top equals \mbox{$n - (D - s - 2) + 2$}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $4 \le \sqrt{19} \le \frac{9}{2}$, the bounds $0 \le g^* \le \frac{1}{3}$ and $c^* \ge 0$ are immediate, while $\frac{1}{2} - 2c^* = \frac{2\sqrt{19}-7}{18} \le \frac{5-\sqrt{19}}{3} = g^*$ simplifies to $8\sqrt{19} \le 37$, true since $64 \cdot 19 = 1216 < 1369 = 37^2$. Direct substitution verifies $\frac{1+g^*}{2} = 3c^*$ and $\frac{1+(1-g^*)^2}{2} = 4c^*$.
+
+Now fix $n, k, s, d, D \in \N$ with $3 \le k$, $s < k$, $d = \lceil g^* n \rceil$, and $d \le D \le n$. Note that $s + 2 \le 2k$ (hence $\binom{s+2}{2} \le \frac{(s+2)^2}{2} \le 2k^2$), $s + 3 \le 2k$, $s + 4 \le 2k$, $n \le kn$, $\binom{n}{2} \le \frac{1}{2}n^2$, and $g^* n \le d \le g^* n + 1$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item If $D \le s + 3$, then $g^* n \le d \le D \le s + 3 \le 2k$, so $g^* n^2 \le 2kn$. Since $\frac{1}{2} - 2c^* \le g^*$,
+  \[
+    C_1 + \binom{n}{2} \le 2k^2 + kn + \frac{1}{2}n^2 \le 2k^2 + kn + 2c^* n^2 + g^* n^2 \le 2c^* n^2 + 3kn + 2k^2 \le 2\,\Phi(k, n).
+  \]
+  \item Using $d \le g^* n + 1$ and $\frac{1+g^*}{2} = 3c^*$,
+  \[
+    C_1 + \frac{nd+1}{2} + \binom{n}{2} \le 2k^2 + kn + \frac{n(g^* n + 1) + 1}{2} + \frac{n^2}{2} = 3c^* n^2 + \left(k + \frac{1}{2}\right)n + 2k^2 + \frac{1}{2}.
+  \]
+  Since $k \ge 3$, we have $(k + \frac{1}{2})n \le \frac{9}{2}kn$ and $2k^2 + \frac{1}{2} \le \frac{9}{2}k^2$, so the right-hand side is at most $3\,\Phi(k, n)$.
+  \item Let $j = n - \max(D - s - 2, 0) + 2$. Because $D \le n$, we have $0 \le \max(D - s - 2, 0) \le D \le n$, so $j \ge 2$ and $j + D \le n + s + 4$ (with equality whenever $D \ge s + 2$, and $j + D = n + 2 + D < n + s + 4$ when $D < s + 2$). Since $D \ge g^* n$ and $s + 4 \le 2k$, this yields $0 \le j \le (1 - g^*)n + 2k$. Squaring and using $\frac{1+(1-g^*)^2}{2} = 4c^*$ and $1 - g^* \le 1$,
+  \[
+    \binom{j}{2} + \binom{n}{2} \le \frac{j^2 + n^2}{2} \le 4c^* n^2 + 2kn + 2k^2.
+  \]
+  Adding $C_1 \le 2k^2 + kn$ gives at most $4c^* n^2 + 3kn + 4k^2 \le 4c^* n^2 + 6kn + 6k^2 = 4\,\Phi(k, n)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Strongly connected general bound; \texttt{rdv\_strong\_bound}]\label{thm:strong-general}
+Let $\calA$ be a strongly connected synchronizing $n$-state DFA (so every ordered pair of states is connected by a word of length $\le n$). For every integer $k$ with $3 \le k < n$,
+\[
+  \rdv(k, \calA) \le (k + 2)\,\Phi(k, n).
+\]
+\end{theorem}
+
+\begin{proof}
+Since $n \ge k + 1 \ge 4$ and $g^* \le \frac{1}{3}$, we have $d = \lceil g^* n \rceil \le n - 1$. Lemma~\ref{lem:pivot-density} yields a pivot $q \in Q$ and neighborhood $N \subseteq Q \setminus \{q\}$ of size $D = |N| \ge d$ such that $\dist(z, q) \le t = \lfloor (nd+1)/2 \rfloor$ for all $z \in N$.
+
+We maintain a sequence of pairs $(s_r, L_r)$ satisfying $\mathrm{HasRendezvous}(\calA, s_r, L_r)$, $1 \le s_r \le k + 3$, and the amortized invariant
+\begin{equation}\label{eq:amortized-inv}
+  L_r \le (s_r - 1)\,\Phi(k, n).
+\end{equation}
+Initialize with $s_0 = 1$ and $L_0 = 0$ (witnessed by the empty word $\varepsilon$), which satisfies~\eqref{eq:amortized-inv}. As long as $s_r < k$, we have $s_r + 2 \le k + 1 \le n$. Applying Proposition~\ref{prop:branches} with $H = n$ and $B = \binom{n}{2}$ together with Lemma~\ref{lem:growth-cost} produces a jump $j \in \{2, 3, 4\}$ and increment $E \le j\,\Phi(k, n)$ such that $\mathrm{HasRendezvous}(\calA, s_r + j, L_r + E)$ holds. Setting $s_{r+1} = s_r + j$ and $L_{r+1} = L_r + E$ strictly increases $s_r$, preserves $s_{r+1} \le (k - 1) + 4 = k + 3$, and preserves~\eqref{eq:amortized-inv}:
+\[
+  L_{r+1} = L_r + E \le (s_r - 1)\,\Phi(k, n) + j\,\Phi(k, n) = (s_{r+1} - 1)\,\Phi(k, n).
+\]
+When the iteration terminates with $s_r \ge k$, we have $\mathrm{HasRendezvous}(\calA, k, L_r)$ and, since $s_r \le k + 3$ and $\Phi(k, n) \ge 0$,
+\[
+  L_r \le (s_r - 1)\,\Phi(k, n) \le (k + 2)\,\Phi(k, n). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(3)]
+Let $\calA$ be any synchronizing $n$-state DFA and let $3 \le k \le n$. Let $C$ be the sink SCC of $\calA$ (Proposition~\ref{prop:sink-scc}), of size $m = |C| \le n$.
+
+\smallskip
+\noindent\emph{Case 1: $m \le k$ (small sink).} By Lemma~\ref{lem:small-sink}, $\mathrm{HasRendezvous}(\calA, k, L)$ holds with
+\[
+  L = (k - m)(n - m) + \binom{m + 1}{3} \le kn + (k + 1)^3.
+\]
+Since $k \ge 3$, we have $k + 1 \le \frac{4}{3}k$, so $(k+1)^3 \le \frac{64}{27}k^3 < 3k^3$, and $kn \le 3k^2 n$. Because $c^*(k+2)n^2 \ge 0$, this gives $L \le c^*(k+2)n^2 + 3k^2 n + 3k^3$.
+
+\smallskip
+\noindent\emph{Case 2: $m > k$ (large sink).} By Proposition~\ref{prop:sink-scc}(4), the restriction $\calA|_C$ is a strongly connected synchronizing $m$-state DFA whose $k$-set rendezvous words lift to $\calA$. Applying Theorem~\ref{thm:strong-general} to $\calA|_C$ (since $3 \le k < m$) and using $m \le n$ gives $L \in \N$ with $\mathrm{HasRendezvous}(\calA, k, L)$ and
+\[
+  L \le (k + 2)\,\Phi(k, m) \le (k + 2)\,\Phi(k, n) = c^*(k+2)n^2 + \frac{3}{2}k(k+2)n + \frac{3}{2}k^2(k+2).
+\]
+Since $k \ge 3$ implies $k + 2 \le 2k$, we have $\frac{3}{2}k(k+2)n \le 3k^2 n$ and $\frac{3}{2}k^2(k+2) \le 3k^3$, yielding
+\[
+  L \le \frac{8 - \sqrt{19}}{18}\,(k+2)n^2 + 3k^2 n + 3k^3. \qedhere
+\]
+\end{proof}
+
+\section{Formal Verification Architecture and Provenance}\label{sec:verification}
+
+Theorem~\ref{thm:main} is formally proved in Lean~4 against the frozen challenge file \texttt{Challenge.lean}, under the root declaration \texttt{RendezvousKSets.main\_theorem}. No part of the argument---neither the pair-graph bound, nor Frankl--Pin compression, nor the sink-SCC reduction, nor the real square-root algebra---is assumed as an axiom or relegated to an external script.
+
+\subsection{Verification certificate}
+The formalization is checked under the following pinned configuration:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Toolchain and library:} Lean~4 \texttt{leanprover/lean4:v4.35.0} with Mathlib commit\\
+  \texttt{\footnotesize 56a005855ea17e0b0958f73ec801ae140b0a1679}; \texttt{\footnotesize autoImplicit = false} and \texttt{\footnotesize relaxedAutoImplicit = false} in \texttt{lakefile.toml}.
+  \item \textbf{Cryptographic digests (SHA-256):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \texttt{Challenge.lean} ($51$ lines):\\
+    \texttt{\footnotesize d30403002d89363a114a87304d5c80d2227fe589b03f5bbcab44e7bc2bb6a5b9}
+    \item \texttt{src/Main.lean} ($21$ lines):\\
+    \texttt{\footnotesize 85683c3bfaccf8175d3511c4342bedbe77e78b43cc9f0134a647dbdee4a4f534}
+  \end{itemize}
+  \item \textbf{Axiom audit:} Inspecting \texttt{RendezvousKSets.main\_theorem} with \texttt{\#print axioms} reports solely the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{Lean.ofReduceBool}).
+  \item \textbf{Multi-checker comparator verification:} The default \texttt{lake build} succeeds with zero errors ($9{,}071$ jobs). Running \texttt{lake comparator --paranoid} (with the pinned toolchain's \texttt{bin/} directory prepended to \texttt{PATH}, as documented in \texttt{README.md}) exits with status~$0$ (\texttt{Your solution is okay!}), with the proof accepted by all six checkers in the paranoid comparator suite: \texttt{nanoda}, \texttt{lean-paranoid} (Lean's hardened \texttt{leanchecker-paranoid} build), \texttt{lean4lean} ($21{,}001$ total environment declarations checked), \texttt{con-leche} ($21{,}004$ declarations, \texttt{--verified}), \texttt{con-ron} ($21{,}004$ declarations, \texttt{--verified}), and \texttt{lean-default}. (These declaration counts span the transitive Lean/Mathlib environment checked, not newly authored project lemmas.)
+  \item \textbf{Codebase footprint:} $23$ Lean files totaling $1{,}388$ physical lines under \texttt{src/}, of which $21$ active modules totaling $1{,}386$ lines form the transitive import closure of \texttt{src/Main.lean} (plus two $1$-line scaffolding files \texttt{src/Statements.lean} and \texttt{src/Lemmas/Init.lean}).
+\end{itemize}
+
+\begin{table}[p]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.95}
+\caption{Complete inventory of the $21$ active Lean~4 modules in the import closure of \texttt{src/Main.lean} ($1{,}386$ lines; $23$ files / $1{,}388$ lines under \texttt{src/} including two $1$-line scaffolding files).}\label{tab:modules}
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{6.6cm} l@{}}
+\toprule
+Module (\texttt{src/...}) & Lines & Principal Lean declaration(s) & Paper reference \\
+\midrule
+\texttt{Lemmas/AutomataCore.lean} & 24 & \texttt{DFA}, \texttt{IsSynchronizing}, \texttt{HasRendezvous} & \S\ref{sec:intro} \\
+\texttt{Lemmas/AutomataBasics.lean} & 49 & \texttt{pair\_merge\_bound} & Lemma~\ref{lem:pair-merge} \\
+\texttt{Lemmas/SkewPairs.lean} & 81 & \texttt{skewPairBound} & Theorem~\ref{thm:skew-pair} \\
+\texttt{Lemmas/FranklPin.lean} & 83 & \texttt{shortest\_word\_skew\_certificate}, \texttt{compress\_of\_skew} & Theorem~\ref{thm:frankl-pin} \\
+\texttt{Lemmas/Rdv5Jump.lean} & 111 & \texttt{jump\_rank} (private), \texttt{jump\_of\_compression} & Lem.~\ref{lem:jump-rank}, \S\ref{sec:part1} \\
+\texttt{Lemmas/PartOne.lean} & 14 & \texttt{frankl\_pin}, \texttt{rdv5\_le\_rdv3\_add} & Theorem~\ref{thm:main}(1) \\
+\texttt{Lemmas/SinkSCC.lean} & 61 & \texttt{sink\_component} & Prop.~\ref{prop:sink-scc}(1)--(3) \\
+\texttt{Lemmas/SinkRestriction.lean} & 45 & \texttt{restrict\_component} & Prop.~\ref{prop:sink-scc}(4) \\
+\texttt{Lemmas/SmallSink.lean} & 47 & \texttt{small\_sink\_bound} & Lemma~\ref{lem:small-sink} \\
+\texttt{Lemmas/TripleGraph.lean} & 76 & \texttt{rdv3\_good\_path\_count} & Lemma~\ref{lem:high-rank} \\
+\texttt{Lemmas/TripleRdv.lean} & 70 & \texttt{rdv3\_double\_prefixes}, \texttt{rdv3\_high\_rank} & Lemma~\ref{lem:high-rank} \\
+\texttt{Lemmas/TripleLow.lean} & 54 & \texttt{rdv3\_low\_rank} & Lemma~\ref{lem:low-rank} \\
+\texttt{Lemmas/TripleBalanced.lean} & 94 & \texttt{rdv3\_short\_observable}, \texttt{rdv3\_half\_rank} & Lem.~\ref{lem:short-obs},~\ref{lem:half-rank} \\
+\texttt{Lemmas/TripleClosed.lean} & 86 & \texttt{rank\_budget} (private), \texttt{rdv3\_closed\_bound} & Theorem~\ref{thm:rdv3} \\
+\texttt{Lemmas/PartTwo.lean} & 35 & \texttt{rdv3\_combinatorial}, \texttt{rdv5\_combinatorial} & Thms.~\ref{thm:rdv3},~\ref{thm:main}(2) \\
+\texttt{Lemmas/PivotDensity.lean} & 69 & \texttt{pivot\_density} & Lemma~\ref{lem:pivot-density} \\
+\texttt{Lemmas/GeneralRdv.lean} & 225 & \texttt{rdv\_prepare\_pivot}, \texttt{rdv\_growth\_branches} & Lem.~\ref{lem:prepare-pivot}, Prop.~\ref{prop:branches} \\
+\texttt{Lemmas/GrowthCost.lean} & 60 & \texttt{pivot\_constants}, \texttt{growth\_cost} & Lemma~\ref{lem:growth-cost} \\
+\texttt{Lemmas/StrongGeneral.lean} & 47 & \texttt{rdv\_strong\_bound} & Theorem~\ref{thm:strong-general} \\
+\texttt{Lemmas/PartThree.lean} & 34 & \texttt{rdv\_general\_bound} & Theorem~\ref{thm:main}(3) \\
+\texttt{Main.lean} & 21 & \texttt{main\_theorem} & Theorem~\ref{thm:main} \\
+\midrule
+\emph{Active closure total} & \emph{1,386} & \multicolumn{2}{l@{}}{\emph{21 modules (+ 2 scaffolding files = 1,388 lines)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Formalization boundary}
+Table~\ref{tab:boundary} records the exact boundary between statements verified in Lean~4 and claims that lie outside the formal certificate.
+
+\begin{table}[p]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\caption{Explicit boundary between the frozen Lean~4 theorem (stated in \texttt{Challenge.lean}, proved in \texttt{src/Main.lean}), internal Lean~4 lemmas, and external/literature deductions.}\label{tab:boundary}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{11.7cm} @{}}
+\toprule
+Layer & Verified content \\
+\midrule
+\textbf{Root Lean~4 conjuncts} (stated in \texttt{Challenge.lean}, proved in \texttt{src/Main.lean}) &
+The three conjuncts of \texttt{RendezvousKSets.main\_theorem} (Theorem~\ref{thm:main}(1)--(3)): (1) $5$-to-$3$ jump $\mathrm{HasRendezvous}(\calA, 3, L) \Rightarrow \mathrm{HasRendezvous}(\calA, 5, L + \binom{n}{2} + 6)$ for $n \ge 5$; (2) self-contained $5$-set bound $L \le \frac{5-\sqrt{5}}{4}n^2 + 2n + 6$ for $n \ge 5$; (3) general $k$-set bound $L \le \frac{8-\sqrt{19}}{18}(k+2)n^2 + 3k^2 n + 3k^3$ for $3 \le k \le n$. \\[5pt]
+\textbf{Internal Lean~4 lemmas} (\texttt{src/Lemmas/}) &
+Pair-merge bound $\binom{n}{2}$; symmetric-polynomial skew two-family bound \texttt{skewPairBound} and Frankl--Pin compression \texttt{frankl\_pin}; sink SCC existence, restriction, and small-sink bound $(k-|C|)(n-|C|)+\binom{|C|+1}{3}$; combinatorial triple bound $\frac{3-\sqrt{5}}{4}n^2+\frac{3}{2}n$ ($n \ge 5$) with linear-algebraic half-rank unbalancing \texttt{rdv3\_half\_rank}; pivot-density lemma \texttt{pivot\_density}, multi-branch growth \texttt{rdv\_growth\_branches}, real square-root cost bounds \texttt{growth\_cost}, and strongly connected bound $(k+2)\Phi(k,n)$. \\[5pt]
+\textbf{Outside Lean~4} (literature \& analytic corollaries) &
+Corollary~\ref{cor:rdv5-gj} (extending Gonze--Jungers's strongly connected LP bound~\cite[Theorem~3.13]{GonzeJungers2016} via the sink-SCC reduction and combining with Part~(1) to obtain $\frac{3+\sqrt{5}}{8}n^2 + O(n)$); the $\limsup$ formulation of Corollary~\ref{cor:slope}; decimal approximations, percentage reductions, the fixed-$k$ crossover ($k \in \{15,17\} \cup [19,\infty)$ against~\cite[Theorem~8; arXiv~v2, Theorem~3]{BehagueJohnson2022}), and literature comparisons in Table~\ref{tab:comparison} (including~\cite{BehagueJohnson2022,Su2026,Zhang2026}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Open Problems and Concluding Remarks}\label{sec:open}
+
+Several natural problems remain open:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=3pt]
+  \item \emph{Subquadratic rendezvous times.} Is $\rdv(3, n) = o(n^2)$, or indeed $\rdv(k, n) = O_k(n)$ (compare~\cite[\S2.5, Conjecture~11]{Szykula2026})? Even for $k=3$, a wide gap persists between $\lfloor 4n/3\rfloor$ (for $n \ge 6$)~\cite{Zhang2026} and $\frac{\sqrt{5}-1}{8}n^2 + O(n)$~\cite{GonzeJungers2016}.
+  \item \emph{Lowering the asymptotic slope below $(8-\sqrt{19})/18$.} In Proposition~\ref{prop:branches}, both main branches still pay a full worst-case pair-merge cost $\binom{n}{2} \approx \frac{1}{2}n^2$ to attach the newly grown $3$- or $4$-fiber to the distinguished $s$-fiber $P$. Amortizing that attachment step---for example, by routing $P$ itself into a high-density pivot or tracking multiple simultaneous pivots---is a promising route toward pushing $\limsup_{k\to\infty}\limsup_{n\to\infty}\rdv(k,n)/(kn^2)$ further below $0.202283$.
+  \item \emph{Sharper $k=5$ and intermediate-$k$ bounds.} By Theorem~\ref{thm:main}(1), any future improvement to the best known upper bound on $\rdv(3, n)$ automatically improves the derived upper bound on $\rdv(5, n)$ by the same amount. Similarly, adapting Su's prefix-cut technique~\cite{Su2026} to $k = 5$ or seeding the iteration of Theorem~\ref{thm:strong-general} from $s_0 = 5$ rather than $s_0 = 1$ could yield sharper constants for moderate $k$ ($6 \le k \le 18$).
+  \item \emph{End-to-end formalization of LP and rank-cut bounds.} Machine-checking Gonze and Jungers's linear-programming bound~\cite{GonzeJungers2016} for $k=3$ and completing an end-to-end formalization of Su's rank-cut bound~\cite{Su2026} for $k=4$ would place the entire known small-$k$ frontier ($k = 3, 4, 5$) on a unified formally verified foundation.
+\end{enumerate}
+
+\begin{thebibliography}{13}
+
+\bibitem{BehagueJohnson2022}
+N.~C. Behague and J.~R. Johnson,
+\emph{Synchronizing times for $k$-sets in automata},
+Electron. J. Combin. \textbf{29} (2022), no.~3, Paper No.~P3.41, 23~pp.,
+\href{https://arxiv.org/abs/2008.12166v2}{arXiv:2008.12166v2}.
+
+\bibitem{Cerny1964}
+J.~\v{C}ern\'y,
+\emph{Pozn\'amka k homog\'ennym experimentom s kone\v{c}n\'ymi automatmi},
+Mat.-Fyz. \v{C}asopis Sloven. Akad. Vied \textbf{14} (1964), no.~3, 208--216
+(English transl.: \emph{A note on homogeneous experiments with finite automata},
+J. Autom. Lang. Comb. \textbf{24} (2019), no.~2--4, 123--132).
+
+\bibitem{Frankl1982}
+P.~Frankl,
+\emph{An extremal problem for two families of sets},
+European J. Combin. \textbf{3} (1982), no.~2, 125--127.
+
+\bibitem{GonzeJungers2016}
+F.~Gonze and R.~M. Jungers,
+\emph{On the synchronizing probability function and the triple rendezvous time for synchronizing automata},
+SIAM J. Discrete Math. \textbf{30} (2016), no.~2, 995--1014.
+
+\bibitem{Hong2026}
+S.~Hong,
+\emph{A uniform $7/48$ cubic upper bound for reset thresholds},
+preprint, November 13, 2026,
+\href{https://hexagonmath.org/pdf/2611.00506v1}{Hexagon 2611.00506v1}.
+
+\bibitem{Pin1983}
+J.-\'E. Pin,
+\emph{On two combinatorial problems arising from automata theory},
+Ann. Discrete Math. \textbf{17} (1983), 535--548.
+
+\bibitem{Shitov2019}
+Y.~Shitov,
+\emph{An improvement to a recent upper bound for synchronizing words of finite automata},
+J. Autom. Lang. Comb. \textbf{24} (2019), no.~2--4, 367--373,
+\href{https://arxiv.org/abs/1901.06542}{arXiv:1901.06542}.
+
+\bibitem{Su2026}
+X.~Su,
+\emph{A rank-cut bound for the four-state rendezvous time},
+preprint, November 29, 2026,
+\href{https://arxiv.org/abs/2612.02493v1}{arXiv:2612.02493v1}.
+
+\bibitem{Szykula2018}
+M.~Szyku\l{}a,
+\emph{Improving the upper bound on the length of the shortest reset word},
+in \emph{35th Symposium on Theoretical Aspects of Computer Science (STACS 2018)},
+LIPIcs, vol.~96, Schloss Dagstuhl, 2018, pp.~56:1--56:13.
+
+\bibitem{Szykula2026}
+M.~Szyku\l{}a,
+\emph{Synchronizing automata: open problems},
+revised version of EPTCS \textbf{451} (2026), 33--47,
+November 18, 2026,
+\href{https://arxiv.org/abs/2608.24245v2}{arXiv:2608.24245v2}.
+
+\bibitem{Volkov2022}
+M.~V. Volkov,
+\emph{Synchronization of finite automata},
+Russian Math. Surveys \textbf{77} (2022), no.~5, 819--891.
+
+\bibitem{WangDong2026}
+Q.~Wang and D.~Dong,
+\emph{Avoid-or-compress words for reachable images missing four or five states},
+preprint, revised November 14, 2026,
+\href{https://arxiv.org/abs/2610.39833v2}{arXiv:2610.39833v2}.
+
+\bibitem{Zhang2026}
+E.~Zhang,
+\emph{The triple rendezvous time of a synchronizing automaton can be $\lfloor 4n/3 \rfloor$},
+preprint, revised December 2, 2026,
+\href{https://arxiv.org/abs/2609.19173v2}{arXiv:2609.19173v2}.
+
+\end{thebibliography}
+
+\end{document}

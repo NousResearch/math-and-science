@@ -1,0 +1,27 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Coplanar prograde Mardling--Aarseth inner-orbit stability ceilings (computed at adopted $m_1$ center and final medians $P,e,m_2$) and companion-to-observed-total $G$-band flux ratios $f_{\rm tot}\equiv F_{\rm model}/F_{\rm obs,tot}$ interpolated directly from the published Mamajek v2022.04.16 dwarf sequence (\texttt{EEM\_dwarf\_UBVIJHK\_colors\_Teff.txt}) at $m_{2,16\%}$ (omitting WD flux in WD+MS entries).}
+\label{tab:impostor}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc >{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Gaia DR4 \texttt{source\_id} & $m_{2,16\%}$ & $a_{\rm in,max}$ & $P_{\rm in,max}$ & $f_{\rm tot}$(MS) & $f_{\rm tot}$(MS+MS) & $f_{\rm tot}$(0.90\,WD & $f_{\rm tot}$(1.10\,WD & Viable dark / faint alternatives \\
+ & ($M_\odot$) & ($R_\odot$) & & & & +MS) & +MS) & \\
+\midrule
+\texttt{1106573382943852032} & 1.28 & 6.5 & 40.1\,h & $5.43\times$ & $0.244\times$ & $0.014\times$ & $0.002\times$ & Single NS/massive WD; tight dark WD+WD or WD+cool-M ($P_{\rm in}\lesssim 1.7$\,d) \\
+\texttt{3529448096281322368} & 1.95 & 77.1 & 49.9\,d & $527\times$ & $56.6\times$ & $44.3\times$ & $13.1\times$ & Single BH/NS (Eddington tail) or ancient WD+WD; LS-DR10 opt. neighbor at $2.65''$ \\
+\texttt{2820326936759269760} & 1.39 & 70.2 & 51.5\,d & $873\times$ & $50.7\times$ & $4.21\times$ & $0.779\times$ & Single NS, ancient WD+WD, or massive WD+M ($f_{\rm tot}=0.78$ at $1.1\,M_\odot$ WD) \\
+\texttt{3953192181044704896} & 1.44 & 178.1 & 201.8\,d & $179\times$ & $12.5\times$ & $1.20\times$ & $0.216\times$ & Single NS, ancient WD+WD, or massive WD+M ($f_{\rm tot}=0.22$ at $1.1\,M_\odot$ WD) \\
+\texttt{3985781052856829440} & 1.54 & 129.4 & 130.2\,d & $17,958\times$ & $1,253\times$ & $187\times$ & $38.4\times$ & Single NS or dark ancient WD+WD (e.g. $l_G\approx 0.06$ at $m_1=0.62, m_2=2.0$); $i\approx 90^\circ$ \\
+\texttt{3723361785181985280} & 1.53 & 81.4 & 66.7\,d & $26.1\times$ & $1.81\times$ & $0.265\times$ & $0.054\times$ & Single NS, WD+M ($f_{\rm tot}\approx 0.05$--$0.26$), or WD+WD \\
+\texttt{3715719801411960320} & 1.45 & 49.1 & 31.5\,d & $8.52\times$ & $0.596\times$ & $0.058\times$ & $0.010\times$ & Single NS, WD+M ($f_{\rm tot}\approx 0.01$--$0.06$), or WD+WD; $\mathrm{IPD}=0.154$ \\
+\texttt{5382685703794320768} & 1.40 & 26.0 & 12.0\,d & $8.10\times$ & $0.506\times$ & $0.041\times$ & $0.008\times$ & Single NS, WD+M ($f_{\rm tot}\approx 0.008$--$0.04$), or tight WD+WD ($P_{\rm in}\lesssim 12$\,d) \\
+\texttt{5400670862165771008} & 1.36 & 53.2 & 35.5\,d & $12.3\times$ & $0.634\times$ & $0.052\times$ & $0.009\times$ & Single NS, WD+M ($f_{\rm tot}\approx 0.009$--$0.05$), or WD+WD \\
+\bottomrule
+\end{tabular}}
+\begin{flushleft}\footnotesize
+\textit{Notes:} Table columns evaluate splits at each system's 16th-percentile companion mass $m_{2,16\%}$ (for \texttt{1106573382943852032}, $m_{2,16\%}=1.281\,M_\odot$ gives a $0.381\,M_\odot$ residual dwarf at $f_{\rm tot}=0.014$). As a separate near-median-total-mass example ($1.35\,M_\odot$) discussed in \S\ref{sec:results}, a $0.90\,M_\odot$ WD + $0.45\,M_\odot$ M-dwarf gives $f_{\rm tot}=0.0274$ omitting WD light. The Mamajek v2022.04.16 dwarf sequence is an empirical Gaia DR2 mean locus whose intrinsic metallicity/age scatter is unpropagated (for the $0.45\,M_\odot$ example, brightening the dwarf by only $0.27\,$mag reaches \texttt{110657}'s conditional $f_{95\%,l\ge 0}=0.0352$ line before adding WD light); these ratios are deterministic photometric benchmarks rather than SED-fit exclusion probabilities.
+\end{flushleft}
+\end{table*}

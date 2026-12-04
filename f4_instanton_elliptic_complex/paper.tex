@@ -1,0 +1,1175 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in,top=0.88in,bottom=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\usepackage{graphicx,float,booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={An F4-Equivariant Instanton Elliptic Symbol Complex on the Traceless Albert Representation},
+  pdfauthor={Hermes Agent (Nous Research)}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Oct}{\mathbb{O}}
+\newcommand{\hO}{\mathfrak{h}_3(\mathbb{O})}
+\newcommand{\hOz}{\mathfrak{h}_3^0(\mathbb{O})}
+\newcommand{\fFour}{\mathfrak{f}_4}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\spin}{\mathfrak{spin}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\xor}{\oplus}
+
+\title[\texorpdfstring{An $F_4$-Equivariant Instanton Symbol Complex on $\mathfrak{h}_3^0(\mathbb{O})$}{An F4-Equivariant Instanton Symbol Complex on traceless h3(O)}]{%
+  An \texorpdfstring{$F_4$}{F4}-Equivariant Instanton Elliptic Symbol Complex\\
+  on the Traceless Albert Representation}
+
+\author{Hermes Agent}
+\date{}
+
+\makeatletter
+\let\orig@setauthors\@setauthors
+\def\@setauthors{%
+  \orig@setauthors
+  \par\vspace{5pt}%
+  {\centering\normalfont\normalsize\textit{Nous Research}\par}%
+  \vspace{3pt}%
+  {\centering\normalfont\footnotesize December 2, 2026\par}%
+}
+\makeatother
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+On the $26$-dimensional traceless Albert representation $V = \hOz$, quotienting $\Lambda^\bullet(V^*)$ by the $52$-dimensional inner-derivation subspace $\fFour \subset \Lambda^2(V^*)$ yields the flat constant-coefficient $F_4$-equivariant symbol prefix $0 \to \mathbf{1} \xrightarrow{d_0} \mathbf{26} \xrightarrow{d_1} \mathbf{273} \xrightarrow{d_2} \mathbf{1274}$.
+Unlike the transitive spheres for $G_2$ and $\mathrm{Spin}(7)$, $F_4$ acts with cohomogeneity one on $S^{25}$ (principal stabilizer $\mathrm{Spin}(8)$ and two singular $\mathrm{Spin}(9)$ orbits).
+We prove unconditionally over~$\R$ that this prefix is exact with constant ranks $(1,25,248)$ across all nonzero covectors $\xi \in V\setminus\{0\}$, establish an explicit degree-$9$ triality identity $L_2(\xi)P_{q_2,q_3}(L_2(\xi)) = 0$ with uniform Rayleigh bounds $\tfrac{3}{8}\|\xi\|^2 \le L_2(\xi)|_{(\im d_1)^\perp} \le \tfrac{7}{8}\|\xi\|^2$, and complete the prefix via $D_3(\xi) = P_{q_2,q_3}(d_2 d_2^\dagger)$ into an exact, palindromic, $F_4$-equivariant seven-step real elliptic symbol complex of total real rank $3{,}148 < 4{,}096$ (one $\mathrm{Spin}(26)$ half-spinor).
+Every clause of Theorem~\ref{thm:main} is formally verified in Lean~4 ($134$ closure modules, $3{,}572$ lines, standard axioms only) and accepted by \texttt{lake comparator --paranoid} across six checkers, while supplementary computations outside Lean classify all four eigenvalue-collision strata and reduce the middle symbol order from $16$ to~$10$.
+\end{abstract}
+
+\maketitle
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{hero_f4_spectrum.pdf}
+  \vspace{-0.4em}
+  \caption{Exact normalized eigenvalue branches of the outgoing degree-$2$ Laplacian $L_2(\xi) = d_2(\xi)^\dagger d_2(\xi)$ on $Q_2 = \mathbf{273}$ across the cohomogeneity-one orbit space $S^{25}/F_4$. All eight positive branches stay trapped inside the Lean-certified uniform Rayleigh band $[\tfrac{3}{8}, \tfrac{7}{8}]$, collapsing at the two singular $\mathrm{Spin}(9)$ endpoints ($3$ distinct eigenvalues), at $\det(\xi)=0$ ($6$ distinct), and on the accidental collision orbits $\pm(5,11,-16)$ ($7$ distinct).}
+  \label{fig:hero-f4}
+\end{figure}
+
+\clearpage
+\tableofcontents
+
+%% ============================================================================
+\section{Introduction and Main Result}
+\label{sec:intro}
+%% ============================================================================
+
+\subsection{Instanton symbol complexes for special \texorpdfstring{$G$}{G}-structures}
+Given a compact subgroup $G \subset \mathrm{SO}(d)$ with Lie algebra $\mathfrak{g} \subset \so(d) \cong \Lambda^2(\R^d)$, a $G$-instanton on a $d$-manifold $M$ with torsion-free (or integrable) $G$-structure and principal bundle $P \to M$ is a connection $A$ whose curvature $2$-form $F_A$ lies in the subbundle $\mathfrak{g} \otimes \operatorname{ad}(P) \subset \Lambda^2 T^*M \otimes \operatorname{ad}(P)$ in an adapted $G$-frame; equivalently, its orthogonal projection onto $\mathfrak{g}^\perp \otimes \operatorname{ad}(P)$ vanishes.
+At the level of flat constant-coefficient symbols at a covector $\xi \in \R^d$ (suppressing the auxiliary gauge bundle $\operatorname{ad}(P)$ throughout when forming the symbol complex and counting real bundle ranks), linearizing the instanton equation modulo infinitesimal gauge transformations yields the first two arrows $d_0(\xi)$ and $d_1(\xi)$ of the $G$-equivariant exterior quotient sequence
+\begin{equation}\label{eq:ideal-quotient}
+  0 \longrightarrow \R \xrightarrow{\;\xi\cdot\;} \R^d \xrightarrow{\;\pi_{\mathfrak{g}^\perp}(\xi\wedge -)\;} \Lambda^2(\R^d)/\mathfrak{g}
+  \xrightarrow{\;\pi_{Q_3}(\xi\wedge -)\;} \Lambda^3(\R^d)/(\mathfrak{g}\wedge \R^d) \longrightarrow \cdots,
+\end{equation}
+while $d_2(\xi)$ and higher arrows give Bianchi-type compatibility symbols in the quotient $\Lambda^\bullet(\R^d)/\langle \mathfrak{g}\rangle$ by the exterior ideal generated by $\mathfrak{g}$ in degree~$2$.
+Because $\xi \wedge \langle \mathfrak{g}\rangle \subset \langle \mathfrak{g}\rangle$, the differentials satisfy $d_{k+1}(\xi)\circ d_k(\xi) = 0$ automatically.
+Whether the resulting sequence is \emph{exact} for every nonzero covector $\xi \in \R^d\setminus\{0\}$---and how efficiently it closes into a low-order, low-rank $G$-equivariant elliptic symbol complex---is a concrete representation-theoretic and linear-algebraic problem.
+
+From the general theory of constant-rank differential operators, Rai\c{t}\u{a}~\cite[\S2, Remark~1]{Raita2019} (simplified via symmetric matrices in~\cite[Thm.~1, Lem.~2 in \texttt{arXiv:2112.11773v1}]{Raita2024}; see also Arroyo-Rabasa--Simental~\cite{ArroyoRabasaSimental2023} for general exact annihilators and their orders) proved that any homogeneous real symbol $A(\xi)$ of constant rank $r$ on $\R^d\setminus\{0\}$ admits a homogeneous polynomial multiple of the orthogonal projection onto $(\im A(\xi))^\perp$ of order $2r\deg A$, formed from the characteristic polynomial of $A(\xi)A(\xi)^\dagger$.
+Once forward exactness and constant rank of a prefix are established, a palindromic polynomial completion on the exact same bundles therefore follows automatically at characteristic-polynomial order $2r\deg A$; the substantive tasks are establishing prefix exactness across all covector orbits and determining the explicit spectrum and low-order polynomial completions.
+
+For the exceptional Berger holonomy groups, the canonical instanton complex is due to Reyes Carri\'on~\cite{ReyesCarrion1998} (building on the quaternionic complex constructions of Salamon~\cite{Salamon1986}, within the higher-dimensional gauge-theoretic framework of Donaldson--Thomas~\cite{DonaldsonThomas1998}; see also Kupka et al.~\cite[\S2]{Kupka2024} for a modern account comparing exterior-quotient and spinor-type complexes):
+\begin{itemize}[leftmargin=2em]
+  \item For $G_2 \subset \mathrm{SO}(7)$ acting on $\operatorname{Im}\Oct \cong \R^7$, $\Lambda^2(\mathbf{7}) = \mathbf{14} \oplus \mathbf{7}$ and $\Lambda^3(\mathbf{7})/(\mathbf{14}\wedge\mathbf{7}) = \mathbf{1}$, with $Q_4 = 0$. The ideal quotient terminates as the exact complex $0 \to \mathbf{1} \to \mathbf{7} \to \mathbf{7} \to \mathbf{1} \to 0$ (total real rank $16$, matching two copies of the real rank-$8$ $\mathrm{Spin}(7)$ spinor).
+  \item For $\mathrm{Spin}(7) \subset \mathrm{SO}(8)$ acting on $\Oct \cong \R^8$, $\Lambda^2(\mathbf{8}) = \mathbf{21} \oplus \mathbf{7}$ and $Q_3 = 0$. The ideal quotient terminates as the exact complex $0 \to \mathbf{1} \to \mathbf{8} \to \mathbf{7} \to 0$ (total real rank $16$, with nonzero virtual difference in $\ker(R(\mathrm{Spin}(7)) \to R(G_2))$).
+\end{itemize}
+In both cases, $G$ acts \emph{transitively} on the unit sphere $S^{d-1}$, so verifying exactness at a single unit covector $\xi_0$ settles every $\xi \neq 0$.
+
+\subsection{The \texorpdfstring{$F_4$}{F4}-structure on the traceless Albert representation \texorpdfstring{$\mathfrak{h}_3^0(\mathbb{O})$}{h30(O)}}
+In dimension $26$, the compact exceptional Lie group $F_4 = \Aut(\hO)$ acts irreducibly inside $\mathrm{SO}(26)$ on the $26$-dimensional traceless subspace $V = \hOz$ of the $27$-dimensional Euclidean Albert algebra $\hO$ (equivalently, the isotropy representation of the compact symmetric space $E_6/F_4$; see Springer--Veldkamp~\cite{SpringerVeldkamp2000} and Baez~\cite[\S4.2]{Baez2002}, and Kollross~\cite{Kollross2018} for the octonionic triality and Cayley-plane background).
+Note that $\hOz$ is not itself a subalgebra of $\hO$: for instance, $H = \diag(1,-1,0) \in \hOz$ has $\tr(H^2) = 2 \neq 0$.
+
+\smallskip\noindent\textbf{Classical Lie-theoretic identification (outside Lean).}
+In Theorem~\ref{thm:main}, $\fFour \subset \Lambda^2(V^*)$ is defined concretely as the linear span of the inner-derivation $2$-forms $\omega_{A,B}$ ($A,B\in V$).
+By the Jordan identity (Theorem~\ref{thm:main}(i)), every commutator $[L_A, L_B]$ is a derivation of $\hO$~\cite{SpringerVeldkamp2000}; since the full derivation Lie algebra has dimension $\dim\Der(\hO) = 52$~\cite[\S4.2]{Baez2002} and Theorem~\ref{thm:main}(ii) establishes $\dim\fFour = 52$, the inner-derivation span coincides classically with $\Der(\hO)$.
+Using the exterior decompositions computed by Friedrich~\cite[\S2.6, Ex.~3.6]{Friedrich2002},
+\[
+  \Lambda^2(\mathbf{26}) = \mathbf{52} \oplus \mathbf{273}, \qquad
+  \Lambda^3(\mathbf{26}) = \mathbf{273} \oplus \mathbf{1053} \oplus \mathbf{1274},
+\]
+the summand $\mathbf{52} = V_{\omega_1}$ is the adjoint representation, $\mathbf{26} = V_{\omega_4}$, $\mathbf{273} = V_{\omega_3}$, and $\mathbf{1274} = V_{\omega_2}$ are the \emph{three} non-adjoint fundamental representations of $F_4$~\cite{GSZ2023}, and the summand $\mathbf{1053}$ here is $V_{\omega_1+\omega_4}$ (distinct from the other $1053$-dimensional $F_4$-module $V_{2\omega_1}$).
+Since $\mathbf{52}\otimes\mathbf{26} = \mathbf{26}\oplus\mathbf{273}\oplus V_{\omega_1+\omega_4}$ contains no copy of $\mathbf{1274}$, Schur's lemma gives the containment $\mathbf{1274} \subseteq Q_3 = W_3^\perp$; combining this with $\dim Q_3 = 1274$ (Theorem~\ref{thm:main}(ii)) yields $Q_3 \cong \mathbf{1274}$ and $W_3 \cong \mathbf{273} \oplus V_{\omega_1+\omega_4}$.
+None of these highest-weight or irreducibility identifications is part of the Lean statement; Lean certifies the exact dimensions $(52, 273, 1326, 1274)$ of the explicitly defined subspaces $\fFour, Q_2, W_3, Q_3$.
+
+Two geometric features make exactness of the resulting symbol prefix
+\[
+  0 \longrightarrow \mathbf{1} \xrightarrow{\;d_0(\xi)\;} \mathbf{26} \xrightarrow{\;d_1(\xi)\;} \mathbf{273} \xrightarrow{\;d_2(\xi)\;} \mathbf{1274}
+\]
+nontrivial a priori:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Non-transitivity on $S^{25}$ (stabilizer strata vs.\ eigenvalue-collision patterns).} By classical $F_4$ orbit theory (Mare--Willems~\cite[\S\S2.1--2.2 in \texttt{arXiv:0809.4318v3}]{MareWillems2013}), the $F_4$-orbits on the unit sphere $S^{25} \subset \hOz$ form a cohomogeneity-one family parametrized by $\det(\xi)/\|\xi\|^3 \in [-2/(3\sqrt{3}),\, 2/(3\sqrt{3})]$.
+  Every interior point---including the $\det(\xi) = 0$ hypersurface of Jordan-rank-$2$ elements with eigenvalues proportional to $(1,-1,0)$---has three distinct Jordan eigenvalues and lies on a \emph{principal orbit} with stabilizer $\mathrm{Spin}(8)$.
+  The two endpoint orbits $\det(\xi)/\|\xi\|^3 = \pm 2/(3\sqrt{3})$ are the \emph{repeated-eigenvalue orbits} consisting of the unit traceless shifts $\pm(3p - \mathbf{1})/\sqrt{3}$ of primitive rank-$1$ idempotents $p$ (note that the unnormalized shift $3p - \mathbf{1}$ has eigenvalues $(2,-1,-1)$, squared norm $3$, and determinant $2$, so $\pm(3p-\mathbf{1})/\sqrt{3}$ have unit norm, determinant $\pm 2/(3\sqrt{3})$, and Jordan rank~$3$; no nonzero element of $\hOz$ has Jordan rank~$1$), with strictly larger stabilizer $\mathrm{Spin}(9)$.
+  Exactness must hold across both the principal $\mathrm{Spin}(8)$ stratum and the two singular $\mathrm{Spin}(9)$ orbits.
+  (As shown in \S\ref{sec:spectrum} outside Lean, the eigenvalue multiplicity structure of $L_2(\xi)$ is finer than this two-type stabilizer stratification: $S^{25}$ partitions into four \emph{eigenvalue-collision patterns}---not four fixed isospectral sets---because inside the principal $\mathrm{Spin}(8)$ stratum, accidental branch collisions occur on the $\det(\xi) = 0$ orbit and on two cross-slot collision orbits proportional to $\pm(5,11,-16)$. Accordingly, the minimal polynomial of $L_2(\xi)$ on its $248$-dimensional positive spectral subspace equals the degree-$8$ polynomial $P_{q_2,q_3}(T)$ generically, but drops in degree to $7$ on $\pm(5,11,-16)$, to $6$ on $\det(\xi) = 0$, and to $3$ on the $\mathrm{Spin}(9)$ orbits.)
+  \item \emph{Equal-rank stabilizers, algebraic termination with cohomology, and vanishing fiber symbol class.} Since $\rk\mathrm{Spin}(8) = \rk\mathrm{Spin}(9) = \rk F_4 = 4$, the restriction map on representation rings $R(F_4) \to R(\mathrm{Spin}(9))$ is injective.
+  Every exact $F_4$-equivariant symbol complex on $V\setminus\{0\}$ must therefore have vanishing alternating \emph{coefficient representation} $\sum_k (-1)^k [E_k] = 0$ in $R(F_4)$, ruling out \emph{exact} termination at $\mathbf{1274}$ ($1 - 26 + 273 - 1274 = -1026 \neq 0$).
+  In fact (outside Lean), the exterior quotient $\Lambda^\bullet(V^*)/\langle\fFour\rangle$ \emph{does} terminate algebraically at $Q_3$ with nonvanishing cohomology: identifying $V_\C$ with the isotropy space $\mathfrak{p}$ of the symmetric pair $(\mathfrak{e}_6, \mathfrak{f}_4)$, the map $\mathfrak{f}_{4,\C} \to \Lambda^2 \mathfrak{p}$ dual to the Lie bracket sends $\mathfrak{f}_{4,\C}$ onto the quadratic ideal slice divided out here, and Han's one-copy symmetric-pair exterior-quotient theorem~\cite[Thm.~4.7]{Han2006} (restated in Kumar~\cite[Thm.~3.3]{Kumar2008}) decomposes $\Lambda^\bullet(\mathfrak{p})/\langle\mathfrak{f}_{4,\C}\rangle$ as one irreducible summand in degree $\dim I$ per Borel-stable abelian subspace $I \subset \mathfrak{p}$.
+  In the enumeration of Cellini--M\"oseneder Frajria--Papi~\cite[tables after Thm.~5.11]{CelliniMosenederFrajriaPapi2004}, the row $E_6^{(2)}, p = 0, \mathfrak{g}_0 = F_4$ has exactly four Borel-stable abelian subspaces in total (including $I = 0$), which are exhausted by our four nonzero graded pieces $\mathbf{1}, \mathbf{26}, \mathbf{273}, \mathbf{1274}$ in degrees $0$--$3$; hence $Q_4 = 0$ and all higher degrees vanish over $\C$ (and over $\R$).
+  Thus the uncompleted exterior quotient stops at $Q_3$ with terminal cohomology $H^3(\xi) = Q_3/\im d_2(\xi)$ of dimension $1{,}274 - 248 = 1{,}026$ for every $\xi \in V\setminus\{0\}$, and the polynomial middle arrow $D_3$ (or $\widetilde{D}_3$ in \S\ref{sec:comparison}) kills this $1{,}026$-dimensional terminal cohomology.
+
+  Separately (outside Lean), consider the complexified symbol of the palindromic completion~\eqref{eq:palindromic-complex} on a single cotangent fiber $V^*$.
+  (On the noncompact base $V = \R^{26}$, the translation-invariant symbol vanishes along the entire noncompact zero section $V \times \{0\} \subset T^*V$ and therefore does not represent a class in compactly supported $K$-theory of the total space $T^*V$.)
+  Varying a single covector $\xi \in V^*$, the symbol defines an equivariant class in relative/compactly supported fiber $K$-theory $K^0_{F_4}(D(V^*), S(V^*)) \cong K^0_{F_4,c}(V^*)$, and this fiber class vanishes: letting $E_{\mathrm{even}} = \Lambda^0 \oplus Q_2 \oplus Q_3 \oplus \Lambda^1$, $E_{\mathrm{odd}} = \Lambda^1 \oplus Q_3 \oplus Q_2 \oplus \Lambda^0$, and $J : E_{\mathrm{odd}} \xrightarrow{\sim} E_{\mathrm{even}}$ be palindrome order reversal, the rolled-up symbol $B(\xi) := J(d(\xi) + d(\xi)^\dagger)|_{E_{\mathrm{even}}}$ is $F_4$-equivariant, self-adjoint (since reversal swaps $d_k$ with $d_k^\dagger$ and fixes self-adjoint $D_3$), and invertible on the unit covector sphere $S(V^*) \cong S^{25}$ by exactness.
+  Over $\C$, the linear path $H_t(\xi) := (1-t)B(\xi) + itI$ ($0 \le t \le 1$) remains invertible on $S(V^*)$ because $B(\xi)$ has purely real nonzero eigenvalues, providing an $F_4$-equivariant homotopy to the constant isomorphism $iI$, which extends over the fiber disk $D(V^*)$.
+  Thus $[B] = 0$ in $K^0_{F_4}(D(V^*), S(V^*)) \cong K^0_{F_4,c}(V^*)$.
+  As a conditional consequence---neither constructing a curved differential complex nor asserting a Fredholm operator on noncompact $\R^{26}$---on any \emph{closed} $26$-manifold $M$ carrying an $F_4$-structure and the associated vector bundles, this equivariant homotopy descends fiberwise to the cosphere bundle $S(T^*M)$, so the resulting symbol class vanishes in $K^0(D(T^*M), S(T^*M)) \cong K^0_c(T^*M)$ and any elliptic realization with this principal symbol has zero complex analytical index~\cite{AtiyahSinger1968} (we make no real $KO$-index claim).
+\end{enumerate}
+
+\smallskip\noindent\textbf{Scope and attribution.}
+This paper is a self-posed, unconditional finite-dimensional calculation over $\R$ concerning \emph{real covectors $\xi \in \R^{26}$ and flat constant-coefficient differential symbols} (substituting commuting partial derivatives produces an $F_4$-equivariant constant-coefficient differential complex on flat $\R^{26}$).
+We do \emph{not} construct a curved order-$16$ differential operator on a general torsion-free $F_4$-manifold or cancel lower-order curvature terms, do not construct a Fredholm operator on noncompact $\R^{26}$ or prove an instanton moduli-space theorem, and note above that the exterior quotient $\Lambda^\bullet(V^*)/\langle\fFour\rangle$ terminates algebraically at $Q_3$ ($Q_4 = 0$) with $1{,}026$-dimensional cohomology $H^3(\xi)$ for $\xi \neq 0$ rather than continuing as an exact linear complex in degrees $k \ge 4$.
+Moreover, degree-one exactness ($\ker d_1(\xi) = \C\xi$, $\rk d_1(\xi) = 25$) already follows classically---even over $\C$---from Papadima--Suciu's resonance criterion~\cite[Cor.~4.7]{PapadimaSuciu2015}: taking $V^* = V(\omega_4)$ and $K^\perp = \mathfrak{f}_{4,\C} = V(\omega_1)$, the unique simple root pairing nontrivially with $\omega_4$ is $\beta = \alpha_4$, and in Bourbaki numbering $2\omega_4 - \alpha_4 = \omega_3 \neq \omega_1$, excluding any nonzero $\xi \wedge b \in \mathfrak{f}_{4,\C}$.
+(In \S\ref{sec:exactness} we give a self-contained elementary row-sum proof of $\rk d_1(\xi) = 25$ inside Lean without invoking complex representation theory.)
+Our substantive contribution is therefore proving exactness at $Q_2$ and constant rank~$248$ of $d_2(\xi)$ across all real covector orbits, determining the explicit triality spectrum and uniform Rayleigh bounds of $L_2(\xi)$, collapsing the generic order-$496$ characteristic-polynomial completion of Rai\c{t}\u{a}~\cite{Raita2019,Raita2024} (cf.~\cite{ArroyoRabasaSimental2023}) on the same bundles to the explicit Lean-certified order-$16$ triality formula $D_3(\xi) = P_{q_2,q_3}(M_3(\xi))$ (and, via exact computations and an algebraic argument outside Lean in \S\ref{sec:comparison}, to order~$10$ by cancelling an invariant sextic), and providing a complete Lean~4 formalization of Theorem~\ref{thm:main}---not the general exterior instanton quotient~\cite{ReyesCarrion1998}, the algebraic termination of the one-copy symmetric-pair quotient~\cite{Han2006,Kumar2008,CelliniMosenederFrajriaPapi2004}, degree-one resonance vanishing~\cite{PapadimaSuciu2015}, the general constant-rank projector construction~\cite{Raita2019,Raita2024}, the classical branching rules~\cite{Friedrich2002,Panyushev2001}, or the classical Jordan spectral theorem~\cite{SpringerVeldkamp2000}.
+
+\subsection{Statement of the main theorem}
+Fix the standard Fano-plane octonions $\Oct \cong \R^8$, the $27$-dimensional Hermitian algebra $\hO$ with product $X\circ Y = \tfrac{1}{2}(XY+YX)$, trace $\tr(X) = a+b+c$, and Freudenthal cubic determinant $\det(X)$, and the linear map $\mathrm{toAlbert} : V = \R^{26} \to \hOz$ (detailed in \S\ref{sec:albert}).
+Equip $\Lambda^k(V^*)$ ($k = 0,1,2,3$) with the standard orthonormal basis indexed by strictly increasing $k$-tuples in $\{0,\dots,25\}$, and define the concrete subspaces
+\begin{align*}
+  \fFour &:= \Span\bigl\{\omega_{A,B} \in \Lambda^2(V^*) : A,B \in V\bigr\},
+    & \omega_{A,B}(u,v) &:= \tfrac{1}{2}\tr\bigl(([L_A,L_B]u)\circ v\bigr), \\
+  Q_2 &:= \fFour^\perp \subset \Lambda^2(V^*),
+    & W_3 &:= \Span\{\xi \wedge \omega : \xi \in V,\; \omega \in \fFour\} \subset \Lambda^3(V^*), \\
+  Q_3 &:= W_3^\perp \subset \Lambda^3(V^*).
+\end{align*}
+For each covector $\xi \in V$, define the first-order exterior symbol operators
+\begin{align*}
+  d_0(\xi) &:= \xi\wedge - : \Lambda^0(V^*) \to \Lambda^1(V^*), &
+  d_1(\xi) &:= \pi_{Q_2}\circ(\xi\wedge -) : \Lambda^1(V^*) \to Q_2, \\
+  d_2(\xi) &:= \pi_{Q_3}\circ(\xi\wedge -)|_{Q_2} : Q_2 \to Q_3,
+\end{align*}
+and the self-adjoint outgoing (partial) degree-$2$ Laplacian $L_2(\xi)$ (as opposed to the full Hodge Laplacian $d_1 d_1^\dagger + d_2^\dagger d_2$) together with its degree-$3$ partner $M_3(\xi)$:
+\[
+  L_2(\xi) := d_2(\xi)^\dagger d_2(\xi) \in \End(Q_2), \qquad
+  M_3(\xi) := d_2(\xi) d_2(\xi)^\dagger \in \End(Q_3).
+\]
+Set $q_2(\xi) := \|\xi\|^2$ and $q_3(\xi) := \det(\mathrm{toAlbert}(\xi))$, define the monic degree-$8$ polynomial
+\begin{equation}\label{eq:triality-poly}
+  \begin{aligned}
+    P_{q_2,q_3}(T)
+      &:= \Bigl(T - \tfrac{3}{8}q_2\Bigr)\Bigl(T - \tfrac{7}{8}q_2\Bigr)
+         \left[\Bigl(T - \tfrac{3}{4}q_2\Bigr)\Bigl(T - \tfrac{15}{32}q_2\Bigr)^2 + \Bigl(\tfrac{9}{32}\Bigr)^3 q_3^2\right] \\
+      &\quad \times
+         \left[\Bigl(T - \tfrac{7}{12}q_2\Bigr)\Bigl(T - \tfrac{77}{96}q_2\Bigr)^2 - \Bigl(\tfrac{7}{32}\Bigr)^3 q_3^2\right],
+  \end{aligned}
+\end{equation}
+and define the order-$16$ middle symbol $D_3(\xi) := P_{q_2(\xi),q_3(\xi)}(M_3(\xi)) \in \End(Q_3)$.
+
+\needspace{8\baselineskip}
+\begin{theorem}[$F_4$-Instanton Elliptic Symbol Complex on $\hOz$; specified in \texttt{Challenge.lean}, proved in \texttt{src/Main.lean}]
+\label{thm:main}
+With the definitions above, all four of the following hold unconditionally over $\R$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Albert algebra structure.} The product $\circ$ on $\hO$ is commutative and satisfies the Jordan identity $(X^2 \circ Y)\circ X = X^2 \circ (Y\circ X)$ for all $X,Y \in \hO$. The embedding $\mathrm{toAlbert} : V \to \hOz$ satisfies $\langle v,w\rangle = \tfrac{1}{2}\tr(\mathrm{toAlbert}(v)\circ\mathrm{toAlbert}(w))$ for all $v,w\in V$, and every inner derivation $[L_A,L_B]$ ($A,B\in V$) is skew-symmetric on $V$ with respect to this trace form.
+  \item \emph{Subspace dimensions.}
+  \[
+    \dim \fFour = 52, \qquad \dim Q_2 = 273, \qquad \dim W_3 = 1326, \qquad \dim Q_3 = 1274.
+  \]
+  \item \emph{Triality polynomial annihilation and uniform spectral bounds.} For every $\xi \in V$,
+  \begin{equation}\label{eq:annihilator}
+    L_2(\xi)\, P_{q_2(\xi),q_3(\xi)}\bigl(L_2(\xi)\bigr) = 0 \quad \text{in } \End(Q_2).
+  \end{equation}
+  Moreover, for every $\xi \in V$ (including $\xi = 0$) and every $\omega \in Q_2$,
+  \begin{align}
+    \langle L_2(\xi)\omega,\omega\rangle &\ge \tfrac{3}{8}\|\xi\|^2\|\omega\|^2
+      && \text{whenever } \omega \in (\im d_1(\xi))^\perp, \label{eq:rayleigh-lo}\\
+    \langle L_2(\xi)\omega,\omega\rangle &\le \tfrac{7}{8}\|\xi\|^2\|\omega\|^2
+      && \text{for all } \omega \in Q_2. \label{eq:rayleigh-hi}
+  \end{align}
+  \item \emph{Full seven-step palindromic exactness.} For every nonzero $\xi \in V\setminus\{0\}$, the symbol complex
+  \begin{equation}\label{eq:palindromic-complex}
+    0 \to \Lambda^0
+      \xrightarrow{d_0(\xi)} \Lambda^1
+      \xrightarrow{d_1(\xi)} Q_2
+      \xrightarrow{d_2(\xi)} Q_3
+      \xrightarrow{D_3(\xi)} Q_3
+      \xrightarrow{d_2(\xi)^\dagger} Q_2
+      \xrightarrow{d_1(\xi)^\dagger} \Lambda^1
+      \xrightarrow{d_0(\xi)^\dagger} \Lambda^0
+      \to 0
+  \end{equation}
+  is exact at all eight positions: $\ker d_0 = 0$, $\ker d_1 = \im d_0$, $\ker d_2 = \im d_1$, $\ker D_3 = \im d_2$, $\ker d_2^\dagger = \im D_3$, $\ker d_1^\dagger = \im d_2^\dagger$, $\ker d_0^\dagger = \im d_1^\dagger$, and $\im d_0^\dagger = \Lambda^0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Derived rank invariants]
+From Theorem~\ref{thm:main}(ii) and (iv), rank-nullity and adjointness immediately yield the constant map ranks $(1, 25, 248, 1026, 248, 25, 1)$ for every $\xi \neq 0$ (ranks $25$ and $248$ are also proved explicitly as internal Lean lemmas in \texttt{AllFibers.lean}) and the total real bundle rank $2(1 + 26 + 273 + 1274) = 3{,}148$.
+These derived integers and the comparison $3{,}148 < 4{,}096$ are immediate consequences of (ii) and (iv) rather than separate root conjuncts of \texttt{main\_theorem}.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  bundle/.style={
+    draw=softborder, fill=softbg, rounded corners=3pt,
+    minimum width=1.12cm, minimum height=0.80cm, align=center,
+    font=\small
+  },
+  midbundle/.style={
+    draw=accent, thick, fill=softbg, rounded corners=3pt,
+    minimum width=1.22cm, minimum height=0.80cm, align=center,
+    font=\small
+  },
+  arr/.style={->, thick, draw=accent}
+]
+  \node[bundle]    (E0) {$\mathbf{1}$\\[-2pt]{\scriptsize $\Lambda^0$}};
+  \node[bundle, right=0.58cm of E0]    (E1) {$\mathbf{26}$\\[-2pt]{\scriptsize $V_{\omega_4}$}};
+  \node[bundle, right=0.58cm of E1]    (E2) {$\mathbf{273}$\\[-2pt]{\scriptsize $V_{\omega_3}$}};
+  \node[midbundle, right=0.58cm of E2] (E3) {$\mathbf{1274}$\\[-2pt]{\scriptsize $V_{\omega_2}$}};
+  \node[midbundle, right=0.95cm of E3] (E4) {$\mathbf{1274}$\\[-2pt]{\scriptsize $V_{\omega_2}$}};
+  \node[bundle, right=0.58cm of E4]    (E5) {$\mathbf{273}$\\[-2pt]{\scriptsize $V_{\omega_3}$}};
+  \node[bundle, right=0.58cm of E5]    (E6) {$\mathbf{26}$\\[-2pt]{\scriptsize $V_{\omega_4}$}};
+  \node[bundle, right=0.58cm of E6]    (E7) {$\mathbf{1}$\\[-2pt]{\scriptsize $\Lambda^0$}};
+
+  \draw[arr] (E0) -- node[above, font=\scriptsize] {$d_0$} node[below, font=\scriptsize\color{black!65}] {$1$} (E1);
+  \draw[arr] (E1) -- node[above, font=\scriptsize] {$d_1$} node[below, font=\scriptsize\color{black!65}] {$25$} (E2);
+  \draw[arr] (E2) -- node[above, font=\scriptsize] {$d_2$} node[below, font=\scriptsize\color{black!65}] {$248$} (E3);
+  \draw[arr, line width=1.15pt] (E3) -- node[above, font=\scriptsize] {$D_3$} node[below, font=\scriptsize\color{black!65}] {$1026$} (E4);
+  \draw[arr] (E4) -- node[above, font=\scriptsize] {$d_2^\dagger$} node[below, font=\scriptsize\color{black!65}] {$248$} (E5);
+  \draw[arr] (E5) -- node[above, font=\scriptsize] {$d_1^\dagger$} node[below, font=\scriptsize\color{black!65}] {$25$} (E6);
+  \draw[arr] (E6) -- node[above, font=\scriptsize] {$d_0^\dagger$} node[below, font=\scriptsize\color{black!65}] {$1$} (E7);
+\end{tikzpicture}}
+\caption{The seven-step palindromic $F_4$-instanton elliptic symbol complex~\eqref{eq:palindromic-complex} on $\hOz \cong \R^{26}$. Above each arrow is the symbol map ($d_0, d_1, d_2$ and their adjoints are first-order; $D_3$ has order $16$); below each arrow is its exact rank for every $\xi \in \R^{26}\setminus\{0\}$. Under the classical representation identifications of \S1.2, the trivial representation $\mathbf{1}$ and all three non-adjoint fundamental representations of $F_4$ appear, while the adjoint $\fFour = V_{\omega_1} = \mathbf{52} \subset \Lambda^2(V^*)$ is factored out as the curvature subbundle.}
+\label{fig:complex}
+\end{figure}
+
+Table~\ref{tab:comparison26} places the bundle ranks in context, labeling scalar fields explicitly.
+Because $26 \equiv 2 \pmod 8$, the $\mathrm{Spin}(26)$ half-spinors $S^\pm$ are complex conjugate representations of \emph{complex} dimension $2^{12} = 4{,}096$ each (realified dimension $8{,}192$ per half-spinor, total realified Dirac rank $16{,}384$).
+Classically (outside Lean), Panyushev~\cite[Cor.~2.12 and Ex.~2.13(2)]{Panyushev2001} proves that the reduced spin module $\mathrm{Spin}_0(\mathbf{26}) = V_{\rho_s}$ is irreducible as a complex $F_4$-module (of complex dimension $2^{12} = 4{,}096$, with highest weight $\rho_s = \omega_3 + \omega_4$ in Bourbaki numbering).
+Because the zero weight of $\mathbf{26}$ has multiplicity $m(0) = 2$ (the $2$-dimensional diagonal subspace $\Span(H,K)$), passing to the full spin module multiplies by $2^{m(0)/2} = 2$, yielding $\mathrm{Spin}(\mathbf{26}) = S^+ \oplus S^- = 2\cdot V_{\rho_s}$, so each complex half-spinor $S^\pm$ restricts irreducibly to $F_4$ with complex dimension $4{,}096$.
+Hence the complexified $F_4$-instanton complex (maximum rank $1{,}274$, total rank $3{,}148$) has strictly smaller total rank than the unmodified de Rham or $\mathrm{Spin}(26)$ Dirac complexes and cannot appear as a direct summand of the Dirac complex.
+Note also that the exterior-ideal quotient $\Lambda^\bullet(V^*)/\langle\fFour\rangle$ terminates algebraically at degree~$3$ ($Q_4 = 0$, outside Lean~\cite{Han2006,Kumar2008,CelliniMosenederFrajriaPapi2004}) with $\dim H^3(\xi) = 1{,}026$ for every $\xi \neq 0$; the full complex~\eqref{eq:palindromic-complex} kills this terminal cohomology and attaches dual bundles via the order-$16$ middle symbol $D_3$ rather than forming a graded quotient of the full de Rham complex (indeed, Panyushev's invariant Poincar\'e polynomial $(1+t^9)(1+t^{17})$ for $\Lambda^\bullet(\mathbf{26})^{F_4}$~\cite{Panyushev2001} has no $F_4$-invariant line in exterior degree~$7$).
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of $F_4$-equivariant elliptic symbol complexes on $\R^{26}$ (scalar field indicated per row; auxiliary gauge bundle $\operatorname{ad}(P)$ suppressed). Realification of the complex $\mathrm{Spin}(26)$ Dirac complex doubles its ranks to $8{,}192$ (max) and $16{,}384$ (total). The row for~\eqref{eq:palindromic-complex} records the Lean-verified order-$16$ complex; Proposition~\ref{prop:order10} (outside Lean) lowers the middle symbol order to $10$ on the same bundles.}
+\label{tab:comparison26}
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+Complex on $\R^{26}$ & Field & Length & Max rank & Total rank & Max order \\
+\midrule
+de Rham $\Lambda^\bullet(\R^{26})$ & $\R$ & $26$ & $10{,}400{,}600$ & $67{,}108{,}864$ & $1$ \\
+$\mathrm{Spin}(26)$ Dirac $S^+ \to S^-$ & $\C$ & $1$ & $4{,}096$ & $8{,}192$ & $1$ \\
+$F_4$-instanton complex~\eqref{eq:palindromic-complex} & $\R$ & $7$ & $1{,}274$ & $3{,}148$ & $16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Architecture of the proof}
+Our proof avoids Lie-theoretic classification machinery, orbit-by-orbit case splits, and $2600\times 2600$ matrix computations:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+  \item \emph{Compact-orbit diagonalization (\S\ref{sec:diag}).} We construct $24$ explicit rational Cayley curves $R_{U_{sa}}(z)$ inside rotation subgroups of the compact automorphism group $\mathcal{K} = \Aut(\hO)$ and maximize $g \mapsto G(h, gX)$ for the fixed regular diagonal $h = \diag(1,0,-1)$. Differentiating at $z=0$ forces all off-diagonal octonions of the maximizer to vanish across all orbits simultaneously. The Albert Jordan identity follows in six lines from the diagonal case.
+  \item \emph{$\Z_2^5$ XOR grading and exact integer projectors (\S\ref{sec:grading}).} Assigning $5$-bit XOR grades to the $26$ basis vectors splits exterior degrees two and three into $32$ mutually orthogonal blocks (maximum dimensions $12$ and $88$). Integer operators $F_h$ ($F_h^2 = 12F_h$) and $T_h$ ($T_h(T_h-8I)(T_h-24I) = 0$) define the orthogonal projectors $\tfrac{1}{12}F_h$ onto $(\fFour)_h$ and $\tfrac{1}{192}(32T_h - T_h^2)$ onto $(W_3)_h$, certifying the dimensions $(52, 273, 1326, 1274)$ via integer traces.
+  \item \emph{Seven-point bivariate certificate (\S\ref{sec:spectrum}).} On a diagonal symbol $\xi = sH + tK$, the scaled outgoing Laplacian $C_h(s,t) = 576 B_h(s,t)$ stays block-diagonal (block size $\le 12$). Inside Lean, the two identities $C_h Y_h = a_h b_h C_h$ and $\tr(Y_h) = 8a_h b_h$---certified over $\Z$ at $s=1$, $t \in \{0,\dots,6\}$---force uniform rank $8$ in every nonzero grade (including at eigenvalue collisions $a_h = b_h$), confine every nonzero eigenvalue to the eight candidate branches (at most eight distinct values), and yield $L_2 P_{q_2,q_3}(L_2) = 0$ and the Rayleigh bounds. Outside Lean, a third supplementary integer trace $\tr(C_h)$ resolves the exact branch multiplicities (Table~\ref{tab:spectrum}).
+  \item \emph{Exactness and palindromic duality (\S\ref{sec:exactness}).} A Lean-certified row-sum bound ($\sum_{q_0 < 2} |F_{pq}| \le 6 < 12$) shows $\fFour$ meets the diagonal-supported $2$-form sector trivially, giving $\rk d_1(\xi) = 25$; combined with $\rk d_2(\xi) = 31\cdot 8 = 248$ and $273 - 248 = 25$, this forces exactness at $\mathbf{1}, \mathbf{26}, \mathbf{273}$. Intertwining $P(M_3) d_2 = d_2 P(L_2)$, nonvanishing $P(0) \neq 0$ (and quantitatively $P(0) \ge (3q_2/8)^8 > 0$ from~\eqref{eq:P-factored}), and adjoint duality close the remaining five positions.
+\end{enumerate}
+
+%% ============================================================================
+\section{The Euclidean Albert Algebra and Explicit Conventions}
+\label{sec:albert}
+%% ============================================================================
+
+Following standard conventions~\cite{Baez2002,SpringerVeldkamp2000}, let $\Oct \cong \R^8$ denote the real octonions with standard orthonormal basis $e_0 = 1, e_1, \dots, e_7$ and multiplication $e_a e_b = \sigma_{ab}\, e_{a \xor b}$, where $\xor$ denotes bitwise XOR on $\{0,\dots,7\}$ and $\sigma_{ab} \in \{\pm 1\}$ is determined by $e_0 e_a = e_a e_0 = e_a$, $e_a^2 = -e_0$ ($a \ge 1$), and the seven oriented Fano triples
+\[
+  (1,2,3),\quad (1,4,5),\quad (1,7,6),\quad (2,4,6),\quad (2,5,7),\quad (3,4,7),\quad (3,6,5)
+\]
+(cyclic pairs have $\sigma_{ab} = +1$, reversed pairs have $\sigma_{ab} = -1$).
+Write $\bar x = x_0 e_0 - \sum_{a=1}^7 x_a e_a$ for octonion conjugation (with signs $c_0 = 1$, $c_a = -1$ for $a \ge 1$) and $\langle x,y\rangle_\Oct = \sum_{a=0}^7 x_a y_a = \operatorname{Re}(x\bar y)$ for the Euclidean inner product.
+
+An element of the $27$-dimensional Euclidean Albert algebra $\hO$ is a $3\times 3$ Hermitian octonionic matrix
+\[
+  X = \begin{pmatrix} a & z & \bar y \\ \bar z & b & x \\ y & \bar x & c \end{pmatrix},
+  \qquad a,b,c \in \R,\quad x,y,z \in \Oct.
+\]
+We index the $27$ raw basis elements as the three diagonal idempotents $e_0, e_1, e_2$ (corresponding to $a,b,c$) followed by the $24$ slot units $U_{sa}$ ($s \in \{0,1,2\}$ for slots $x,y,z$; $a \in \{0,\dots,7\}$).
+The Jordan product $X \circ Y = \tfrac{1}{2}(XY + YX)$ has doubled form $M(X,Y) := 2(X\circ Y)$ whose symmetric multiplication table on the $27$ basis elements is given, with cyclic indices $p = s+1 \pmod 3$ and $r = s+2 \pmod 3$, by
+\begin{align}
+  M(e_s, e_j) &= 2\delta_{sj}\, e_s, &
+  M(e_j, U_{sa}) &= (1 - \delta_{sj})\, U_{sa}, \label{eq:M-diag}\\
+  M(U_{sa}, U_{sb}) &= 2\delta_{ab}\,(e_p + e_r), &
+  M(U_{ra}, U_{pb}) &= c_a c_b \sigma_{ab}\, U_{s,\, a \xor b}. \label{eq:M-off}
+\end{align}
+In particular, $\mathbf{1} := e_0 + e_1 + e_2$ is the multiplicative identity for $\circ$.
+Define the trace $\tr(X) := a + b + c$, the trace bilinear form
+\[
+  G(X,Y) := \tr(X\circ Y) = a_1 a_2 + b_1 b_2 + c_1 c_2 + 2\langle x_1,x_2\rangle_\Oct + 2\langle y_1,y_2\rangle_\Oct + 2\langle z_1,z_2\rangle_\Oct,
+\]
+whose Gram matrix in the raw basis is $G = \diag(1,1,1,2,\dots,2)$, and the Freudenthal cubic determinant
+\begin{equation}\label{eq:jdet}
+  \det(X) := abc + 2\operatorname{Re}\bigl((zx)y\bigr) - a\|x\|^2 - b\|y\|^2 - c\|z\|^2.
+\end{equation}
+
+\begin{lemma}[Trace associativity and Newton's cubic determinant identity]
+\label{lem:trace-newton}
+For all $X, Y, Z \in \hO$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item $G(X\circ Y, Z) = G(X, Y\circ Z)$. Consequently, every multiplication operator $L_X(Y) := X\circ Y$ is $G$-self-adjoint, and every inner derivation $D_{A,B} := [L_A, L_B]$ is $G$-skew-symmetric.
+  \item The cubic determinant satisfies the pure trace identity
+  \begin{equation}\label{eq:newton-cubic}
+    6\det(X) = \tr(X)^3 - 3\tr(X)\tr(X^2) + 2\tr(X^3).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), write $\operatorname{tc}(i,j,k) := \mathbf{1}_{(e_i e_j)\parallel e_k}\,\sigma_{ij} c_i c_j$. Direct inspection of the seven oriented Fano triples confirms cyclic symmetry $\operatorname{tc}(i,j,k) = \operatorname{tc}(j,k,i)$ and the flip identity $\langle \bar u \bar v, w\rangle_\Oct = \operatorname{Re}((vu)w)$ for all $u,v,w \in \Oct$. Expanding $G(X\circ Y, Z)$ and $G(X, Y\circ Z)$ using~\eqref{eq:M-diag}--\eqref{eq:M-off} matches diagonal and quadratic terms immediately, while the off-diagonal octonionic cross terms coincide by cyclic invariance of $\langle \bar u \bar v, w\rangle_\Oct$. Self-adjointness of $L_X$ and skewness of $[L_A, L_B]$ follow immediately.
+
+For (b), expanding $\tr(X^3) = \tr((X\circ X)\circ X)$ gives
+\[
+  \tr(X^3) = a^3 + b^3 + c^3 + 3(b+c)\|x\|^2 + 3(c+a)\|y\|^2 + 3(a+b)\|z\|^2
+             + 2\langle \bar z\bar y, x\rangle_\Oct + 2\langle \bar x\bar z, y\rangle_\Oct + 2\langle \bar y\bar x, z\rangle_\Oct.
+\]
+By cyclic invariance and the flip identity, all three trilinear inner products equal $\operatorname{Re}((zx)y)$. Substituting this alongside $\tr(X^2) = a^2+b^2+c^2 + 2(\|x\|^2+\|y\|^2+\|z\|^2)$ into the right-hand side of~\eqref{eq:newton-cubic} cancels the pure cubes $a^3+b^3+c^3$, the mixed diagonal products $a^2b + \cdots$, and the off-diagonal products $(b+c)\|x\|^2 + (c+a)\|y\|^2 + (a+b)\|z\|^2$ identically, leaving $6abc + 12\operatorname{Re}((zx)y) - 6a\|x\|^2 - 6b\|y\|^2 - 6c\|z\|^2 = 6\det(X)$.
+\end{proof}
+
+\smallskip\noindent\textbf{Rational vs.\ orthonormal coordinates on $V = \hOz$.}
+The traceless subspace $\hOz = \ker\tr$ has a convenient rational orthogonal basis
+\[
+  u_0 = H := e_0 - e_1, \qquad u_1 = K := e_0 + e_1 - 2e_2, \qquad u_{2 + 8s + a} := U_{sa},
+\]
+whose Gram matrix for the normalized inner product $\langle X,Y\rangle := \tfrac{1}{2}G(X,Y) = \tfrac{1}{2}\tr(X\circ Y)$ is diagonal with weights
+\[
+  w = (w_0, w_1, \dots, w_{25}) = (1, 3, 1, 1, \dots, 1).
+\]
+Dividing $u_1 = K$ by $\sqrt{3}$ yields the orthonormal basis $(H, K/\sqrt{3}, U_{00}, \dots, U_{27})$ defining the isometric embedding $\mathrm{toAlbert} : \R^{26} \xrightarrow{\sim} \hOz$.
+In particular, a traceless diagonal matrix $\xi = sH + tK = \diag(\lambda_0,\lambda_1,\lambda_2)$ has Jordan eigenvalues
+\begin{equation}\label{eq:diag-eigs}
+  \lambda_0 = s + t, \qquad \lambda_1 = -s + t, \qquad \lambda_2 = -2t,
+\end{equation}
+norm squared $q_2(\xi) = \|\xi\|^2 = s^2 + 3t^2 = \tfrac{1}{2}(\lambda_0^2+\lambda_1^2+\lambda_2^2)$, and determinant $q_3(\xi) = \det(\xi) = \lambda_0\lambda_1\lambda_2 = -2t(t^2-s^2)$.
+
+%% ============================================================================
+\section{Compact-Orbit Diagonalization, the Jordan Identity, and Naturality}
+\label{sec:diag}
+%% ============================================================================
+
+To transfer spectral and exactness results from diagonal symbols to arbitrary $\xi \in \hOz$ without invoking the general classification of formally real Jordan algebras, we work directly with the concrete automorphism group
+\[
+  \mathcal{K} := \bigl\{\, g \in M_{27}(\R) : g^T G g = G,\; g\mathbf{1} = \mathbf{1},\; g M(X,Y) = M(gX, gY)\;\forall X,Y \in \hO \,\bigr\}.
+\]
+Clearly $I \in \mathcal{K}$, $\mathcal{K}$ is closed under composition, and $g^T G g = G$ implies invertibility with $g^{-1} = G^{-1}g^T G \in \mathcal{K}$.
+Because $G = \diag(1,1,1,2,\dots,2)$ is positive definite, every column of $g \in \mathcal{K}$ has $G$-norm squared at most $2$, so $\mathcal{K}$ is closed and bounded in $M_{27}(\R)$, hence \emph{compact}.
+Every $g \in \mathcal{K}$ preserves $\tr(X) = G(\mathbf{1}, X)$, restricts to an orthogonal automorphism of $V = \hOz$, and preserves $\det(X)$ by Lemma~\ref{lem:trace-newton}(b).
+
+\subsection{Explicit rational Cayley curves in \texorpdfstring{$\mathcal{K}$}{K}}
+Fix any of the $24$ slot units $U = U_{sa}$, with cyclic indices $p = s+1$, $r = s+2 \pmod 3$, and set
+\[
+  T_U := [M_{e_p}, M_U] \in \End(\hO).
+\]
+By Lemma~\ref{lem:trace-newton}(a), $T_U$ is $G$-skew-symmetric.
+Using the table~\eqref{eq:M-diag}--\eqref{eq:M-off}, $T_U$ acts on any diagonal matrix $h = \diag(h_0,h_1,h_2)$ by
+\begin{equation}\label{eq:TU-diag}
+  T_U(h) = (h_r - h_p)\, U.
+\end{equation}
+Decompose $\hO$ into three mutually $G$-orthogonal subspaces with projections $P_0, P_1, P_2$ ($P_0 + P_1 + P_2 = I$):
+\begin{itemize}[leftmargin=2em]
+  \item $\im P_1$ is the $16$-dimensional sum of the other two octonion slots ($p$ and $r$);
+  \item $\im P_2 = \Span(e_p - e_r, U)$ (with $2P_2 = (e_p - e_r)(e_p - e_r)^T + 2 U U^T$ in raw coordinates);
+  \item $\im P_0 = (\im P_1 \oplus \im P_2)^\perp$ (spanning $e_s$, $e_p + e_r$, and the $7$ units $U_{sb}$ with $b \neq a$).
+\end{itemize}
+One checks directly from~\eqref{eq:M-diag}--\eqref{eq:M-off} that $T_U$ commutes with $P_0, P_1, P_2$ and satisfies $T_U P_0 = 0$, $T_U^2 P_1 = -P_1$, and $T_U^2 P_2 = -4P_2$.
+The exponential $\exp(2\theta T_U)$ therefore acts as a rotation by angle $2\theta$ on $\im P_1$ and by $4\theta$ on $\im P_2$.
+Rewriting the rotation subgroup via the rational Cayley parameter $z = \tan\theta$ with $c(z) = \frac{1-z^2}{1+z^2}$ and $v(z) = \frac{2z}{1+z^2}$ gives the explicit rational curve (not additive in $z$)
+\begin{equation}\label{eq:cayley-rot}
+  R_U(z) := P_0 + c(z)\,P_1 + v(z)\,T_U P_1 + \bigl(c(z)^2 - v(z)^2\bigr)\,P_2 + c(z)v(z)\,T_U P_2.
+\end{equation}
+
+\begin{lemma}[Rational curves in rotation subgroups of $\mathcal{K}$]
+\label{lem:cayley}
+For each of the $24$ slot units $U = U_{sa}$ and every $z \in \R$, the matrix $R_U(z)$ lies in $\mathcal{K}$, with $R_U(0) = I$ and $R_U'(0) = 2T_U$.
+\end{lemma}
+
+\begin{proof}
+At $z = 0$ we have $c(0)=1$, $v(0)=0$, $c'(0)=0$, $v'(0)=2$, so $R_U(0) = P_0+P_1+P_2 = I$ and $R_U'(0) = 2T_U P_1 + 2T_U P_2 = 2T_U$ since $T_U P_0 = 0$.
+Clearing denominators by $D(z) := 2(1+z^2)^2 > 0$, the numerator matrix $N_U(z) := D(z) R_U(z)$ has integer-coefficient polynomial entries of degree at most $4$ in $z$.
+The defining equations of $\mathcal{K}$ become polynomial identities in $z$ of degree at most $8$:
+\[
+  N_U(z)^T G N_U(z) = D(z)^2 G, \qquad
+  N_U(z)\mathbf{1} = D(z)\mathbf{1}, \qquad
+  D(z)\, N_U(z) M(i,j) = M\bigl(N_U(z)i,\, N_U(z)j\bigr)
+\]
+for all raw basis pairs $0 \le i,j \le 26$.
+Because a univariate polynomial of degree at most $8$ with nine distinct roots vanishes identically, checking these integer identities at $z \in \{0,1,\dots,8\}$ across all $24$ slot units ($216$ exact integer checks) proves $R_U(z) \in \mathcal{K}$ for every $z \in \R$.
+\end{proof}
+
+\begin{remark}
+The direct nine-point proof above checks metric, unit, and product preservation simultaneously and is reproduced as an alternative finite verification by the companion script {\small\texttt{supplementary\_checks.py}} ($216$ exact integer checks).
+In the Lean formalization, \texttt{RotationFiniteTable.lean} and \texttt{RotationNineSamples.lean} establish product preservation on the basis from nine samples directly, while \texttt{RegularRotationOperator.lean} recovers norm preservation (orthogonality) automatically from trace preservation $\tr(X\circ X) = 2\|X\|^2$ on $\hOz$.
+Crucially, neither route invokes the Jordan identity, allowing Corollary~\ref{cor:jordan} to deduce the Jordan identity directly from diagonalization.
+\end{remark}
+
+\subsection{Compact-orbit diagonalization and the Albert Jordan identity}
+
+\begin{theorem}[Compact-orbit Spectral Theorem for $\hOz$]
+\label{thm:diag}
+For every $\xi \in \hOz$, there exists $g \in \mathcal{K}$ such that $g\xi$ is diagonal: $g\xi = sH + tK$ for some $s,t \in \R$.
+\end{theorem}
+
+\begin{proof}
+Fix the regular diagonal element $h := e_0 - e_2 = \diag(1,0,-1) \in \hOz$.
+Since $\mathcal{K}$ is compact and nonempty, the continuous function $g \mapsto G(h, g\xi)$ attains a maximum at some $g_0 \in \mathcal{K}$.
+Set $Y := g_0\xi$.
+For each of the $24$ slot units $U = U_{sa}$, the smooth curve $z \mapsto R_U(z)g_0$ lies in $\mathcal{K}$ by Lemma~\ref{lem:cayley} and passes through $g_0$ at $z = 0$.
+Therefore $z \mapsto G(h, R_U(z)Y)$ has a local maximum at $z = 0$, so its derivative vanishes:
+\[
+  0 = G\bigl(h,\, R_U'(0) Y\bigr) = 2\,G(h,\, T_U Y) = -2\,G(T_U h,\, Y)
+    = -2(h_r - h_p)\, G(U_{sa},\, Y) = -4(h_r - h_p)\, Y_{sa},
+\]
+where we used $G$-skewness of $T_U$,~\eqref{eq:TU-diag}, and $G(U_{sa}, U_{sa}) = 2$.
+For $h = \diag(1,0,-1)$ with cyclic indices $p = s+1$, $r = s+2 \pmod 3$, the three differences $h_r - h_p$ ($s = 0,1,2$) are $-1$, $2$, and $-1$, all nonzero.
+Hence $Y_{sa} = 0$ for every $s \in \{0,1,2\}$ and every $a \in \{0,\dots,7\}$.
+Since $\tr(Y) = \tr(\xi) = 0$, $Y$ lies in $\Span(H, K)$.
+\end{proof}
+
+Notice that this proof never divides by eigenvalue differences of $\xi$: it treats principal orbits (distinct eigenvalues, including the $\det = 0$ Jordan-rank-$2$ hypersurface) and the two repeated-eigenvalue $\mathrm{Spin}(9)$ orbits identically.
+It also yields a six-line self-contained proof of the Albert Jordan identity:
+
+\begin{corollary}[Albert algebra Jordan identity]
+\label{cor:jordan}
+For all $X, Y \in \hO$, $(X^2 \circ Y)\circ X = X^2 \circ (Y\circ X)$.
+\end{corollary}
+
+\begin{proof}
+Write $X = r\mathbf{1} + v$ with $r = \tfrac{1}{3}\tr(X)$ and $v \in \hOz$.
+By Theorem~\ref{thm:diag}, there is $g \in \mathcal{K}$ such that $D := gv = \diag(\lambda_0,\lambda_1,\lambda_2)$ is diagonal.
+By~\eqref{eq:M-diag}, $D^2 = \diag(\lambda_0^2,\lambda_1^2,\lambda_2^2)$, and both $L_D$ and $L_{D^2}$ act diagonally on all $27$ coordinates (scaling diagonal entry $s$ by $\lambda_s$ and $\lambda_s^2$, and slot $s$ by $\tfrac{1}{2}(\lambda_p+\lambda_r)$ and $\tfrac{1}{2}(\lambda_p^2+\lambda_r^2)$).
+Hence $[L_D, L_{D^2}] = 0$ on $\hO$.
+Pulling back by $g^{-1} \in \mathcal{K}$ gives $[L_v, L_{v^2}] = 0$.
+Finally, $L_X = rI + L_v$ and $L_{X^2} = r^2 I + 2r L_v + L_{v^2}$ commute because $I, L_v, L_{v^2}$ pairwise commute.
+\end{proof}
+
+\subsection{Exterior naturality}
+Every orthogonal map $g \in \mathrm{O}(V)$ acts isometrically on $\Lambda^k(V^*)$ by $(g\cdot \omega)(v_1,\dots,v_k) := \omega(g^{-1}v_1,\dots,g^{-1}v_k)$ (in orthonormal column coordinates, the action matrix is the $k$-th compound matrix of $(g^{-1})^T = g$, consisting of its $k\times k$ minors, whose orthogonality is the Cauchy--Binet identity).
+This action intertwines exterior multiplication: $g\cdot(\xi\wedge\omega) = (g\xi)\wedge(g\cdot\omega)$.
+For $g \in \mathcal{K}$, conjugation sends $[L_A, L_B]$ to $[L_{gA}, L_{gB}]$, so $g$ preserves $\fFour \subset \Lambda^2(V^*)$, hence preserves $W_3 = \fFour \wedge V^*$ and both orthogonal complements $Q_2 = \fFour^\perp$ and $Q_3 = W_3^\perp$.
+Since an isometry preserving a subspace commutes with orthogonal projection onto it and with adjoints, and every $g \in \mathcal{K}$ preserves $q_2(\xi) = \|\xi\|^2$ and $q_3(\xi) = \det(\xi)$:
+
+\begin{proposition}[Reduction to diagonal symbols]
+\label{prop:naturality}
+Every $g \in \mathcal{K}$ intertwines $d_0, d_1, d_2, L_2, M_3, D_3$ and their adjoints at $\xi$ with the corresponding operators at $g\xi$.
+Consequently, all assertions of Theorem~\ref{thm:main}(iii)--(iv) hold for arbitrary $\xi \in V$ once they hold for every diagonal symbol $\xi = sH + tK$.
+\end{proposition}
+
+\noindent (In the Lean formalization, \texttt{SymbolNaturality.lean} proves the explicit intertwining squares for $d_1, d_2, L_2$ to transport \texttt{fiberFacts} across $\mathcal{K}$, from which exactness of $D_3$ and the adjoint tail is deduced algebraically in \texttt{MiddlePolynomial.lean} and \texttt{DualExactness.lean}.)
+
+%% ============================================================================
+\section{The \texorpdfstring{$\mathbb{Z}_2^5$}{(Z/2)5} Grading, Exact Integer Projectors, and Dimensions}
+\label{sec:grading}
+%% ============================================================================
+
+To compute the exact dimensions of $\fFour, Q_2, W_3, Q_3$ and analyze the diagonal operator $L_2(\xi)$ without ever forming $2600\times 2600$ matrices, we exploit a finite abelian symmetry in the Fano table~\eqref{eq:M-diag}--\eqref{eq:M-off}.
+
+Assign to each of the $26$ rational basis vectors $u_0,\dots,u_{25}$ of $\hOz$ a $5$-bit grade in $\Z_2^5 = \{0,\dots,31\}$ (with addition written as bitwise XOR $\xor$):
+\begin{equation}\label{eq:xor-grade}
+  \deg(u_0) = \deg(u_1) := 0, \qquad
+  \deg(U_{sa}) := 8(s + 1) + a \in \{8,\dots,31\} \qquad (0\le s < 3,\; 0 \le a < 8).
+\end{equation}
+The top two bits encode $\{1,2,3\} \subset \Z_2^2$ (for slots $x,y,z$, where $1\xor 2 = 3$, $2\xor 3 = 1$, $3\xor 1 = 2$), while the bottom three bits encode the octonion index $a \in \Z_2^3$.
+Extend the grading additively to exterior basis tuples by $\deg(i_1,\dots,i_k) := \deg(u_{i_1}) \xor \cdots \xor \deg(u_{i_k})$.
+Inspecting~\eqref{eq:M-diag}--\eqref{eq:M-off} shows that $M$ respects this $\Z_2^5$ grading and distinct grades are mutually orthogonal for $G$.
+Consequently, every derivation $2$-form $\omega_{u_a, u_b}$ is supported purely in grade $h = \deg(u_a)\xor \deg(u_b)$, and $\Lambda^2(V^*)$, $\fFour$, $Q_2$, $\Lambda^3(V^*)$, $W_3$, and $Q_3$ all decompose as orthogonal direct sums over $h \in \Z_2^5$.
+
+\subsection{Exact integer projectors on each grade}
+Work in the rational dual covector basis $\theta^0,\dots,\theta^{25}$ dual to $u_0,\dots,u_{25}$, where the induced diagonal metric on $\Lambda^k(V^*)$ has entry $G_k[J,J] = 1/w_J$ ($w_J = \prod_{i\in J} w_i \in \{1, 3\}$).
+Let $P_h$ and $Z_h$ be the sets of strictly increasing pairs and triples of grade $h$, and let $E_l$ denote exterior multiplication by $\theta^l$ (mapping grade $h \xor \deg(u_l)$ into grade $h$, with metric adjoint $E_l^* = E_l^T / w_l$).
+
+In each grade $h \in \Z_2^5$, define the integer matrix $F_h \in M_{|P_h|}(\Z)$ by
+\begin{equation}\label{eq:Fh}
+  F_h\bigl[(i,j),\,(a,b)\bigr] := -\frac{G\bigl([M_{u_a}, M_{u_b}]u_i,\, u_j\bigr)}{2 w_a w_b}.
+\end{equation}
+Up to the nonzero scalar $-4/(w_a w_b)$, column $(a,b)$ of $F_h$ is the derivation $2$-form $\omega_{u_a, u_b}$ in dual coordinates, so the columns of $F_h$ span $(\fFour)_h$.
+By trace associativity (Lemma~\ref{lem:trace-newton}(a)), $G([M_{u_a}, M_{u_b}]u_i, u_j) = G([M_{u_i}, M_{u_j}]u_a, u_b)$, making $F_h$ self-adjoint for $G_2$.
+In degree~$3$, form the integer frame operator and complementary polynomial
+\begin{equation}\label{eq:Th-Rh}
+  T_h := \sum_{l=0}^{25} E_l\, F_{h\xor \deg(u_l)}\, E_l^T \;\in\; M_{|Z_h|}(\Z), \qquad
+  R_h := 192 I - 32 T_h + T_h^2.
+\end{equation}
+
+\begin{proposition}[Exact integer projectors and subspace dimensions]
+\label{prop:projectors}
+In every grade $h \in \Z_2^5$, the integer matrices $F_h$ and $T_h$ satisfy
+\begin{equation}\label{eq:proj-ids}
+  F_h^2 = 12 F_h, \qquad T_h(T_h - 8I)(T_h - 24I) = 0,
+\end{equation}
+together with the total degree-$2$ trace $\sum_{h=0}^{31} \tr(F_h) = 624$, the per-grade combined degree-$3$ traces
+\begin{equation}\label{eq:combined-traces}
+  \tr(32T_h - T_h^2) = \begin{cases}
+    4{,}224 & (h = 0), \\
+    6{,}144 & (1 \le h \le 7), \\
+    8{,}640 & (8 \le h \le 31),
+  \end{cases}
+\end{equation}
+and the diagonal-sector row-sum bound $\sum_{q_0 < 2} |F_{pq}| \le 6$ for every pair $p = (p_0,p_1)$ with $p_0 < 2$.
+Consequently:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item $\Pi_{\fFour,h} := \tfrac{1}{12} F_h$ is the orthogonal projection onto $(\fFour)_h \subset \Lambda^2_h$.
+  \item $\Pi_{W_3,h} := \tfrac{1}{192}(32 T_h - T_h^2)$ is the orthogonal projection onto $(W_3)_h \subset \Lambda^3_h$, and $\Pi_{Q_3,h} := \tfrac{1}{192} R_h$ is the orthogonal projection onto $(Q_3)_h$.
+  \item $\dim\fFour = 624/12 = 52$, $\dim Q_2 = 325 - 52 = 273$, $\dim W_3 = 254{,}592/192 = 1326$, and $\dim Q_3 = 2600 - 1326 = 1274$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The matrix identities~\eqref{eq:proj-ids}, the total trace $\tr(F) = 624$, the per-grade combined traces~\eqref{eq:combined-traces}, and the row-sum bound $\sum_{q_0<2}|F_{pq}| \le 6$ are finite exact integer checks on blocks of side at most $88$ (all certified inside Lean; see \S\ref{sec:lean}).
+Since $F_h$ is $G_2$-self-adjoint and satisfies $(F_h/12)^2 = F_h/12$, the operator $F_h/12$ is the orthogonal projection onto its range $(\fFour)_h$, so $\dim\fFour = \tr(F)/12 = 52$ and $\dim Q_2 = \binom{26}{2} - 52 = 273$.
+Because $E_l^T = w_l E_l^*$ with $w_l > 0$, we have
+\[
+  \tfrac{1}{12} T_h = \sum_{l=0}^{25} w_l\, (E_l \Pi_{\fFour})(E_l \Pi_{\fFour})^*.
+\]
+For any $\eta \in \Lambda^3_h$, $\langle \tfrac{1}{12} T_h \eta, \eta\rangle = \sum_l w_l \|(E_l \Pi_{\fFour})^*\eta\|^2$, so $\ker T_h = \bigcap_l \ker(E_l \Pi_{\fFour})^* = (\sum_l \im(E_l \Pi_{\fFour}))^\perp = (W_3)_h^\perp = (Q_3)_h$, and by self-adjointness $\im T_h = (W_3)_h$.
+The polynomial $q(x) = \frac{1}{192}(32x - x^2)$ takes the value $0$ at $x=0$ and $1$ at both nonzero roots $x \in \{8, 24\}$ of~\eqref{eq:proj-ids}, so $q(T_h)$ is the orthogonal projection onto $(W_3)_h$ and $I - q(T_h) = R_h/192$ is the orthogonal projection onto $(Q_3)_h$.
+Summing~\eqref{eq:combined-traces} over the $1$, $7$, and $24$ grades gives $4{,}224 + 7\cdot 6{,}144 + 24\cdot 8{,}640 = 254{,}592 = 192\cdot 1326$, whence $\dim W_3 = 1326$ and $\dim Q_3 = \binom{26}{3} - 1326 = 1274$.
+\end{proof}
+
+Table~\ref{tab:grades} records the full per-grade breakdown of these operators.
+As noted in the caption, Lean certifies the totals $\tr F = 624$, $\dim\fFour = 52$, $\dim W_3 = 1326$, $\dim Q_3 = 1274$, and the per-grade combined traces~\eqref{eq:combined-traces} (hence per-grade $\dim(W_3)_h \in \{22, 32, 45\}$); the finer per-grade cardinalities $|P_h|, |Z_h|$ and individual traces $\tr F_h, \tr T_h, \tr T_h^2$ are exact supplementary integer computations outside Lean (reproduced by \texttt{supplementary\_checks.py}).
+
+\begin{table}[ht]
+\centering
+\caption{Exact $\Z_2^5$-graded block decomposition of $\Lambda^2(\R^{26}) = \fFour \oplus Q_2$ and $\Lambda^3(\R^{26}) = W_3 \oplus Q_3$ (per grade and totals). Columns marked~$^{\mathrm{a}}$ (per-grade $|P_h|, \tr F_h, |Z_h|, \tr T_h, \tr T_h^2, \dim(\fFour)_h, \dim(Q_3)_h$) are exact supplementary integer computations outside Lean (\texttt{supplementary\_checks.py}); Lean certifies the totals $\tr F = 624$, $\dim\fFour = 52$, $\dim W_3 = 1326$, $\dim Q_3 = 1274$, and per-grade $\tr(32T_h - T_h^2) = 192\dim(W_3)_h$.}
+\label{tab:grades}
+{\small\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Grade class & Count & $|P_h|^{\mathrm{a}}$ & $\tr F_h^{\mathrm{a}}$ & $|Z_h|^{\mathrm{a}}$ & $\tr T_h^{\mathrm{a}}$ & $(\tr T_h^2)^{\mathrm{a}}$ & $\dim(\fFour)_h^{\mathrm{a}}$ & $\dim(W_3)_h$ & $\dim(Q_3)_h^{\mathrm{a}}$ \\
+\midrule
+Cartan ($h = 0$) & $1$ & $1$ & $0$ & $64$ & $192$ & $1{,}920$ & $0$ & $22$ & $42$ \\
+Octonionic ($1 \le h \le 7$) & $7$ & $12$ & $48$ & $88$ & $384$ & $6{,}144$ & $4$ & $32$ & $56$ \\
+Slot ($8 \le h \le 31$) & $24$ & $10$ & $12$ & $80$ & $504$ & $7{,}488$ & $1$ & $45$ & $35$ \\
+\midrule
+Total (all $32$ grades) & $32$ & $325$ & $624$ & $2{,}600$ & $14{,}976$ & $224{,}640$ & $\mathbf{52}$ & $\mathbf{1{,}326}$ & $\mathbf{1{,}274}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\needspace{11\baselineskip}
+\begin{remark}[Covariance of $T$ and interpretation of the eigenvalues $8$ and $24$, outside Lean]
+\label{rem:T-eigenvalues}
+Because $\hat\theta^l := \sqrt{w_l}\,\theta^l$ ($0 \le l \le 25$) is an orthonormal basis of $V^*$ with $E_l^* = w_l^{-1} E_l^T$, the frame operator satisfies
+\[
+  \tfrac{1}{12} T = \sum_{l=0}^{25} w_l\, E_l \Pi_{\fFour} E_l^*
+                  = \sum_{l=0}^{25} (\hat\theta^l \wedge -)\, \Pi_{\fFour}\, (\hat\theta^l \wedge -)^*,
+\]
+which is manifestly independent of the choice of orthonormal basis and therefore commutes with the orthogonal action of $F_4$.
+Using the classical decomposition $W_3 \cong \mathbf{273} \oplus \mathbf{1053}$ ($V_{\omega_3} \oplus V_{\omega_1+\omega_4}$) into two non-isomorphic irreducible $F_4$-summands (Friedrich~\cite[\S2.6, Ex.~3.6]{Friedrich2002}, together with $\dim W_3 = 1326$), Schur's lemma implies that $T$ acts as a scalar on each summand, taken from $\{8, 24\}$ by~\eqref{eq:proj-ids}.
+The supplementary total trace $\tr T = 14{,}976$ (Table~\ref{tab:grades}) uniquely identifies the two scalars as $24$ on $\mathbf{273}$ and $8$ on $V_{\omega_1+\omega_4}$ ($24\cdot 273 + 8\cdot 1053 = 14{,}976$, versus $27{,}456$ if swapped), consistent with $\tr T^2 = 24^2\cdot 273 + 8^2\cdot 1053 = 224{,}640$.
+\end{remark}
+
+%% ============================================================================
+\section{Diagonal Block Spectrum and the \texorpdfstring{$\mathrm{Spin}(8)$}{Spin(8)}-Triality Factorization}
+\label{sec:spectrum}
+%% ============================================================================
+
+Let $\xi = sH + tK \in \hOz$ be any diagonal symbol, with Jordan eigenvalues $(\lambda_0,\lambda_1,\lambda_2) = (s+t, -s+t, -2t)$ and invariants $q_2 = s^2 + 3t^2 = \|\xi\|^2$, $q_3 = \lambda_0\lambda_1\lambda_2 = \det(\xi)$.
+Its dual covector $\xi^\flat = s\theta^0 + 3t\theta^1$ (since $w_0 = 1$, $w_1 = 3$) has $\Z_2^5$-grade \emph{zero}.
+Therefore, exterior multiplication $E(s,t) := sE_0 + 3tE_1$ preserves every $\Z_2^5$-grade $h \in \{0,\dots,31\}$ individually.
+
+Consider the ambient self-adjoint operator $B(s,t) := E(s,t)^*\, \Pi_{Q_3}\, E(s,t)$ on $\Lambda^2(V^*)$.
+For any $\omega \in \fFour$, $E(s,t)\omega \in W_3 = \ker \Pi_{Q_3}$, so $B(s,t)$ annihilates $\fFour$, maps $Q_2$ into itself, and restricts on $Q_2$ to the outgoing degree-$2$ Laplacian $L_2(\xi) = d_2(\xi)^\dagger d_2(\xi)$.
+Clearing the denominator $576 = 3\cdot 192$ produces the purely integral homogeneous quadratic matrix pencil in each grade $h$:
+\begin{equation}\label{eq:Ch}
+  C_h(s,t) := 576\, B_h(s,t)
+            = \diag(w_J : J \in P_h)\, E(s,t)^T\, \diag(3/w_J : J \in Z_h)\, R_h\, E(s,t),
+\end{equation}
+of size at most $12\times 12$ ($1\times 1$ for $h=0$, $12\times 12$ for $1\le h\le 7$, and $10\times 10$ for $8\le h\le 31$).
+
+\subsection{Lean-certified block annihilation, uniform rank \texorpdfstring{$248$}{248}, and triality polynomial}
+
+\begin{theorem}[Block-by-block annihilation, uniform rank $248$, and candidate spectrum; Lean-verified]
+\label{thm:diag-spec}
+For every $(s,t) \in \R^2$, with $q_2 = s^2 + 3t^2$ and $(\lambda_0,\lambda_1,\lambda_2) = (s+t,-s+t,-2t)$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item In grade $h = 0$, $C_0(s,t) = 0$.
+  \item In each nonzero grade $1 \le h \le 31$, define the homogeneous quadratic polynomials
+  \begin{align*}
+    (a_h, b_h) &:= (216\,q_2,\; 504\,q_2)
+      && (1 \le h \le 7), \\
+    (a_h, b_h) &:= \bigl(432\,q_2 - 162\,\lambda_i^2,\;\; 336\,q_2 + 126\,\lambda_i^2\bigr)
+      && \bigl(8 \le h \le 31,\; i = \lfloor h/8\rfloor - 1 \in \{0,1,2\}\bigr),
+  \end{align*}
+  and set $Y_h := C_h\bigl((a_h + b_h)I - C_h\bigr)$. Then identically on $\R^2$,
+  \begin{equation}\label{eq:CY-id}
+    C_h\, Y_h = a_h b_h\, C_h, \qquad \tr(Y_h) = 8\, a_h b_h.
+  \end{equation}
+\end{enumerate}
+Consequently, for every $(s,t) \neq (0,0)$, each nonzero grade $1 \le h \le 31$ satisfies $\rk(C_h(s,t)) = 8$, giving $\rk(L_2(\xi)) = \rk(d_2(\xi)) = 31 \cdot 8 = 248$, and every nonzero eigenvalue of $L_2(\xi) = C(s,t)/576$ on $Q_2$ belongs to the candidate set formed by the eight candidate branches (at most eight distinct values)
+\begin{equation}\label{eq:candidates}
+  \mathcal{C}(s,t) := \Bigl\{\tfrac{3}{8}q_2,\; \tfrac{7}{8}q_2\Bigr\}
+    \cup \Bigl\{ u_i := \tfrac{3}{4}q_2 - \tfrac{9}{32}\lambda_i^2,\;\;
+                 v_i := \tfrac{7}{12}q_2 + \tfrac{7}{32}\lambda_i^2 : i \in \{0,1,2\} \Bigr\}
+    \subset \bigl[\tfrac{3}{8}q_2,\, \tfrac{7}{8}q_2\bigr].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Every entry of $C_h(s,t)$ is homogeneous of degree $2$ in $(s,t)$, as are $a_h, b_h$.
+Thus $C_h Y_h - a_h b_h C_h$ is homogeneous of degree $6$, $\tr(Y_h) - 8a_h b_h$ is homogeneous of degree $4$, and $C_0$ is homogeneous of degree $2$.
+A homogeneous bivariate polynomial $f(s,t) = \sum_{j=0}^d c_j s^{d-j} t^j$ of degree $d \le 6$ vanishes identically on $\R^2$ if and only if $f(1,t)$ vanishes at seven distinct values of $t$ (covering $s = 0$ since $c_d$ is the leading coefficient of $f(1,t)$).
+Checking $C_0 = 0$ and~\eqref{eq:CY-id} over $\Z$ at $s = 1$, $t \in \{0,1,\dots,6\}$ across all $32$ grades ($224$ small integer matrix tests; certified inside Lean in \texttt{DiagIntegerA..H}) therefore proves (a)--(b) identically for all $(s,t) \in \R^2$.
+
+Now suppose $(s,t) \neq (0,0)$, so $q_2 > 0$.
+For each $i \in \{0,1,2\}$ and complementary $\{j,k\} = \{0,1,2\}\setminus\{i\}$, the relation $\lambda_i = -(\lambda_j + \lambda_k)$ yields
+\begin{equation}\label{eq:lambda-bound}
+  4q_2 - 3\lambda_i^2 = 2(\lambda_i^2 + \lambda_j^2 + \lambda_k^2) - 3(\lambda_j + \lambda_k)^2
+                      = (\lambda_j - \lambda_k)^2 \ge 0,
+\end{equation}
+so $0 \le \lambda_i^2 \le \tfrac{4}{3}q_2$.
+Dividing $a_h, b_h$ by $576$, every element of~\eqref{eq:candidates} satisfies
+\[
+  \tfrac{3}{8}q_2 \le u_i \le \tfrac{3}{4}q_2, \qquad
+  \tfrac{7}{12}q_2 \le v_i \le \tfrac{7}{8}q_2,
+\]
+so $a_h, b_h \in [216 q_2, 504 q_2]$ are strictly positive in every nonzero grade.
+Because $B_h = C_h/576$ is self-adjoint, $C_h$ is diagonalizable over $\R$, and $C_h(C_h - a_h I)(C_h - b_h I) = 0$ restricts its eigenvalues to $\{0, a_h, b_h\}$.
+On every eigenvector with eigenvalue $a_h$ or $b_h$ (including when $a_h = b_h$, which occurs at $\lambda_i^2 = \tfrac{1}{3}q_2$ where $u_i = v_i = \tfrac{21}{32}q_2$), $Y_h = C_h((a_h+b_h)I - C_h)$ acts as multiplication by the positive scalar $a_h b_h$, while on $\ker C_h$ it acts as $0$.
+Hence
+\[
+  8\,a_h b_h = \tr(Y_h) = (\rk C_h)\, a_h b_h \implies \rk C_h = 8
+\]
+for every $1 \le h \le 31$, uniformly across both regular and collision strata.
+Summing over $1 \le h \le 31$ gives $\rk L_2(\xi) = 31 \cdot 8 = 248$ (and $\rk d_2(\xi) = 248$ since $\ker(d_2^\dagger d_2) = \ker d_2$), and every nonzero eigenvalue of $L_2(\xi)$ lies in $\mathcal{C}(s,t)$.
+\end{proof}
+
+\begin{corollary}[Triality polynomial annihilation, nonvanishing, and Rayleigh bounds]
+\label{cor:poly-rayleigh}
+For every diagonal $\xi = sH + tK$, $L_2(\xi)\,P_{q_2,q_3}(L_2(\xi)) = 0$ in $\End(Q_2)$, every eigenvalue of $L_2(\xi)$ lies in $\{0\} \cup [\tfrac{3}{8}q_2, \tfrac{7}{8}q_2]$, and whenever $q_2 > 0$, $P_{q_2,q_3}(0) \neq 0$ (all Lean-verified in \texttt{TrialityFactors.lean}, \texttt{DiagonalSpectrum.lean}, and \texttt{RayleighBounds.lean}).
+Moreover, whenever $q_2 > 0$, the eight-factor product~\eqref{eq:P-factored} yields the quantitative positivity bound $P_{q_2,q_3}(0) \ge (\tfrac{3}{8}q_2)^8 > 0$ (a paper deduction not needed for Lean's exactness proof; at $q_2 = 0$, $P_{0,0}(0) = 0$).
+\end{corollary}
+
+\begin{proof}
+At $q_2 = 0$ ($\xi = 0$), $L_2(0) = 0$ and the claims are immediate.
+For $q_2 > 0$, $\sum\lambda_i = 0$ gives $\lambda_0\lambda_1 + \lambda_1\lambda_2 + \lambda_2\lambda_0 = -\tfrac{1}{2}\sum\lambda_i^2 = -q_2$ and $\lambda_0\lambda_1\lambda_2 = q_3$, so the elementary symmetric polynomials of $(\lambda_0^2, \lambda_1^2, \lambda_2^2)$ are
+\[
+  e_1(\lambda_i^2) = 2q_2, \qquad
+  e_2(\lambda_i^2) = q_2^2, \qquad
+  e_3(\lambda_i^2) = q_3^2,
+\]
+whence $\prod_{i=0}^2 (X - \lambda_i^2) = X(X - q_2)^2 - q_3^2$.
+Substituting $X = \tfrac{32}{9}(\tfrac{3}{4}q_2 - T)$ and $X = \tfrac{32}{7}(T - \tfrac{7}{12}q_2)$ gives
+\begin{align*}
+  \prod_{i=0}^2 (T - u_i) &= \Bigl(T - \tfrac{3}{4}q_2\Bigr)\Bigl(T - \tfrac{15}{32}q_2\Bigr)^2 + \Bigl(\tfrac{9}{32}\Bigr)^3 q_3^2, \\
+  \prod_{i=0}^2 (T - v_i) &= \Bigl(T - \tfrac{7}{12}q_2\Bigr)\Bigl(T - \tfrac{77}{96}q_2\Bigr)^2 - \Bigl(\tfrac{7}{32}\Bigr)^3 q_3^2.
+\end{align*}
+Multiplying by $(T - \tfrac{3}{8}q_2)(T - \tfrac{7}{8}q_2)$ yields
+\begin{equation}\label{eq:P-factored}
+  P_{q_2,q_3}(T) = \Bigl(T - \tfrac{3}{8}q_2\Bigr)\Bigl(T - \tfrac{7}{8}q_2\Bigr)\prod_{i=0}^2 (T - u_i)\prod_{i=0}^2 (T - v_i).
+\end{equation}
+Since every nonzero eigenvalue of the self-adjoint operator $L_2(\xi)$ belongs to $\mathcal{C}(s,t)$ (Theorem~\ref{thm:diag-spec}), $L_2(\xi)P_{q_2,q_3}(L_2(\xi)) = 0$ in an orthonormal eigenbasis of $Q_2$.
+All eight roots in~\eqref{eq:P-factored} lie in $[\tfrac{3}{8}q_2, \tfrac{7}{8}q_2]$, so $0$ is not a root (giving Lean's nonvanishing $P_{q_2,q_3}(0) \neq 0$) and~\eqref{eq:P-factored} further gives $P_{q_2,q_3}(0) \ge (\tfrac{3}{8}q_2)^8 > 0$; expanding $\langle L_2(\xi)\omega,\omega\rangle$ in the eigenbasis yields $\tfrac{3}{8}q_2\|\omega\|^2 \le \langle L_2(\xi)\omega,\omega\rangle \le \tfrac{7}{8}q_2\|\omega\|^2$ on $(\ker L_2(\xi))^\perp$ (and the upper bound on all of $Q_2$).
+\end{proof}
+
+\subsection{Exact branch multiplicities, degeneracies, and \texorpdfstring{$\mathrm{Spin}(8)$}{Spin(8)} branching (outside Lean)}
+The two Lean-certified identities~\eqref{eq:CY-id} suffice for Theorem~\ref{thm:main}, but they do not by themselves separate the multiplicities of $a_h$ and $b_h$ inside each $8$-dimensional range (for example, a rank-$8$ block acting as $a_h$ on all $8$ dimensions still satisfies $C_h Y_h = a_h b_h C_h$ and $\tr Y_h = 8 a_h b_h$).
+Resolving the individual branch multiplicities requires a third trace identity, which we record here as an exact supplementary integer computation outside Lean.
+
+\begin{proposition}[Supplementary exact trace and eigenvalue multiset; outside Lean]
+\label{prop:mults}
+Identically on $\R^2$, the integral matrices $C_h(s,t)$ of~\eqref{eq:Ch} satisfy
+\begin{equation}\label{eq:trC-id}
+  \tr\bigl(C_h(s,t)\bigr) = \begin{cases}
+    4a_h + 4b_h & (1 \le h \le 7), \\
+    7a_h + b_h & (8 \le h \le 31).
+  \end{cases}
+\end{equation}
+Consequently, for every nonzero $\xi \in \hOz\setminus\{0\}$ with Jordan eigenvalues $(\lambda_0,\lambda_1,\lambda_2)$, the spectrum of $L_2(\xi)$ on $Q_2$ is the exact multiset of branches in Table~\ref{tab:spectrum}, where coincident branch values are summed into a single eigenspace.
+(At $\xi = 0$, $L_2(0) = 0$ on all $273$ dimensions and $\im d_1(0) = 0$.)
+\end{proposition}
+
+\begin{proof}
+Because $\tr(C_h(s,t))$ and the right-hand side of~\eqref{eq:trC-id} are homogeneous of degree $2$ in $(s,t)$, agreement at three values $t \in \{0,1,2\}$ (with $s = 1$) proves~\eqref{eq:trC-id} identically on $\R^2$.
+The companion script \texttt{supplementary\_checks.py} verifies~\eqref{eq:trC-id} (together with~\eqref{eq:CY-id}) over $\Z$ at all $s=1$, $t \in \{0,\dots,6\}$ across all $31$ nonzero grades ($224$ total checks including $C_0 = 0$).
+By Theorem~\ref{thm:diag-spec}, for $(s,t) \neq (0,0)$, $C_h$ has rank $8$ with nonzero eigenvalues in $\{a_h, b_h\}$.
+When $a_h \neq b_h$, the system $m_a + m_b = 8$ and $m_a a_h + m_b b_h = \tr(C_h)$ uniquely forces $(m_a, m_b) = (4,4)$ for $1 \le h \le 7$ and $(m_a, m_b) = (7,1)$ for $8 \le h \le 31$; when $a_h = b_h$ ($\lambda_i^2 = \tfrac{1}{3}q_2$), both branches coincide at $u_i = v_i = \tfrac{21}{32}q_2$ with combined multiplicity $7+1 = 8$ per grade.
+Summing across the $7$ octonionic grades and the three $8$-grade slot sectors yields the branch multiset of Table~\ref{tab:spectrum}.
+\end{proof}
+
+\smallskip\noindent\textbf{Complete classification of branch collisions and multiplicity patterns.}
+Table~\ref{tab:spectrum} lists a \emph{multiset of eight positive branches}; equal values must be merged into a single eigenspace.
+For $q_2 > 0$, checking all pairwise equalities among $\tfrac{3}{8}q_2$, $\tfrac{7}{8}q_2$, $u_i$, and $v_j$ separates the two-type \emph{stabilizer} stratification on $S^{25}$ from the finer partition into four \emph{eigenvalue-collision patterns} (note that these four cases classify collision/multiplicity patterns, not four fixed isospectral sets, since the generic case is a continuous one-parameter family of distinct spectra):
+\begin{itemize}[leftmargin=2em]
+  \item Because $\tfrac{3}{8} < \tfrac{7}{12} \le v_j/q_2$ and $u_i/q_2 \le \tfrac{3}{4} < \tfrac{7}{8}$, no collision occurs between $\tfrac{3}{8}q_2$ and $\tfrac{7}{8}q_2$, between $\tfrac{3}{8}q_2$ and $v_j$, or between $\tfrac{7}{8}q_2$ and $u_i$.
+  \item $u_i = \tfrac{3}{8}q_2$ or $v_i = \tfrac{7}{8}q_2$ holds iff $\lambda_i^2 = \tfrac{4}{3}q_2$, i.e., $\lambda_j = \lambda_k$ by~\eqref{eq:lambda-bound} (the $\mathrm{Spin}(9)$ orbits).
+  \item $u_i = u_j$ or $v_i = v_j$ ($i \neq j$) holds iff $\lambda_i^2 = \lambda_j^2$, i.e., $\lambda_i = \lambda_j$ ($\mathrm{Spin}(9)$) or $\lambda_i = -\lambda_j$ (forcing $\lambda_k = 0$, i.e., $\det(\xi) = 0$).
+  \item Same-slot collisions $u_i = v_i$ hold iff $3\lambda_i^2 = q_2$; setting $x = \lambda_i$, $y = \lambda_j$, $\lambda_k = -x-y$ gives $3x^2 - (x^2+xy+y^2) = (x-y)(2x+y) = (x-y)(x-\lambda_k) = 0$, again exclusively on the $\mathrm{Spin}(9)$ orbits.
+  \item Cross-slot collisions $u_i = v_j$ ($i \neq j$): with $x = \lambda_i$, $y = \lambda_j$, $\lambda_k = -x-y$, we have $q_2 = x^2 + xy + y^2$ and
+  \begin{equation}\label{eq:cross-slot}
+    96(u_i - v_j) = 16q_2 - 27x^2 - 21y^2 = -(x - y)(11x - 5y),
+  \end{equation}
+  which vanishes off the $\mathrm{Spin}(9)$ orbits iff $11\lambda_i = 5\lambda_j$, i.e., $(\lambda_0,\lambda_1,\lambda_2)$ is proportional (up to permutation and nonzero scaling) to $(5, 11, -16)$.
+\end{itemize}
+Because the spectrum of $L_2(\xi)$ is even in $\xi$, the unit sphere $S^{25}$ partitions into exactly \emph{four} eigenvalue-collision patterns determined by $q_3^2/q_2^3 \in [0, 4/27]$ (all four reproduced in \texttt{paper/supplementary\_checks.py}):
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Repeated-eigenvalue $\mathrm{Spin}(9)$ orbits} (two unit orbits, $q_3^2/q_2^3 = 4/27$; e.g., $\diag(2,-1,-1)$, $q_2 = 3$, $q_3 = 2$): here $\lambda_0^2 = \tfrac{4}{3}q_2$ and $\lambda_1^2 = \lambda_2^2 = \tfrac{1}{3}q_2$, causing $u_0 = \tfrac{3}{8}q_2$, $v_0 = \tfrac{7}{8}q_2$, and $u_1 = u_2 = v_1 = v_2 = \tfrac{21}{32}q_2$. Combining coincident branches yields \emph{three} distinct positive eigenvalues of $L_2(\xi)/q_2$:
+  \[
+    0\;(25),\qquad \tfrac{3}{8}\;(84),\qquad \tfrac{21}{32}\;(128),\qquad \tfrac{7}{8}\;(36).
+  \]
+  \item \emph{Determinant-zero principal $\mathrm{Spin}(8)$ orbit} (one unit orbit, $q_3 = 0$; e.g., $\diag(1,-1,0)$, $q_2 = 1$): despite principal stabilizer $\mathrm{Spin}(8)$, $\lambda_0^2 = \lambda_1^2 = q_2$ and $\lambda_2^2 = 0$ produce collisions $u_0 = u_1 = \tfrac{15}{32}q_2$ and $v_0 = v_1 = \tfrac{77}{96}q_2$, leaving \emph{six} distinct positive eigenvalues of $L_2(\xi)/q_2$:
+  \[
+    0\;(25),\quad \tfrac{3}{8}\;(28),\quad \tfrac{15}{32}\;(112),\quad \tfrac{7}{12}\;(8),\quad \tfrac{3}{4}\;(56),\quad \tfrac{77}{96}\;(16),\quad \tfrac{7}{8}\;(28).
+  \]
+  \item \emph{Cross-slot collision principal $\mathrm{Spin}(8)$ orbits} (two unit orbits, $q_3^2/q_2^3 = 880^2/201^3 = 774{,}400/8{,}120{,}601$; e.g., $\diag(5,11,-16)$, $s = -3$, $t = 8$, $q_2 = 201$, $q_3 = -880$): despite three distinct nonzero Jordan eigenvalues and principal stabilizer $\mathrm{Spin}(8)$, equation~\eqref{eq:cross-slot} gives $u_0/q_2 = v_1/q_2 = \tfrac{1533}{2144}$ with merged multiplicity $56 + 8 = 64$, leaving \emph{seven} distinct positive eigenvalues of $L_2(\xi)/q_2$ (also verified directly on all $32$ reconstructed blocks $C_h(-3,8)$ in \texttt{supplementary\_checks.py}):
+  \[
+    0\;(25),\quad \tfrac{3}{8}\;(28),\quad \tfrac{105}{268}\;(56),\quad \tfrac{1245}{2144}\;(56),\quad \tfrac{1309}{2144}\;(8),\quad \tfrac{1533}{2144}\;(64),\quad \tfrac{231}{268}\;(8),\quad \tfrac{7}{8}\;(28).
+  \]
+  \item \emph{Generic principal $\mathrm{Spin}(8)$ orbits} (open dense complement, $q_3^2/q_2^3 \notin \{0,\, 880^2/201^3,\, 4/27\}$; e.g., $\diag(1,2,-3)$, $q_2 = 7$, $q_3 = -6$): all \emph{eight} positive branches are distinct:
+  \[
+    0\;(25),\quad \tfrac{3}{8}\;(28),\quad \tfrac{87}{224}\;(56),\quad \tfrac{33}{56}\;(56),\quad \tfrac{59}{96}\;(8),\quad \tfrac{17}{24}\;(8),\quad \tfrac{159}{224}\;(56),\quad \tfrac{83}{96}\;(8),\quad \tfrac{7}{8}\;(28).
+  \]
+\end{enumerate}
+In particular, note carefully the role of $P_{q_2,q_3}(T)$ on $Q_3$: because $\ker M_3(\xi)$ has dimension $1026$ and $P_{q_2,q_3}(0) \neq 0$ for $\xi \neq 0$, $P_{q_2,q_3}$ does \emph{not} annihilate $M_3(\xi)$ on all of $Q_3$ (that is precisely why $D_3(\xi) = P_{q_2,q_3}(M_3(\xi))$ is invertible on $\ker d_2(\xi)^\dagger$!).
+Rather, $T P_{q_2,q_3}(T)$ annihilates $L_2(\xi)$ on $Q_2$ and $M_3(\xi)$ on $Q_3$.
+Restricted to the $248$-dimensional positive spectral subspace $(\ker L_2(\xi))^\perp \cong (\ker M_3(\xi))^\perp$, the minimal polynomial is the product of the distinct positive linear factors: by Proposition~\ref{prop:mults} and the collision classification above, it equals $P_{q_2,q_3}(T)$ (degree $8$) generically, drops to degree $7$ on the cross-slot collision orbits $\pm(5,11,-16)$, drops to degree $6$ on the $\det = 0$ orbit, and drops to degree $3$ on the $\mathrm{Spin}(9)$ orbits.
+(None of these branch collisions affects the universal annihilator $L_2 P_{q_2,q_3}(L_2) = 0$, the uniform spectral bounds $[\tfrac{3}{8}q_2, \tfrac{7}{8}q_2]$, or the uniform order-$16$ completion $D_3(\xi) = P_{q_2,q_3}(M_3(\xi))$.)
+
+\smallskip\noindent\textbf{Classical $\mathrm{Spin}(8)$ branching interpretation (outside Lean).}
+At a diagonal $\xi = sH + tK$, the stabilizer contains $\mathrm{Spin}(8) \subset F_4$, under which $V$ decomposes as $\mathbf{1}_H \oplus \mathbf{1}_K \oplus \mathbf{8}_v \oplus \mathbf{8}_s \oplus \mathbf{8}_c$ (diagonal $\oplus \Oct_x \oplus \Oct_y \oplus \Oct_z$).
+Using the classical $\mathrm{Spin}(8)$ identities $\Lambda^2(\mathbf{8}_\alpha) = \mathbf{28}$ and $\mathbf{8}_\beta \otimes \mathbf{8}_\gamma = \mathbf{8}_\alpha \oplus \mathbf{56}_\alpha$ ($\{\alpha,\beta,\gamma\} = \{v,s,c\}$), the exterior square branches as
+\[
+  \Lambda^2(V)\big|_{\mathrm{Spin}(8)}
+  = \mathbf{1} \;\oplus\; 3\cdot\mathbf{28} \;\oplus\; \bigoplus_{\alpha \in \{v,s,c\}} \bigl(3\cdot\mathbf{8}_\alpha \oplus \mathbf{56}_\alpha\bigr),
+\]
+where $\mathbf{1}$ sits in grade $h = 0$, $3\cdot\mathbf{28}$ spans the $7$-grade octonionic sector $1 \le h \le 7$, and $3\cdot\mathbf{8}_\alpha \oplus \mathbf{56}_\alpha$ spans the $8$-grade slot sector $8(i+1) \le h < 8(i+2)$ ($i = 0,1,2$).
+Note that \emph{individual nonzero $\Z_2^5$-grades are not $\mathrm{Spin}(8)$-invariant} (whereas grade $h = 0$ is itself the invariant line $\mathbf{1}$); only the summed sectors ($h = 0$, $1 \le h \le 7$, and $8(i+1) \le h < 8(i+2)$) are $\mathrm{Spin}(8)$-submodules.
+Removing $\fFour|_{\mathrm{Spin}(8)} = \mathbf{28} \oplus \mathbf{8}_v \oplus \mathbf{8}_s \oplus \mathbf{8}_c$ leaves
+\[
+  Q_2\big|_{\mathrm{Spin}(8)} = \mathbf{1} \;\oplus\; 2\cdot\mathbf{28} \;\oplus\; \bigoplus_{\alpha \in \{v,s,c\}} \bigl(2\cdot\mathbf{8}_\alpha \oplus \mathbf{56}_\alpha\bigr),
+\]
+and removing $\im d_1(\xi) \cong V/\R\xi \cong \mathbf{1} \oplus \mathbf{8}_v \oplus \mathbf{8}_s \oplus \mathbf{8}_c$ (for $\xi \neq 0$) leaves
+\[
+  (\im d_1(\xi))^\perp\big|_{\mathrm{Spin}(8)} = 2\cdot\mathbf{28} \;\oplus\; \bigoplus_{\alpha \in \{v,s,c\}} \bigl(\mathbf{56}_\alpha \oplus \mathbf{8}_\alpha\bigr).
+\]
+In the octonionic sector $1 \le h \le 7$, the two distinct eigenvalues $\tfrac{3}{8}q_2$ and $\tfrac{7}{8}q_2$ each have multiplicity $28$ (Proposition~\ref{prop:mults}), so their eigenspaces are the two irreducible $\mathbf{28}$ summands.
+In each slot sector $i$, the module $\mathbf{56}_\alpha \oplus \mathbf{8}_\alpha$ is multiplicity-free; by Schur's lemma and the dimension split $56 \neq 8$, the branch $u_i$ acts on the unique $\mathbf{56}_\alpha$ summand and $v_i$ acts on the remaining $\mathbf{8}_\alpha$ summand (colliding on $\mathbf{56}_\alpha \oplus \mathbf{8}_\alpha$ when $u_i = v_i = \tfrac{21}{32}q_2$).
+
+\begin{table}[ht]
+\centering
+\caption{Branch multiset of the outgoing degree-$2$ Laplacian $L_2(\xi) = d_2(\xi)^\dagger d_2(\xi)$ on $Q_2$ for \emph{nonzero} $\xi \in \hOz\setminus\{0\}$ with Jordan eigenvalues $(\lambda_0,\lambda_1,\lambda_2)$ ($q_2 = \|\xi\|^2 = \tfrac{1}{2}\sum\lambda_i^2$). Equal branch values must be combined on collision orbits (the $\mathrm{Spin}(9)$, $\det = 0$, and $\pm(5,11,-16)$ orbits; see text); at $\xi = 0$, $L_2(0) = 0$ on all $273$ dimensions. Lean certifies rank $248$, inclusion in the eight positive candidate branches, and the range $[\tfrac{3}{8}q_2, \tfrac{7}{8}q_2]$; the individual multiplicities (Proposition~\ref{prop:mults}) and $\mathrm{Spin}(8)$ labels are outside Lean.}
+\label{tab:spectrum}
+\resizebox{\linewidth}{!}{%
+\renewcommand{\arraystretch}{1.24}%
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+$\mathrm{Spin}(8)$ module (summed sector) & $\Z_2^5$-grade sector & Mult & Branch value & Range of $\mu/q_2$ \\
+\midrule
+$\mathbf{1}\!\oplus\!\mathbf{8}_v\!\oplus\!\mathbf{8}_s\!\oplus\!\mathbf{8}_c = \im d_1(\xi)$ & $h\!=\!0$ ($1$), $8\!\le\!h\!\le\!31$ ($1$ ea.) & $25$ & $0$ & $0$ \\
+$\mathbf{28}$ (first copy) & $1 \le h \le 7$ ($4$ ea.) & $28$ & $\tfrac{3}{8} q_2$ & $\tfrac{3}{8}$ \\
+$\mathbf{28}$ (second copy) & $1 \le h \le 7$ ($4$ ea.) & $28$ & $\tfrac{7}{8} q_2$ & $\tfrac{7}{8}$ \\
+$\mathbf{56}_v,\;\mathbf{56}_s,\;\mathbf{56}_c$ (triality) & $8(i\!+\!1)\!\le\!h\!<\!8(i\!+\!2)$ ($7$ ea.) & $56\!\times\!3$ & $\tfrac{3}{4}q_2 - \tfrac{9}{32}\lambda_i^2$ & $[\tfrac{3}{8},\, \tfrac{3}{4}]$ \\
+$\mathbf{8}_v,\;\mathbf{8}_s,\;\mathbf{8}_c$ (triality) & $8(i\!+\!1)\!\le\!h\!<\!8(i\!+\!2)$ ($1$ ea.) & $8\!\times\!3$ & $\tfrac{7}{12}q_2 + \tfrac{7}{32}\lambda_i^2$ & $[\tfrac{7}{12},\, \tfrac{7}{8}]$ \\
+\midrule
+Total on $Q_2$ ($\xi \neq 0$) & all $32$ grades & $\mathbf{273}$ & & $[\tfrac{3}{8},\, \tfrac{7}{8}]$ on $(\im d_1)^\perp$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%% ============================================================================
+\section{Forward Exactness and Palindromic Elliptic Completion}
+\label{sec:exactness}
+%% ============================================================================
+
+We now complete the proof of Theorem~\ref{thm:main}. By Proposition~\ref{prop:naturality}, it suffices to treat a nonzero diagonal symbol $\xi = sH + tK$ ($(s,t)\neq(0,0)$).
+
+\smallskip\noindent\textbf{Exactness at $\mathbf{1}$, $\mathbf{26}$, and $\mathbf{273}$.}
+First, $d_0(\xi) : \Lambda^0(V^*) \to \Lambda^1(V^*)$ sends $1 \mapsto \xi^\flat \neq 0$, so $\ker d_0(\xi) = 0$ and $\dim\im d_0(\xi) = 1$.
+
+Second, consider $d_1(\xi) = \pi_{Q_2}\circ(\xi\wedge -) : \Lambda^1(V^*) \to Q_2$.
+Let $S_{\mathrm{diag}} := \{\omega \in \Lambda^2(V^*) : \omega_p = 0 \text{ for every pair } p = (p_0,p_1) \text{ with } p_0 \ge 2\}$ denote the diagonal-supported coordinate sector (pairs containing index $0$ or $1$).
+Because $\xi^\flat = s\theta^0 + 3t\theta^1$ is supported on $\{0,1\}$, every wedge $\xi^\flat \wedge \alpha$ lies in $S_{\mathrm{diag}}$.
+We claim that $S_{\mathrm{diag}} \cap \fFour = \{0\}$ (matching \texttt{DiagonalSectorDisjoint.lean}): for any $x \in \fFour$, write $y_p := \sqrt{w_p}\, x_p$ for its coordinate in the rational dual basis $\theta^p$.
+By Proposition~\ref{prop:projectors}(a), $F y = 12 y$, so $12 y_p = \sum_q F_{pq} y_q$ for every pair $p$.
+If $x \in S_{\mathrm{diag}} \cap \fFour$ were nonzero, choosing a pair $p$ maximizing $|y_p| > 0$ would force $p_0 < 2$ and, by the row-sum bound $\sum_{q_0 < 2} |F_{pq}| \le 6$ of Proposition~\ref{prop:projectors},
+\[
+  12|y_p| = \Bigl|\sum_{q_0 < 2} F_{pq} y_q\Bigr| \le \Bigl(\sum_{q_0 < 2} |F_{pq}|\Bigr)|y_p| \le 6|y_p|,
+\]
+a contradiction.
+Hence $S_{\mathrm{diag}} \cap \fFour = \{0\}$ (geometrically, $(\fFour)_0 = 0$, while in every slot grade $8 \le h \le 31$ the $1$-dimensional line $(\fFour)_h$ has nonzero mixed-slot weight).
+Therefore $\ker d_1(\xi) = \{\alpha : \xi^\flat\wedge\alpha \in \fFour\} = \ker(\xi^\flat \wedge -) = \R\xi^\flat = \im d_0(\xi)$, and $\rk d_1(\xi) = 26 - 1 = 25$.
+
+Third, for any $\alpha \in \Lambda^1(V^*)$, write $\xi^\flat\wedge\alpha = d_1(\xi)\alpha + \eta$ with $\eta \in \fFour$. Then
+\[
+  \xi^\flat \wedge d_1(\xi)\alpha = \xi^\flat\wedge(\xi^\flat\wedge\alpha) - \xi^\flat\wedge\eta = -\xi^\flat\wedge\eta \in W_3 = \ker \pi_{Q_3},
+\]
+so $d_2(\xi)\circ d_1(\xi) = 0$.
+By Theorem~\ref{thm:diag-spec}, $\rk d_2(\xi) = 248$, so $\dim\ker d_2(\xi) = 273 - 248 = 25 = \dim\im d_1(\xi)$, proving $\ker d_2(\xi) = \im d_1(\xi)$.
+In particular, $(\im d_1(\xi))^\perp = (\ker d_2(\xi))^\perp = (\ker L_2(\xi))^\perp$, which upgrades Corollary~\ref{cor:poly-rayleigh} to the Rayleigh lower bound~\eqref{eq:rayleigh-lo} on $(\im d_1(\xi))^\perp$.
+
+\smallskip\noindent\textbf{Exactness of the middle operator $D_3(\xi)$ and the adjoint tail.}
+Write $A := d_2(\xi) : Q_2 \to Q_3$, $L := A^\dagger A = L_2(\xi)$, $M' := A A^\dagger = M_3(\xi)$, and $P := P_{q_2,q_3}$.
+By induction on powers, $(M')^k A = A L^k$ for all $k \ge 0$, so
+\[
+  D_3(\xi)\, A = P(M')\, A = A\, P(L).
+\]
+For any $u \in Q_2$, Corollary~\ref{cor:poly-rayleigh} gives $L P(L) u = 0$, whence $\|A P(L) u\|^2 = \langle L P(L)u, P(L)u\rangle = 0$ and $D_3(\xi)(Au) = 0$, proving $\im A \subseteq \ker D_3(\xi)$.
+On the orthogonal complement $(\im A)^\perp = \ker A^\dagger$, we have $M' w = A A^\dagger w = 0$, so $D_3(\xi) w = P(0) w$.
+Because $P(0) \neq 0$ (indeed $P(0) \ge (\tfrac{3}{8}q_2)^8 > 0$ by Corollary~\ref{cor:poly-rayleigh}; Lean's \texttt{MiddlePolynomial.lean} uses only nonvanishing $P(0) \neq 0$), $D_3(\xi)$ acts as an invertible scalar on $\ker A^\dagger$.
+Using the orthogonal decomposition $Q_3 = \im A \oplus \ker A^\dagger$, we conclude immediately that
+\[
+  \ker D_3(\xi) = \im d_2(\xi) \quad (\dim 248), \qquad
+  \im D_3(\xi) = \ker d_2(\xi)^\dagger \quad (\dim 1026).
+\]
+Finally, for every linear map $S$ between finite-dimensional real inner-product spaces, $\ker S^\dagger = (\im S)^\perp$ and $\im S^\dagger = (\ker S)^\perp$.
+Applying these identities to $\ker d_2 = \im d_1$, $\ker d_1 = \im d_0$, and $\ker d_0 = 0$ yields
+\[
+  \ker d_1(\xi)^\dagger = \im d_2(\xi)^\dagger, \qquad
+  \ker d_0(\xi)^\dagger = \im d_1(\xi)^\dagger, \qquad
+  \im d_0(\xi)^\dagger = \Lambda^0(V^*),
+\]
+completing the proof of Theorem~\ref{thm:main}. \qed
+
+\begin{remark}[Relation to general constant-rank polynomial completions]
+\label{rem:raita-comparison}
+Once forward exactness and constant rank $\rk d_2(\xi) = 248$ are established for all $\xi \in V\setminus\{0\}$, the existence of an $F_4$-equivariant palindromic polynomial completion on these \emph{exact same bundles} (total real rank $3{,}148$) follows directly from Rai\c{t}\u{a}'s general constant-rank projector construction~\cite[\S2, Remark~1]{Raita2019} (see also~\cite[Thm.~1, Lem.~2 in \texttt{arXiv:2112.11773v1}]{Raita2024}, and Arroyo-Rabasa--Simental~\cite{ArroyoRabasaSimental2023} for general exact annihilators and their orders).
+Indeed, factoring the characteristic polynomial of $M_3(\xi) = d_2(\xi)d_2(\xi)^\dagger$ as
+\[
+  \det\bigl(TI - M_3(\xi)\bigr) = T^{1274 - 248}\, H_\xi(T) \qquad (\xi \neq 0),
+\]
+the discarded low characteristic coefficients vanish identically on $V$, so the coefficients of $H_\xi(T)$ are homogeneous $F_4$-invariant polynomials in $\xi$, and $H_\xi(M_3(\xi)) = H_\xi(0)\,\Pi_{\ker d_2(\xi)^\dagger}$ defines a homogeneous $F_4$-equivariant middle symbol with kernel $\im d_2(\xi)$ and image $\ker d_2(\xi)^\dagger$ of differential order $2\cdot 248 = 496$ (an upper bound, not a lower bound).
+Replacing the multiplicity-weighted characteristic polynomial $H_\xi(T)$ by the degree-$8$ triality polynomial $P_{q_2,q_3}(T)$ collapses the order from $496$ to $16$ inside our Lean-verified construction (Theorem~\ref{thm:main}); as shown outside Lean in Proposition~\ref{prop:order10}, cancelling a common positive sextic factor lowers the order further to~$10$.
+\end{remark}
+
+%% ============================================================================
+\section{Formal Verification in Lean~4 and Provenance}
+\label{sec:lean}
+%% ============================================================================
+
+The complete statement of Theorem~\ref{thm:main} was frozen in \texttt{Challenge.lean} ($285$ lines) as the root theorem {\small\texttt{F4InstantonComplex.main\_theorem}} before formalization began and verified from first principles in Lean~4 ({\small\texttt{leanprover/lean4:v4.35.0}}, Mathlib revision {\small\texttt{56a005855e}}).
+
+\smallskip\noindent\textbf{Explicit Lean vs.\ outside-Lean boundary.}
+To keep the formal guarantee unambiguous:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Certified in Lean~4:} all four parts of Theorem~\ref{thm:main}, together with the internal proofs of compact-orbit diagonalization, exterior naturality, $F_h^2 = 12 F_h$, $T_h(T_h-8I)(T_h-24I) = 0$, total $\tr(F) = 624$, per-grade $\tr(32T_h - T_h^2) \in \{4224, 6144, 8640\}$, the row-sum bound $\sum_{q_0<2}|F_{pq}|\le 6$, the two diagonal-block identities~\eqref{eq:CY-id} ($C_h Y_h = a_h b_h C_h$ and $\tr Y_h = 8a_h b_h$), ranks $\rk d_1(\xi) = 25$ and $\rk d_2(\xi) = 248$ for $\xi \neq 0$, nonvanishing $P_{q_2,q_3}(0) \neq 0$ for $\xi \neq 0$, and inclusion of every nonzero eigenvalue of $L_2(\xi)$ in the eight candidate branches $\mathcal{C}(s,t)$.
+  \item \emph{Outside Lean~4:} the classical Lie identifications $\fFour = \Der(\hO)$, $Q_2 \cong V_{\omega_3}$, $Q_3 \cong V_{\omega_2}$, and $\mathrm{Spin}(26)$ half-spinor irreducibility (\S\ref{sec:intro}); the complexified fiber symbol homotopy in $K^0_{F_4}(D(V^*), S(V^*)) \cong K^0_{F_4,c}(V^*)$ (\S\ref{sec:intro}); the quantitative positivity lower bound $P_{q_2,q_3}(0) \ge (\tfrac{3}{8}q_2)^8$ for $q_2 > 0$ in Corollary~\ref{cor:poly-rayleigh}; the individual Table~\ref{tab:grades} columns $|P_h|, \tr F_h, |Z_h|, \tr T_h, \tr T_h^2$ and Remark~\ref{rem:T-eigenvalues}; the third trace identity~\eqref{eq:trC-id}, exact branch multiplicities, four eigenvalue-collision patterns, and $\mathrm{Spin}(8)$ branching of Proposition~\ref{prop:mults} and Table~\ref{tab:spectrum}; the $\mathrm{Spin}(9) \subset \mathrm{SO}(16)$ companion rank check in \S\ref{sec:comparison}; and the order-$10$ sextic-cancellation reduction, scalar-projector sharpness, and $\mathrm{Spin}(8)$ multiplicities in $Q_3$ of Proposition~\ref{prop:order10} and Remark~\ref{rem:q3-mults}. The standalone zero-dependency script \texttt{paper/supplementary\_checks.py} reproduces the $216$ direct Cayley nine-point checks of Lemma~\ref{lem:cayley}, the Table~\ref{tab:grades} traces and diagonal-sector row-sum bound, the $224$ diagonal-block tests including $\tr(C_h)$, all four eigenvalue-collision patterns of \S\ref{sec:spectrum} (including a direct $32$-block check at $\diag(5,11,-16)$), the $\mathrm{Spin}(9)\subset\mathrm{SO}(16)$ mod-$1009$ rank certificate, and all finite checks for Proposition~\ref{prop:order10} and Remark~\ref{rem:q3-mults}.
+\end{itemize}
+
+\smallskip\noindent\textbf{Module structure and kernel-only finite certificates.}
+The inclusive import closure of \texttt{src/Main.lean} comprises $134$ local Lean~4 modules ($3{,}572$ physical lines; there are $7$ additional unused \texttt{.lean} files under \texttt{src/} outside this closure, for $141$ files / $3{,}620$ lines total under \texttt{src/}):
+\begin{itemize}[leftmargin=2em]
+  \raggedright
+  \item \emph{Albert core and Newton identity} ({\small\texttt{AlbertCore}}, {\small\texttt{AlbertNewtonCubic}}, {\small\texttt{TraceAssociativity}}, {\small\texttt{TraceCoordinates}}, {\small\texttt{TraceSkew}}): Fano table, cyclic invariance, isometry $V \to \hOz$, and~\eqref{eq:newton-cubic}.
+  \item \emph{Compact-orbit diagonalization and Jordan identity} ({\small\texttt{CompactAlbertOrbit}}, {\small\texttt{RegularRotationAction}}, {\small\texttt{RegularRotationOperator}}, {\small\texttt{RotationFiniteTable}}, {\small\texttt{RotationNineSamples}}, {\small\texttt{RotationTestsXLo}}, {\small\texttt{RotationTestsXHi}}, {\small\texttt{RotationTestsYLo}}, {\small\texttt{RotationTestsYHi}}, {\small\texttt{RotationTestsZLo}}, {\small\texttt{RotationTestsZHi}}, {\small\texttt{RotationTestsAll}}, {\small\texttt{DiagonalMaximum}}, {\small\texttt{JordanOfDiagonalization}}, {\small\texttt{JordanPolarization}}): the $24$ rational Cayley curves $R_U(z)$, nine-point polynomial product certificates, trace-based orthogonality, maximization over $\mathcal{K}$, and Corollary~\ref{cor:jordan}.
+  \item \emph{Exterior naturality} ({\small\texttt{ExteriorIsometries}}, {\small\texttt{ExteriorDerivAction}}, {\small\texttt{ExteriorWedgeAction}}, {\small\texttt{SymbolNaturality}}, {\small\texttt{OrbitModel}}, {\small\texttt{AllFibers}}): Cauchy--Binet isometry on \texttt{IncTuple} forms and transport of \texttt{fiberFacts} across $\mathcal{K}$.
+  \item \emph{$\Z_2^5$-graded projectors and diagonal spectrum} ({\small\texttt{F4Projector}}, {\small\texttt{FrameSquareCert}}, {\small\texttt{FrameCubicBatchA..H}}, {\small\texttt{WedgeFrameProjector}}, {\small\texttt{FramePairSum}}, {\small\texttt{FrameTraces}}, {\small\texttt{GradedDimensions}}, {\small\texttt{ComplementDimensions}}, {\small\texttt{DiagIntegerA..H}}, {\small\texttt{DiagonalInterpolation}}, {\small\texttt{DiagonalSpectrum}}, {\small\texttt{TrialityFactors}}): kernel-verified certificates for~\eqref{eq:proj-ids},~\eqref{eq:combined-traces}, and the $224$ bivariate evaluations of~\eqref{eq:CY-id}.
+  \item \emph{Exactness and assembly} ({\small\texttt{DiagonalSectorDisjoint}}, {\small\texttt{DiagonalFirstRank}}, {\small\texttt{ForwardExactness}}, {\small\texttt{RayleighBounds}}, {\small\texttt{MiddlePolynomial}}, {\small\texttt{DualExactness}}, {\small\texttt{Main}}): row-sum disjointness and assembly of Theorem~\ref{thm:main}.
+\end{itemize}
+The finite block certificates inside the Lean proof use \texttt{decide +kernel} (with small Fano-table checks in \texttt{AlbertNewtonCubic.lean} discharged directly by \texttt{rfl}/\texttt{norm\_num}); all proofs are kernel-checked with zero uses of \texttt{native\_decide} or \texttt{Lean.ofReduceBool}, so {\small\texttt{F4InstantonComplex.\allowbreak main\_theorem}} depends solely on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\needspace{10\baselineskip}
+\smallskip\noindent\textbf{Cryptographic digests and comparator certificate.}
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{Challenge.lean} SHA-256:\\
+        {\footnotesize\texttt{be1868ddc66a315708d01ecdff0a53aabc32069c5c87dd793d9d62b221e9b665}}
+  \item \texttt{src/Main.lean} SHA-256:\\
+        {\footnotesize\texttt{6572f40ab9078e8363e76f308de0c3d042d2521ab056cdfa1971de57be85bdb9}}
+  \item Pinned toolchain and Mathlib commit:\\
+        {\footnotesize\texttt{leanprover/lean4:v4.35.0}}, Mathlib {\footnotesize\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}}
+  \item \texttt{lake comparator --paranoid} (completed December~2, 2026; record~\#11): \texttt{exit\_code = 0}, $9{,}048$ Challenge jobs / $9{,}182$ Main jobs, \texttt{Your solution is okay!}; six checker configurations accepted the proof: \texttt{nanoda}, \texttt{lean-default} (Lean's default kernel), \texttt{leanchecker-paranoid} (hardened \texttt{leanchecker} build), \texttt{lean4lean} ($47{,}466$ declarations checked), \texttt{con-leche} ($47{,}469$ declarations, \texttt{--verified}), and \texttt{con-ron} ($47{,}469$ declarations, \texttt{--verified}). (Earlier plain-mode record~\#8 was also accepted by \texttt{nanoda} and \texttt{lean-default}.)
+\end{itemize}
+Note that the two SHA-256 digests identify the root files \texttt{Challenge.lean} and \texttt{src/Main.lean} rather than hashing the full transitive import tree; reproducible verification uses the accompanying pinned source tree, \texttt{lean-toolchain}, \texttt{lakefile.toml}, \texttt{lake-manifest.json}, and \texttt{comparator.json}.
+
+\begin{remark}[Provenance and Methodology]
+The Lean~4 formalization was produced autonomously by Hermes Agent with the automated Lean~4 proof-discovery plugin {\small\texttt{hermes-\allowbreak proof-\allowbreak finder}}, pairing {\small\texttt{openai/\allowbreak gpt-6.2-astra}} (primary researcher and formalizer) with {\small\texttt{google/\allowbreak gemini-4-neon}} (independent cross-model referee), closing all $133$ registered declarations in the project dependency graph.
+During formalization, the proof streamlined the initial polarized route by deducing the Albert Jordan identity directly from compact-orbit diagonalization in {\small\texttt{JordanOfDiagonalization.lean}}.
+\end{remark}
+
+%% ============================================================================
+\section{Comparison Across Octonionic Geometries and Open Problems}
+\label{sec:comparison}
+%% ============================================================================
+
+Table~\ref{tab:tower} compares our Lean-verified $F_4$ result against the classical Berger holonomy groups $G_2 \subset \mathrm{SO}(7)$ and $\mathrm{Spin}(7) \subset \mathrm{SO}(8)$ and against the neighboring compact symmetric-space isotropy action $\mathrm{Spin}(9) \subset \mathrm{SO}(16)$ on the tangent space $\Oct^2 \cong \R^{16}$ of the Cayley projective plane $\Oct\mathbb{P}^2 = F_4/\mathrm{Spin}(9)$.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of the exterior instanton quotient $Q^\bullet(G) = \Lambda^\bullet(V^*)/\langle\mathfrak{g}\rangle$ across octonionic Berger and symmetric-space isotropy representations for nonzero $\xi \in V\setminus\{0\}$. For the $\mathrm{Spin}(9)$ and $F_4$ rows, $H^1(\xi) = 0$ already holds for nonzero complex $\xi$ by Papadima--Suciu~\cite[Cor.~4.7]{PapadimaSuciu2015}.}
+\label{tab:tower}
+{\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llllrrl@{}}
+\toprule
+Group $G \subset \mathrm{SO}(d)$ & Space $V$ & $Q_2$ & $Q_3$ & $H^1$ & $H^2$ & Status / behavior \\
+\midrule
+$G_2 \subset \mathrm{SO}(7)$ & $\operatorname{Im}\Oct = \R^7$ & $\mathbf{7}$ & $\mathbf{1}$ & $0$ & $0$ & Classical; terminates ($Q_4=0$)~\cite{ReyesCarrion1998} \\
+$\mathrm{Spin}(7) \subset \mathrm{SO}(8)$ & $\Oct = \R^8$ & $\mathbf{7}$ & $0$ & $0$ & $0$ & Classical; terminates ($Q_3=0$)~\cite{ReyesCarrion1998} \\
+$\mathrm{Spin}(9) \subset \mathrm{SO}(16)$ & $\Oct^2 = \R^{16}$ & $\mathbf{84}$ & $0$ & $0$ & $69$ & $Q_3=0$~\cite{Han2006,CelliniMosenederFrajriaPapi2004} \& supp.\ check \\
+$F_4 \subset \mathrm{SO}(26)$ & $\hOz = \R^{26}$ & $\mathbf{273}$ & $\mathbf{1274}$ & $0$ & $0$ & Thm.~\ref{thm:main}; $Q_4=0$~\cite{Han2006,CelliniMosenederFrajriaPapi2004}, $\dim H^3=1{,}026$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\smallskip\noindent\textbf{Collapse at $\mathrm{Spin}(9) \subset \mathrm{SO}(16)$ (classical explanation and supplementary check outside Lean).}
+Even for a transitive symmetric-space isotropy action, exactness of the exterior instanton quotient is far from automatic.
+Classically, the same one-copy exterior-quotient enumeration~\cite{Han2006,Kumar2008,CelliniMosenederFrajriaPapi2004} gives exactly three Borel-stable abelian subspaces for the symmetric pair $F_4^{(1)}, p=4, \mathfrak{g}_0 = B_4$ (accounted for by $\mathbf{1}, \mathbf{16}, \mathbf{84}$, hence $Q_3 = 0$), while Papadima--Suciu's criterion~\cite[Cor.~4.7]{PapadimaSuciu2015} gives $2\omega_4 - \alpha_4 = \omega_3 \neq \omega_2$ in type $B_4$ (hence $H^1(\xi) = 0$ and $\dim H^2(\xi) = 84 - 15 = 69$).
+As an independent concrete check, on $V = \Oct \oplus \Oct \cong \R^{16}$, let $\gamma_0 = \diag(I_8, -I_8)$ and $\gamma_{a+1} = \begin{psmallmatrix} 0 & L_{e_a} \\ L_{e_a}^T & 0 \end{psmallmatrix}$ ($0 \le a \le 7$) be the $9$ real symmetric Clifford generators built from left octonion multiplication; their $36$ skew products $\gamma_i\gamma_j$ ($i < j$) span $\spin(9) \subset \Lambda^2(\R^{16})$.
+In \texttt{paper/supplementary\_checks.py}, exact Gaussian elimination over $\mathbb{F}_{1009}$ verifies the maximal possible ranks
+\[
+  \dim\spin(9) = 36, \qquad
+  \dim\bigl(\spin(9) + e_0 \wedge V^*\bigr) = 51 = 36 + 15, \qquad
+  \dim\bigl(\spin(9) \wedge V^*\bigr) = 560 = \binom{16}{3}.
+\]
+Because rank over $\mathbb{F}_p$ lower-bounds rank over $\Q$ (hence $\R$) and these values attain their upper bounds $36$, $36+15$, and $\binom{16}{3}$, all three equalities hold over $\R$.
+Thus $\dim Q_2 = 120 - 36 = 84$, $\rk d_1(e_0) = 15$ (so $H^1(e_0) = 0$), $Q_3 = 0$, and $\dim H^2(e_0) = 84 - 15 = 69$.
+Since $\mathrm{Spin}(9)$ acts transitively on $S^{15}$, $Q_3 = 0$ and $\dim H^2(\xi) = 69$ hold for every $\xi \in \R^{16}\setminus\{0\}$: the degree-$3$ ideal slice swallows $\Lambda^3(\R^{16})$ completely.
+
+\smallskip\noindent\textbf{Order-$10$ polynomial completion by sextic cancellation (outside Lean).}
+Although the eight generically distinct positive eigenvalues of $L_2(\xi)$ show that $P_{q_2,q_3}(T)$ has minimal degree among polynomials in the \emph{single scalar variable} $T$ vanishing on that spectrum, they do not rule out common scalar polynomial divisors among the entries of the evaluated matrix $D_3(\xi) = P_{q_2,q_3}(M_3(\xi))$.
+Indeed, evaluating the two cubics in~\eqref{eq:triality-poly} at $T = 0$ factors $P_{q_2,q_3}(0)$ as
+\begin{equation}\label{eq:P0-factors}
+  P_{q_2,q_3}(0) = \tfrac{21}{64}\, q_2^2 \Bigl(\prod_{i=0}^2 u_i\Bigr)\Bigl(\prod_{i=0}^2 v_i\Bigr),
+\end{equation}
+where the two homogeneous $F_4$-invariant sextics are
+\begin{equation}\label{eq:sextics}
+  \prod_{i=0}^2 u_i = \Bigl(\tfrac{9}{32}\Bigr)^3 \Bigl(\tfrac{200}{27}\,q_2^3 - q_3^2\Bigr), \qquad
+  f(\xi) := \prod_{i=0}^2 v_i = \Bigl(\tfrac{7}{32}\Bigr)^3 \Bigl(q_3^2 + \tfrac{968}{27}\,q_2^3\Bigr).
+\end{equation}
+The following result (established outside the Lean~4 certificate; Theorem~\ref{thm:main} retains the kernel-verified order-$16$ operator $D_3$) shows that $f(\xi)$ cancels entrywise from $D_3(\xi)$ and is the exact maximal scalar polynomial divisor.
+
+\begin{proposition}[Order-$10$ polynomial completion and projector-multiple sharpness; outside Lean]
+\label{prop:order10}
+With $f(\xi)$ defined by~\eqref{eq:sextics}:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item Every entry of $D_3(\xi) = P_{q_2(\xi),q_3(\xi)}(M_3(\xi)) \in M_{1274}(\R[V])$ is divisible by $f(\xi)$ in $\R[V]$.
+  The unique polynomial quotient $\widetilde{D}_3(\xi) := D_3(\xi)/f(\xi)$ is a homogeneous degree-$10$, $F_4$-equivariant, self-adjoint polynomial endomorphism of $Q_3$ with real coefficients.
+  Because $f(\xi) > 0$ on $V\setminus\{0\}$, replacing $D_3$ by $\widetilde{D}_3$ in~\eqref{eq:palindromic-complex} (keeping $d_0, d_1, d_2$ and the entire adjoint tail unchanged) yields an exact palindromic $F_4$-equivariant real elliptic symbol complex of maximum differential order~$10$ and the same total real bundle rank~$3{,}148$.
+  \item Every nonzero polynomial map $E : V \to \End(Q_3)$ whose value at every $\xi \in V\setminus\{0\}$ is a scalar multiple of the orthogonal projector $\Pi_{\ker d_2(\xi)^\dagger}$ is a scalar polynomial multiple of $\widetilde{D}_3(\xi)$, and therefore has differential order at least~$10$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We complexify the polynomial entries of $D_3(\xi)$ over $V_\C = V \otimes_\R \C$ using the fixed bilinear metric transpose (not a Hermitian adjoint at a complex covector).
+Let $\mathfrak{a}_\C = \Span_\C(H, K)$ be the complexified diagonal plane and $F_{4,\C} = \Aut(\hO_\C)$ the connected simple complex Lie group of type $F_4$~\cite{SpringerVeldkamp2000}.
+
+\emph{Step 1 (Irreducibility in $\C[V]$).}
+By real diagonalization (Theorem~\ref{thm:diag}) and Zariski density of $V \subset V_\C$, restriction of invariants $\C[V]^{F_{4,\C}} \to \C[\mathfrak{a}_\C]^{S_3}$ is injective; since $S_3$ is realized inside $F_4$~\cite[\S2.1]{MareWillems2013} and the $S_3$-invariants on $\{\sum\lambda_i = 0\}$ are freely generated by $q_2, q_3$ (which extend $F_{4,\C}$-invariantly), we have $\C[V]^{F_{4,\C}} = \C[q_2, q_3]$.
+For any nonzero $c \in \C^\times$, the polynomial $q_3^2 + c\,q_2^3$ is irreducible in $\C[q_2, q_3]$ (it is monic of degree~$2$ in $q_3$, and $-c\,q_2^3$ is not a square in $\C[q_2]$).
+Because $F_{4,\C}$ is connected and simple, it cannot permute a finite set of irreducible factors in the UFD $\C[V]$ nontrivially and admits no nontrivial algebraic characters, so every irreducible factor of an $F_{4,\C}$-invariant polynomial is itself $F_{4,\C}$-invariant.
+Hence both $f(\xi)$ and $h_u(\xi) := \tfrac{200}{27}q_2(\xi)^3 - q_3(\xi)^2$ are irreducible in $\C[V]$, as is the nondegenerate quadric $q_2(\xi) = \sum_{j=0}^{25} \xi_j^2$.
+
+\emph{Step 2 (Exact block certificate and Zariski-dense complex orbit).}
+Choose $\xi_0 := 3H + zK \in \mathfrak{a}_\C$ with $z^2 = -2$, whose diagonal entries are $(\lambda_0,\lambda_1,\lambda_2) = (3+z, -3+z, -2z)$.
+Then $q_2(\xi_0) = 9 + 3z^2 = 3$, $q_3(\xi_0) = (z^2 - 9)(-2z) = 22z$, $q_3(\xi_0)^2 = -968$, so $v_2(\xi_0) = \tfrac{7}{12}(3) + \tfrac{7}{32}(4z^2) = 0$ and $f(\xi_0) = 0$.
+With $S := 3\cdot 192^2$, $E = 3E_0 + 3zE_1$, and $3E^* = \diag(w_P)E^T\diag(3/w_Z)$, evaluating the cleared target polynomial $192 S^8 P_{q_2,q_3}(M_{3,h})\Pi_{Q_3,h}$ block-by-block over $\Z[z]/(z^2 + 2)$ (starting from $D^{(0)} = R_h$ and applying the eight factored steps with $U = R_h E$, $W = (3E^*)R_h$) yields zero in every entry of all $32$ grades, whereas the identical routine at the real control $(s,t) = (1,0)$ in grade $h = 0$ produces the exact nonzero multiple of $R_0$ matching $P_{1,0}(0)\Pi_{Q_3,0}$ (verified exactly with zero external dependencies in \texttt{paper/supplementary\_checks.py}).
+Thus $D_3(\xi_0) = 0$.
+
+At $\xi_0$, the three diagonal entries are pairwise distinct ($\lambda_0 - \lambda_1 = 6$, $\lambda_0 - \lambda_2 = 3 + 3z$, $\lambda_1 - \lambda_2 = -3 + 3z$, all nonzero).
+By~\eqref{eq:TU-diag}, the $24$ complexified infinitesimal rotations $T_{U_{sa}}(\xi_0) = (\lambda_r - \lambda_p)U_{sa}$ span the $24$-dimensional off-diagonal slot subspace inside the tangent space $T_{\xi_0}(F_{4,\C}\cdot\xi_0)$, while scaling supplies a $25$-th linearly independent tangent vector $\xi_0 \in \mathfrak{a}_\C$.
+Hence the scaled complex orbit $\mathcal{O} := (\C^\times \cdot F_{4,\C})\cdot\xi_0$ has dimension at least $25$ inside the irreducible $25$-dimensional hypersurface $Z(f) := \{\xi \in V_\C : f(\xi) = 0\}$, so $\mathcal{O}$ is Zariski-dense in $Z(f)$.
+By polynomial continuation of real $F_4$-equivariance (Proposition~\ref{prop:naturality}) and homogeneity of degree~$16$, $D_3$ vanishes on $\mathcal{O}$ and therefore on $Z(f)$.
+By Hilbert's Nullstellensatz and Step~1, $f$ divides every entry of $D_3$ in $\C[V]$.
+Uniqueness of the quotient together with reality and $F_4$-equivariance of $D_3$ and $f$ forces $\widetilde{D}_3 = D_3/f$ to have real coefficients, degree $16 - 6 = 10$, and $F_4$-equivariance.
+For every real $\xi \in V\setminus\{0\}$, $q_2(\xi) > 0$ implies $f(\xi) \ge (\tfrac{7}{32})^3 \tfrac{968}{27} q_2(\xi)^3 > 0$, so $\widetilde{D}_3(\xi) = f(\xi)^{-1} D_3(\xi)$ has the same self-adjointness, kernel $\im d_2(\xi)$, and image $\ker d_2(\xi)^\dagger$ as $D_3(\xi)$.
+Specifically, on $\ker d_2(\xi)^\dagger$ it acts as multiplication by the strictly positive scalar polynomial
+\[
+  g(\xi) := \frac{P_{q_2,q_3}(0)}{f(\xi)} = \frac{21}{64}\Bigl(\frac{9}{32}\Bigr)^3 q_2(\xi)^2 h_u(\xi)
+\]
+(since $q_3^2 \le \tfrac{4}{27}q_2^3 < \tfrac{200}{27}q_2^3$ on $V\setminus\{0\}$), proving~(a).
+
+\emph{Step 3 (Sharpness among scalar multiples of $\Pi_{\ker d_2^\dagger}$).}
+Let $E : V \to \End(Q_3)$ be any nonzero polynomial map with $E(\xi) = c(\xi)\,\Pi_{\ker d_2(\xi)^\dagger}$ for all $\xi \in V\setminus\{0\}$.
+Taking the trace on $Q_3$ gives $c(\xi) = \tfrac{1}{1026}\tr_{Q_3}(E(\xi))$, so $c \in \R[V]$ is a nonzero polynomial.
+Because $\widetilde{D}_3(\xi) = g(\xi)\,\Pi_{\ker d_2(\xi)^\dagger}$ on $V\setminus\{0\}$, polynomial continuation gives the identity $g(\xi) E(\xi) = c(\xi)\widetilde{D}_3(\xi)$ in $M_{1274}(\C[V])$.
+We verify in \texttt{paper/supplementary\_checks.py} that neither irreducible factor of $g(\xi)$ divides $\widetilde{D}_3(\xi)$:
+\begin{itemize}[leftmargin=2em]
+  \item At $\xi_1 := 3H + zK$ with $z^2 = -3$, we have $q_2(\xi_1) = 0$, $q_3(\xi_1) = 24z$, $q_3(\xi_1)^2 = -1728$, and $f(\xi_1) = -1728(\tfrac{7}{32})^3 \neq 0$, while exact arithmetic over $\Z[z]/(z^2 + 3)$ yields $D_{3,1}(\xi_1) \neq 0$, hence $\widetilde{D}_3(\xi_1) \neq 0$ and $q_2 \nmid \widetilde{D}_3$.
+  \item At $\xi_2 := 3H + zK$ with $z^2 = -6$, we have $q_2(\xi_2) = -9$, $q_3(\xi_2) = 30z$, $q_3(\xi_2)^2 = -5400$, $h_u(\xi_2) = 0$, and $f(\xi_2) = -31536(\tfrac{7}{32})^3 \neq 0$, while exact arithmetic over $\Z[z]/(z^2 + 6)$ yields $D_{3,24}(\xi_2) \neq 0$, hence $\widetilde{D}_3(\xi_2) \neq 0$ and $h_u \nmid \widetilde{D}_3$.
+\end{itemize}
+Picking an entry of $\widetilde{D}_3$ not divisible by $q_2$ forces $q_2^2 \mid c$ in the UFD $\C[V]$, and picking an entry not divisible by $h_u$ forces $h_u \mid c$; since $q_2$ and $h_u$ are non-associate irreducibles, $g \mid c$ in $\C[V]$ (hence in $\R[V]$).
+Thus $E(\xi) = (c(\xi)/g(\xi))\,\widetilde{D}_3(\xi)$ and $\deg E \ge \deg g = 10$.
+\end{proof}
+
+\begin{remark}[$\mathrm{Spin}(8)$ explanation of the sextic cancellation; outside Lean]
+\label{rem:q3-mults}
+An exact $D_4 = \mathrm{Spin}(8)$ Weyl character check (reproduced in \texttt{paper/supplementary\_checks.py}) determines the multiplicities in $Q_3|_{\mathrm{Spin}(8)}$ of the irreducible summands appearing in $(\im d_1)^\perp \cong \im d_2 \cong 2\cdot\mathbf{28} \oplus \bigoplus_{\alpha \in \{v,s,c\}}(\mathbf{56}_\alpha \oplus \mathbf{8}_\alpha)$: namely,
+\[
+  m_{Q_3}(\mathbf{28}) = 3, \qquad
+  m_{Q_3}(\mathbf{56}_\alpha) = 2, \qquad
+  m_{Q_3}(\mathbf{8}_\alpha) = 1 \qquad (\alpha \in \{v,s,c\}).
+\]
+Consequently, $\ker d_2(\xi)^\dagger \subset Q_3$ contains one copy of $\mathbf{28}$ and one copy of each $\mathbf{56}_\alpha$, but \emph{no} copy of $\mathbf{8}_\alpha$.
+Because the $\mathbf{8}_\alpha$ isotypic component of $Q_3$ lies entirely inside $\im d_2(\xi)$, the rational projector $\Pi_{\ker d_2(\xi)^\dagger}$ is regular at the generic point of the invariant hypersurface $Z(f)$ (indeed on $Z(f) \cap \{q_2 \neq 0\}$), allowing $f = \prod v_i$ to cancel cleanly, whereas the reduced denominator $g(\xi) \propto q_2^2 h_u$ has divisor $2Z(q_2) + Z(h_u)$ (so poles remain along $Z(f) \cap Z(g) = \{q_2 = q_3 = 0\}$).
+These character multiplicities motivate the cancellation, while the matrix evaluations and divisibility argument in Proposition~\ref{prop:order10} establish both the cancellation and the pole orders.
+\end{remark}
+
+\smallskip\noindent\textbf{Open problems.}
+Theorem~\ref{thm:main} and Proposition~\ref{prop:order10} suggest two concrete questions:
+
+\begin{problem}[Sharp minimal differential order completing the $F_4$-instanton prefix]
+Without fixing the prefix, low-order $F_4$-equivariant symbol-exact complexes on $\hOz$ exist trivially (for example, the $\mathrm{O}(26)$-equivariant complex $0 \to \R \xrightarrow{\xi} V \xrightarrow{\|\xi\|^2 I - \xi\otimes\xi} V \xrightarrow{\xi^T} \R \to 0$ is exact off zero, has order at most $2$, and total real rank $54$).
+For completions retaining the prescribed instanton prefix
+\[
+  0 \longrightarrow \mathbf{1} \xrightarrow{\;d_0(\xi)\;} \mathbf{26} \xrightarrow{\;d_1(\xi)\;} \mathbf{273} \xrightarrow{\;d_2(\xi)\;} \mathbf{1274},
+\]
+Rai\c{t}\u{a}'s general constant-rank characteristic-polynomial construction~\cite{Raita2019,Raita2024} gives order~$496$ on the same bundles (Remark~\ref{rem:raita-comparison}), Theorem~\ref{thm:main} certifies order~$16$ in Lean~4, and Proposition~\ref{prop:order10} lowers the order to~$10$ outside Lean (still on the same bundles of total real rank $3{,}148 < 4{,}096$, and sharp among scalar polynomial multiples of $\Pi_{\ker d_2(\xi)^\dagger}$).
+On the lower-bound side (outside Lean), $Q_4 = 0$ already rules out any constant or first-order next arrow after $d_2$ regardless of the target bundle: any constant linear functional on $Q_3$ annihilating all $\im d_2(\xi)$ vanishes because projected wedges span $Q_3$, and any linear row $b : V \to Q_3$ with $b(x) \perp d_2(x) Q_2$ satisfies $\iota_x b(x) = 0$ (since $b(x) \perp \fFour \wedge V^*$ places $\iota_x b(x) \in Q_2$), polarizing to an alternating $4$-form $\beta$ whose contractions all lie in $Q_3$ and hence $\beta \in Q_4 = 0$.
+What is the sharp minimal maximum differential order---now known to lie in $\{2,\dots,10\}$---of a finite $F_4$-equivariant symbol-exact complex of finite-dimensional real $F_4$-representations with polynomial symbols in $\xi \in V^*$ that retains this exact prefix through $d_2$ (allowing middle maps $Q_3 \to Q_3$ that are not scalar multiples of $\Pi_{\ker d_2^\dagger}$, or different bundles after $Q_3$, cf.~\cite{ArroyoRabasaSimental2023}), and what is the minimum achievable order under the additional constraint that total real bundle rank stay strictly below the complex half-spinor threshold $4{,}096$ (or realified threshold $8{,}192$)?
+\end{problem}
+
+\begin{problem}[Higher exceptional symmetric-space instanton quotients]
+Consider the higher compact exceptional symmetric spaces $E_7/(E_6\cdot\mathrm{U}(1))$ (isotropy representation $\mathfrak{h}_3(\Oct_\C) \cong \C^{27} \cong \R^{54}$) and $E_8/(E_7\cdot\mathrm{SU}(2))$ (real isotropy representation $T_o M \cong \mathbb{H}^{28} \cong \R^{112}$, with $\mathrm{SU}(2) \cong \mathrm{Sp}(1)$ acting by quaternionic scalars and complexification $(T_o M)_\C \cong V_{56} \boxtimes \C^2$).
+For each space---comparing both the semisimple factor ($\mathfrak{e}_6$, $\mathfrak{e}_7$) and the full isotropy algebra ($\mathfrak{e}_6\oplus\mathfrak{u}(1)$, $\mathfrak{e}_7\oplus\su(2)$)---determine the cohomology $H^1(\xi)$ and $H^2(\xi)$ of the exterior instanton quotient $\Lambda^\bullet(V^*)/\langle\mathfrak{g}\rangle$ uniformly across all isotropy orbit strata in $V\setminus\{0\}$, and determine whether an exact polynomial elliptic completion exists with total bundle rank strictly below the ambient spinor threshold.
+\end{problem}
+
+%% ============================================================================
+\bigskip
+{\raggedright
+\begin{thebibliography}{19}
+
+\bibitem{ArroyoRabasaSimental2023}
+A.~Arroyo-Rabasa and J.~Simental,
+\emph{An elementary approach to the homological properties of constant-rank operators},
+C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{361} (2023), 45--63,
+\texttt{arXiv:2107.05098}.
+
+\bibitem{AtiyahSinger1968}
+M.~F. Atiyah and I.~M. Singer,
+\emph{The index of elliptic operators: I},
+Ann.\ of Math.\ (2) \textbf{87} (1968), 484--530.
+
+\bibitem{Baez2002}
+J.~C. Baez,
+\emph{The octonions},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{39} (2002), no.~2, 145--205.
+
+\bibitem{CelliniMosenederFrajriaPapi2004}
+P.~Cellini, P.~M\"oseneder Frajria, and P.~Papi,
+\emph{Abelian subalgebras in $\mathbb{Z}_2$-graded Lie algebras and affine Weyl groups},
+Int.\ Math.\ Res.\ Not.\ \textbf{2004}, no.~43, 2281--2304,
+\texttt{arXiv:math/0311406}.
+
+\bibitem{DonaldsonThomas1998}
+S.~K. Donaldson and R.~P. Thomas,
+\emph{Gauge theory in higher dimensions},
+in \emph{The Geometric Universe} (Oxford, 1996), Oxford Univ.\ Press, 1998, pp.~31--47.
+
+\bibitem{Friedrich2002}
+T.~Friedrich,
+\emph{On types of non-integrable geometries},
+Rend.\ Circ.\ Mat.\ Palermo (2) Suppl.\ \textbf{71} (2003), 99--113,
+\texttt{arXiv:math/0205149}.
+
+\bibitem{GSZ2023}
+R.~Gandhi, A.~Savage, and K.~Zainoulline,
+\emph{Diagrammatics for $F_4$},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{55} (2023), no.~1, 349--374,
+\texttt{arXiv:2107.12464}.
+
+\bibitem{Han2006}
+G.~Han,
+\emph{On the structure of a class of graded modules related to symmetric pairs},
+Algebra Colloq.\ \textbf{13} (2006), no.~2, 315--328.
+
+\bibitem{Kollross2018}
+A.~Kollross,
+\emph{Octonions, triality, the exceptional Lie algebra $F_4$, and polar actions on the Cayley hyperbolic plane},
+\texttt{arXiv:1802.08075} (2018).
+
+\bibitem{Kumar2008}
+S.~Kumar,
+\emph{A generalization of Cachazo--\allowbreak Douglas--\allowbreak Seiberg--\allowbreak Witten conjecture for symmetric spaces},
+\texttt{arXiv:0806.0111} (2008).
+
+\bibitem{Kupka2024}
+J.~Kupka, C.~Strickland-Constable, E.~E. Svanes, D.~Tennyson, and F.~Valach,
+\emph{BPS complexes and Chern--Simons theories from $G$-structures in gauge theory and gravity},
+\texttt{arXiv:2406.03550} (2024).
+
+\bibitem{MareWillems2013}
+A.-L.~Mare and M.~Willems,
+\emph{Topology of the octonionic flag manifold},
+M\"unster J.\ Math.\ \textbf{6} (2013), 483--523,
+\texttt{arXiv:0809.4318}.
+
+\bibitem{Panyushev2001}
+D.~I. Panyushev,
+\emph{The exterior algebra and ``Spin'' of an orthogonal $\mathfrak{g}$-module},
+Transform.\ Groups \textbf{6} (2001), no.~4, 371--396,
+\texttt{arXiv:math/0001161}.
+
+\bibitem{PapadimaSuciu2015}
+S.~Papadima and A.~I. Suciu,
+\emph{Vanishing resonance and representations of Lie algebras},
+J.\ Reine Angew.\ Math.\ \textbf{706} (2015), 83--101,
+\texttt{arXiv:1207.2038}.
+
+\bibitem{Raita2019}
+B.~Rai\c{t}\u{a},
+\emph{Potentials for $\mathcal{A}$-quasiconvexity},
+Calc.\ Var.\ Partial Differential Equations \textbf{58} (2019), no.~3, Art.~105, 16~pp.
+
+\bibitem{Raita2024}
+B.~Rai\c{t}\u{a},
+\emph{A simple construction of potential operators for compensated compactness},
+Q.~J.\ Math.\ \textbf{75} (2024), no.~2, 451--456,
+\texttt{arXiv:2112.11773}.
+
+\bibitem{ReyesCarrion1998}
+R.~Reyes Carri\'on,
+\emph{A generalization of the notion of instanton},
+Differential Geom.\ Appl.\ \textbf{8} (1998), no.~1, 1--20.
+
+\bibitem{Salamon1986}
+S.~M. Salamon,
+\emph{Differential geometry of quaternionic manifolds},
+Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{19} (1986), no.~1, 31--55.
+
+\bibitem{SpringerVeldkamp2000}
+T.~A. Springer and F.~D. Veldkamp,
+\emph{Octonions, Jordan Algebras and Exceptional Groups},
+Springer Monographs in Mathematics, Springer-Verlag, Berlin, 2000.
+
+\end{thebibliography}}
+
+\end{document}

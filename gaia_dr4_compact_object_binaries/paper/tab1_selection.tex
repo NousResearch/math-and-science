@@ -1,0 +1,20 @@
+\begin{table*}[!htbp]
+\centering
+\caption{ID-level selection-flow accounting derived programmatically from \texttt{data/selection\_ledger.json}, separating catalog query hits, prior overlaps, raw-epoch downloads, and discretionary triage cuts.}
+\label{tab:selection}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc >{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule
+Discovery Track & Query Hits & Primary Survivors & Exact ID-Level Disposition (see \texttt{selection\_ledger.json}) \\
+\midrule
+Track A: Joint \texttt{AstroSpectroSB1} dwarfs & 3 (+1 relaxed) & 1 (\texttt{110657}) & \texttt{992818} passed catalog cut ($M_{G,0}=3.67, T_{\rm eff}=5928\,$K, $\log g=3.89$) and was excluded by evolved-subgiant triage; \texttt{450450} demoted (outliers/WD+MS); \texttt{163590} (\texttt{fluxratio\_upper}=0.108) separated as borderline. \\
+Track B: White-dwarf orbits & 4 & 1 (\texttt{398578}) & \texttt{290934} in DR3 NSS; \texttt{343165} killed (Galactic-plane blend/jitter); \texttt{445305} demoted (\citealt{Yan2024} DWD cand., GF21 $m_1=0.530\pm 0.077\,M_\odot$). \\
+Track C1: M-dwarfs ($m_1\le 0.55\,M_\odot$) & 10 & 3 (\texttt{352944}, \texttt{282032}, \texttt{395319}) & 6 bright targets ($G=7.4\text{--}11.4$) dropped in dwarf/extinction triage; \texttt{185424} raw-vetted and dropped in low-$|b|$ extinction triage. \\
+Track C2: High-SNR (\texttt{Orbital}/\texttt{OrbitalAlternative}) & 24 (all \texttt{Orbital}) & 4 (\texttt{372336}$^\dagger$, \texttt{371571}, \texttt{538268}, \texttt{540067}) & 2 Track-B WD overlaps (\texttt{398578}, \texttt{343165}); 1 prior-vetted overlap (\texttt{372336}$^\dagger$); 6 newly raw-vetted dwarfs (3 survivors + \texttt{116233} LS-DR10 blend + \texttt{462148} $4.48''$ borderline + \texttt{427420} 85 raw rows, discretionary low-$|b|$ triage); 15 unshortlisted hits logged by ID. \\
+Earlier FG comparison target & 1 & 0 & \texttt{448332} ($m_1=1.15\,M_\odot$ FG dwarf, not a C1 M-dwarf) rejected as high-risk $P=730.7$\,d near-2-yr alias aligned with $\bar{\psi}$. \\
+Exploratory multiple orbits & 6 & 0 & 4 \texttt{SB1TrendSB1} + 1 \texttt{OrbitalAlternativeAcceleration} + 1 \texttt{OrbitalAlternativeJerk}; \texttt{292734} logged for uninformative projected $f_{\rm spec}=3.7\times 10^{-4}\,M_\odot$. \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,1604 @@
+{
+  "1106573382943852032": {
+    "source_id": 1106573382943852032,
+    "group": "TIER1_ASB1",
+    "class_label": "G5V (ASB1)",
+    "mode": "JOINT_ASTRO_RV",
+    "ra_deg": 96.82545402295946,
+    "dec_deg": 69.50061726913533,
+    "l_deg": 145.202,
+    "b_deg": 23.225,
+    "G_mag": 12.974701,
+    "M_G0": 5.2821,
+    "A_G_used": 0.06,
+    "v_tan_kms": 17.7,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.10342911,
+    "n_astro_used": 152,
+    "n_astro_clipped": 2,
+    "n_rv_used": 76,
+    "n_rv_clipped": 1,
+    "med_ccd_rchi2": 0.9378,
+    "chi2_5p_null": 17366.67,
+    "chi2_5p_even_harm": 15954.97,
+    "chi2_5p_k35_esa": 16756.38,
+    "chi2_al_coupled_map": 152.92,
+    "rchi2_al_coupled_map": 1.0923,
+    "rms_al_coupled_mas": 0.03249,
+    "chi2_12_ti_map": 152.24,
+    "rchi2_12_ti_map": 1.0874,
+    "d_om_uncoupled_deg": 5.063,
+    "preclip_max_z_al": 5.014,
+    "preclip_max_z_rv": 4.421,
+    "k2_scan": 0.36699,
+    "mean_psi_deg": 96.599,
+    "Om_axial_deg": 43.194,
+    "dOm_psi_deg": 53.405,
+    "max_walker_lp_gap": 3.867,
+    "ens_delta_m2_msun": 0.0045,
+    "ens_delta_P_d": 0.0005,
+    "ens_delta_p14": 0.032,
+    "ens_delta_p20": 0.0,
+    "tau_max": 181.2,
+    "n_tau_span": 55.2,
+    "acc_med": 0.368,
+    "prior_P_bounds": [
+      66.07111218661862,
+      142.30701086348625
+    ],
+    "m1_prior": [
+      0.865,
+      0.06,
+      "DPAC IsocLum G5V (XP Teff=5640K)"
+    ],
+    "zp_bias_mas": -0.058118154695601686,
+    "P_q": [
+      101.62315519181878,
+      101.64247087445935,
+      101.66244795832706
+    ],
+    "e_q": [
+      0.6907261665836325,
+      0.7046423914613751,
+      0.7178167597001364
+    ],
+    "inc_q": [
+      105.55678342170793,
+      106.0592358584841,
+      106.6090274420875
+    ],
+    "plx_zp_q": [
+      2.9588499948621645,
+      2.974944258361359,
+      2.9912659021258445
+    ],
+    "plx_snr": 183.548,
+    "a0_q": [
+      0.9953851700429273,
+      1.016170631287287,
+      1.03841935694788
+    ],
+    "A2_zp_q": [
+      0.7844794715622782,
+      0.8017472538501833,
+      0.8195213133084154
+    ],
+    "m2_q": [
+      1.2805182495355112,
+      1.3513363650396029,
+      1.4211721521861702
+    ],
+    "P_gt_1p40": 0.248,
+    "P_gt_2p00": 0.0,
+    "P_gt_2p20": 0.0,
+    "jit_al_med_mas": 0.0025,
+    "a_out_au": 0.55574,
+    "r_p_au": 0.16414,
+    "a_in_max_rsun": 6.547,
+    "P_in_max_days": 1.6692,
+    "P_in_max_hr": 40.06,
+    "t_gw_gyr_at_amax": 447.27,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 5.4277,
+      "MSMS": 0.2438,
+      "WD09_MS": 0.014,
+      "WD11_MS": 0.0019
+    },
+    "K1_kms_q": [
+      47.41988814281322,
+      49.06271291713301,
+      50.854002093327125
+    ],
+    "next_periastron_utc_q": [
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-06"
+    ],
+    "map_params": {
+      "P": 101.64685986614236,
+      "e": 0.7059320235588225,
+      "a0": 1.0200650563204539,
+      "inc_deg": 106.02688116172439,
+      "om_deg": 114.94220975320633,
+      "Om_deg": 43.060099077592504,
+      "lam0_rad": 0.8358231555303693,
+      "K1": 49.382067699631904,
+      "gam_kms": -0.9388374507736323
+    },
+    "chi2_rv_coupled_map": 71.56,
+    "rchi2_joint_coupled_map": 1.0489,
+    "rms_rv_coupled_kms": 5.4215,
+    "eps_zp_q": [
+      0.9771517183387793,
+      1.0087038937390924,
+      1.043148552688539
+    ],
+    "fluxratio_l_zp_q": [
+      -0.025274655442197008,
+      -0.00526256889341634,
+      0.014263675555776213
+    ],
+    "fluxratio_l_95upper_signed": 0.02771,
+    "fluxratio_l_95upper_nonneg": 0.03644,
+    "fluxratio_f_95upper_nonneg": 0.03516,
+    "fluxratio_frac_nonneg": 0.395,
+    "ens_delta_l95_nonneg": 0.00209,
+    "m2_astro_zp_q": [
+      1.3076136755401842,
+      1.3712808292794045,
+      1.4378883844352166
+    ],
+    "jit_rv_med_kms": 0.1245
+  },
+  "3529448096281322368": {
+    "source_id": 3529448096281322368,
+    "group": "MDWARF",
+    "class_label": "M1V",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 191.9314459761139,
+    "dec_deg": -12.124911954529255,
+    "l_deg": 301.498,
+    "b_deg": 50.737,
+    "G_mag": 18.113783,
+    "M_G0": 8.4802,
+    "A_G_used": 0.08,
+    "v_tan_kms": 101.9,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.13745572,
+    "n_astro_used": 66,
+    "n_astro_clipped": 0,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 0.81,
+    "chi2_5p_null": 653.13,
+    "chi2_5p_even_harm": 539.01,
+    "chi2_5p_k35_esa": 505.42,
+    "chi2_al_coupled_map": 49.46,
+    "rchi2_al_coupled_map": 0.9159,
+    "rms_al_coupled_mas": 0.35705,
+    "chi2_12_ti_map": 49.31,
+    "rchi2_12_ti_map": 0.9132,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 2.494,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.41954,
+    "mean_psi_deg": 22.968,
+    "Om_axial_deg": 45.27,
+    "dOm_psi_deg": 22.302,
+    "max_walker_lp_gap": 3.875,
+    "ens_delta_m2_msun": 0.004,
+    "ens_delta_P_d": 0.1292,
+    "ens_delta_p14": 0.002,
+    "ens_delta_p20": 0.0145,
+    "tau_max": 243.0,
+    "n_tau_span": 41.1,
+    "acc_med": 0.415,
+    "prior_P_bounds": [
+      440.5334857322229,
+      948.8413538847877
+    ],
+    "m1_prior": [
+      0.54,
+      0.05,
+      "Mann+2019 M_Ks=5.34 (adopted 0.54+/-0.05)"
+    ],
+    "zp_bias_mas": -0.05050655801848455,
+    "P_q": [
+      670.6389296869502,
+      676.7338840768473,
+      683.0479357246893
+    ],
+    "e_q": [
+      0.27811087365442605,
+      0.3769152135331387,
+      0.49787838291287395
+    ],
+    "inc_q": [
+      38.14589646335404,
+      44.822721858020245,
+      50.42237590287981
+    ],
+    "plx_zp_q": [
+      1.1009123241495462,
+      1.2282306146962962,
+      1.3603196657580325
+    ],
+    "plx_snr": 9.47,
+    "a0_q": [
+      2.031967462564905,
+      2.168995025756767,
+      2.349046359783215
+    ],
+    "A2_zp_q": [
+      1.0625031858875318,
+      1.1835946891513687,
+      1.335286287210029
+    ],
+    "m2_q": [
+      1.951250966197068,
+      2.4672329192060687,
+      3.2421860375119715
+    ],
+    "P_gt_1p40": 0.9965,
+    "P_gt_2p00": 0.81175,
+    "P_gt_2p20": 0.682,
+    "jit_al_med_mas": 0.0066,
+    "a_out_au": 2.17741,
+    "r_p_au": 1.35671,
+    "a_in_max_rsun": 77.054,
+    "P_in_max_days": 49.8799,
+    "P_in_max_hr": 1197.118,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 527.0205,
+      "MSMS": 56.6148,
+      "WD09_MS": 44.2682,
+      "WD11_MS": 13.0715
+    },
+    "K1_kms_q": [
+      17.92633963583285,
+      21.93686973889887,
+      26.597280990508445
+    ],
+    "next_periastron_utc_q": [
+      "2028-05-12",
+      "2028-06-26",
+      "2028-08-05"
+    ],
+    "map_params": {
+      "P": 677.6528401353453,
+      "e": 0.374548550754752,
+      "a0": 2.155639752246579,
+      "inc_deg": 45.145723119189014,
+      "om_deg": 3.074766907533442,
+      "Om_deg": 44.97792286211693,
+      "lam0_rad": 0.5269978702943132,
+      "K1": null,
+      "gam_kms": null
+    }
+  },
+  "2820326936759269760": {
+    "source_id": 2820326936759269760,
+    "group": "MDWARF",
+    "class_label": "M3V",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 355.2624742853105,
+    "dec_deg": 17.489004153386553,
+    "l_deg": 100.014,
+    "b_deg": -42.229,
+    "G_mag": 18.763287,
+    "M_G0": 10.434,
+    "A_G_used": 0.08,
+    "v_tan_kms": 55.1,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.04839959,
+    "n_astro_used": 56,
+    "n_astro_clipped": 0,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 1.0246,
+    "chi2_5p_null": 863.46,
+    "chi2_5p_even_harm": 802.24,
+    "chi2_5p_k35_esa": 775.77,
+    "chi2_al_coupled_map": 44.55,
+    "rchi2_al_coupled_map": 1.0126,
+    "rms_al_coupled_mas": 0.54672,
+    "chi2_12_ti_map": 44.48,
+    "rchi2_12_ti_map": 1.0108,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 3.363,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.33454,
+    "mean_psi_deg": 146.166,
+    "Om_axial_deg": 76.802,
+    "dOm_psi_deg": 69.365,
+    "max_walker_lp_gap": 5.326,
+    "ens_delta_m2_msun": 0.0321,
+    "ens_delta_P_d": 0.1549,
+    "ens_delta_p14": 0.036,
+    "ens_delta_p20": 0.018,
+    "tau_max": 287.3,
+    "n_tau_span": 34.8,
+    "acc_med": 0.394,
+    "prior_P_bounds": [
+      679.3285606694928,
+      1463.1692075958306
+    ],
+    "m1_prior": [
+      0.32,
+      0.04,
+      "Mann+2019 M_Ks=6.79 (adopted 0.32+/-0.04)"
+    ],
+    "zp_bias_mas": -0.0467252142089611,
+    "P_q": [
+      1038.178246169125,
+      1047.7311625920952,
+      1056.9111710110033
+    ],
+    "e_q": [
+      0.43381423656068546,
+      0.4901154659114846,
+      0.549584228186008
+    ],
+    "inc_q": [
+      142.56854336783033,
+      148.81203887827422,
+      157.3903865085552
+    ],
+    "plx_zp_q": [
+      2.075696371105976,
+      2.239433037413465,
+      2.3994010004076283
+    ],
+    "plx_snr": 13.836,
+    "a0_q": [
+      4.579946439926569,
+      4.872340562595706,
+      5.1891354285476385
+    ],
+    "A2_zp_q": [
+      0.9722490270715775,
+      1.0797717344699684,
+      1.204286074826584
+    ],
+    "m2_q": [
+      1.3901181058909404,
+      1.752497713507982,
+      2.2760585483311857
+    ],
+    "P_gt_1p40": 0.8295,
+    "P_gt_2p00": 0.3025,
+    "P_gt_2p20": 0.19025,
+    "jit_al_med_mas": 0.0116,
+    "a_out_au": 2.57398,
+    "r_p_au": 1.31243,
+    "a_in_max_rsun": 70.225,
+    "P_in_max_days": 51.4928,
+    "P_in_max_hr": 1235.827,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 872.9933,
+      "MSMS": 50.7072,
+      "WD09_MS": 4.2122,
+      "WD11_MS": 0.7791
+    },
+    "K1_kms_q": [
+      9.260360292397523,
+      13.420598452335764,
+      17.310559509965877
+    ],
+    "next_periastron_utc_q": [
+      "2028-05-15",
+      "2028-06-19",
+      "2028-07-24"
+    ],
+    "map_params": {
+      "P": 1043.786469285649,
+      "e": 0.4934485552364202,
+      "a0": 4.985221701412054,
+      "inc_deg": 145.8646572514316,
+      "om_deg": 92.10094054626529,
+      "Om_deg": 75.59062789528677,
+      "lam0_rad": 2.7058542908468115,
+      "K1": null,
+      "gam_kms": null
+    }
+  },
+  "3953192181044704896": {
+    "source_id": 3953192181044704896,
+    "group": "MDWARF",
+    "class_label": "M2V",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 185.03323111709219,
+    "dec_deg": 21.795629177868076,
+    "l_deg": 248.072,
+    "b_deg": 81.106,
+    "G_mag": 18.40893,
+    "M_G0": 8.6099,
+    "A_G_used": 0.05,
+    "v_tan_kms": 15.9,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.008806626,
+    "n_astro_used": 52,
+    "n_astro_clipped": 0,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 0.9894,
+    "chi2_5p_null": 623.2,
+    "chi2_5p_even_harm": 511.46,
+    "chi2_5p_k35_esa": 573.56,
+    "chi2_al_coupled_map": 46.46,
+    "rchi2_al_coupled_map": 1.1616,
+    "rms_al_coupled_mas": 0.44593,
+    "chi2_12_ti_map": 46.29,
+    "rchi2_12_ti_map": 1.1571,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 2.658,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.31343,
+    "mean_psi_deg": 31.561,
+    "Om_axial_deg": 146.222,
+    "dOm_psi_deg": 65.339,
+    "max_walker_lp_gap": 3.293,
+    "ens_delta_m2_msun": 0.0002,
+    "ens_delta_P_d": 0.4079,
+    "ens_delta_p14": 0.003,
+    "ens_delta_p20": 0.0065,
+    "tau_max": 140.2,
+    "n_tau_span": 71.4,
+    "acc_med": 0.406,
+    "prior_P_bounds": [
+      815.070656328315,
+      1755.5367982456012
+    ],
+    "m1_prior": [
+      0.5,
+      0.05,
+      "Mann+2019 M_Ks=5.65 (adopted 0.50+/-0.05)"
+    ],
+    "zp_bias_mas": -0.05440782043331326,
+    "P_q": [
+      1233.4443613522576,
+      1254.6447011011278,
+      1276.9194114273366
+    ],
+    "e_q": [
+      0.03396975536131948,
+      0.1047870269821998,
+      0.19772889213573863
+    ],
+    "inc_q": [
+      48.99414493626996,
+      53.92509399634892,
+      58.527358798527956
+    ],
+    "plx_zp_q": [
+      0.9952031041569176,
+      1.122532347637211,
+      1.2506863372104737
+    ],
+    "plx_snr": 8.788,
+    "a0_q": [
+      2.5409838108663965,
+      2.6805099187035406,
+      2.8311270148307
+    ],
+    "A2_zp_q": [
+      0.9274343300523199,
+      1.0504267547752302,
+      1.2004515133438112
+    ],
+    "m2_q": [
+      1.442728407174545,
+      1.8611500160133954,
+      2.49649857531388
+    ],
+    "P_gt_1p40": 0.869,
+    "P_gt_2p00": 0.39825,
+    "P_gt_2p20": 0.28025,
+    "jit_al_med_mas": 0.0128,
+    "a_out_au": 3.03153,
+    "r_p_au": 2.71386,
+    "a_in_max_rsun": 178.102,
+    "P_in_max_days": 201.8133,
+    "P_in_max_hr": 4843.52,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 179.2365,
+      "MSMS": 12.5446,
+      "WD09_MS": 1.1972,
+      "WD11_MS": 0.216
+    },
+    "K1_kms_q": [
+      14.307519028906839,
+      16.886390861192737,
+      19.919771144865436
+    ],
+    "next_periastron_utc_q": [
+      "2028-03-14",
+      "2028-12-05",
+      "2029-07-23"
+    ],
+    "map_params": {
+      "P": 1256.3463361471122,
+      "e": 0.12604052095975382,
+      "a0": 2.7262649544924273,
+      "inc_deg": 53.75860347511818,
+      "om_deg": 229.65897395492965,
+      "Om_deg": 143.93371738605592,
+      "lam0_rad": 2.093906640439869,
+      "K1": null,
+      "gam_kms": null
+    }
+  },
+  "3985781052856829440": {
+    "source_id": 3985781052856829440,
+    "group": "WD",
+    "class_label": "DA WD",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 159.80403900083166,
+    "dec_deg": 17.653765743613107,
+    "l_deg": 223.213,
+    "b_deg": 58.113,
+    "G_mag": 19.118755,
+    "M_G0": 13.2623,
+    "A_G_used": 0.04,
+    "v_tan_kms": 46.1,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.05686657,
+    "n_astro_used": 75,
+    "n_astro_clipped": 0,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 0.7682,
+    "chi2_5p_null": 2603.74,
+    "chi2_5p_even_harm": 1825.53,
+    "chi2_5p_k35_esa": 1880.77,
+    "chi2_al_coupled_map": 71.72,
+    "rchi2_al_coupled_map": 1.1384,
+    "rms_al_coupled_mas": 0.83616,
+    "chi2_12_ti_map": 71.56,
+    "rchi2_12_ti_map": 1.1359,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 2.835,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.59123,
+    "mean_psi_deg": 16.842,
+    "Om_axial_deg": 74.402,
+    "dOm_psi_deg": 57.56,
+    "max_walker_lp_gap": 3.131,
+    "ens_delta_m2_msun": 0.0019,
+    "ens_delta_P_d": 0.238,
+    "ens_delta_p14": 0.002,
+    "ens_delta_p20": 0.0105,
+    "tau_max": 137.9,
+    "n_tau_span": 72.5,
+    "acc_med": 0.407,
+    "prior_P_bounds": [
+      466.26939575285314,
+      1004.2725446984527
+    ],
+    "m1_prior": [
+      0.62,
+      0.1,
+      "Canonical CO DA WD prior (0.62+/-0.10)"
+    ],
+    "zp_bias_mas": -0.047965219389048915,
+    "P_q": [
+      712.8360367478208,
+      717.4258262965577,
+      722.4999955285325
+    ],
+    "e_q": [
+      0.016011303553656223,
+      0.05389831002258241,
+      0.10510525540489461
+    ],
+    "inc_q": [
+      88.78382075496829,
+      89.99732198570037,
+      91.19877396529611
+    ],
+    "plx_zp_q": [
+      6.578006932416353,
+      6.865933973821349,
+      7.144266098334352
+    ],
+    "plx_snr": 24.25,
+    "a0_q": [
+      10.251806651977946,
+      10.495915327591039,
+      10.749785658685298
+    ],
+    "A2_zp_q": [
+      0.9303363769201904,
+      0.9753702004315947,
+      1.0244057563083968
+    ],
+    "m2_q": [
+      1.5387490369190344,
+      1.7150731513260187,
+      1.919452370518858
+    ],
+    "P_gt_1p40": 0.9665,
+    "P_gt_2p00": 0.08875,
+    "P_gt_2p20": 0.014,
+    "jit_al_med_mas": 0.0123,
+    "a_out_au": 2.08077,
+    "r_p_au": 1.96862,
+    "a_in_max_rsun": 129.41,
+    "P_in_max_days": 130.2108,
+    "P_in_max_hr": 3125.059,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 17958.2599,
+      "MSMS": 1252.7949,
+      "WD09_MS": 187.3475,
+      "WD11_MS": 38.3838
+    },
+    "K1_kms_q": [
+      22.152484904556125,
+      23.246206097999043,
+      24.472466369645428
+    ],
+    "next_periastron_utc_q": [
+      "2027-05-06",
+      "2027-10-19",
+      "2028-03-01"
+    ],
+    "map_params": {
+      "P": 717.5208473001745,
+      "e": 0.05477886995088134,
+      "a0": 10.509080773953215,
+      "inc_deg": 90.19992670200779,
+      "om_deg": 354.85243612856436,
+      "Om_deg": 74.39134276512554,
+      "lam0_rad": 4.756134362084991,
+      "K1": null,
+      "gam_kms": null
+    }
+  },
+  "3723361785181985280": {
+    "source_id": 3723361785181985280,
+    "group": "HISNR_FGK",
+    "class_label": "K1V",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 209.67651920198008,
+    "dec_deg": 8.646851091108568,
+    "l_deg": 346.785,
+    "b_deg": 65.616,
+    "G_mag": 15.421628,
+    "M_G0": 6.1739,
+    "A_G_used": 0.06,
+    "v_tan_kms": 55.3,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.10435952,
+    "n_astro_used": 63,
+    "n_astro_clipped": 1,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 0.8678,
+    "chi2_5p_null": 4628.57,
+    "chi2_5p_even_harm": 4549.89,
+    "chi2_5p_k35_esa": 4192.61,
+    "chi2_al_coupled_map": 61.1,
+    "rchi2_al_coupled_map": 1.198,
+    "rms_al_coupled_mas": 0.08984,
+    "chi2_12_ti_map": 60.98,
+    "rchi2_12_ti_map": 1.1956,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 5.725,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.45221,
+    "mean_psi_deg": 34.165,
+    "Om_axial_deg": 81.761,
+    "dOm_psi_deg": 47.596,
+    "max_walker_lp_gap": 3.41,
+    "ens_delta_m2_msun": 0.0062,
+    "ens_delta_P_d": 0.1626,
+    "ens_delta_p14": 0.005,
+    "ens_delta_p20": 0.0005,
+    "tau_max": 127.8,
+    "n_tau_span": 78.3,
+    "acc_med": 0.429,
+    "prior_P_bounds": [
+      420.7110950980771,
+      906.1469740573968
+    ],
+    "m1_prior": [
+      0.71,
+      0.05,
+      "Hybrid Mann+2019(0.67)/DPAC K1V prior"
+    ],
+    "zp_bias_mas": -0.0591368033650059,
+    "P_q": [
+      644.7566313952274,
+      647.0911219836145,
+      649.4415828143972
+    ],
+    "e_q": [
+      0.2344052181489308,
+      0.2639403947972576,
+      0.29436474026240883
+    ],
+    "inc_q": [
+      100.4160872186556,
+      101.35067849358987,
+      102.26063864347174
+    ],
+    "plx_zp_q": [
+      1.4206843802222056,
+      1.4536171963840299,
+      1.4868471895577886
+    ],
+    "plx_snr": 43.941,
+    "a0_q": [
+      1.932680834230763,
+      1.9699401178027869,
+      2.006256193695191
+    ],
+    "A2_zp_q": [
+      0.8979214297256345,
+      0.9252591641422322,
+      0.9535414631018053
+    ],
+    "m2_q": [
+      1.5344638176394296,
+      1.6308704488066514,
+      1.7374351980811684
+    ],
+    "P_gt_1p40": 0.993,
+    "P_gt_2p00": 0.00025,
+    "P_gt_2p20": 0.0,
+    "jit_al_med_mas": 0.0066,
+    "a_out_au": 1.94406,
+    "r_p_au": 1.43094,
+    "a_in_max_rsun": 81.447,
+    "P_in_max_days": 66.6715,
+    "P_in_max_hr": 1600.115,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 26.0681,
+      "MSMS": 1.8066,
+      "WD09_MS": 0.2647,
+      "WD11_MS": 0.054
+    },
+    "K1_kms_q": [
+      22.431056314453482,
+      23.163538017277546,
+      23.916111915007832
+    ],
+    "next_periastron_utc_q": [
+      "2027-11-25",
+      "2027-12-10",
+      "2027-12-26"
+    ],
+    "map_params": {
+      "P": 647.3255185835243,
+      "e": 0.2660402276115979,
+      "a0": 1.96694472954822,
+      "inc_deg": 101.49843218958378,
+      "om_deg": 162.47753992366094,
+      "Om_deg": 81.68937471621041,
+      "lam0_rad": 3.50914326119579,
+      "K1": null,
+      "gam_kms": null
+    }
+  },
+  "3715719801411960320": {
+    "source_id": 3715719801411960320,
+    "group": "HISNR_FGK",
+    "class_label": "G5V",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 200.4350863789913,
+    "dec_deg": 3.768849484785135,
+    "l_deg": 321.46,
+    "b_deg": 65.545,
+    "G_mag": 15.615573,
+    "M_G0": 5.282,
+    "A_G_used": 0.05,
+    "v_tan_kms": 70.9,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.15381588,
+    "n_astro_used": 48,
+    "n_astro_clipped": 0,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 0.8551,
+    "chi2_5p_null": 2537.0,
+    "chi2_5p_even_harm": 2116.43,
+    "chi2_5p_k35_esa": 2164.37,
+    "chi2_al_coupled_map": 43.72,
+    "rchi2_al_coupled_map": 1.2143,
+    "rms_al_coupled_mas": 0.09311,
+    "chi2_12_ti_map": 43.59,
+    "rchi2_12_ti_map": 1.2108,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 2.161,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.25298,
+    "mean_psi_deg": 29.541,
+    "Om_axial_deg": 4.749,
+    "dOm_psi_deg": 24.792,
+    "max_walker_lp_gap": 3.492,
+    "ens_delta_m2_msun": 0.0088,
+    "ens_delta_P_d": 0.124,
+    "ens_delta_p14": 0.018,
+    "ens_delta_p20": 0.003,
+    "tau_max": 183.6,
+    "n_tau_span": 54.5,
+    "acc_med": 0.409,
+    "prior_P_bounds": [
+      740.4144422187815,
+      1594.7387986250676
+    ],
+    "m1_prior": [
+      0.86,
+      0.06,
+      "DPAC IsocLum G5V prior"
+    ],
+    "zp_bias_mas": -0.057822360874943045,
+    "P_q": [
+      1130.42843961625,
+      1139.8673419221493,
+      1149.3724417424369
+    ],
+    "e_q": [
+      0.5783349615680973,
+      0.6137967031471949,
+      0.6531402173015846
+    ],
+    "inc_q": [
+      31.259869476538466,
+      35.00615535808231,
+      38.32311558299789
+    ],
+    "plx_zp_q": [
+      0.8461929605642541,
+      0.8775867218589559,
+      0.9096505896639335
+    ],
+    "plx_snr": 27.659,
+    "a0_q": [
+      1.5705357181075403,
+      1.6409835522464395,
+      1.7310734710313698
+    ],
+    "A2_zp_q": [
+      0.8308123219714979,
+      0.8785463979918675,
+      0.9312701055291229
+    ],
+    "m2_q": [
+      1.4468534270161737,
+      1.5998154032147633,
+      1.7892250881722511
+    ],
+    "P_gt_1p40": 0.9095,
+    "P_gt_2p00": 0.03,
+    "P_gt_2p20": 0.006,
+    "jit_al_med_mas": 0.0066,
+    "a_out_au": 2.88277,
+    "r_p_au": 1.11334,
+    "a_in_max_rsun": 49.143,
+    "P_in_max_days": 31.5496,
+    "P_in_max_hr": 757.19,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 8.5215,
+      "MSMS": 0.5964,
+      "WD09_MS": 0.0579,
+      "WD11_MS": 0.0104
+    },
+    "K1_kms_q": [
+      11.127683288139467,
+      12.988809537424132,
+      15.00592248318405
+    ],
+    "next_periastron_utc_q": [
+      "2029-11-06",
+      "2029-12-27",
+      "2030-01-30"
+    ],
+    "map_params": {
+      "P": 1138.1120777445337,
+      "e": 0.6124717998056386,
+      "a0": 1.648781480142074,
+      "inc_deg": 35.9180283030892,
+      "om_deg": 72.70051319083218,
+      "Om_deg": 2.897627604007372,
+      "lam0_rad": 1.2151762614274069,
+      "K1": null,
+      "gam_kms": null
+    }
+  },
+  "5382685703794320768": {
+    "source_id": 5382685703794320768,
+    "group": "HISNR_FGK",
+    "class_label": "G5V",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 172.7402961398695,
+    "dec_deg": -42.06857673441329,
+    "l_deg": 287.325,
+    "b_deg": 18.351,
+    "G_mag": 16.156511,
+    "M_G0": 5.3325,
+    "A_G_used": 0.08,
+    "v_tan_kms": 43.4,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.008454104,
+    "n_astro_used": 98,
+    "n_astro_clipped": 0,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 0.9216,
+    "chi2_5p_null": 451.17,
+    "chi2_5p_even_harm": 252.07,
+    "chi2_5p_k35_esa": 437.61,
+    "chi2_al_coupled_map": 62.19,
+    "rchi2_al_coupled_map": 0.7231,
+    "rms_al_coupled_mas": 0.10326,
+    "chi2_12_ti_map": 62.08,
+    "rchi2_12_ti_map": 0.7219,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 2.28,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.18773,
+    "mean_psi_deg": 84.722,
+    "Om_axial_deg": 43.696,
+    "dOm_psi_deg": 41.025,
+    "max_walker_lp_gap": 3.731,
+    "ens_delta_m2_msun": 0.001,
+    "ens_delta_P_d": 0.1053,
+    "ens_delta_p14": 0.001,
+    "ens_delta_p20": 0.0265,
+    "tau_max": 193.6,
+    "n_tau_span": 51.7,
+    "acc_med": 0.41,
+    "prior_P_bounds": [
+      204.00481972580954,
+      439.3949963325128
+    ],
+    "m1_prior": [
+      0.82,
+      0.06,
+      "Hybrid PM22/DPAC G5V prior"
+    ],
+    "zp_bias_mas": -0.058201422083510645,
+    "P_q": [
+      312.2224900810815,
+      313.76041187241833,
+      315.28583718321124
+    ],
+    "e_q": [
+      0.4080467720502648,
+      0.5447920088774032,
+      0.7339455840073197
+    ],
+    "inc_q": [
+      73.72350153161597,
+      77.85012955235075,
+      81.20964114588153
+    ],
+    "plx_zp_q": [
+      0.6759225165527784,
+      0.7099017753513932,
+      0.745491043721053
+    ],
+    "plx_snr": 20.409,
+    "a0_q": [
+      0.5372925465674713,
+      0.576135560485808,
+      0.6305551136185789
+    ],
+    "A2_zp_q": [
+      0.8259383018380647,
+      0.8988105225192649,
+      0.9986304979831915
+    ],
+    "m2_q": [
+      1.4009170188903457,
+      1.636810902158988,
+      1.9916952595582185
+    ],
+    "P_gt_1p40": 0.8405,
+    "P_gt_2p00": 0.15575,
+    "P_gt_2p20": 0.08625,
+    "jit_al_med_mas": 0.0032,
+    "a_out_au": 1.21935,
+    "r_p_au": 0.55506,
+    "a_in_max_rsun": 26.015,
+    "P_in_max_days": 12.0138,
+    "P_in_max_hr": 288.331,
+    "t_gw_gyr_at_amax": 62757.21,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 8.0973,
+      "MSMS": 0.5057,
+      "WD09_MS": 0.0406,
+      "WD11_MS": 0.0077
+    },
+    "K1_kms_q": [
+      28.472804415983155,
+      32.66530545797049,
+      43.350731888743375
+    ],
+    "next_periastron_utc_q": [
+      "2027-03-15",
+      "2027-04-04",
+      "2027-04-25"
+    ],
+    "map_params": {
+      "P": 313.8465345144795,
+      "e": 0.5467085793739699,
+      "a0": 0.5796833292994775,
+      "inc_deg": 78.22041453092838,
+      "om_deg": 179.09687989385156,
+      "Om_deg": 42.53123565610649,
+      "lam0_rad": 0.860849507461355,
+      "K1": null,
+      "gam_kms": null
+    }
+  },
+  "5400670862165771008": {
+    "source_id": 5400670862165771008,
+    "group": "HISNR_FGK",
+    "class_label": "K1V",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 166.82495545732937,
+    "dec_deg": -36.11455195970529,
+    "l_deg": 280.421,
+    "b_deg": 22.164,
+    "G_mag": 16.313803,
+    "M_G0": 5.902,
+    "A_G_used": 0.08,
+    "v_tan_kms": 78.0,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.04075619,
+    "n_astro_used": 86,
+    "n_astro_clipped": 0,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 0.9512,
+    "chi2_5p_null": 829.8,
+    "chi2_5p_even_harm": 700.09,
+    "chi2_5p_k35_esa": 748.04,
+    "chi2_al_coupled_map": 56.55,
+    "rchi2_al_coupled_map": 0.7643,
+    "rms_al_coupled_mas": 0.11119,
+    "chi2_12_ti_map": 56.45,
+    "rchi2_12_ti_map": 0.7629,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 2.292,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.2591,
+    "mean_psi_deg": 75.538,
+    "Om_axial_deg": 92.814,
+    "dOm_psi_deg": 17.276,
+    "max_walker_lp_gap": 3.609,
+    "ens_delta_m2_msun": 0.0053,
+    "ens_delta_P_d": 0.1038,
+    "ens_delta_p14": 0.0055,
+    "ens_delta_p20": 0.006,
+    "tau_max": 127.7,
+    "n_tau_span": 78.3,
+    "acc_med": 0.431,
+    "prior_P_bounds": [
+      275.22733800806327,
+      592.7973434019824
+    ],
+    "m1_prior": [
+      0.74,
+      0.05,
+      "Hybrid PM22/DPAC K1V prior"
+    ],
+    "zp_bias_mas": -0.058774672457721895,
+    "P_q": [
+      421.76294653723556,
+      423.62086116162277,
+      425.5337647477508
+    ],
+    "e_q": [
+      0.2648615995950697,
+      0.33146952265032714,
+      0.39766639857318076
+    ],
+    "inc_q": [
+      53.494138192173565,
+      57.53670203221859,
+      60.829365690076024
+    ],
+    "plx_zp_q": [
+      0.8077632718226446,
+      0.8583003214512253,
+      0.9071609747067042
+    ],
+    "plx_snr": 17.27,
+    "a0_q": [
+      0.8147578175416992,
+      0.8622756018671772,
+      0.9097073541460787
+    ],
+    "A2_zp_q": [
+      0.8291802289931703,
+      0.9097175081047474,
+      1.001595447042726
+    ],
+    "m2_q": [
+      1.3565534323934207,
+      1.6049799261239044,
+      1.932889460260481
+    ],
+    "P_gt_1p40": 0.78975,
+    "P_gt_2p00": 0.1215,
+    "P_gt_2p20": 0.0455,
+    "jit_al_med_mas": 0.0033,
+    "a_out_au": 1.46658,
+    "r_p_au": 0.98045,
+    "a_in_max_rsun": 53.235,
+    "P_in_max_days": 35.5134,
+    "P_in_max_hr": 852.323,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 12.325,
+      "MSMS": 0.6342,
+      "WD09_MS": 0.0517,
+      "WD11_MS": 0.0093
+    },
+    "K1_kms_q": [
+      20.28245510583963,
+      23.09814476092594,
+      26.224781177469442
+    ],
+    "next_periastron_utc_q": [
+      "2027-09-22",
+      "2027-10-18",
+      "2027-11-14"
+    ],
+    "map_params": {
+      "P": 423.6929707160174,
+      "e": 0.34518873280375084,
+      "a0": 0.8647705997745329,
+      "inc_deg": 57.27501805028799,
+      "om_deg": 133.87912534907875,
+      "Om_deg": 92.8695146894307,
+      "lam0_rad": 3.0903822144294604,
+      "K1": null,
+      "gam_kms": null
+    }
+  },
+  "1635907555050148992": {
+    "source_id": 1635907555050148992,
+    "group": "BORDER_ASB1",
+    "class_label": "F6/F8V*",
+    "mode": "JOINT_ASTRO_RV",
+    "ra_deg": 257.53346640046806,
+    "dec_deg": 67.45367789710224,
+    "l_deg": 98.048,
+    "b_deg": 34.549,
+    "G_mag": 11.023622,
+    "M_G0": 4.2765,
+    "A_G_used": 0.06,
+    "v_tan_kms": 6.8,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.03215886,
+    "n_astro_used": 76,
+    "n_astro_clipped": 0,
+    "n_rv_used": 40,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 1.3971,
+    "chi2_5p_null": 680574.4,
+    "chi2_5p_even_harm": 635116.35,
+    "chi2_5p_k35_esa": 448080.6,
+    "chi2_al_coupled_map": 65.73,
+    "rchi2_al_coupled_map": 1.0271,
+    "rms_al_coupled_mas": 0.03738,
+    "chi2_12_ti_map": 65.5,
+    "rchi2_12_ti_map": 1.0234,
+    "d_om_uncoupled_deg": 2.043,
+    "preclip_max_z_al": 2.382,
+    "preclip_max_z_rv": 2.147,
+    "k2_scan": 0.09313,
+    "mean_psi_deg": 153.852,
+    "Om_axial_deg": 176.638,
+    "dOm_psi_deg": 22.785,
+    "max_walker_lp_gap": 4.028,
+    "ens_delta_m2_msun": 0.001,
+    "ens_delta_P_d": 0.0382,
+    "ens_delta_p14": 0.0055,
+    "ens_delta_p20": 0.0,
+    "tau_max": 162.8,
+    "n_tau_span": 61.4,
+    "acc_med": 0.373,
+    "prior_P_bounds": [
+      1288.0107758369888,
+      3764.954575523506
+    ],
+    "m1_prior": [
+      1.12,
+      0.08,
+      "Isochrone F6/F8V prior"
+    ],
+    "zp_bias_mas": -0.05370079842917735,
+    "P_q": [
+      1977.3774478962434,
+      1981.8970895804318,
+      1986.3730553341475
+    ],
+    "e_q": [
+      0.6726732046907165,
+      0.6766630230818891,
+      0.680770728863613
+    ],
+    "inc_q": [
+      56.75157890010897,
+      57.13436361174585,
+      57.520799599467
+    ],
+    "plx_zp_q": [
+      4.581803858279811,
+      4.598023575909572,
+      4.614171642284375
+    ],
+    "plx_snr": 284.111,
+    "a0_q": [
+      10.522189285231182,
+      10.66469684462696,
+      10.809718325226974
+    ],
+    "A2_zp_q": [
+      0.7414023758786916,
+      0.7512646325075258,
+      0.7610773903895974
+    ],
+    "m2_q": [
+      1.4546030581229308,
+      1.5369579872846568,
+      1.6244163163280503
+    ],
+    "P_gt_1p40": 0.95025,
+    "P_gt_2p00": 0.0,
+    "P_gt_2p20": 0.0,
+    "jit_al_med_mas": 0.0022,
+    "a_out_au": 4.27683,
+    "r_p_au": 1.38286,
+    "a_in_max_rsun": 55.359,
+    "P_in_max_days": 38.4843,
+    "P_in_max_hr": 923.624,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 3.4978,
+      "MSMS": 0.2448,
+      "WD09_MS": 0.0245,
+      "WD11_MS": 0.0044
+    },
+    "K1_kms_q": [
+      15.080248592992524,
+      15.497223415311428,
+      15.923946373901765
+    ],
+    "next_periastron_utc_q": [
+      "2031-03-03",
+      "2031-03-15",
+      "2031-03-27"
+    ],
+    "map_params": {
+      "P": 1982.1195467091843,
+      "e": 0.6773503661404278,
+      "a0": 10.684592173461406,
+      "inc_deg": 57.20497558518558,
+      "om_deg": 125.54509283410958,
+      "Om_deg": 176.70246919389038,
+      "lam0_rad": 5.17660153054198,
+      "K1": 15.587284670976072,
+      "gam_kms": -10.09347130985496
+    },
+    "chi2_rv_coupled_map": 41.82,
+    "rchi2_joint_coupled_map": 1.0544,
+    "rms_rv_coupled_kms": 1.6609,
+    "eps_zp_q": [
+      0.9076909637456708,
+      0.9369607940874667,
+      0.9687851078846913
+    ],
+    "fluxratio_l_zp_q": [
+      0.01799943297818507,
+      0.03777510736914261,
+      0.05754299030438068
+    ],
+    "fluxratio_l_95upper_signed": 0.07029,
+    "fluxratio_l_95upper_nonneg": 0.07072,
+    "fluxratio_f_95upper_nonneg": 0.06605,
+    "fluxratio_frac_nonneg": 0.974,
+    "ens_delta_l95_nonneg": 0.00194,
+    "m2_astro_zp_q": [
+      1.3321052099961774,
+      1.3853523134319534,
+      1.441937107782737
+    ],
+    "jit_rv_med_kms": 0.0768
+  },
+  "4621487687849776768": {
+    "source_id": 4621487687849776768,
+    "group": "BORDER_NBR",
+    "class_label": "G8V*",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 84.19602740531953,
+    "dec_deg": -81.24261291655537,
+    "l_deg": 293.382,
+    "b_deg": -29.606,
+    "G_mag": 15.4074335,
+    "M_G0": 5.451,
+    "A_G_used": 0.09,
+    "v_tan_kms": 48.7,
+    "gaia_neighbors_5arcsec": [
+      {
+        "source_id": 4621487687849384448,
+        "sep_arcsec": 4.48,
+        "G": 21.21
+      }
+    ],
+    "ipd_gof_harmonic_amplitude": 0.040846437,
+    "n_astro_used": 81,
+    "n_astro_clipped": 0,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 0.7986,
+    "chi2_5p_null": 6758.67,
+    "chi2_5p_even_harm": 6596.3,
+    "chi2_5p_k35_esa": 6151.46,
+    "chi2_al_coupled_map": 82.69,
+    "rchi2_al_coupled_map": 1.1983,
+    "rms_al_coupled_mas": 0.09098,
+    "chi2_12_ti_map": 82.45,
+    "rchi2_12_ti_map": 1.1949,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 3.293,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.02348,
+    "mean_psi_deg": 175.435,
+    "Om_axial_deg": 20.284,
+    "dOm_psi_deg": 24.85,
+    "max_walker_lp_gap": 3.523,
+    "ens_delta_m2_msun": 0.0024,
+    "ens_delta_P_d": 1.9264,
+    "ens_delta_p14": 0.0105,
+    "ens_delta_p20": 0.0005,
+    "tau_max": 129.3,
+    "n_tau_span": 77.3,
+    "acc_med": 0.419,
+    "prior_P_bounds": [
+      1282.9144235893834,
+      3750.057545876659
+    ],
+    "m1_prior": [
+      0.8,
+      0.06,
+      "Hybrid PM22/DPAC G8V prior"
+    ],
+    "zp_bias_mas": -0.06231118948773451,
+    "P_q": [
+      1927.2726356404985,
+      1989.2093197647969,
+      2064.590576306113
+    ],
+    "e_q": [
+      0.7625849016082694,
+      0.7828561562625116,
+      0.8050506664874086
+    ],
+    "inc_q": [
+      106.14250741209125,
+      107.10708096768485,
+      108.15136228915067
+    ],
+    "plx_zp_q": [
+      1.0417352288786867,
+      1.0634426753593784,
+      1.0848327084380371
+    ],
+    "plx_snr": 49.351,
+    "a0_q": [
+      2.671837783555979,
+      2.753861996901037,
+      2.849238727818702
+    ],
+    "A2_zp_q": [
+      0.8021898849427476,
+      0.836032994933271,
+      0.8738386487829475
+    ],
+    "m2_q": [
+      1.3154560573454332,
+      1.4228872198106646,
+      1.5449358343110378
+    ],
+    "P_gt_1p40": 0.58375,
+    "P_gt_2p00": 0.00025,
+    "P_gt_2p20": 0.0,
+    "jit_al_med_mas": 0.0071,
+    "a_out_au": 4.03986,
+    "r_p_au": 0.87723,
+    "a_in_max_rsun": 32.951,
+    "P_in_max_days": 18.3673,
+    "P_in_max_hr": 440.814,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 7.1546,
+      "MSMS": 0.34,
+      "WD09_MS": 0.0235,
+      "WD11_MS": 0.0039
+    },
+    "K1_kms_q": [
+      20.150555848645993,
+      21.736985454700154,
+      23.70697521029026
+    ],
+    "next_periastron_utc_q": [
+      "2029-09-29",
+      "2030-01-28",
+      "2030-06-23"
+    ],
+    "map_params": {
+      "P": 1971.4963800807488,
+      "e": 0.7793278821257841,
+      "a0": 2.7288000066199642,
+      "inc_deg": 106.76402871158707,
+      "om_deg": 239.4702324555583,
+      "Om_deg": 20.28643071017202,
+      "lam0_rad": 2.215850875417545,
+      "K1": null,
+      "gam_kms": null
+    }
+  },
+  "4453059858143432960": {
+    "source_id": 4453059858143432960,
+    "group": "REJ_DWD",
+    "class_label": "DA WD (Rej)",
+    "mode": "ASTRO_ONLY",
+    "ra_deg": 243.162910193851,
+    "dec_deg": 9.263528946670583,
+    "l_deg": 22.182,
+    "b_deg": 39.379,
+    "G_mag": 17.953043,
+    "M_G0": 10.2333,
+    "A_G_used": 0.08,
+    "v_tan_kms": 33.9,
+    "gaia_neighbors_5arcsec": [],
+    "ipd_gof_harmonic_amplitude": 0.026409604,
+    "n_astro_used": 66,
+    "n_astro_clipped": 0,
+    "n_rv_used": 0,
+    "n_rv_clipped": 0,
+    "med_ccd_rchi2": 0.9557,
+    "chi2_5p_null": 6553.09,
+    "chi2_5p_even_harm": 3874.58,
+    "chi2_5p_k35_esa": 3772.74,
+    "chi2_al_coupled_map": 63.69,
+    "rchi2_al_coupled_map": 1.1794,
+    "rms_al_coupled_mas": 0.33881,
+    "chi2_12_ti_map": 63.55,
+    "rchi2_12_ti_map": 1.1768,
+    "d_om_uncoupled_deg": null,
+    "preclip_max_z_al": 2.15,
+    "preclip_max_z_rv": null,
+    "k2_scan": 0.20588,
+    "mean_psi_deg": 36.497,
+    "Om_axial_deg": 2.59,
+    "dOm_psi_deg": 33.907,
+    "max_walker_lp_gap": 3.826,
+    "ens_delta_m2_msun": 0.0038,
+    "ens_delta_P_d": 13.1864,
+    "ens_delta_p14": 0.001,
+    "ens_delta_p20": 0.0,
+    "tau_max": 334.8,
+    "n_tau_span": 29.9,
+    "acc_med": 0.361,
+    "prior_P_bounds": [
+      1320.0202102403464,
+      3858.5206145487045
+    ],
+    "m1_prior": [
+      0.5299,
+      0.077,
+      "Gentile Fusillo+2021 MassH=0.5299+/-0.0770"
+    ],
+    "zp_bias_mas": -0.04892169562239972,
+    "P_q": [
+      1904.853259551021,
+      2024.9761760882989,
+      2215.650258509352
+    ],
+    "e_q": [
+      0.06299064233197756,
+      0.13510492008704683,
+      0.22120892620895882
+    ],
+    "inc_q": [
+      82.18847328730496,
+      83.37448635788274,
+      84.48257410704913
+    ],
+    "plx_zp_q": [
+      2.8647078148083485,
+      2.9651908763641193,
+      3.0653614438042642
+    ],
+    "plx_snr": 29.555,
+    "a0_q": [
+      7.620378185740176,
+      7.979596723061841,
+      8.573863300113793
+    ],
+    "A2_zp_q": [
+      0.8265961798373207,
+      0.8618179408312931,
+      0.897698789016587
+    ],
+    "m2_q": [
+      1.1615093110258234,
+      1.2776669223309571,
+      1.402787156816311
+    ],
+    "P_gt_1p40": 0.1645,
+    "P_gt_2p00": 0.0,
+    "P_gt_2p20": 0.0,
+    "jit_al_med_mas": 0.0124,
+    "a_out_au": 3.81579,
+    "r_p_au": 3.30026,
+    "a_in_max_rsun": 203.705,
+    "P_in_max_days": 297.9393,
+    "P_in_max_hr": 7150.543,
+    "t_gw_gyr_at_amax": null,
+    "t_gw_note": "null indicates >1e5 Gyr (far above Hubble time)",
+    "impostor_f_comp_over_total_at_m2_16pct": {
+      "calibration": "Mamajek v2022.04.16 (EEM_dwarf_UBVIJHK_colors_Teff.txt)",
+      "MS": 318.4181,
+      "MSMS": 14.3984,
+      "WD09_MS": 0.5205,
+      "WD11_MS": 0.0
+    },
+    "K1_kms_q": [
+      13.944058398190048,
+      14.531404830657964,
+      15.12229342715747
+    ],
+    "next_periastron_utc_q": [
+      "2028-02-23",
+      "2028-10-23",
+      "2029-12-21"
+    ],
+    "map_params": {
+      "P": 2021.3058975006506,
+      "e": 0.12998130286872264,
+      "a0": 7.995804547106483,
+      "inc_deg": 83.33076685710893,
+      "om_deg": 38.02730440451437,
+      "Om_deg": 2.7239617517298664,
+      "lam0_rad": 0.5713413594004573,
+      "K1": null,
+      "gam_kms": null
+    }
+  }
+}
