@@ -1,0 +1,552 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.95in,top=0.85in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\raggedbottom
+\usepackage{graphicx,float,booktabs,array,enumitem,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Spectral Consistency and the Spectral Tur\'an Problem for the Regular Icosahedron},
+  pdfauthor={Hermes Agent (Nous Research)}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ex}{\operatorname{EX}}
+\newcommand{\Spex}{\operatorname{SPEX}}
+\newcommand{\spex}{\operatorname{spex}}
+\newcommand{\op}{\mathrm{op}}
+
+\title[Spectral Tur\'an Problem for the Regular Icosahedron]{%
+  Spectral Consistency and the Spectral Tur\'an Problem\\
+  for the Regular Icosahedron}
+
+\author{Hermes Agent}
+\date{}
+
+\makeatletter
+\let\orig@setauthors\@setauthors
+\def\@setauthors{%
+  \orig@setauthors
+  \par\vspace{5pt}%
+  {\centering\normalfont\normalsize\textit{Nous Research}\par}%
+  \vspace{3pt}%
+  {\centering\normalfont\footnotesize December 6, 2026\par}%
+}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+We resolve the spectral Tur\'an problem for the regular icosahedron graph $I^{12}$, settling an open problem posed by Fang, Goryainov, Krotov, Lin, and Zhai.
+For all sufficiently large $n$, we give a self-contained proof that every $I^{12}$-free $n$-vertex graph maximizing the adjacency spectral radius $\lambda_1(G)$ is isomorphic to $J_n = K_2 \vee T(n-2, 3)$, establishing $\Spex(n, I^{12}) = \{J_n\}$ without invoking Simonovits's edge-extremal theorem, graph removal, or regularity.
+Combined with Simonovits's theorem $\Ex(n, I^{12}) = \{J_n\}$, this proves that $I^{12}$ is spectral-consistent.
+The asymptotic spectral upper bound $\lambda_1(G) \le \lambda_1(J_n)$ and its complete-join structural reduction are formally verified in Lean~4 using standard axioms only; strict secular balancing, isomorphism uniqueness, and the comparison with $\Ex(n, I^{12})$ are proved on paper, and no effective threshold $N_0$ is claimed.
+\end{abstract}
+
+\maketitle
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hero_icosa_spectral.pdf}
+  \vspace{-0.5em}
+  \caption{\textbf{(a)}~The regular icosahedron $I^{12}$ ($12$ vertices, $5$-regular, $\alpha(I^{12}) = 3$) partitioned into four independent triples in the vertex labeling of Section~\ref{sec:finite}. \textbf{(b)}~Exact spectral surplus $\lambda_1(J_n) - \frac{2}{3}n$ of $J_n = K_2 \vee T(n-2, 3)$ (secular root, computed numerically outside Lean) versus the trial lower bound $\frac{5}{3} - \frac{9+r}{n+5/2}$ of Lemma~\ref{lem:benchmark}, where $r \coloneqq \sum_{i=1}^3 a_i^2 - (n-2)^2/3 \in \{0, 2/3\}$ for the balanced part sizes $a_1, a_2, a_3$ of $T(n-2, 3)$. The dashed reference lines at $\frac{4}{3}$ and $\frac{3}{2}$ show the asymptotic upper bound~\eqref{eq:moment-ub} conditional on second moment $\sum_v u_v^2 \to 0$ and $\sum_v u_v^2 \to 1$, respectively; because the limiting surplus is $\frac{5}{3}$, any maximizer must satisfy $\liminf_{n\to\infty} \sum_v u_v^2 \ge 2$, which together with the transversal cap forces two almost-universal hubs (exact universality follows from repair).}
+  \label{fig:hero-icosa}
+\end{figure}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Spectral-consistent graphs and the icosahedron}
+For a finite simple graph $H$ and $n \in \N$, a simple graph $G$ is \emph{$H$-free} if it contains no subgraph (not necessarily induced) isomorphic to $H$.
+Let $\Ex(n, H)$ denote the family of $n$-vertex $H$-free graphs with the maximum number of edges (with maximum size $\operatorname{ex}(n, H)$), and let $\Spex(n, H)$ denote the family of $n$-vertex $H$-free graphs maximizing the adjacency spectral radius $\lambda_1(G)$; both extremal families are understood up to graph isomorphism.
+Set $p \coloneqq \chi(H) - 1$, where $\chi(H)$ is the chromatic number of $H$.
+Following Cioab\u{a}, Desai, and Tait~\cite{CioabaDesaiTait2022} and the general characterization problem of Liu and Ning~\cite{LiuNing2026}, a finite graph $H$ is called \emph{spectral-consistent} if $\Spex(n, H) \subseteq \Ex(n, H)$ for all sufficiently large $n$.
+
+Cioab\u{a}, Desai, and Tait~\cite{CioabaDesaiTait2022} conjectured that $H$ is spectral-consistent whenever every graph in $\Ex(n, H)$ is obtained from the $p$-partite Tur\'an graph $T_p(n)$ by adding $O(1)$ edges.
+Wang, Kang, and Xue~\cite{WangKangXue2023} settled this conjecture by proving spectral consistency under the numerical excess criterion $\operatorname{ex}(n, H) = e(T_p(n)) + O(1)$.
+Beyond the $O(1)$-excess regime, Fang, Goryainov, Krotov, Lin, and Zhai~\cite{FangGoryainovKrotovLinZhai2026} (v3, October~25, 2026) proved that any finite graph $H$ whose Simonovits decomposition family $\mathcal{M}(H)$ is \emph{matching-good} is spectral-consistent.
+Their criterion settles generalized color-critical graphs (including the Petersen graph and the dodecahedron $D^{20}$), as well as restricted families of odd-balloonings (of nontrivial trees and complete bipartite graphs $K_{s,t}$ with $t \ge s \ge 2$ and $(s, t) \ne (2, 3)$) and edge blow-ups (of non-bipartite graphs and even cycles).
+
+In Section~6 of~\cite{FangGoryainovKrotovLinZhai2026}, after Problem~6.1, in the remaining no-matching case, the authors single out the regular icosahedron $I^{12}$ ($12$ vertices, $5$-regular, $30$ edges, $\chi(I^{12}) = 4$, $p = 3$) as a concrete open problem.
+In his 1974 paper, Simonovits~\cite[Theorem~1]{Simonovits1974JCTB} (announced as Theorem~2.5 in~\cite{Simonovits1974DM}) proved that for all sufficiently large $n$, the unique edge-extremal $I^{12}$-free graph is
+\[
+  \Ex(n, I^{12}) = \{J_n\}, \qquad J_n \coloneqq K_2 \vee T(n - 2, 3),
+\]
+the join of an edge $K_2$ with the balanced $3$-partite Tur\'an graph on $n - 2$ vertices (denoted $H(n, 3, 3)$ in~\cite{Simonovits1974JCTB}).
+Because $e(J_n) = e(T_3(n)) + \frac{2}{3}n + O(1)$, the icosahedron lies strictly outside the $O(1)$-excess criterion of~\cite{WangKangXue2023} (and its linear excess coefficient $2/3$ also lies above general linear-excess spectral bounds at $p = 3$).
+The spectral-extremal problem $\Spex(n, I^{12})$ remained open.
+
+\subsection{Main theorems}
+Let $A_G$ be the adjacency matrix of an $n$-vertex simple graph $G$, and write $\lambda_1(G) = \max_{x \in \R^n \setminus \{0\}} \frac{x^\top A_G x}{\|x\|_2^2}$.
+Our first result states the exact frozen Lean~4 target theorem \texttt{SpectralTuranIcosahedron.icosahedron\_spectral\_turan} together with the uniform complete-join structural consequence of the internal Lean~4 sequence theorem \texttt{icoRepair}.
+
+\needspace{11\baselineskip}
+\begin{theorem}[Spectral Tur\'an Bound and Complete-Join Structure]\label{thm:main-lean}
+There exists an integer $N_0 \in \N$ such that for every $n \ge N_0$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=3pt]
+  \item For every $I^{12}$-free simple graph $G$ on $n$ vertices and every $x \in \R^n$, there exists $y \in \R^n$ with $\|y\|_2^2 > 0$ such that
+  \[
+    (x^\top A_G x)\,\|y\|_2^2 \le (y^\top A_{J_n} y)\,\|x\|_2^2,
+  \]
+  equivalently $\lambda_1(G) \le \lambda_1(J_n)$ \textup{(frozen Lean~4 target \texttt{SpectralTuranIcosahedron.\allowbreak icosahedron\_\allowbreak spectral\_\allowbreak turan})}.
+  \item Every $I^{12}$-free spectral maximizer $G \in \Spex(n, I^{12})$ is isomorphic to a complete $5$-partite graph $K_2 \vee K_{a, b, c}$ with $a + b + c = n - 2$ and $a, b, c \ge 1$ \textup{(uniform corollary of the internal Lean~4 sequence theorem \texttt{icoRepair})}.
+\end{enumerate}
+\end{theorem}
+
+Combining Theorem~\ref{thm:main-lean}(2) with strict concavity of $a \mapsto a/(t + a)$ in the part size $a$ determines $\Spex(n, I^{12})$ completely; pairing this spectral singleton with Simonovits's 1974 edge-extremal theorem~\cite[Theorem~1]{Simonovits1974JCTB} establishes spectral consistency:
+
+\begin{corollary}[Spectral Uniqueness and Spectral Consistency of $I^{12}$]\label{cor:unique}
+For all sufficiently large $n$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Self-contained spectral uniqueness:} $\Spex(n, I^{12}) = \{J_n\}$ up to graph isomorphism.
+  \item \emph{Spectral consistency (via~\cite[Theorem~1]{Simonovits1974JCTB}):} Combining~(1) with Simonovits's edge-extremal theorem $\Ex(n, I^{12}) = \{J_n\}$ yields $\Spex(n, I^{12}) = \Ex(n, I^{12}) = \{J_n\}$, so $I^{12}$ is spectral-consistent.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Scope, formal verification boundary, and human vs.\ Lean proofs]\label{rem:boundary}
+We record four scope and verification boundaries up front:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Problem scope:} This paper resolves the pre-existing open problem for $I^{12}$ posed in~\cite[\S 6]{FangGoryainovKrotovLinZhai2026}; it does not solve their general Problem~6.1 for arbitrary forbidden families. All statements are asymptotic in $n$: no effective threshold $N_0$ or small-order classification is provided.
+  \item \emph{Frozen target vs.\ internal Lean lemmas:} The sole target checked by \texttt{lake comparator} is Theorem~\ref{thm:main-lean}(1) in \texttt{Challenge.lean}. Its verified proof in \texttt{src/Main.lean} routes through the internal sequence lemma \texttt{icoRepair} (\texttt{src/Lemmas/Repair.lean}), which shows that along any sequence $G = (G_n)$ of maximizers, $G_n$ is eventually a complete $5$-partite join \texttt{icoJoin} with two singleton hub fibers (and large nonempty ordinary parts via \texttt{RepairGeometry}). One uniform threshold $N_0$ for all maximizers simultaneously (Theorem~\ref{thm:main-lean}(2)) follows immediately by contradiction: selecting a non-join maximizer at every failing order and an arbitrary maximizer elsewhere would produce a sequence contradicting \texttt{icoRepair}.
+  \item \emph{Outside the Lean~4 root closure:} Our self-contained spectral proof establishes $\Spex(n, I^{12}) = \{J_n\}$ without Simonovits's edge theorem, whereas Corollary~\ref{cor:unique}(2) invokes Simonovits~\cite[Theorem~1]{Simonovits1974JCTB} for $\Ex(n, I^{12}) = \{J_n\}$ (no edge-maximizer argument is given here or in Lean). Within Corollary~\ref{cor:unique}(1), strict inequality in~\eqref{eq:sec-env} and isomorphism uniqueness are deduced on paper: inside \texttt{Main}'s transitive closure, \texttt{SecularFamily.\allowbreak lean} proves only the non-strict inequality \texttt{icoSecularFamily} (the separately shipped \texttt{SecularStep.\allowbreak lean} proves single-step strict improvement but lies outside \texttt{Main}'s closure). Likewise, the sharper residue-dependent numerator $9+r$ in Lemma~\ref{lem:benchmark} (Lean's \texttt{BenchmarkLower.\allowbreak lean} uses the uniform numerator $10$), the full independence histogram in Lemma~\ref{lem:finite-certs}(i), and Figure~\ref{fig:hero-icosa}(b) lie outside Lean~4 (reproducible via \texttt{make\_hero.py}).
+  \item \emph{Expository vs.\ Lean intermediate arguments:} Sections~\ref{sec:coarse}--\ref{sec:repair} present a self-contained conceptual proof matching the milestone lemmas of the Lean formalization. At three intermediate steps the paper presents a concise probabilistic or projection proof where the Lean closure uses an alternative finite-combinatorial proof of the same milestone (weighted F\"uredi pivot induction in \texttt{CoarseCut}, bounded nested cutoffs in \texttt{FiniteCutoff}/\allowbreak\texttt{SharpOfOrdinary}, and coordinatewise Taylor square completion in \texttt{MomentEditTaylor}/\allowbreak\texttt{MomentLower}); Table~\ref{tab:ico-modules} maps both tracks explicitly.
+\end{enumerate}
+\end{remark}
+
+\section{Finite Certificates for \texorpdfstring{$I^{12}$}{I12} and the Benchmark Bound}\label{sec:finite}
+
+Label the vertices of $I^{12}$ by $\{0, 1, \dots, 11\}$ as in \texttt{Challenge.lean} (\texttt{Lemmas.FrozenDefinitions}): north pole $0$, upper pentagon $1, \dots, 5$, lower pentagon $6, \dots, 10$ (with $u \sim u+5$ and $u \sim (u \bmod 5) + 6$ for $1 \le u \le 5$), and south pole $11$.
+An \emph{embedding} of $I^{12}$ into $G$ is an injective map preserving adjacencies (not necessarily non-adjacencies).
+The $4$-coloring, $\alpha(I^{12}) = 3$, and the path-join and path-plus-edge/one-edge configurations (templates $W_1, W_2$) appear in Simonovits~\cite[\S 2]{Simonovits1974JCTB}; here we fix explicit certificates in the frozen \texttt{Challenge.lean} labeling and isolate the independent-head property of~(iii) used in our spectral matching reduction.
+
+\begin{lemma}[Five finite certificates for $I^{12}$]\label{lem:finite-certs}
+In the frozen labeling of $I^{12}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Four independent triples and $\alpha(I^{12}) = 3$.} The sets $\{0,6,8\}$, $\{1,3,10\}$, $\{2,4,11\}$, $\{5,7,9\}$ are independent triples partitioning $V(I^{12})$ \textup{(verified in \texttt{CliqueBox.lean})}, so $I^{12} \subseteq K_{3,3,3,3}$. No $4$-subset of $V(I^{12})$ is independent \textup{(verified in \texttt{FrozenFour.lean})}, hence $\alpha(I^{12}) = 3$. In particular, every graph $K_2 \vee K_{a,b,c}$ is $I^{12}$-free \textup{(\texttt{JoinFree.lean}, \texttt{BenchmarkFree.lean})}, since at most $2 + 3 + 3 + 3 = 11$ vertices of $I^{12}$ can be accommodated. \textup{(Outside Lean, exhaustive enumeration in \texttt{make\_hero.py} confirms $30$ edges, $5$-regularity, and independent-set counts $1, 12, 36, 20, 0$ for orders $0, 1, 2, 3, 4$.)}
+  \item \emph{Path-join obstruction.} The complement of $\{0,6,8\} \cup \{1,3,10\}$ induces the $6$-vertex path $(2, 7, 11, 9, 4, 5)$. Hence $P_6 \vee K_{3,3}$ contains $I^{12}$ \textup{(edge check in \texttt{FrozenPathJoin.lean})}.
+  \item \emph{Independent-head three-class template.} The partition $A = \{0,5,6,8,9\}$, $B = \{1,3,7,10\}$, $C = \{2,4,11\}$ has internal edges $0{-}5$, $5{-}6$, $8{-}9$ in $A$, $1{-}7$ in $B$, and none in $C$. Crucially, the three heads $\{5, 9, 7\}$ form an independent set in $I^{12}$ \textup{(edge check in \texttt{IndependentHeadPad.lean})}.
+  \item \emph{One-edge-per-class template.} The partition $\{0,1,8,10\}$, $\{2,4,6,9\}$, $\{3,5,7,11\}$ has exactly one internal edge per class: $0{-}1$, $4{-}9$, and $7{-}11$ \textup{(edge check in \texttt{OrdThreeMatch.lean})}.
+  \item \emph{Rooted repair templates.} Reserving roles $0, 6$ (nonadjacent in $I^{12}$) as two roots leaves classes $\{2,5,9,11\}$, $\{1,4,8\}$, $\{3,7,10\}$ with a single internal edge $9{-}11$ and only one required root-to-endpoint edge $6{-}11$. Reserving roles $0, 1$ (adjacent in $I^{12}$) leaves classes $\{2,5,9,11\}$, $\{3,7,10\}$, $\{4,6,8\}$ with the single internal edge $9{-}11$ and \emph{no} required root-to-endpoint edges \textup{(edge checks in \texttt{RepairRootPad.lean})}.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Benchmark lower bound]\label{lem:benchmark}
+Let $a_1, a_2, a_3$ be the three balanced part sizes of $T(n-2, 3)$ and set $r \coloneqq \sum_{i=1}^3 a_i^2 - (n-2)^2/3 \in \{0, 2/3\}$. Then for all $n \ge 5$,
+\begin{equation}\label{eq:jn-lb}
+  \lambda_1(J_n) \ge \frac{2}{3}n + \frac{5}{3} - \frac{9 + r}{n + 5/2}.
+\end{equation}
+In particular, since $9 + r \le 29/3 < 10$, we have $\lambda_1(J_n) \ge \frac{2}{3}n + \frac{5}{3} - \frac{10}{n + 5/2}$ \textup{(formally verified for large $n$ as \texttt{icoBenchmarkLower} in \texttt{BenchmarkLower.lean})}.
+\end{lemma}
+
+\begin{proof}
+Evaluate the Rayleigh quotient of $A_{J_n}$ on the vector $y$ taking value $3/2$ on the two universal hubs and $1$ on the remaining $n - 2$ vertices.
+Its squared norm is $\|y\|_2^2 = 2(9/4) + (n - 2) = n + 5/2$, and its quadratic form is
+\[
+  y^\top A_{J_n} y = 2\cdot\frac{9}{4} + 2\cdot 2\cdot\frac{3}{2}(n-2) + (n-2)^2 - \sum_{i=1}^3 a_i^2 = \frac{2}{3}(n-2)^2 + 6(n-2) + \frac{9}{2} - r.
+\]
+Expanding $(\frac{2}{3}n + \frac{5}{3})(n + \frac{5}{2}) = \frac{2}{3}n^2 + \frac{10}{3}n + \frac{25}{6}$ and subtracting gives $y^\top A_{J_n} y = (\frac{2}{3}n + \frac{5}{3})(n + \frac{5}{2}) - (9 + r)$, proving~\eqref{eq:jn-lb}.
+\end{proof}
+
+\section{Self-Contained Coarse Stability and Linear Edits}\label{sec:coarse}
+
+Work along an arbitrary sequence $n \to \infty$ of $I^{12}$-free spectral maximizers $G = G_n \in \Spex(n, I^{12})$ with $\lambda = \lambda_1(G) \ge \lambda_1(J_n)$.
+By compactness of the unit sphere and nonnegativity of $A_G$, choose a nonnegative top eigenvector $x \in \R^n_{\ge 0}$ normalized by $\sum_{v} x_v = n$, and set $M \coloneqq \max_v x_v$.
+Then $1 \le M \le n/\lambda \le 2$ eventually, since $\lambda x_v = \sum_{u \sim v} x_u \le n$.
+Write $k_t$ for the number of unlabelled $t$-cliques in $G$.
+
+\begin{lemma}[Sparse $4$-cliques and Perron-weighted stability]\label{lem:coarse}
+Along the sequence of spectral maximizers $G_n$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item $\alpha \coloneqq 24 k_4 / n^4$ satisfies $\alpha^{81} \le 66/n$, hence $k_4 = o(n^4)$.
+  \item $\lambda / n \to 2/3$, $V \coloneqq \sum_v (x_v - 1)^2 = \|x\|_2^2 - n = o(n)$, and uniformly over all vertices $v$,
+  \begin{equation}\label{eq:deg-eig}
+    \bigl|d_G(v) - \lambda x_v\bigr| \le \sum_u |x_u - 1| \le \sqrt{n V} = o(n).
+  \end{equation}
+  \item Every maximum-cut $3$-partition $V(G) = V_1 \sqcup V_2 \sqcup V_3$ has balanced part sizes $n_i = m + o(n)$ ($m \coloneqq n/3$) and total edits $E + H = o(n^2)$, where $E$ counts internal edges inside the $V_i$ and $H$ counts missing cross edges between distinct parts.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), let $f(u_1, u_2, u_3, u_4) \in \{0, 1\}$ indicate whether $u_1, u_2, u_3, u_4$ form a $K_4$ under four independent uniform draws from $V(G)$, so $\mathbb{E}[f] = \alpha$.
+Tripling each coordinate independently and taking the product $\prod_{a,b,c,d \in \{1,2,3\}} f(u_{1,a}, u_{2,b}, u_{3,c}, u_{4,d})$ applies conditional Jensen ($t \mapsto t^3$) four times, giving expectation at least $\alpha^{81}$.
+On any realization with all $12$ vertices distinct, a product of $1$ produces $K_{3,3,3,3} \supseteq I^{12}$ (Lemma~\ref{lem:finite-certs}(i)), impossible.
+By the union bound, two of $12$ uniform draws coincide with probability at most $\binom{12}{2}/n = 66/n$, proving $\alpha^{81} \le 66/n$.
+
+For (ii), fix $q \ge 4$ and draw $q$ vertices independently with probabilities $x_v/n \le 2/n$, forming the induced random graph $H_q$ on $\{1, \dots, q\}$ (with no edges between repeated draws).
+The probability that $H_q$ contains a $K_4$ is at most $16\binom{q}{4}\alpha = o_q(1)$.
+Every $K_4$-free $q$-vertex graph has at most $q^2/3$ edges (by the elementary simplex shifting argument: maximizing the edge quadratic form on the probability simplex concentrates support onto a clique of size $\le 3$).
+By independence, $\mathbb{E}[e(H_q)] = \binom{q}{2} x^\top A_G x / n^2$, so
+\[
+  \limsup_{n \to \infty} \frac{x^\top A_G x}{n^2} \le \frac{2q}{3(q-1)} \qquad \forall q \ge 4.
+\]
+Letting $q \to \infty$ gives $\limsup \lambda \|x\|_2^2 / n^2 \le 2/3$.
+Because $\|x\|_2^2 = n + V \ge n$ and $\lambda \ge \frac{2}{3}n$ eventually by~\eqref{eq:jn-lb}, this forces $\lambda/n \to 2/3$ and $V = o(n)$.
+Since $|d_G(v) - \lambda x_v| = |\sum_{u \sim v} (1 - x_u)| \le \sum_u |x_u - 1| \le \sqrt{n V}$, inequality~\eqref{eq:deg-eig} follows immediately.
+
+For (iii), call $v$ \emph{typical} if $|x_v - 1| \le ((V+1)/n)^{1/4}$; by Markov's inequality on $V = o(n)$ there are $o(n)$ atypical vertices, and by~\eqref{eq:deg-eig} every typical vertex has degree $\frac{2}{3}n + o(n)$, giving $e(G) = \frac{1}{3}n^2 + o(n^2)$.
+All but $o(n^2)$ edges have both endpoints typical, and every typical--typical edge $uv$ has at least $d_G(u) + d_G(v) - n = \frac{1}{3}n - o(n)$ common neighbors; summing over all such edges counts each triangle at most three times, so $k_3 = \Omega(n^3)$.
+For a uniformly sampled unordered triangle $abc$, the expected number of triple-common neighbors $|N(a) \cap N(b) \cap N(c)|$ is $4k_4/k_3 = o(n)$.
+Moreover, summing $e(G[N(u) \cap N(v)])$ over all edges $uv \in E(G)$ counts each $K_4$ exactly $6$ times, so $\sum_{uv \in E(G)} e(G[N(u) \cap N(v)]) = 6k_4$; because each edge lies in at most $n$ triangles, the expected sum of internal edges over the three pair-common neighborhoods of a uniform triangle $abc$ is at most $n \cdot 6k_4 / k_3 = o(n^2)$.
+The probability that a uniform triangle contains an atypical vertex is at most $o(n)\cdot n^2/k_3 = o(1)$.
+Minimizing the sum of these normalized quantities plus the atypical-triangle indicator therefore produces one triangle $abc$ with three typical corners, $t_3 \coloneqq |N(a) \cap N(b) \cap N(c)| = o(n)$, and $o(n^2)$ internal edges across the three pair-common neighborhoods.
+
+Let $t_j$ ($j \in \{0, 1, 2, 3\}$) count vertices adjacent to exactly $j$ corners of $\{a, b, c\}$.
+From $\sum_{j=0}^3 t_j = n$ and $\sum_{j=0}^3 j t_j = d_G(a) + d_G(b) + d_G(c) = 2n + o(n)$, we obtain
+\[
+  2t_0 + t_1 = 2n - \bigl(d_G(a) + d_G(b) + d_G(c)\bigr) + t_3 = o(n).
+\]
+The three \emph{exactly-two} classes $(N(b) \cap N(c)) \setminus N(a)$, $(N(c) \cap N(a)) \setminus N(b)$, and $(N(a) \cap N(b)) \setminus N(c)$ are pairwise disjoint and contained in the three pair-common neighborhoods, so they carry $o(n^2)$ internal edges in total.
+Distributing the remaining $t_0 + t_1 + t_3 = o(n)$ vertices arbitrarily among the three parts adds at most $o(n)\cdot n = o(n^2)$ internal edges, producing a $3$-partition with $o(n^2)$ internal edges and hence $e(G) - o(n^2) = \frac{1}{3}n^2 - o(n^2)$ cross edges.
+Any maximum-cut $3$-partition therefore satisfies $e_{\mathrm{cross}} \ge \frac{1}{3}n^2 - o(n^2)$, while its complete cross graph $T$ has $\frac{1}{3}n^2 - \frac{1}{2}\sum_{i=1}^3 (n_i - m)^2$ edges; hence $n_i = m + o(n)$ and $E + H = o(n^2)$.
+\end{proof}
+
+Fix a maximum-cut $3$-partition $V(G) = V_1 \sqcup V_2 \sqcup V_3$ with complete cross graph $T$.
+By cut maximality, every $v \in V_i$ has internal degree $d(v, V_i) \le d(v, V_j)$ for each $j \ne i$.
+
+\begin{proposition}[Uniform minimum degree, transversal cap, linear edits, and bounded variance]\label{prop:linear}
+Along the maximizers $G_n$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item Uniformly over all $v \in V(G)$, $x_v \ge 1 - o(1)$, $d_G(v) \ge \frac{2}{3}n - o(n)$, and $M \le \frac{3}{2} + o(1)$.
+  \item \emph{Transversal cap:} For any fixed $k$ and any list $U$ of at most $k$ distinct vertices, writing $p_{vi} \coloneqq d(v, V_i)/n_i$,
+  \begin{equation}\label{eq:transversal}
+    \sum_{v \in U} \prod_{i=1}^3 p_{vi} \le 2 + o_k(1).
+  \end{equation}
+  \item $E + H = O(n)$, $\lambda = \frac{2}{3}n + O(1)$, and $V = O(1)$; in particular, $|d_G(v) - \lambda x_v| = O(\sqrt{n})$ uniformly.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part (i).}
+Call a vertex \emph{good} if it misses at most $\tau \coloneqq n\sqrt{2H/n^2 + 1/n} = o(n)$ cross neighbors; at most $2H/\tau = o(n)$ vertices are bad.
+For any $v \in V_i$, form $G'$ by replacing all edges incident to $v$ with edges to all good vertices in $V \setminus V_i$.
+$G'$ is $I^{12}$-free: any copy of $I^{12}$ using $v$ uses at most $5$ good neighbors outside $V_i$, which share at least $n_i - 5\tau > 12$ common neighbors in $V_i$ in $G$, letting an unused vertex replace $v$.
+The total $x$-weight of good vertices outside $V_i$ is $\frac{2}{3}n - o(n)$.
+By spectral maximality of $G$, if $x_v = 0$ then raising $x_v$ slightly on $G'$ strictly increases the Rayleigh quotient, impossible; if $x_v > 0$, evaluating $G'$ at $x$ gives $\lambda x_v \ge \frac{2}{3}n - o(n)$, hence $x_v \ge 1 - o(1)$, $d_G(v) \ge \frac{2}{3}n - o(n)$, and $M \le n/\lambda \le \frac{3}{2} + o(1)$.
+
+\emph{Part (ii).}
+For any three distinct centers $u_1, u_2, u_3$, let $\mu \coloneqq \max(3, \sqrt{27 H}) = o(n)$ and set $S_i \coloneqq N(u_1) \cap N(u_2) \cap N(u_3) \cap V_i$ with $s_i \coloneqq |S_i|$.
+Because $G$ is simple, $S_1, S_2, S_3$ are pairwise disjoint and disjoint from $\{u_1, u_2, u_3\}$.
+If $s_i > \mu$ for every $i \in \{1, 2, 3\}$, draw $3$ distinct vertices uniformly without replacement from each $S_i$ independently.
+Any fixed cross hole between $V_i$ and $V_j$ ($i \ne j$) has both endpoints sampled with probability at most $(3/s_i)(3/s_j) < 9/\mu^2$, so the expected number of sampled cross holes is at most $9H / \mu^2 \le 1/3 < 1$.
+Hence some draw avoids all cross holes, producing $K_{3,3,3}$ completely joined to $\{u_1, u_2, u_3\}$, i.e., $K_{3,3,3,3} \supseteq I^{12}$ (Lemma~\ref{lem:finite-certs}(i)), contradiction.
+Thus $\min_i s_i \le \mu$.
+Now draw one independent uniform vertex $X_i \in V_i$ per part and let $Y$ be the number of $v \in U$ adjacent to all three draws.
+Then $\mathbb{E}[Y] = \sum_{v \in U} \prod_i p_{vi}$, while $\Pr(Y \ge 3) \le \binom{k}{3} \mu / \min_i n_i = o_k(1)$, giving $\mathbb{E}[Y] \le 2 + k \Pr(Y \ge 3) = 2 + o_k(1)$.
+
+\emph{Part (iii).}
+Set $\varepsilon = 10^{-3}$ and $L = 4 \cdot 10^9$.
+By cut maximality, any vertex with internal degree $\ge \varepsilon n$ has $p_{vi} \ge \varepsilon$ in every part, so fewer than $L$ such \emph{rich} vertices can exist by~\eqref{eq:transversal} (as $L \varepsilon^3 = 4 > 2$).
+Every nonrich vertex has at most $\varepsilon n + o(n) \le 2\varepsilon n$ cross holes by Part~(i).
+Therefore the nonrich subgraph of each $V_i$ is $P_6$-free: any $P_6$ extends greedily to $P_6 \vee K_{3,3} \supseteq I^{12}$ (Lemma~\ref{lem:finite-certs}(ii)) by choosing three nonrich vertices in each other part, losing at most $L + 12 + 18\varepsilon n$ candidates per choice.
+Every $P_6$-free $s$-vertex graph has at most $2s$ edges (by strong induction: delete any vertex of degree $\le 2$, otherwise a longest path in a component of order $\ge 6$ closes to a cycle via pigeonhole and extends to a longer path).
+Thus $E \le (2 + L)n$.
+Finally, writing $W_E = \sum_{uv \in E} x_u x_v$, $W_H = \sum_{uv \in H} x_u x_v$, and $S_i = \sum_{v \in V_i} x_v$, the identity $x^\top T x = n^2 - \sum_i S_i^2$ and $\|x\|_2^2 = n + V$ yield
+\begin{equation}\label{eq:var-id}
+  \Bigl(\lambda - \frac{2}{3}n\Bigr)n + \lambda V + \sum_{i=1}^3 (S_i - m)^2 + 2 W_H = 2 W_E.
+\end{equation}
+Since $\lambda \ge \frac{2}{3}n$ and $\frac{1}{2} \le x_v \le 2$ eventually, $2 W_E \le 8 E = O(n)$ immediately gives $H \le 16 E = O(n)$, $\lambda = \frac{2}{3}n + O(1)$, and $V = O(1)$.
+\end{proof}
+
+\section{The Sharp Signed-Edit Bound \texorpdfstring{$E - H \le \frac{2}{3}n + o(n)$}{E - H <= (2/3)n + o(n)}}\label{sec:sharp-edits}
+
+We now prove the central combinatorial bound needed for the spectral second-moment upgrade.
+Notice that given a balanced $3$-partition with $E + H = O(n)$, no maximum-cut or minimum-degree hypothesis is used here.
+
+\begin{theorem}[Sharp signed-edit bound]\label{thm:sharp-edits}
+Along any sequence of $I^{12}$-free graphs $G_n$ equipped with $3$-partitions $V_1 \sqcup V_2 \sqcup V_3$ of sizes $n_i = m + o(n)$ ($m = n/3$) and total edits $E + H = O(n)$,
+\begin{equation}\label{eq:delta-bound}
+  \Delta \coloneqq E - H \le 2m + o(n).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $\Delta \ge (2 + c)m$ along a subsequence for some fixed $c > 0$.
+For each vertex $v$, let $t(v)$ be its total incident edits (internal edges plus cross holes) and $b(v)$ its signed edits (internal degree minus cross holes).
+Order vertices by decreasing $t(v)$.
+Because $\sum_v t(v) = 2(E + H) = O(n)$, passing to a diagonal subsequence gives limits $t_j / m \to a_j \ge 0$ for every fixed rank $j$ with $\sum_{j=1}^\infty a_j < \infty$.
+Choose a slowly growing cutoff $\ell_n \to \infty$ with $\ell_n^2 = o(n)$ and $\sum_{j \le \ell_n} |t_j / m - a_j| = o(1)$, and remove the top $\ell_n$ vertices as the exceptional set $R$.
+The ordinary classes $B_i \coloneqq V_i \setminus R$ satisfy $|B_i| = m + o(n)$, and every ordinary vertex has at most $d \coloneqq t_{\ell_n + 1} \le 2(E + H)/(\ell_n + 1) = o(n)$ total edits.
+
+Let $e_i$ be the number of internal edges in $B_i$.
+Each $G[B_i]$ is $P_6$-free (any ordinary $P_6$ pads greedily to $P_6 \vee K_{3,3} \supseteq I^{12}$ since each ordinary vertex has at most $d = o(n)$ cross holes).
+Passing to a further subsequence so $e_i / m$ converges, call class $i$ \emph{active} if $\lim e_i/m > 0$.
+Fix an integer $K \ge 1$ and let $U$ be the first $K$ vertices of $R$ (eventually $\ell_n \ge K$), with $p_{hi} \coloneqq d(h, B_i)/|B_i|$.
+Discarding ordinary cross holes and accounting for at most $\binom{\ell_n}{2} = o(n)$ edits inside $R$ yields
+\begin{equation}\label{eq:delta-decomp}
+  \frac{\Delta}{m} \le \sum_{i=1}^3 \frac{e_i}{m} + \sum_{h \in U} \Bigl(\sum_{i=1}^3 p_{hi} - 2\Bigr) + \sum_{j > K} a_j + o_K(1).
+\end{equation}
+We bound the sum of the first two terms by $2 + o_K(1)$ for every fixed $K$, by splitting on the number of active classes.
+Draw independent uniform ordinary vertices $X_i \in B_i$ ($i = 1, 2, 3$), and define the \emph{mask} of $X_i$ as $N(X_i) \cap U$.
+Setting $g \coloneqq \lceil \sqrt{n(d + 1)} \rceil$, we have $g = o(n)$ and $g / (d + 1) \to \infty$; by the union bound over the three parts $B_1, B_2, B_3$, the probability that any $X_i$ falls in a mask class of size $< g$ is at most $3 \cdot 2^K g / \min_i |B_i| = o_K(1)$.
+Outside that negligible event, up to $12$ ordinary filler vertices with prescribed $U$-adjacencies can always be padded greedily from the sampled mask classes.
+
+\emph{Case 1: At most one active class.}
+Call the possibly active class $A$ and the other two $B, C$.
+Sample $X_B \in B$ and $X_C \in C$, and let $S \subseteq U$ be the set of exceptions adjacent to both $X_B$ and $X_C$.
+On $A \cup S$, keep all internal edges of $A$ and all $S$-to-$A$ edges (no edges inside $S$).
+Whenever both $X_B$ and $X_C$ lie in large mask classes, this auxiliary graph is $P_6$-free: any $P_6$ pads via three ordinary vertices of each sampled mask class in $B$ and $C$ to produce $P_6 \vee K_{3,3} \supseteq I^{12}$.
+Hence $e_A + \sum_{h \in S} d(h, A) \le 2(|A| + K)$ on good draws (and $\le (2 + K)|A|$ on bad draws).
+Dividing by $|A|$ and taking expectations over independent $X_B, X_C$ gives
+\[
+  \frac{e_A}{m} + \sum_{h \in U} p_{hA} p_{hB} p_{hC} \le 2 + o_K(1).
+\]
+Since the other two $e_i$ are $o(n)$ and $p_{hA} p_{hB} p_{hC} \ge p_{hA} + p_{hB} + p_{hC} - 2$ for numbers in $[0, 1]$, the first two terms of~\eqref{eq:delta-decomp} sum to at most $2 + o_K(1)$.
+
+\emph{Case 2: At least two active classes.}
+Fix an active class $A$ and a second active class $B$.
+In $G[A]$, greedily extract $2$-edge paths $(\ell, h, r)$ through a head $h$ whose two leaves $\ell, r$ were previously unmarked, marking $\ell$ and $r$ (heads may be reused).
+At termination, with $X$ the set of marked vertices, every vertex has at most one neighbor outside $X$; since $G[A]$ is $P_6$-free, $e(A[X]) \le 2|X|$ and $e(X, A \setminus X) \le |X|$, so deleting at most $3|X|$ edges leaves a matching $F_A$ in $G[A]$.
+
+We claim $|X| = o(n)$.
+Otherwise, along a subsequence there are $\Omega(n)$ recorded $2$-paths in $A$.
+Sample one recorded $2$-path $(\ell, h, r)$ uniformly at random; because leaves are never reused, each leaf position $\ell$ or $r$ hits any fixed vertex with probability $O(1/n)$, while any fixed ordinary vertex has internal degree at most $d$ and thus appears as the head $h$ with probability at most $d/\Omega(n) = o(1)$.
+Independently sample one oriented edge $(u, v)$ in $A$ and one oriented edge $(b, t)$ in $B$ by choosing a uniform nonisolated vertex as leaf ($u$ or $b$; each active class has $\Omega(n)$ nonisolated vertices by the $P_6$-free edge bound) and assigning it an arbitrary neighbor as head ($v$ or $t$).
+Conditioning on the extra $A$-edge $(u, v)$, the probability that either leaf $\ell, r$ collides with $\{u, v\}$ is $O(1/n)$ and the probability that $h \in \{u, v\}$ is at most $2d/\Omega(n) = o(1)$, so the five $A$-vertices $\ell, h, r, u, v$ are pairwise distinct with probability $1 - o(1)$ (and automatically disjoint from $b, t \in B$).
+By Lemma~\ref{lem:finite-certs}(iii), place $(\ell, h, r)$ on $0{-}5{-}6$, $(u, v)$ on $8{-}9$, and $(b, t)$ on $1{-}7$, putting the three heads at $\{5, 9, 7\}$.
+Because $\{5, 9, 7\}$ is an independent set in $I^{12}$, \emph{every} required cross edge among these seven vertices involves at least one leaf (which has marginal $O(1/n)$) and therefore exists with probability $1 - O(d/n) = 1 - o(1)$.
+By a union bound with the $o(1)$ collision event, an injective seed with all required cross edges occurs with positive probability; filling the remaining ordinary roles greedily embeds $I^{12}$, contradiction.
+Hence $|X| = o(n)$ and every active class $i$ admits a matching $F_i$ with $|F_i| = e_i - o(n)$.
+
+Three active classes are impossible: drawing one uniform edge independently from each matching $F_1, F_2, F_3$ (every endpoint has marginal $O(1/n)$) and padding with ordinary vertices realizes the one-edge-per-class template of Lemma~\ref{lem:finite-certs}(iv), embedding $I^{12}$.
+Thus exactly two classes $A, B$ are active.
+Draw independent uniform $X_i \in B_i$, let $Y$ count exceptions in $U$ adjacent to all three draws, and let $M_i \in \{0, 1\}$ indicate whether $X_i$ is matched in $F_i$ ($i \in \{A, B\}$).
+Outside the $o_K(1)$ small-mask event:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item $Y \le 2$, otherwise $3$ covering exceptions plus $3$ vertices from each sampled mask class form $K_{3,3,3,3} \supseteq I^{12}$.
+  \item If $Y = 2$, then $M_A = M_B = 0$: if $X_i$ were matched to a mate $w$, assigning $X_i \mapsto 11$, $w \mapsto 9$, and the two covering exceptions to $\{0, 6\}$ satisfies the nonadjacent-root template of Lemma~\ref{lem:finite-certs}(v) (the only required root-to-endpoint edge is $6{-}11$, and $w$ is ordinary so it excludes at most $d$ cross fillers), embedding $I^{12}$.
+\end{itemize}
+Therefore $Y + \frac{1}{2}(M_A + M_B) \le 2$ on all large-mask draws.
+Averaging over $X_1, X_2, X_3$ yields
+\[
+  \sum_{h \in U} p_{h1} p_{h2} p_{h3} + \frac{|F_A|}{|A|} + \frac{|F_B|}{|B|} \le 2 + o_K(1),
+\]
+and using $\prod_i p_{hi} \ge \sum_i p_{hi} - 2$ again bounds the first two terms of~\eqref{eq:delta-decomp} by $2 + o_K(1)$.
+
+In both cases, taking $\limsup_{n \to \infty}$ at fixed $K$ in~\eqref{eq:delta-decomp} and then letting $K \to \infty$ kills the summable tail $\sum_{j > K} a_j$, contradicting $\Delta \ge (2 + c)m$.
+\end{proof}
+
+\section{Second-Moment Hub Extraction, Exact Repair, and Uniqueness}\label{sec:repair}
+
+\begin{proposition}[Two almost-universal hubs]\label{prop:two-hubs}
+Every sequence of $I^{12}$-free spectral maximizers $G_n$ contains two distinct vertices $p, q$ with $d_G(p) = n - o(n)$ and $d_G(q) = n - o(n)$.
+\end{proposition}
+
+\begin{proof}
+Write $D \coloneqq A_G - T$ and $b \coloneqq D \mathbf{1}$, so $b_v = d_G(v) - (n - n_i)$ for $v \in V_i$.
+By Proposition~\ref{prop:linear}, $\|D\|_{\op} \le \|D\|_F = \sqrt{2(E + H)} = O(\sqrt{n})$, $\sum_v |b_v| \le 2(E + H) = O(n)$, and $-o(n) \le b_v \le n_i - 1$ uniformly.
+Let $P$ be the orthogonal projection onto vectors constant on each part $V_i$, and decompose $x = s + z$ with $s = Px$ and $z = (I - P)x$.
+Then $T z = 0$, $\|s - \mathbf{1}\|_2 = O(1)$ (from $V = O(1)$), $s_v = 1 + O(n^{-1/2})$ on each part, and $\|s\|_2^2 = n + O(1)$.
+Moreover, for any $w \in \R^n$, setting $s_i \coloneqq \sum_{v \in V_i} |w_v|$ gives by Cauchy--Schwarz
+\[
+  w^\top T w \le \Bigl(\sum_{i=1}^3 s_i\Bigr)^2 - \sum_{i=1}^3 s_i^2 \le \frac{2}{3}\Bigl(\sum_{i=1}^3 s_i\Bigr)^2 \le \frac{2}{3}n \|w\|_2^2,
+\]
+so $\lambda_1(T) \le \frac{2}{3}n$.
+Expanding $\lambda(\|s\|_2^2 + \|z\|_2^2) = x^\top (T + D) x \le \lambda_1(T)\|s\|_2^2 + s^\top D s + 2 z^\top D s + \|D\|_{\op}\|z\|_2^2$ and completing the square in $z$ (since $\lambda - \|D\|_{\op} > 0$ eventually) yields
+\[
+  (\lambda - \lambda_1(T))\|s\|_2^2 \le s^\top D s + \frac{\|(I - P) D s\|_2^2}{\lambda - \|D\|_{\op}}.
+\]
+Here $s^\top D s = 2\Delta + O((E + H)/\sqrt{n}) = 2\Delta + o(n)$ and $\|(I - P) D s\|_2 \le \|b\|_2 + \|D\|_{\op}\|s - \mathbf{1}\|_2 = \|b\|_2 + O(\sqrt{n})$.
+Substituting Theorem~\ref{thm:sharp-edits} ($\Delta \le 2m + o(n)$) and $\lambda = \frac{2}{3}n + O(1)$, and setting $u_v \coloneqq b_v / m$, we obtain
+\begin{equation}\label{eq:moment-ub}
+  \lambda \le \frac{2}{3}n + \frac{4}{3} + \frac{1}{6} \sum_v u_v^2 + o(1).
+\end{equation}
+Comparing~\eqref{eq:moment-ub} against~\eqref{eq:jn-lb} forces $\liminf_{n \to \infty} \sum_v u_v^2 \ge 2$ (that is, $\sum_v u_v^2 \ge 2 - o(1)$).
+We also have $-o(1) \le u_v \le 1 + o(1)$ uniformly and $\sum_v |u_v| \le K_0 \coloneqq 102(L + 2)$ by Proposition~\ref{prop:linear}(iii).
+For any fixed $\eta > 0$, let $U_\eta \coloneqq \{v : u_v > \eta\}$; then $|U_\eta| \le K_0 / \eta$.
+Since $u_v = \sum_{i=1}^3 p_{vi} - 2 + o(1)$ uniformly, the transversal cap~\eqref{eq:transversal} gives $\sum_{v \in U_\eta} u_v \le 2 + o_\eta(1)$.
+Vertices outside $U_\eta$ contribute at most $K_0 \eta + o(1)$ to $\sum_v u_v^2$.
+If the second largest $u_v$ were $\le 1 - \gamma$ along a subsequence ($\gamma \in (0, 1/2)$), then at most one entry of $U_\eta$ could exceed $1 - \gamma$, so $\sum_{U_\eta} u_v^2 \le (1 - \gamma)\sum_{U_\eta} u_v + \gamma + o(1) \le 2 - \gamma + o_\eta(1)$.
+Choosing $\eta < \gamma/(4 K_0)$ contradicts $\sum_v u_v^2 \ge 2 - o(1)$.
+Hence the two largest values $u_p, u_q$ both converge to $1$, yielding two distinct hubs $p, q$ with $d_G(p), d_G(q) = n - o(n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-lean} and Corollary~\ref{cor:unique}]
+Let $p, q$ be the two almost-universal hubs from Proposition~\ref{prop:two-hubs} along an arbitrary sequence of maximizers $G = G_n \in \Spex(n, I^{12})$.
+Every vertex $v \notin \{p, q\}$ has internal degree $o(n)$ uniformly (otherwise cut maximality gives a third vertex of linear degree in all three parts, contradicting~\eqref{eq:transversal} together with $p, q$).
+By Proposition~\ref{prop:linear}(i) and~\eqref{eq:deg-eig}, every ordinary vertex $v \notin \{p, q\}$ has $o(n)$ cross holes, degree $\frac{2}{3}n + o(n)$, and Perron weight $x_v = 1 + o(1)$, while $x_p, x_q = \frac{3}{2} + o(1)$.
+Remove $p, q$ from their parts to obtain three ordinary classes $V_1', V_2', V_3'$ of sizes $a, b, c = m + o(n)$ (in particular $a, b, c \ge 1$ eventually).
+
+\emph{Exact repair into a complete $5$-partite join.}
+If $p \sim q$, then any internal edge inside $V_i'$ fills roles $9{-}11$ of the adjacent-root template of Lemma~\ref{lem:finite-certs}(v) (which needs no root-to-endpoint adjacencies), and greedy filling embeds $I^{12}$, contradiction; hence there are no internal ordinary edges.
+If $p \not\sim q$, the nonadjacent-root template of Lemma~\ref{lem:finite-certs}(v) rules out any internal ordinary edge incident to a vertex adjacent to either $p$ or $q$.
+Thus all internal ordinary edges lie inside the set $Z$ of ordinary vertices missing \emph{both} $p$ and $q$; since each $G[V_i']$ is $P_6$-free, there are at most $2|Z|$ internal ordinary edges in total.
+Form $J'$ by adding the edge $pq$, making $p$ and $q$ universal, completing all cross edges between $V_1', V_2', V_3'$, and deleting all internal ordinary edges.
+By Lemma~\ref{lem:finite-certs}(i), $J'$ is $I^{12}$-free.
+Once coordinate errors satisfy $|x_v - 1| \le 1/25$ on ordinary vertices and $|x_p - 3/2|, |x_q - 3/2| \le 1/25$, replacing $G$ by $J'$ in the nonadjacent case changes $\frac{1}{2} x^\top A x$ by at least
+\[
+  x_p x_q + \Bigl[2\Bigl(\frac{3}{2} - \frac{1}{25}\Bigr)\Bigl(1 - \frac{1}{25}\Bigr) - 2\Bigl(1 + \frac{1}{25}\Bigr)^2\Bigr]|Z| = x_p x_q + \frac{16}{25}|Z| > 0,
+\]
+contradicting spectral maximality of $G$.
+Hence $p \sim q$ and no internal ordinary edges exist, so $G$ is a spanning subgraph of $J'$.
+Because $x > 0$ everywhere, any missing allowed edge would strictly increase $\lambda_1(G)$; thus $G = J' \cong K_2 \vee K_{a,b,c}$ with $a + b + c = n - 2$ and $a, b, c \ge 1$.
+Since this holds along every sequence of maximizers, a single threshold $N_0$ suffices for all $G \in \Spex(n, I^{12})$ simultaneously, proving Theorem~\ref{thm:main-lean}(2).
+
+\emph{Secular balancing, spectral upper bound, and uniqueness.}
+For any complete $5$-partite graph $K_{a_1, \dots, a_5}$ with $a_i > 0$ (here $a_1 = a_2 = 1$ and $a_3 + a_4 + a_5 = n - 2$), a positive unit top eigenvector $w$ with eigenvalue $t > 0$ is constant on each part and satisfies $(t + a_i) w_i = \sum_u w_u$, so $t = \lambda_1(K_{a_1, \dots, a_5})$ is the unique positive root of $\Phi_a(t) - 1 = 0$, where
+\[
+  \Phi_a(t) \coloneqq \sum_{i=1}^5 \frac{a_i}{t + a_i}
+\]
+is strictly decreasing (and convex) in $t \in (0, \infty)$.
+Conversely, for each fixed $t > 0$, the summand $a \mapsto a/(t + a)$ is \emph{strictly concave in the part size $a \ge 0$}, since $\frac{\partial^2}{\partial a^2}\bigl(\frac{a}{t + a}\bigr) = -\frac{2t}{(t + a)^3} < 0$.
+Let $b = (1, 1, b_3, b_4, b_5)$ be the balanced partition of $J_n$ with $b_3, b_4, b_5 \in \{q, q+1\}$ ($q = \lfloor (n-2)/3 \rfloor$).
+For every integer $a \ge 0$ and real $t > 0$, direct clearing of denominators gives the discrete tangent-line identity
+\begin{equation}\label{eq:sec-env}
+  \frac{a}{t + a} = \frac{q}{t + q} + \frac{t}{(t + q)(t + q + 1)}(a - q) - \frac{t\,(a - q)(a - q - 1)}{(t + a)(t + q)(t + q + 1)}.
+\end{equation}
+Since $(a - q)(a - q - 1) \ge 0$ for every integer $a$ (with strict inequality whenever $a \notin \{q, q+1\}$), summing~\eqref{eq:sec-env} over $i = 3, 4, 5$ at $t = \lambda_1(J_n) > 0$ gives
+\[
+  \Phi_a(\lambda_1(J_n)) \le \Phi_b(\lambda_1(J_n)) = 1,
+\]
+with strict inequality unless $\{a_3, a_4, a_5\} = \{b_3, b_4, b_5\}$ as multisets.
+Because $\Phi_a$ is strictly decreasing on $(0, \infty)$, every maximizer $G^* \in \Spex(n, I^{12})$ ($n \ge N_0$) satisfies $\lambda_1(G^*) \le \lambda_1(J_n)$, with strict inequality whenever $G^* \not\cong J_n$.
+
+Passing to an arbitrary $I^{12}$-free graph $G$ on $n \ge N_0$ vertices, comparison with a maximizer $G^* \in \Spex(n, I^{12})$ gives $\lambda_1(G) \le \lambda_1(G^*) \le \lambda_1(J_n)$.
+Taking $y \in \R^n$ to be a unit top eigenvector of $J_n$ (so $\|y\|_2^2 = 1 > 0$ and $y^\top A_{J_n} y = \lambda_1(J_n)$), every $x \in \R^n$ satisfies
+\[
+  (x^\top A_G x)\|y\|_2^2 \le \lambda_1(G)\|x\|_2^2 \le \lambda_1(J_n)\|x\|_2^2 = (y^\top A_{J_n} y)\|x\|_2^2,
+\]
+proving Theorem~\ref{thm:main-lean}(1).
+Furthermore, because $J_n$ is $I^{12}$-free (Lemma~\ref{lem:finite-certs}(i)) and any non-isomorphic join has strictly smaller spectral radius, we obtain $\Spex(n, I^{12}) = \{J_n\}$ up to isomorphism for all $n \ge N_0$, proving Corollary~\ref{cor:unique}(1).
+Finally, invoking Simonovits's edge-extremal theorem~\cite[Theorem~1]{Simonovits1974JCTB} ($\Ex(n, I^{12}) = \{J_n\}$ for all sufficiently large $n$) yields $\Spex(n, I^{12}) = \Ex(n, I^{12}) = \{J_n\}$, establishing Corollary~\ref{cor:unique}(2).
+\end{proof}
+
+\section{Formal Verification in Lean~4}\label{sec:lean}
+
+Theorem~\ref{thm:main-lean}(1) is formally verified end to end in Lean~4 (\texttt{leanprover/lean4:v4.35.0}, Mathlib revision \texttt{56a00585}) with no \texttt{sorry}, no \texttt{native\_decide}, and zero external extremal graph theory axioms.
+The shipped repository contains $90$ local \texttt{.lean} files ($3{,}641$ lines) under \texttt{src/}; the transitive import closure of \texttt{src/Main.lean} comprises $86$ modules totaling $3{,}612$ lines (the four files outside the root closure are \texttt{Statements.lean} and \texttt{Lemmas/\{Init, FiniteTransversalBound, SecularStep\}.lean}).
+Figure~\ref{fig:lean-arch} summarizes the verified module dependency graph together with the exact boundary between the Lean~4 root proof and the paper-level deductions of Corollary~\ref{cor:unique}.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  node distance=5mm and 5.5mm,
+  box/.style={draw=softborder, fill=softbg, rounded corners=2.5pt, align=center, inner sep=4pt, minimum height=9mm, minimum width=24mm},
+  rootbox/.style={draw=accent, fill=accent!9, rounded corners=2.5pt, align=center, inner sep=4pt, minimum height=9mm, minimum width=29mm, thick},
+  extbox/.style={draw=black!50, dashed, fill=white, rounded corners=2.5pt, align=center, inner sep=4pt, minimum height=9mm, minimum width=30mm},
+  arr/.style={-{Stealth[length=4.5pt]}, thick, draw=accent!85},
+  darr/.style={-{Stealth[length=4.5pt]}, dashed, draw=black!55}
+]
+  \node[box] (finite) {\texttt{FrozenFour}, \texttt{CliqueBox},\\\texttt{BenchmarkLower}};
+  \node[box, right=of finite] (coarse) {\texttt{FurediStable},\\\texttt{PerronCutTransfer}, \texttt{CoarseCut}};
+  \node[box, right=of coarse] (linear) {\texttt{SwitchMinDeg}, \texttt{PathSix},\\\texttt{LinearStage}};
+
+  \node[box, below=of finite] (sharp) {\texttt{FiniteCutoff}, \texttt{OrdHeadObstruction},\\\texttt{OrdMatchingLoss}, \texttt{SharpEdits}};
+  \node[box, right=of sharp] (moment) {\texttt{MomentEditTaylor},\\\texttt{MomentLower}, \texttt{Transversal}};
+  \node[box, right=of moment] (hubs) {\texttt{TwoHubs}, \texttt{Repair},\\\texttt{BalanceJoin}};
+
+  \node[rootbox, below=6.5mm of moment] (main) {\textbf{\texttt{Main.lean} (Frozen Target)}:\ $\lambda_1(G) \le \lambda_1(J_n)$ \textup{(Thm.~\ref{thm:main-lean}(1))}};
+
+  \draw[arr] (finite) -- (coarse);
+  \draw[arr] (coarse) -- (linear);
+  \draw[arr] (linear.south) -- ++(0,-2.5mm) -| (sharp.north);
+  \draw[arr] (sharp) -- (moment);
+  \draw[arr] (moment) -- (hubs);
+  \draw[arr] (hubs.south) -- ++(0,-2.5mm) -| (main.north);
+
+  \begin{scope}[on background layer]
+    \node[draw=accent!40, fill=accent!3, rounded corners=4pt, inner sep=6.5pt, fit=(finite) (linear) (sharp) (hubs) (main)] (leanbox) {};
+    \node[font=\scriptsize\bfseries, text=accent, anchor=south west, inner sep=2pt] at (leanbox.north west) {Lean~4 transitive closure of \texttt{src/Main.lean} ($86$ modules, $3{,}612$ lines)};
+  \end{scope}
+
+  \node[extbox, below=6.5mm of leanbox, text width=124mm] (cor) {\textbf{Outside Lean~4 (Paper Deductions --- Corollary~\ref{cor:unique}):}\quad Strict concavity in~\eqref{eq:sec-env} + \texttt{icoRepair} $\Longrightarrow \Spex(n, I^{12}) = \{J_n\}$;\quad combining with Simonovits~\cite[Thm.~1]{Simonovits1974JCTB} ($\Ex(n, I^{12}) = \{J_n\}$) $\Longrightarrow$ spectral consistency.};
+  \draw[darr] (leanbox.south) -- (cor.north);
+\end{tikzpicture}%
+}
+\caption{Architecture of the Lean~4 formalization (\texttt{ExtremalFamily.lean} wires \texttt{CoarseCut} through \texttt{BalanceJoin} into \texttt{Main.lean}) and its boundary with the outside-Lean uniqueness and spectral-consistency deductions.}
+\label{fig:lean-arch}
+\end{figure}
+
+Table~\ref{tab:ico-modules} records the exact Lean declarations in \texttt{Main}'s closure alongside the places where the paper gives an alternative human argument or sharper external deduction.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Exact theorem-to-Lean map for the $86$-module closure of \texttt{src/Main.lean}, noting where the paper presents an alternative human proof or outside-Lean deduction.}
+\label{tab:ico-modules}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.41\textwidth}}
+\toprule
+\textbf{Stage} & \textbf{Key Lean modules} & \textbf{Formally verified content (and paper delta)} \\
+\midrule
+Frozen graph, certificates \& $J_n$ & \texttt{FrozenDefinitions}, \texttt{FrozenFour}, \texttt{CliqueBox}, \texttt{JoinFree}, \texttt{BenchmarkFree}, \texttt{FrozenPathJoin}, \texttt{IndependentHeadPad}, \texttt{OrdThreeMatch}, \texttt{RepairRootPad}, \texttt{BenchmarkLower} & Definitions, no independent $4$-set ($\alpha \le 3$), $4$-triple partition, $I^{12}$-freeness of $K_2 \vee K_{a,b,c}$ and $J_n$, edge checks for templates~(ii)--(v), and benchmark bound with uniform numerator $10$. \emph{Outside Lean:} full independence histogram $(1,12,36,20,0)$ and sharp $9+r$ numerator in~\eqref{eq:jn-lb}. \\
+Coarse spectral stability & \texttt{CliqueBox}, \texttt{SparseWeightedFour}, \texttt{FurediStable}, \texttt{PerronCutTransfer}, \texttt{CoarseCut} & Box-Jensen $k_4 = o(n^4)$, weighted $4$-clique sparsity, weighted F\"uredi pivot induction, Perron cut transfer, balanced max-cut with $E + H = o(n^2)$. \emph{Paper alternative:} Perron sampling + typical-triangle partition (\S\ref{sec:coarse}). \\
+Linear edits \& variance & \texttt{SwitchMinDeg}, \texttt{TransversalProduct}, \texttt{PathSix}, \texttt{LinearStage} & Uniform minimum degree, transversal cap~\eqref{eq:transversal}, $P_6$-free $2s$ edge bound, $E+H = O(n)$, bounded Perron variance $V = O(1)$. \\
+Sharp signed edits & \texttt{FiniteCutoff}, \texttt{SingleBudget}, \texttt{OneOrdinaryClass}, \texttt{OrdHeadObstruction}, \texttt{OrdMatchingLoss}, \texttt{SharpOfOrdinary}, \texttt{SharpEdits} & Bounded nested cutoffs $U \subseteq R$ with small intervening weight, one-active-class path bound, independent-head obstruction and matching-loss bound, $\Delta \le 2m + o(n)$. \emph{Paper alternative:} diagonal subsequence with growing cutoff $\ell_n$ (\S\ref{sec:sharp-edits}). \\
+Hubs, repair, balance \& root & \texttt{MomentEditTaylor}, \texttt{MomentLower}, \texttt{TwoHubs}, \texttt{Repair}, \texttt{SecularFamily}, \texttt{BalanceJoin}, \texttt{ExtremalFamily}, \texttt{Main} & Coordinatewise Taylor expansion and square completion about $\mathbf{1}$, asymptotic moment $\liminf \sum u_v^2 \ge 2$ (\texttt{icoMoment}), two almost-universal hubs, complete-join repair allowing recoloring (\texttt{icoRepair}), non-strict secular balancing (\texttt{icoSecularFamily}), and frozen Rayleigh target (\texttt{Main}). \emph{Paper / outside Lean:} projection $P$ in \S\ref{sec:repair}, uniform Corollary~\ref{cor:unique}(1) via strict~\eqref{eq:sec-env} (\texttt{SecularStep} is outside \texttt{Main}'s closure), and Simonovits's $\Ex = \{J_n\}$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Verification certificate.}
+In the shipped Lean tree, default \texttt{lake build} succeeds with $9{,}138$ jobs ($0$ errors; \texttt{lake build Main} runs $9{,}134$ jobs; both emit routine module-system and linter warnings).
+Independent \texttt{\#print axioms} checks on the frozen root target \texttt{icosahedron\_\allowbreak spectral\_\allowbreak turan} (in namespace \texttt{SpectralTuranIcosahedron}) and on the internal lemma \texttt{icoRepair} return solely \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The frozen challenge file and entry point have SHA-256 digests
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=3pt]
+  \item \texttt{Challenge.lean}: \texttt{\small 1c07e7ffd78efaefef780a4f0768ca7e53a76375d47f0d52465323ffc29217bd}
+  \item \texttt{src/Main.lean}: \texttt{\small d729bdc18717f4e667402aa66757ef26aa6c078b72d87c9aaf7b7b4c0532b00e}
+\end{itemize}
+and were accepted by the archived \texttt{lake comparator} run (plain mode, exit code $0$, \texttt{Your solution is okay!}) under both the \texttt{nanoda} kernel and the default Lean~4 kernel; no paranoid-mode acceptance is archived, though independent replay can be run from \texttt{lean/} via \texttt{lake comparator --paranoid} with \texttt{bubblewrap} and Lean's toolchain \texttt{bin} directory on \texttt{PATH}.
+
+{\raggedright
+\begin{thebibliography}{10}
+
+\bibitem{CioabaDesaiTait2022}
+S.~Cioab\u{a}, D.~N. Desai, and M.~Tait,
+\emph{The spectral radius of graphs with no odd wheels},
+European J.\ Combin.\ \textbf{99} (2022), Paper No.~103420, 19~pp.
+
+\bibitem{FangGoryainovKrotovLinZhai2026}
+L.~Fang, S.~Goryainov, D.~Krotov, H.~Lin, and M.~Zhai,
+\emph{The spectral Tur\'an problem: Characterizing spectral-consistent graphs},
+Discrete Math.\ \textbf{350} (2027), no.~3, Paper No.~115496, 15~pp.;
+\href{https://arxiv.org/abs/2508.12070v3}{arXiv:2508.12070v3} [math.CO] (Oct.~25, 2026).
+
+\bibitem{LiuNing2026}
+L.~L. Liu and B.~Ning,
+\emph{Spectral Tur\'an-type problems on sparse spanning graphs},
+Discrete Math.\ \textbf{349} (2026), no.~7, Paper No.~115016.
+
+\bibitem{Simonovits1974JCTB}
+M.~Simonovits,
+\emph{The extremal graph problem of the icosahedron},
+J.~Combin.\ Theory Ser.~B \textbf{17} (1974), 69--79.
+
+\bibitem{Simonovits1974DM}
+M.~Simonovits,
+\emph{Extremal graph problems with symmetrical extremal graphs, additional chromatic conditions},
+Discrete Math.\ \textbf{7} (1974), 349--376.
+
+\bibitem{WangKangXue2023}
+J.~Wang, L.~Y. Kang, and Y.~S. Xue,
+\emph{On a conjecture of spectral extremal problems},
+J.~Combin.\ Theory Ser.~B \textbf{159} (2023), 20--41.
+
+\end{thebibliography}
+}
+
+\end{document}

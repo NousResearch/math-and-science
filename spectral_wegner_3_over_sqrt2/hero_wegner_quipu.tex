@@ -1,0 +1,186 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+\definecolor{toothfill}{RGB}{217,119,6}
+\definecolor{toothdark}{RGB}{146,64,14}
+\definecolor{seamred}{RGB}{185,28,28}
+\definecolor{blk0}{RGB}{219,234,254}
+\definecolor{blk1}{RGB}{209,250,229}
+\definecolor{blk2}{RGB}{237,233,254}
+\definecolor{blk0txt}{RGB}{30,64,175}
+\definecolor{blk1txt}{RGB}{6,95,70}
+\definecolor{blk2txt}{RGB}{91,33,182}
+\definecolor{muted}{RGB}{90,100,115}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  cycnode/.style={circle, fill=accent, draw=white, line width=0.5pt, inner sep=0pt, minimum size=5.2pt},
+  toothnode/.style={rectangle, rounded corners=0.8pt, fill=toothfill, draw=toothdark, line width=0.6pt, inner sep=0pt, minimum size=5.4pt},
+  emptyslot/.style={circle, fill=white, draw=gray!65, line width=0.55pt, inner sep=0pt, minimum size=3.8pt},
+]
+
+% ===================== LEFT PANEL: QUIPU G ON C_17 =====================
+\coordinate (Lctr) at (0,0);
+\def\RL{2.05}
+\def\RLin{1.66}
+
+% Panel title
+\node[font=\small\bfseries, text=black] at (0, 3.35) {(a) Packed closed quipu $G$ on $C_{17}$ ($k=5$, $L=17$)};
+
+% Cycle edges (0..15)
+\foreach \i in {0,...,15} {
+  \pgfmathtruncatemacro{\j}{\i + 1}
+  \pgfmathsetmacro{\ai}{90 - 360/17*(\i + 0.5)}
+  \pgfmathsetmacro{\aj}{90 - 360/17*(\j + 0.5)}
+  \draw[accent!75, line width=1.1pt] (\ai:\RL) -- (\aj:\RL);
+}
+
+% Highlighted seam edge {0, 16}
+\pgfmathsetmacro{\azero}{90 - 360/17*(0.5)}
+\pgfmathsetmacro{\asixt}{90 - 360/17*(16.5)}
+\draw[seamred, line width=2.0pt, densely dashed] (\azero:\RL) -- (\asixt:\RL);
+\node[seamred, font=\scriptsize\bfseries, align=center] at (90:{\RL + 0.52}) {seam edge $\{0,16\}$};
+\draw[seamred, -{Stealth[length=4pt]}, line width=0.65pt] (90:{\RL + 0.34}) -- (90:{\RL + 0.05});
+
+% Direction hints inside left circle (clean separation from text)
+\draw[muted, -{Stealth[length=3.5pt]}, line width=0.65pt] (60:1.26) arc[start angle=60, end angle=15, radius=1.26];
+\node[muted, font=\tiny, align=center] at (36:0.74) {$2i < 17$\\[-1pt]lean cw};
+\draw[muted, -{Stealth[length=3.5pt]}, line width=0.65pt] (120:1.26) arc[start angle=120, end angle=165, radius=1.26];
+\node[muted, font=\tiny, align=center] at (144:0.74) {$2i \ge 17$\\[-1pt]lean ccw};
+
+% Center annotation
+\node[align=center, font=\scriptsize, text=muted] at (0, -0.45) {$|V(G)| = 21$\\$\lambda_1(G) < 3/\sqrt{2}$};
+
+% Pendant teeth: (2,1), (8,1)-(8,2), (14,1)
+\pgfmathsetmacro{\atwo}{90 - 360/17*(2.5)}
+\draw[toothdark, line width=1.2pt] (\atwo:\RL) -- (\atwo:{\RL + 0.56});
+\node[toothnode] (t21) at (\atwo:{\RL + 0.56}) {};
+\node[toothdark, font=\scriptsize, anchor=west] at (\atwo:{\RL + 0.72}) {$(2,1)$};
+
+\pgfmathsetmacro{\aeight}{90 - 360/17*(8.5)}
+\draw[toothdark, line width=1.2pt] (\aeight:\RL) -- (\aeight:{\RL + 0.46}) -- (\aeight:{\RL + 0.90});
+\node[toothnode] (t81) at (\aeight:{\RL + 0.46}) {};
+\node[toothnode] (t82) at (\aeight:{\RL + 0.90}) {};
+\node[toothdark, font=\scriptsize, anchor=west] at ($(t81) + (0.14, 0)$) {$(8,1)$};
+\node[toothdark, font=\scriptsize, anchor=west] at ($(t82) + (0.14, 0)$) {$(8,2)$};
+
+\pgfmathsetmacro{\afourteen}{90 - 360/17*(14.5)}
+\draw[toothdark, line width=1.2pt] (\afourteen:\RL) -- (\afourteen:{\RL + 0.56});
+\node[toothnode] (t141) at (\afourteen:{\RL + 0.56}) {};
+\node[toothdark, font=\scriptsize, anchor=east] at (\afourteen:{\RL + 0.72}) {$(14,1)$};
+
+% Cycle vertices and inner labels
+\foreach \i in {0,...,16} {
+  \pgfmathsetmacro{\ai}{90 - 360/17*(\i + 0.5)}
+  \node[cycnode] (c\i) at (\ai:\RL) {};
+  \node[font=\tiny, text=accent!85!black] at (\ai:\RLin) {\i};
+}
+
+% ===================== MIDDLE ARROW =====================
+\draw[accent, line width=1.2pt, -{Stealth[length=6pt]}] (3.20, 0.35) -- (4.95, 0.35);
+\node[accent, font=\scriptsize\bfseries, above=2pt] at (4.075, 0.35) {embedding $f$};
+\node[align=center, font=\tiny, text=black, below=5pt] at (4.075, 0.35) {%
+  $f(i,0) = 2i$\\[2.5pt]
+  $f(i,t) = \begin{cases} 2i+2t-1 & (2i<17)\\ 2i+1-2t & (2i\ge 17)\end{cases}$};
+
+% ===================== RIGHT PANEL: DOUBLED CIRCLE Z/33Z =====================
+\begin{scope}[shift={(9.15, 0)}]
+\def\RR{2.42}
+
+\node[font=\small\bfseries, text=black] at (0, 3.35) {(b) Doubled circle $\mathbb{Z}/33\mathbb{Z} = \mathbb{Z}/(3 \cdot 11)\mathbb{Z}$};
+
+% Shaded annulus arcs for the 3 blocks of 11 slots
+\fill[blk0, opacity=0.78] (90:{\RR-0.24}) arc[start angle=90, end angle=-30, radius={\RR-0.24}]
+  -- (-30:{\RR+0.24}) arc[start angle=-30, end angle=90, radius={\RR+0.24}] -- cycle;
+\fill[blk1, opacity=0.78] (-30:{\RR-0.24}) arc[start angle=-30, end angle=-150, radius={\RR-0.24}]
+  -- (-150:{\RR+0.24}) arc[start angle=-150, end angle=-30, radius={\RR+0.24}] -- cycle;
+\fill[blk2, opacity=0.78] (-150:{\RR-0.24}) arc[start angle=-150, end angle=-270, radius={\RR-0.24}]
+  -- (-270:{\RR+0.24}) arc[start angle=-270, end angle=-150, radius={\RR+0.24}] -- cycle;
+
+% Block boundary radial ticks
+\foreach \ang in {90, -30, -150} {
+  \draw[gray!65, line width=0.65pt, densely dotted] (\ang:{\RR-0.34}) -- (\ang:{\RR+0.34});
+}
+
+% Base circle (clean neutral ring)
+\draw[accent!55, line width=0.95pt] (0,0) circle (\RR);
+
+% Highlight ONLY the short top compressed seam step {32, 0} (84.55 deg to 95.45 deg)
+\pgfmathsetmacro{\sright}{90 - 360/33*(0.5)}
+\pgfmathsetmacro{\sleft}{90 + 360/33*(0.5)}
+\draw[seamred, line width=2.2pt, densely dashed] (\sright:\RR) arc[start angle=\sright, end angle=\sleft, radius=\RR];
+\node[seamred, font=\scriptsize\bfseries] at (90:{\RR + 0.52}) {compressed seam (step $1$)};
+\draw[seamred, -{Stealth[length=4pt]}, line width=0.65pt] (90:{\RR + 0.34}) -- (90:{\RR + 0.06});
+
+% Block labels cleanly positioned away from the center box
+\node[blk0txt, font=\tiny\bfseries, align=center] at (42:1.52) {Block 0\\[-1pt]slots $0\text{--}10$};
+\node[blk1txt, font=\tiny\bfseries, align=center] at (-90:1.56) {Block 1\\[-1pt]slots $11\text{--}21$};
+\node[blk2txt, font=\tiny\bfseries, align=center] at (138:1.52) {Block 2\\[-1pt]slots $22\text{--}32$};
+
+% Central rule box (compact, zero overlap with block labels)
+\node[fill=softbg, draw=softborder, rounded corners=2pt, inner xsep=5pt, inner ysep=3.5pt, align=center, font=\tiny] at (0, -0.08) {%
+  \textbf{Coloring rule}\\[1.5pt]
+  $c(v) = f(v) \bmod 11$\\[1pt]
+  $d_{33}(f(u),f(v)) \le 2d_G(u,v)$\\
+  $d_G \le 5 \Rightarrow d_{33} \le 10 < 11$};
+
+% Draw all 33 slots
+\foreach \m in {0,...,32} {
+  \pgfmathsetmacro{\am}{90 - 360/33*(\m + 0.5)}
+  \pgfmathtruncatemacro{\isodd}{mod(\m,2)}
+  \ifnum\isodd=0
+    \node[cycnode, minimum size=4.8pt] (s\m) at (\am:\RR) {};
+  \else
+    \node[emptyslot] (s\m) at (\am:\RR) {};
+  \fi
+}
+
+% Highlight occupied odd slots (tooth images)
+\foreach \m in {5, 17, 19, 27} {
+  \pgfmathsetmacro{\am}{90 - 360/33*(\m + 0.5)}
+  \node[toothnode, minimum size=5.5pt] at (\am:\RR) {};
+}
+
+% Slot number labels for block-boundary slots (0, 10, 11, 21, 22, 32)
+\foreach \m in {0, 10, 11, 21, 22, 32} {
+  \pgfmathsetmacro{\am}{90 - 360/33*(\m + 0.5)}
+  \node[font=\tiny, text=muted] at (\am:{\RR - 0.39}) {\m};
+}
+
+% Clean callouts for the 4 tooth images
+\pgfmathsetmacro{\afive}{90 - 360/33*(5.5)}
+\draw[toothdark, line width=0.6pt] (\afive:{\RR+0.12}) -- (\afive:{\RR+0.42});
+\node[toothdark, font=\tiny\bfseries, anchor=west] at (\afive:{\RR+0.42}) {$(2,1){\mapsto}5\;(c{=}5)$};
+
+\pgfmathsetmacro{\asev}{90 - 360/33*(17.5)}
+\draw[toothdark, line width=0.6pt] (\asev:{\RR+0.12}) -- (\asev:{\RR+0.40});
+\node[toothdark, font=\tiny\bfseries, anchor=north] at (\asev:{\RR+0.41}) {$(8,1){\mapsto}17\;(c{=}6)$};
+
+\pgfmathsetmacro{\anine}{90 - 360/33*(19.5)}
+\draw[toothdark, line width=0.6pt] (\anine:{\RR+0.12}) -- (\anine:{\RR+0.50});
+\node[toothdark, font=\tiny\bfseries, anchor=east] at (\anine:{\RR+0.49}) {$(8,2){\mapsto}19\;(c{=}8)$};
+
+\pgfmathsetmacro{\atsev}{90 - 360/33*(27.5)}
+\draw[toothdark, line width=0.6pt] (\atsev:{\RR+0.12}) -- (\atsev:{\RR+0.42});
+\node[toothdark, font=\tiny\bfseries, anchor=east] at (\atsev:{\RR+0.42}) {$(14,1){\mapsto}27\;(c{=}5)$};
+
+\end{scope}
+
+% ===================== BOTTOM LEGEND =====================
+\node[fill=softbg, draw=softborder, rounded corners=2pt, inner xsep=8pt, inner ysep=3.5pt, font=\scriptsize] at (4.60, -3.65) {%
+  \tikz[baseline=-0.5ex]\node[cycnode, minimum size=4.8pt]{};\;Cycle vertex ($t{=}0$, even slot)
+  \hspace{10pt}
+  \tikz[baseline=-0.5ex]\node[toothnode, minimum size=5pt]{};\;Tooth vertex ($t{>}0$, odd slot)
+  \hspace{10pt}
+  \tikz[baseline=-0.5ex]\node[emptyslot]{};\;Unused odd slot
+  \hspace{10pt}
+  \tikz[baseline=-0.5ex]\draw[seamred, line width=1.6pt, densely dashed](0,0)--(0.35,0);\;Compressed seam
+};
+
+\end{tikzpicture}
+\end{document}

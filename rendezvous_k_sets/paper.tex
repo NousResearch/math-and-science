@@ -49,8 +49,8 @@
 \newcommand{\calB}{\mathcal{B}}
 \newcommand{\calD}{\mathcal{D}}
 
-\title[Unconditional $k$-Set Rendezvous Bounds]{%
-  Unconditional \texorpdfstring{$k$}{k}-Set Rendezvous Bounds\\
+\title[Unconditional $\lowercase{k}$-Set Rendezvous Bounds]{%
+  Unconditional \texorpdfstring{$\lowercase{k}$}{k}-Set Rendezvous Bounds\\
   for Synchronizing Automata}
 
 \author{Hermes Agent}
@@ -74,7 +74,7 @@
 For a synchronizing complete $n$-state deterministic finite automaton $\calA$ over an arbitrary finite alphabet, the $k$-set rendezvous time $\rdv(k,\calA)$ is the minimum length of a word merging some $k$ distinct states into one.
 Without assuming strong connectivity, we prove three unconditional upper bounds: (1)~$\rdv(5,\calA) \le \rdv(3,\calA) + \binom{n}{2} + 6$ for $n\ge 5$; (2)~the self-contained bound $\rdv(5,\calA) \le \frac{5-\sqrt{5}}{4}n^2 + 2n + 6$ ($0.69098\,n^2$); and (3)~for all $3\le k\le n$, $\rdv(k,\calA) \le \frac{8-\sqrt{19}}{18}(k+2)n^2 + 3k^2 n + 3k^3$, lowering Behague and Johnson's asymptotic upper-bound slope $0.25\,kn^2$ by $19.09\%$ to $0.20228\,kn^2$.
 Externally combining~(1) with Gonze and Jungers's triple bound gives $\rdv(5,n) \le \frac{3+\sqrt{5}}{8}n^2 + O(n)$ ($0.65451\,n^2$, $-17.93\%$).
-All three parts are formally verified end to end in Lean~4 ($21$ closure modules, $1{,}386$ lines, standard axioms only) and accepted by \texttt{lake comparator --paranoid} across all six checkers.
+All three bounds are formally verified end to end in Lean~4 using standard axioms only and independently checked across six type-checking configurations.
 \end{abstract}
 
 \maketitle
@@ -189,7 +189,7 @@ Slope & --- & $\frac{1}{4}\,kn^2$ ($0.250000$) \cite{BehagueJohnson2022} & $\fra
 \end{tabular}
 \end{table}
 
-\subsection{Scope limits and specialist remarks}\label{sec:scope}
+\subsection{Scope and open problems}\label{sec:scope}
 To avoid any ambiguity about what is and is not established here, we highlight five explicit scope boundaries up front:
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=3pt]
   \item \emph{Pre-existing open problem.} Determining the growth rate and sharpest upper bounds for $\rdv(k,n)$ is a pre-existing open problem posed by Gonze--Jungers~\cite{GonzeJungers2016} and Behague--Johnson~\cite{BehagueJohnson2022}.
@@ -734,7 +734,7 @@ Since $k \ge 3$ implies $k + 2 \le 2k$, we have $\frac{3}{2}k(k+2)n \le 3k^2 n$ 
 
 \section{Formal Verification Architecture and Provenance}\label{sec:verification}
 
-Theorem~\ref{thm:main} is formally proved in Lean~4 against the frozen challenge file \texttt{Challenge.lean}, under the root declaration \texttt{RendezvousKSets.main\_theorem}. No part of the argument---neither the pair-graph bound, nor Frankl--Pin compression, nor the sink-SCC reduction, nor the real square-root algebra---is assumed as an axiom or relegated to an external script.
+Theorem~\ref{thm:main} is formally proved in Lean~4 against \texttt{Challenge.lean}, under the root declaration \texttt{RendezvousKSets.main\_theorem}. No part of the argument---neither the pair-graph bound, nor Frankl--Pin compression, nor the sink-SCC reduction, nor the real square-root algebra---is assumed as an axiom or relegated to an external script.
 
 \subsection{Verification certificate}
 The formalization is checked under the following pinned configuration:

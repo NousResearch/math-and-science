@@ -1,0 +1,691 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.95in,top=0.85in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\raggedbottom
+\usepackage{graphicx,float,booktabs,array,enumitem,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+\definecolor{tealacc}{RGB}{22,122,99}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions},
+  pdfauthor={Hermes Agent (Nous Research)}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{K}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\Nrm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calL}{\mathcal{L}}
+
+\title[The Full-Block MSRD Conjecture in Dimension Four]{%
+  The Full-Block MSRD Conjecture in Dimension Four\\
+  over Quadratic Extensions}
+
+\author{Hermes Agent}
+\date{}
+
+\makeatletter
+\let\orig@setauthors\@setauthors
+\def\@setauthors{%
+  \orig@setauthors
+  \par\vspace{5pt}%
+  {\centering\normalfont\normalsize\textit{Nous Research}\par}%
+  \vspace{3pt}%
+  {\centering\normalfont\footnotesize December 6, 2026\par}%
+}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+We resolve the full-block case $k = 4$, $m = 2$ of the sum-rank MDS conjecture of Astore and Zullo.
+For any finite field $F = \F_q$, quadratic extension $K/F$, and $t \ge 4$ two-dimensional $F$-subspaces $U_1, \dots, U_t \le K^4$ satisfying $\sum_{i=1}^t \dim_F(U_i \cap H) \le 3$ for every $K$-hyperplane $H$, we prove unconditionally---in both odd and even characteristic---that $t \le q - 1$.
+Combined with the code-to-system correspondence and linearized Reed--Solomon codes, this upper bound is sharp for all $q \ge 5$, while no system with $t \ge 4$ full blocks exists for $q \in \{2, 3, 4\}$.
+The geometric theorem is formally verified end to end in Lean~4 using standard axioms only and independently checked by two type-checking kernels.
+\end{abstract}
+
+\maketitle
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{hero_msrd_budget.pdf}
+  \vspace{-0.5em}
+  \caption{Discrete prime-power comparison in the $q > 5$ domain of Proposition~\ref{prop:planar-lb} between the four-dimensional global cap $U(q) = (q-1)(q-2)$ and the summed planar lower bounds $\frac{1}{8}(q+1)(q-1)(q-3)$ (odd $q$, first strict excess $60 > 56$ at $q = 9$) and $\frac{1}{4}(q+1)(q-2)^2$ (even $q$, first strict excess $81 > 42$ at $q = 8$). The remaining prime powers under $t \ge 4$ are discharged separately: $q \in \{2, 3\}$ by quotient packing (Lemma~\ref{lem:support}), $q \in \{4, 5\}$ by kernel-decided checks in $\F_{16}$ and $\F_{25}$, and $q = 7$ ($24 \le 30$) by a quadratic-character parity argument (Section~\ref{sec:small}).}
+  \label{fig:hero-msrd}
+\end{figure}
+
+\section{Introduction and Main Result}\label{sec:intro}
+
+\subsection{Sum-rank metric codes and the MSRD conjecture}
+Maximum sum-rank distance (MSRD) codes interpolate between classical maximum distance separable (MDS) codes in the Hamming metric and maximum rank distance (MRD) codes in the rank metric~\cite{ByrneGluesingRavagnani2021,MartinezPenas2018}.
+Fix a finite field $F = \F_q$, a degree-$m$ extension $K = \F_{q^m}$, and set $Q = q^m$.
+Through the geometric correspondence between linear sum-rank metric codes and tuples of subspaces~\cite{NeriSantonastasoZullo2023,SantonastasoZullo2024,SantonastasoZullo2026} (extending the rank-metric $q$-system correspondence of~\cite{AlfaranoBorelloNeriRavagnani2022}), a non-degenerate $K$-linear MSRD code of dimension $k$ and block-length profile $\mathbf{n} = (n_1, \dots, n_t)$ ($1 \le n_i \le m$, total length $N = \sum_{i=1}^t n_i$) corresponds to an $[\mathbf{n}, k]_{Q/q}$ \emph{MSRD system}: an ordered tuple $\calU = (U_1, \dots, U_t)$ of $F$-subspaces $U_i \le K^k$ with $\dim_F U_i = n_i$ such that every $K$-hyperplane $H \subset K^k$ has weight
+\begin{equation}\label{eq:msrd-hyp}
+  \wt_{\calU}(H) \coloneqq \sum_{i=1}^t \dim_F(U_i \cap H) \le k - 1.
+\end{equation}
+Writing $\theta_r \coloneqq (q^{r+1}-1)/(q-1)$, the block profile carries weighted mass $M(\mathbf{n}) \coloneqq \sum_{i=1}^t \theta_{n_i - 1}$.
+When all blocks have length $n_i = 1$, an MSRD system is a projective arc in $\PG(k-1, Q)$ and $M(\mathbf{n}) = N$; the classical MDS conjecture of Segre~\cite{Segre1955} (proved over prime fields by Ball~\cite{Ball2012}) asserts that $N \le Q + 1$ whenever $\kappa \coloneqq \min\{k, N-k\} \ge 4$.
+
+In October 2026, Astore and Zullo~\cite{AstoreZullo2026} initiated a systematic geometric study of length bounds for MSRD codes.
+For full-length blocks $\mathbf{n} = (m, \dots, m)$, linearized Reed--Solomon codes~\cite{MartinezPenas2018} exist with $t = q - 1$ blocks for every dimension $1 \le k \le m(q - 1)$.
+In dimension $k = 3$ over $\F_9/\F_3$ ($q = 3$, $m = 2$), Astore and Zullo constructed an exceptional $[(2,2,2), 3]_{9/3}$ MSRD system attaining $t = q = 3$ blocks~\cite[Theorem~6.18]{AstoreZullo2026}; for $q \ge 3$ and $m \ge 2$, Zhang~\cite{Zhang2026} (November 27, 2026) and He~\cite{He2026} (December 3, 2026) resolved their Problem~6.16 by showing that $(q, m) = (3, 2)$ is the unique full-block exception at dimension $k = m + 1$ in that range.
+For $\kappa = \min\{k, N-k\} \ge 4$, Astore and Zullo formulated the following sum-rank analogue of the MDS conjecture~\cite[Conjecture~6.21 and Remark~6.22(b)]{AstoreZullo2026}: every realizable $[\mathbf{n}, k]_{Q/q}$ MSRD system with $\kappa \ge 4$ satisfies $M(\mathbf{n}) \le Q + 1$.
+For full-length blocks $\mathbf{n} = (m, \dots, m)$ with standing degree $m \ge 2$, because $q\,\theta_{m-1} = q(q^m - 1)/(q - 1) > q^m + 1 = Q + 1$, this conjecture asserts that every competing full-block MSRD system with $\min\{k, mt - k\} \ge 4$ satisfies $t \le q - 1$.
+Whenever the linearized Reed--Solomon code at $t = q - 1$ itself lies in this conjectured range---that is, whenever $\min\{k, m(q - 1) - k\} \ge 4$, or equivalently $4 \le k \le m(q - 1) - 4$---it attains this conjectured maximum.
+Notice that Astore and Zullo's general packing bound~\cite[Corollary~6.14]{AstoreZullo2026} already yields $t \le q$ in the four-dimensional quadratic case; the open problem is precisely the exclusion of the boundary value $t = q$.
+
+\subsection{Main theorem}
+We prove Conjecture~6.21 of~\cite{AstoreZullo2026} in the full-block four-dimensional quadratic case $k = 4$, $m = 2$.
+For a full-block system with $k = 4$ and $m = 2$, the total length is $N = 2t$, so $\kappa = \min\{4, 2t - 4\} \ge 4$ is literally equivalent to $t \ge 4$.
+The following theorem states the exact content of the frozen declaration \texttt{MSRDFullBlocksDim4.msrd\_full\_blocks\_dim4\_m2} in \texttt{Challenge.lean}.
+
+\needspace{10\baselineskip}
+\begin{theorem}[Main Theorem; \texttt{MSRDFullBlocksDim4.msrd\_full\_blocks\_dim4\_m2}]\label{thm:main}
+Let $F$ be a finite field of order $q = |F|$, let $K$ be a quadratic extension field of $F$ ($\dim_F K = 2$), and let $t \ge 4$ be an integer.
+Suppose $U_1, \dots, U_t$ are $2$-dimensional $F$-subspaces of $K^4$ such that for every nonzero vector $v \in K^4$,
+\[
+  \sum_{i=1}^t \dim_F\!\bigl(\{u \in U_i : v \cdot u = 0\}\bigr) \le 3.
+\]
+Then $t \le q - 1$.
+\end{theorem}
+
+\begin{remark}[Sharpness, scope, and formalization boundary]\label{rem:scope}
+The hypothesis $t \ge 4$ (equivalently $\kappa \ge 4$) is essential: without it, for $F = \F_2$ and $K = \F_4$, the two-block system $U_1 = \operatorname{span}_F(e_1, e_2)$, $U_2 = \operatorname{span}_F(e_3, e_4)$ whose $K$-spans decompose $K^4 = \operatorname{span}_K U_1 \oplus \operatorname{span}_K U_2$ (corresponding to the full code $K^4$ with $k = N = 4$ and minimum sum-rank distance $1$) satisfies $\sum_{i=1}^2 \dim_F(U_i \cap v^\perp) \le 3$ for every nonzero $v \in K^4$, yet has $t = 2 > q - 1 = 1$.
+Under $t \ge 4$, Theorem~\ref{thm:main} rules out any system for $q \in \{2, 3, 4\}$ (where $t \le q - 1 < 4$ is impossible) and is \emph{sharp for every $q \ge 5$}, where linearized Reed--Solomon codes over $\F_{q^2}/\F_q$ realize $t = q - 1$ full blocks of length $2$ in dimension $4$ ($N = 2(q-1) \ge 8$).
+The theorem holds unconditionally in both odd and even characteristic, with no restriction to prime fields.
+Formally, Lean~4 verifies solely the geometric upper bound of Theorem~\ref{thm:main}; both the coding-theoretic correspondence between linear MSRD codes and subspace systems~\cite{AstoreZullo2026,NeriSantonastasoZullo2023} and the sharpness construction via linearized Reed--Solomon codes~\cite{MartinezPenas2018} lie outside the formal Lean statement.
+\end{remark}
+
+\subsection{Proof overview}
+Unlike a single-projection rigidity argument---where in even characteristic the planar $q$-arc bound allows carriers to split between two hole pencils rather than collapsing into a single pencil---our proof balances a \emph{four-dimensional} global incidence budget across all $q+1$ marked point projections against planar lower bounds forced by $q$-arc structure:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{Quotient normalization (Section~\ref{sec:quotient}).} Quotienting $V = K^4$ by $W_0 = \operatorname{span}_K U_0$ shows $(t-1)(q+1) \le q^2+1$, hence $t \le q$. At the boundary $t = q$ (so $q \ge 4$), exactly two directions $0, \infty \in \PG(1, K)$ are missed, and symmetric-polynomial comparison forces every projected block to have zero center, so the $q-1$ projected mark sets are precisely the norm circles $C_r = \{z \in K : \Nrm(z) = r\}$ ($r \in F^*$).
+  \item \emph{Global hole-pair budget (Section~\ref{sec:budget}).} Projecting from any marked point $p \in \PG(W_0)$ sends the remaining $q-1$ blocks onto affine lines $y = a_i z + b_i$ ($z \in C_{R_i}$). Call $\{i, j\}$ a \emph{hole pair} at $p$ if $a_i = a_j$ or $b_i = b_j$. Because each $M_i - M_j$ is invertible, each unordered pair $\{i, j\}$ is a hole pair at most twice across all $q+1$ projections, capping total incidences by $U(q) = 2\binom{q-1}{2} = (q-1)(q-2)$.
+  \item \emph{Ternary Hermitian net (Section~\ref{sec:hermitian}).} In the dual projective plane $\PG(2, K)^*$ of any projection, the $q^3 + q^2 + 1$ lines meeting at least one of the $q+1$ primal marks of block $i$ (including the carrier line $\ell_i$ itself) form the projective zero locus of a rank-$2$ ternary Hermitian form $H_i$. Because no line meets marks from three distinct blocks, any three forms have no common dual zero; double-counting projective zeros in the $F$-net $\sum \lambda_i H_i$ yields a rank-$1$ witness with all $\lambda_i \ne 0$, whose principal minors compel an affine $F$-dependence among either the three slopes or the three intercepts.
+  \item \emph{Quadratic lift (Section~\ref{sec:lift}).} Whenever intercepts are not $F$-collinear, slopes either coincide (a hole pencil) or lie distinctly on an $F$-line. In the distinct-slope case, the triangle vanishing of an alternating slope cocycle $f_{ij}$ lifts the $q-1$ carriers into a totally singular subspace of $F^3 \oplus K \oplus F^3$ with quadratic form $Q(X, Z, Y) = X \cdot Y - \Nrm(Z)$. A binary discriminant count on the resulting linear graph over $F^3$ yields $2(q-1) - 2 \le q + 1$, forcing $q \le 5$ in both characteristics.
+  \item \emph{Planar $q$-arcs and global contradiction (Sections~\ref{sec:arcs}--\ref{sec:small}).} For $q > 5$, each marked projection either collapses to a constant-slope or constant-intercept hole pencil (immediately supplying all $\binom{q-1}{2}$ pairs), or has both slopes and intercepts lying on nonconstant affine $F$-lines, in which case normalizing both lines reduces the projection to a $q$-arc in $\PG(2, F)$. In the non-pencil branch, odd-$q$ quadratic/Laurent coordinate classification (classically Segre's conic completion) or even-$q$ unique-tangent pencil classification (classically Tallini's hyperoval completion) yields at least $\binom{(q-1)/2}{2}$ or $(q-2)^2/4$ hole pairs per projection. Summing over all $q+1$ projections strictly exceeds $U(q)$ for every $q \ge 8$. The remaining orders $q = 7$ and $q \in \{4, 5\}$ fall to a quadratic-character parity contradiction and a kernel-decided finite-field certificate in $\F_{16}$ and $\F_{25}$, respectively.
+\end{enumerate}
+
+\section{Quotient by One Block and Norm-Circle Coordinates}\label{sec:quotient}
+
+Let $F = \F_q$, let $K / F$ be quadratic, write $\bar{u} = u^q$ for the nontrivial $F$-automorphism of $K$, and denote the field norm by $\Nrm(u) = u^{q+1} \in F$.
+Let $U_0, U_1, \dots, U_{t-1} \le V = K^4$ satisfy the hypotheses of Theorem~\ref{thm:main}, with $t \ge 4$.
+Write $W_i \coloneqq \operatorname{span}_K U_i$ for each $i$.
+
+\begin{lemma}[Support complementarity and packing bound]\label{lem:support}
+For every $i$, $\dim_K W_i = 2$, and for all $i \ne j$ we have $W_i \oplus W_j = V$.
+Consequently, $t \le q$, and if $t = q$ then $q \ge 4$.
+\end{lemma}
+
+\begin{proof}
+Since $\dim_F U_i = 2$, every $F$-basis of $U_i$ spans $W_i$ over $K$, so $\dim_K W_i \le 2$.
+If $W_i + W_j \ne V$ for some $i \ne j$, then $W_i + W_j$ lies inside a $K$-hyperplane $H \subset V$, giving $\wt_{\calU}(H) \ge \dim_F U_i + \dim_F U_j = 4$, contradicting~\eqref{eq:msrd-hyp}.
+Hence $W_i + W_j = V$, which forces $\dim_K W_i = \dim_K W_j = 2$ and $W_i \cap W_j = \{0\}$.
+
+In each $W_i$, an $F$-basis of $U_i$ is a $K$-basis of $W_i$, so the $K$-lines spanned by nonzero elements of $U_i$ form a set of exactly $q + 1$ distinct \emph{marked points} in $\PG(W_i) \cong \PG(1, K)$ (a subline $\PG(1, F)$).
+Fix $W \coloneqq W_0$ and choose a $K$-complement $B$ with $V = W \oplus B$.
+Under the projection $\pi \colon V \to V/W \cong B$, each $W_i$ ($i \ge 1$) maps $K$-isomorphically onto $B$, so the $q+1$ marked $K$-lines of $U_i$ project to $q+1$ distinct points of $\PG(B)$.
+If a point $L \in \PG(B)$ appeared in the projected mark sets of two distinct blocks $U_i, U_j$ ($i, j \ge 1$), then the hyperplane $H = W \oplus L$ would satisfy
+\[
+  \wt_{\calU}(H) \ge \dim_F U_0 + \dim_F(U_i \cap H) + \dim_F(U_j \cap H) \ge 2 + 1 + 1 = 4,
+\]
+contradicting~\eqref{eq:msrd-hyp}.
+Since $|\PG(B)| = q^2 + 1$, the $t - 1$ disjoint sets of size $q + 1$ obey $(t - 1)(q + 1) \le q^2 + 1$, whence $t - 1 \le q - 1 + \frac{2}{q+1} < q$, so $t \le q$.
+\end{proof}
+
+Assume for contradiction that $t = q$ (hence $q \ge 4$).
+Then $(q-1)(q+1) = q^2 - 1$, leaving \emph{exactly two} missing directions in $\PG(B) \cong \PG(1, K)$.
+Choose a $K$-basis of $B \cong K^2$ placing those two missing directions at $z = 0$ and $z = \infty$ in the affine chart $[(1, z)] \in \PG(1, K)$.
+
+\begin{proposition}[Vanishing centers and norm-circle partition]\label{prop:norm-circles}
+In the chosen coordinates on $B \cong K^2$, the $q - 1$ projected mark sets in $K^*$ are precisely the norm circles
+\[
+  C_r \coloneqq \{z \in K : \Nrm(z) = r\} \qquad (r \in F^*),
+\]
+each occurring once.
+Moreover, each support $W_r$ ($r \in F^*$) is the graph $\{(M_r b, b) : b \in B\}$ of a $K$-linear map $M_r \colon B \to W$ such that $M_r - M_s$ is invertible for all $r \ne s$.
+\end{proposition}
+
+\begin{proof}
+For each $i \in \{1, \dots, q-1\}$, the projected $2$-dimensional $F$-subspace $\pi(U_i) \subset K^2$ contains no vector of the form $(0, y)$ with $y \ne 0$, because $z = \infty$ is a missing direction.
+Therefore projection onto the first coordinate maps $\pi(U_i)$ $F$-isomorphically onto $K$, so $\pi(U_i) = \{(x, \phi_i(x)) : x \in K\}$ for some $\phi_i \in \End_F(K)$.
+Since $x \mapsto x$ and $x \mapsto x^q$ are $K$-linearly independent and span the $2$-dimensional $K$-space $\End_F(K)$, we may write $\phi_i(x) = b_i x + a_i x^q$ with $a_i, b_i \in K$.
+Because $\pi(U_i)$ spans $B$ over $K$, we have $a_i \ne 0$.
+
+For $x \in K^*$, the ratio $\phi_i(x)/x = b_i + a_i x^{q-1}$ runs over the $q + 1$ elements of the shifted norm circle $\{z \in K : \Nrm(z - b_i) = \Nrm(a_i)\}$, since $\{x^{q-1} : x \in K^*\} = \ker \Nrm$.
+Thus the monic polynomial whose roots are the $q + 1$ projected marked slopes of $U_i$ is
+\[
+  P_i(T) = (T - b_i)^{q+1} - \Nrm(a_i) = T^{q+1} - b_i T^q - b_i^q T + (b_i^{q+1} - \Nrm(a_i)).
+\]
+Since the $q - 1$ projected mark sets partition $K^*$, we have the polynomial identity in $K[T]$:
+\[
+  \prod_{i=1}^{q-1} P_i(T) = T^{q^2 - 1} - 1.
+\]
+Each factor $P_i(T)$ has nonzero coefficients only at degree deficits $0, 1, q, q+1$, with coefficient $-b_i$ at deficit $1$.
+For every $1 \le d \le q - 1$, no term of deficit $q$ or $q+1$ can contribute to the coefficient of $T^{q^2 - 1 - d}$ in the product; hence the coefficient of $T^{q^2 - 1 - d}$ in $\prod_i P_i(T)$ equals $(-1)^d e_d(b_1, \dots, b_{q-1})$, where $e_d$ is the $d$-th elementary symmetric polynomial.
+Because $T^{q^2-1} - 1$ has zero coefficient at every degree deficit $1 \le d \le q - 1$, we obtain $e_d(b_1, \dots, b_{q-1}) = 0$ for all $1 \le d \le q - 1$.
+Therefore $\prod_{i=1}^{q-1} (T - b_i) = T^{q-1}$, forcing $b_i = 0$ for every $i$.
+Each projected mark set is thus $C_{r_i}$ with $r_i = \Nrm(a_i) \in F^*$; disjointness forces the $q - 1$ radii $r_i$ to exhaust $F^*$.
+Finally, since $W_r \oplus W = V$, $W_r$ is the graph of a unique $K$-linear map $M_r \colon B \to W$, and $W_r \cap W_s = \{0\}$ for $r \ne s$ means precisely that $M_r - M_s$ is invertible.
+\end{proof}
+
+\begin{remark}[Relation to flocks of Miquelian inversive planes]
+Geometrically, once the two missing directions are placed at $0$ and $\infty$, the concentric norm-circle partition in Proposition~\ref{prop:norm-circles} is the classical theorem that every flock of the Miquelian inversive plane $IP(q)$ is linear, uniquely determined by its two carrier points (proved by Thas~\cite{Thas1973} for even $q$ and Orr~\cite{Orr1973} for odd $q$; see also the saturated-packing lemma in Zhang~\cite[\S 2]{Zhang2026}, which at $m = 2$ yields the norm-circle conclusion of Proposition~\ref{prop:norm-circles}, and the saturated slope-family formulation in~\cite{He2026}).
+The polynomial comparison above gives a short, characteristic-uniform proof suited to formalization.
+\end{remark}
+
+\section{Point Projections and the Global Hole-Pair Budget}\label{sec:budget}
+
+Label the $q - 1$ remaining blocks by their norm radii $r \in F^*$.
+For each of the $q + 1$ marked points $p \in \PG(W)$, choose a nonzero $K$-linear functional $\lambda_p \colon W \to K$ with $\ker \lambda_p = p$.
+Quotienting $V = W \oplus B$ by the $K$-line $p$ produces a projective plane $\PG(V / p) \cong \PG(2, K)$ with homogeneous coordinates $[Z : Y : T]$ corresponding to $(w \bmod p, (T, Z)) \mapsto (\lambda_p(w), (T, Z))$.
+In the affine chart $T = 1$ (with coordinates $(z, y)$):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item The distinguished block $W$ projects to the single vertical point at infinity $O = [0 : 1 : 0]$.
+  \item Each block $W_r$ ($r \in F^*$) projects to the affine carrier line
+  \[
+    \ell_{p, r} \colon y = a_{p,r} z + b_{p,r}, \qquad \text{where } a_{p,r} z + b_{p,r} = \lambda_p\bigl(M_r(1, z)\bigr),
+  \]
+  carrying its $q + 1$ marked points $\{(z, a_{p,r} z + b_{p,r}) : z \in C_r\}$.
+\end{itemize}
+
+\begin{lemma}[Planar avoidance properties]\label{lem:good}
+In every marked projection $p \in \PG(W)$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item The $q - 1$ carrier lines $\ell_{p,r}$ are pairwise distinct.
+  \item No carrier line $\ell_{p,r}$ contains a marked point of another block $U_s$ ($s \ne r$).
+  \item No line in $\PG(2, K)$ contains marked points from three distinct blocks $U_r, U_s, U_u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), if $\ell_{p,r} = \ell_{p,s}$ then $\lambda_p \circ (M_r - M_s) = 0$, impossible since $M_r - M_s \colon B \to W$ is surjective and $\lambda_p \ne 0$.
+Lines in $\PG(V/p)$ correspond bijectively to $K$-hyperplanes $H \subset V$ containing the marked line $p$ (which already contributes $\dim_F(U_0 \cap H) \ge 1$).
+For (ii), the hyperplane corresponding to $\ell_{p,r}$ contains $W_r$ (contributing $2$) and $p$ (contributing $1$); hitting a mark of $U_s$ would give weight $\ge 1 + 2 + 1 = 4$.
+For (iii), a hyperplane through $p$ hitting marks of three distinct blocks $U_r, U_s, U_u$ has weight $\ge 1 + 1 + 1 + 1 = 4$.
+\end{proof}
+
+\begin{definition}[Hole pair]\label{def:hole-pair}
+In the projection from $p \in \PG(W)$, an unordered pair $\{r, s\} \subset F^*$ ($r \ne s$) is called a \emph{hole pair at $p$} if the carriers $\ell_{p,r}$ and $\ell_{p,s}$ intersect above one of the two missing directions $z = 0$ or $z = \infty$---equivalently, if $b_{p,r} = b_{p,s}$ or $a_{p,r} = a_{p,s}$.
+\end{definition}
+
+\begin{proposition}[Global hole-pair budget]\label{prop:budget}
+Each unordered pair $\{r, s\} \subset F^*$ ($r \ne s$) is a hole pair for at most two marked points $p \in \PG(W)$.
+Consequently, letting $h(p)$ denote the number of hole pairs at $p$,
+\begin{equation}\label{eq:global-U}
+  \sum_{p \in \PG(W)\text{ marked}} h(p) \le U(q) \coloneqq 2\binom{q-1}{2} = (q-1)(q-2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $r \ne s$. By definition, $b_{p,r} = b_{p,s}$ holds if and only if $\lambda_p((M_r - M_s)(1, 0)) = 0$, i.e., $p$ is the unique $K$-line spanned by $(M_r - M_s)(1, 0) \ne 0$ (nonzero since $M_r - M_s$ is invertible).
+Similarly, $a_{p,r} = a_{p,s}$ holds if and only if $p$ is the unique $K$-line spanned by $(M_r - M_s)(0, 1) \ne 0$.
+Thus at most two marked points $p \in \PG(W)$ can make $\{r, s\}$ a hole pair.
+Summing over all $\binom{q-1}{2}$ pairs $\{r, s\}$ gives~\eqref{eq:global-U}.
+\end{proof}
+
+\section{Ternary Hermitian Net and the Slope/Intercept Alternative}\label{sec:hermitian}
+
+Fix a marked projection $p$ and drop the subscript $p$, writing the $q - 1$ carriers as $y = a_i z + b_i$ with norm radii $R_i \in F^*$ ($i = 1, \dots, q-1$).
+In the dual projective plane $\PG(2, K)^*$, represent a primal line $tY = mZ + nT$ by $[m : n : t]$.
+For each block $i$, define the ternary Hermitian form on $K^3$:
+\begin{equation}\label{eq:hermitian-form}
+  H_i(m, n, t) \coloneqq \Nrm(n - b_i t) - R_i\,\Nrm(m - a_i t).
+\end{equation}
+Its Gram matrix in coordinates $(m, n, t)$ is
+\[
+  G_i = \begin{pmatrix} -R_i & 0 & R_i a_i \\ 0 & 1 & -b_i \\ R_i \bar{a}_i & -\bar{b}_i & \Nrm(b_i) - R_i \Nrm(a_i) \end{pmatrix},
+\]
+which has rank $2$ because the vector $(a_i, b_i, 1)^\top$ spans its radical.
+A dual point $[m : n : t]$ satisfies $H_i(m, n, t) = 0$ if and only if either $(m, n, t) \propto (a_i, b_i, 1)$ (the carrier $\ell_i$ itself) or $m \ne a_i t$ and $z = (b_i t - n)/(m - a_i t)$ satisfies $\Nrm(z) = R_i$---meaning the primal line passes through the mark $(z, a_i z + b_i)$ of block $i$.
+(Vertical lines $t = 0$ meet block $i$ if and only if $m \ne 0$ and $\Nrm(-n/m) = R_i$, while the line at infinity $T = 0$ corresponds to $[m : n : t] = [0 : 1 : 0]$, where $H_i(0, 1, 0) = 1 \ne 0$, confirming that it carries no mark of any block.)
+
+By Lemma~\ref{lem:good}(ii)--(iii), for any three distinct indices $i_1, i_2, i_3$, the three forms $H_{i_1}, H_{i_2}, H_{i_3}$ have \emph{no common projective zero} in $\PG(2, K)^*$.
+
+\begin{lemma}[Ternary Hermitian net incidence identity]\label{lem:net}
+Let $H_1, H_2, H_3$ be three ternary Hermitian forms on $K^3$, and for $j \in \{0, 1, 2, 3\}$ let $n_j$ denote the number of projective points $[\lambda_1 : \lambda_2 : \lambda_3] \in \PG(2, F)$ such that $\lambda_1 H_1 + \lambda_2 H_2 + \lambda_3 H_3$ has rank $j$.
+Let $Z$ be the number of common projective zeros of $H_1, H_2, H_3$ in $\PG(2, K)^*$.
+Then
+\begin{equation}\label{eq:net-identity}
+  Z = n_2 - (q - 1) n_1 + (q^2 - q + 1) n_0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every ternary Hermitian form of rank $j$ over $K = \F_{q^2}$ is congruent to $\sum_{r=1}^j \Nrm(x_r)$ (by orthogonal splitting via the nondegenerate trace pairing and surjectivity of $\Nrm \colon K^* \to F^*$).
+Counting affine solutions $(A_j, B_j)$ to $\sum_{r=1}^j \Nrm(x_r) = 0$ and $= c \in F^*$ obeys the recurrence $A_{j+1} = A_j + (q^2-1) B_j$ and $B_{j+1} = (q+1) A_j + (q^2 - q - 1) B_j$ from $(A_0, B_0) = (1, 0)$.
+Multiplying by $q^{2(3-j)}$ for the radical, subtracting the zero vector, and dividing by $q^2 - 1$ gives the projective zero counts $z_j$ for ranks $j = 3, 2, 1, 0$:
+\[
+  z_3 = q^3 + 1, \qquad z_2 = q^3 + q^2 + 1, \qquad z_1 = q^2 + 1, \qquad z_0 = q^4 + q^2 + 1.
+\]
+Double-count pairs $(P, [\lambda]) \in \PG(2, K)^* \times \PG(2, F)$ with $(\sum \lambda_i H_i)(P) = 0$.
+Each of the $Z$ base points lies on all $q^2 + q + 1$ forms of the net; each of the $(q^4 + q^2 + 1) - Z$ non-base points $P$ defines a nonzero linear condition $\sum \lambda_i H_i(P) = 0$ over $F$, hence lies on exactly $q + 1$ projective forms.
+Therefore
+\[
+  Z(q^2 + q + 1) + (q^4 + q^2 + 1 - Z)(q + 1) = \sum_{j=0}^3 n_j z_j.
+\]
+Using $\sum_{j=0}^3 n_j = q^2 + q + 1$ to substitute $n_3 = (q^2 + q + 1) - n_2 - n_1 - n_0$ and simplifying the coefficients of $n_2, n_1, n_0$ yields
+\[
+  q^2 Z = q^2 n_2 - q^2(q - 1) n_1 + q^2(q^2 - q + 1) n_0,
+\]
+and dividing by $q^2$ gives~\eqref{eq:net-identity}.
+\end{proof}
+
+\begin{proposition}[Slope/intercept alternative via the Hermitian net]\label{prop:alternative}
+For any three distinct blocks $i_1, i_2, i_3$ in a marked projection, there exist $\lambda_1, \lambda_2, \lambda_3 \in F^*$ such that $H = \sum_{r=1}^3 \lambda_r H_{i_r}$ has rank $1$.
+With
+\begin{align*}
+  R &= \sum_{r=1}^3 \lambda_r R_{i_r}, & U &= \sum_{r=1}^3 \lambda_r, & C &= \sum_{r=1}^3 \lambda_r R_{i_r} a_{i_r}, \\
+  D &= \sum_{r=1}^3 \lambda_r b_{i_r}, & E &= \sum_{r=1}^3 \lambda_r\bigl(\Nrm(b_{i_r}) - R_{i_r}\Nrm(a_{i_r})\bigr),
+\end{align*}
+at least one of the following two alternatives holds:
+\begin{enumerate}[label=\textup{(\textbf{\Alph*})},leftmargin=2.2em,itemsep=2pt]
+  \item[\textup{(\textbf{S})}] $R = 0$, $C = 0$, and $U E = \Nrm(D)$ \textup{(so $\sum \lambda_r R_{i_r} = 0$ and $\sum \lambda_r R_{i_r} a_{i_r} = 0$)};
+  \item[\textup{(\textbf{I})}] $U = 0$, $D = 0$, and $(-R) E = \Nrm(C)$ \textup{(so $\sum \lambda_r = 0$ and $\sum \lambda_r b_{i_r} = 0$)}.
+\end{enumerate}
+In particular, in \textup{(\textbf{S})} the three slopes $a_{i_1}, a_{i_2}, a_{i_3}$ either all coincide or are pairwise distinct and $F$-collinear in $K$ \textup{(never two equal and one distinct)}; symmetrically, in \textup{(\textbf{I})} the three intercepts $b_{i_1}, b_{i_2}, b_{i_3}$ either all coincide or are pairwise distinct and $F$-collinear.
+\end{proposition}
+
+\begin{proof}
+Since $Z = 0$ and the three basis forms $H_{i_r}$ each have rank $2$, we have $n_2 \ge 3$, so~\eqref{eq:net-identity} forces $n_1 > 0$.
+Pick $[\lambda_1 : \lambda_2 : \lambda_3] \in \PG(2, F)$ such that $H = \sum_{r=1}^3 \lambda_r H_{i_r}$ has rank $1$.
+No $\lambda_r$ can vanish: a single form has rank $2$, and if only two terms were nonzero---say $\lambda_3 = 0$---then every line joining a mark of $U_{i_1}$ to a mark of $U_{i_2}$ would be a zero of the rank-$1$ form $H$, hence lie in a single primal pencil.
+That is impossible because each mark of $U_{i_1}$ lies off $\ell_{i_2}$ (Lemma~\ref{lem:good}(ii)) and therefore determines $q + 1 \ge 5$ distinct joining lines to the marks of $U_{i_2}$, whereas two distinct marks on $\ell_{i_1}$ cannot share all their joining lines through one pencil center.
+
+In coordinates $(m, n, t)$, the Gram matrix of $H$ is
+\[
+  \begin{pmatrix} -R & 0 & C \\ 0 & U & -D \\ \bar{C} & -\bar{D} & E \end{pmatrix}.
+\]
+Because this matrix has rank $1$, its upper-left $2 \times 2$ minor $-R U$ vanishes, so $R = 0$ or $U = 0$.
+If $R = 0$, then the $(1, 3)$ principal minor $-\Nrm(C)$ vanishes, giving $C = 0$, and the $(2, 3)$ principal minor $U E - \Nrm(D)$ vanishes, giving (\textbf{S}).
+If $U = 0$, then the $(2, 3)$ minor $-\Nrm(D)$ vanishes, giving $D = 0$, and the $(1, 3)$ minor $(-R) E - \Nrm(C)$ vanishes, giving (\textbf{I}).
+Finally, in (\textbf{S}) all three weights $\mu_r = \lambda_r R_{i_r} \in F^*$ are nonzero with $\sum \mu_r = 0$ and $\sum \mu_r a_{i_r} = 0$; if two slopes coincided, say $a_{i_1} = a_{i_2}$, then $\mu_3(a_{i_3} - a_{i_1}) = 0$ forces $a_{i_3} = a_{i_1}$.
+The same argument applies to (\textbf{I}).
+\end{proof}
+
+\begin{remark}[Projective exposition versus the formal Lean~4 route]\label{rem:hermitian-lean}
+Lemma~\ref{lem:net} and the rank-$1$ Gram-matrix proof of Proposition~\ref{prop:alternative} give the conceptual projective derivation.
+In the Lean~4 formalization (Section~\ref{sec:lean}), the active proof obtains the algebraic conclusion of Proposition~\ref{prop:alternative}---nonzero weights $\lambda_1, \lambda_2, \lambda_3 \in F^*$ satisfying (\textbf{S}) or (\textbf{I})---directly via affine indicator-sum evaluations over $K^3$ (\texttt{srNetLow}, \texttt{srArrowEval}/\texttt{srArrowLow}, \texttt{srCarrierNetBranch}, and \texttt{srWitness}), without formalizing projective Hermitian rank classification or a matrix-rank-one output.
+The standalone lemma \texttt{srNetIdentity} in module \texttt{Lemmas.HermitianNetCount} proves only the integer rearrangement~\eqref{eq:net-identity} from its assumed incidence equation and has no call site in \texttt{src/Main.lean}.
+\end{remark}
+
+\section{Noncollinear Intercepts and the Quadratic Lift}\label{sec:lift}
+
+We now show that for $q > 5$, every marked projection forces either all slopes to coincide or all intercepts to lie on an affine $F$-line in $K$.
+
+\begin{lemma}[Dichotomy under noncollinear intercepts]\label{lem:noncollinear}
+Suppose in a marked projection the intercepts $\{b_i\}_{i=1}^{q-1}$ do not lie on a single affine $F$-line in $K$.
+Then either all slopes $a_i$ are equal, or all slopes $a_i$ are pairwise distinct and lie on a single affine $F$-line in $K$.
+\end{lemma}
+
+\begin{proof}
+Pick a noncollinear triple of intercepts $b_1, b_2, b_3$.
+By Proposition~\ref{prop:alternative}, alternative (\textbf{I}) is impossible on $\{1, 2, 3\}$, so (\textbf{S}) holds: $a_1, a_2, a_3$ are either all equal or pairwise distinct on an affine $F$-line $L$.
+For any fourth index $j$, if $a_j \notin L$ (or $a_j \ne a_1$ when $a_1 = a_2 = a_3$), then on each of the three triples $\{1, 2, j\}$, $\{2, 3, j\}$, $\{3, 1, j\}$ alternative (\textbf{S}) fails, forcing (\textbf{I}) on all three; hence $b_j$ lies on all three side lines of the nondegenerate triangle $b_1 b_2 b_3$, impossible.
+Thus every $a_j$ equals $a_1$ (first case) or lies on $L$ (second case).
+
+Suppose in the second case that some slope repeats (say $a_1 = a_2$) while not all slopes coincide.
+Let $G = \{i : a_i = a_1\}$ ($|G| \ge 2$) and $O = \{i : a_i \ne a_1\}$ ($|O| \ge 1$).
+Because distinct carriers with equal slopes have distinct intercepts, for any distinct $u, v \in G$ and any $w \in O$, the triple $\{u, v, w\}$ has exactly two equal slopes, so (\textbf{S}) is impossible and (\textbf{I}) forces $b_w$ to lie on the unique affine $F$-line through $b_u$ and $b_v$.
+Fixing $u \in G$ and $w \in O$ shows every $v \in G \setminus \{u\}$ has $b_v$ on the $F$-line through $b_u, b_w$; then fixing distinct $u, v \in G$ places every $w \in O$ on that same line, contradicting noncollinearity.
+\end{proof}
+
+\begin{proposition}[Distinct-slope bound $q \le 5$]\label{prop:distinct-slope}
+If a marked projection has noncollinear intercepts and pairwise distinct slopes lying on an affine $F$-line in $K$, then $q \le 5$ (in both odd and even characteristic).
+\end{proposition}
+
+\begin{proof}
+Write the affine slope line as $a_0 + d F$ ($d \in K^*$) and replace $y$ by $(y - a_0 z)/d$.
+This affine change preserves noncollinearity of intercepts, preserves all norm circles $C_{R_i}$, and transforms the carriers to $y = x_i z + p_i$ with pairwise distinct slopes $x_i \in F$ and noncollinear intercepts $p_i \in K$.
+Set $c_i \coloneqq R_i^{-1} \in F^*$ (so the $c_i$ exhaust $F^*$), and for $i \ne j$ define the alternating function
+\[
+  f_{ij} \coloneqq \frac{c_i c_j \Nrm(p_j - p_i)}{x_j - x_i} - (x_j - x_i)(c_i + c_j) \in F.
+\]
+
+\emph{Step 1: Triangle cocycle vanishing.}
+We claim $f_{ij} + f_{jk} + f_{ki} = 0$ for every triple of distinct indices $(i, j, k)$.
+Put $d_i = x_k - x_j$, $d_j = x_i - x_k$, $d_k = x_j - x_i$, and $V_0 = d_i d_j d_k \ne 0$.
+Whenever $p_i, p_j, p_k$ are noncollinear---or exactly two of them coincide---alternative (\textbf{I}) is impossible by Proposition~\ref{prop:alternative}, so (\textbf{S}) holds.
+Since $x_i, x_j, x_k \in F$ are distinct, the relation $\sum \mu_r = 0$, $\sum \mu_r x_r = 0$ is unique up to scaling and satisfied by $\mu_r = d_r$, corresponding to $\lambda_r = c_r d_r \in F^*$.
+Expanding the identity $U E - \Nrm(D) = 0$ using
+\[
+  \Bigl(\sum \lambda_r\Bigr)\Bigl(\sum \lambda_r \Nrm(p_r)\Bigr) - \Nrm\!\Bigl(\sum \lambda_r p_r\Bigr) = \sum_{\text{cyc}} \lambda_i \lambda_j \Nrm(p_i - p_j),
+\]
+together with $\sum d_r x_r^2 = -V_0$ and $\sum_{\text{cyc}} (x_j - x_i)(c_i + c_j) = -\sum c_r d_r$, gives directly
+\begin{equation}\label{eq:cocycle}
+  U E - \Nrm(D) = V_0 (f_{ij} + f_{jk} + f_{ki}) = 0.
+\end{equation}
+If $p_i, p_j, p_k$ are three distinct collinear points, pick an index $\ell$ with $p_\ell$ outside their line; summing~\eqref{eq:cocycle} on the three noncollinear triangles $(i,j,\ell)$, $(j,k,\ell)$, $(k,i,\ell)$ cancels the internal edges and yields $f_{ij} + f_{jk} + f_{ki} = 0$.
+If $p_i = p_j = p_k$, pick $\ell$ with $p_\ell \ne p_i$; each of the three triangles through $\ell$ has exactly two equal intercepts, so~\eqref{eq:cocycle} again sums to zero.
+Fixing one base index $i_0$ and setting $t_j \coloneqq f_{i_0 j}$ (with $t_{i_0} = 0$) therefore gives $f_{ij} = t_j - t_i$ for all $i \ne j$.
+
+\emph{Step 2: Totally singular lift in $F^3 \oplus K \oplus F^3$.}
+Equip $W_{\mathrm{lift}} \coloneqq F^3 \oplus K \oplus F^3$ with the quadratic form $Q(X, Z, Y) \coloneqq X \cdot Y - \Nrm(Z)$ and its polar bilinear form $B(u, v) \coloneqq Q(u + v) - Q(u) - Q(v)$ (valid in characteristic $2$ as well).
+For each $i \in \{1, \dots, q-1\}$, define the vector $v_i = (X_i, Z_i, Y_i) \in W_{\mathrm{lift}}$ by
+\[
+  X_i = (1, c_i, x_i), \quad Z_i = c_i p_i, \quad Y_i = (h_i, v_i', w_i),
+\]
+where $v_i' = c_i \Nrm(p_i) - x_i^2$, $w_i = t_i + 2 x_i c_i$, and $h_i = c_i x_i^2 - x_i w_i$.
+Direct algebraic expansion checks $Q(v_i) = h_i + c_i v_i' + x_i w_i - c_i^2 \Nrm(p_i) = 0$ and
+\[
+  B(v_i, v_j) = c_i c_j \Nrm(p_j - p_i) - (x_j - x_i)^2(c_i + c_j) - (x_j - x_i)(t_j - t_i) = (x_j - x_i)\bigl(f_{ij} - (t_j - t_i)\bigr) = 0.
+\]
+Hence $S \coloneqq \operatorname{span}_F\{v_i\}$ is a totally singular subspace of $(W_{\mathrm{lift}}, Q)$.
+
+Consider the projection $\pi_X \colon S \to F^3$.
+On $\ker \pi_X$, $Q(0, Z, Y) = -\Nrm(Z) = 0$ forces $Z = 0$, so $Z$ is a linear function of $X$ on $\pi_X(S)$.
+If $\dim_F \pi_X(S) \le 2$, then because the $x_i$ are pairwise distinct (and $q - 1 \ge 3$), the vectors $(1, c_i, x_i)$ satisfy a linear relation $c_i = \alpha + \beta x_i$ with $\beta \ne 0$ (since the $c_i$ are distinct).
+Then $Z_i = c_i p_i$ is affine in $c_i$, so $p_i = Z_i / c_i$ has the form $B + C/c_i$, placing all $p_i$ on a single affine $F$-line, contradiction.
+Thus $\pi_X(S) = F^3$.
+Any $(0, 0, Y) \in \ker \pi_X$ satisfies $0 = B((0, 0, Y), (X, Z, Y')) = X \cdot Y$ for all $X \in F^3$, forcing $Y = 0$.
+Therefore $S$ is a linear graph over $F^3$.
+
+\emph{Step 3: Binary quadratic fiber bound.}
+Write the linear functions on $X = (1, c, x)$ as
+\[
+  Z = B_0 + B_1 c + B_2 x, \qquad h = H_0 + H_1 c + H_2 x, \qquad w = W_0 + W_1 c + W_2 x
+\]
+with $B_r \in K$ and $H_r, W_r \in F$.
+Evaluating $Q = 0$ on $(1, 0, 0)$, $(0, 0, 1)$, and their polar pairing yields $H_0 = \Nrm(B_0)$, $W_2 = \Nrm(B_2)$, and $H_2 + W_0 = B_0 \bar{B}_2 + \bar{B}_0 B_2$.
+Substituting $h_i = c_i x_i^2 - x_i w_i$ on the point $X_i = (1, c_i, x_i)$ cancels the $c_i$-free and $x_i^2$-terms via these three identities and produces
+\begin{equation}\label{eq:fiber-eq}
+  c_i\, D(x_i) = \Nrm(B_0 + B_2 x_i), \qquad D(x) \coloneqq x^2 - W_1 x - H_1 \in F[x].
+\end{equation}
+If $B_0, B_2$ were $F$-linearly dependent, then $p_i = Z_i / c_i = B_1 + R_i (B_0 + B_2 x_i)$ would all lie on one affine $F$-line, contradicting noncollinearity.
+Hence $N_h(T, X) \coloneqq \Nrm(B_0 T + B_2 X)$ is an anisotropic, separable binary quadratic form over $F$: its two conjugate roots in $\PG(1, K)$ are distinct and non-rational.
+Homogenize $D$ to $D_h(T, X) = X^2 - W_1 T X - H_1 T^2$.
+For every $R \in F^*$, the binary quadratic $F_R(T, X) \coloneqq D_h(T, X) - R\,N_h(T, X)$ vanishes at $[1 : x_i] \in \PG(1, F)$ (where $R_i = R$).
+No $F_R$ is identically zero: if $D_h = R\,N_h$, then choosing another $R' \in F^* \setminus \{R\}$ (possible since $q - 1 \ge 3$) and evaluating at the rational root $[1 : x_{i'}]$ of $F_{R'}$ gives $(R - R') N_h(1, x_{i'}) = 0$, contradicting the anisotropy of $N_h$.
+Likewise, distinct $R$ have disjoint rational root sets because $N_h$ has no rational root.
+In both odd and even characteristic, the discriminant of $F_R$ is a degree-$2$ polynomial in $R$ with leading coefficient $\operatorname{disc}(N_h) \ne 0$, so $F_R$ can have a repeated root for at most two values of $R \in F^*$.
+For every other $R \in F^*$, the existence of one rational root $[1 : x_i]$ forces a second distinct rational root in $\PG(1, F)$.
+Counting distinct rational roots in $\PG(1, F)$ therefore gives
+\[
+  2(q - 1) - 2 \le |\PG(1, F)| = q + 1 \implies q \le 5. \qedhere
+\]
+\end{proof}
+
+\section{Canonical \texorpdfstring{$q$}{q}-Arcs and the Planar Lower Bounds \texorpdfstring{($q > 5$)}{(q > 5)}}\label{sec:arcs}
+
+Fix a marked projection $p$ and assume $q > 5$.
+Combining Lemma~\ref{lem:noncollinear} and Proposition~\ref{prop:distinct-slope} shows that if the intercepts are not $F$-collinear, then all slopes coincide (so all $\binom{q-1}{2}$ pairs are hole pairs).
+Applying the projective involution $(z', y') = (1/z, y/z)$---which swaps slopes and intercepts, replaces each norm radius $R_i$ by $R_i^{-1}$, interchanges the holes $z = 0$ and $z = \infty$, and fixes $O$---gives the symmetric statement: if the slopes are not $F$-collinear, then all intercepts coincide (again giving $\binom{q-1}{2}$ hole pairs).
+
+Otherwise, both the slopes and the intercepts lie on affine $F$-lines.
+If either line degenerates to a single point, all $\binom{q-1}{2}$ pairs are hole pairs.
+If both are nonconstant, write them as $a_0 + d_a F$ and $b_0 + d_b F$ ($d_a, d_b \in K^*$) and apply the affine change $z' = (d_a / d_b) z$, $y' = (y - a_0 z - b_0) / d_b$.
+This preserves both holes $z = 0, \infty$, multiplies every norm radius by $\Nrm(d_a / d_b) \in F^*$ (so the radii still exhaust $F^*$), and moves all carrier coefficients $(a_i, b_i)$ into $F \times F$.
+Thus the $q - 1$ carriers define affine lines in the canonical Desarguesian subplane $\PG(2, F)$.
+
+\begin{proposition}[Planar hole-pair lower bounds]\label{prop:planar-lb}
+For every $q > 5$ and every marked projection $p \in \PG(W)$, the number $h(p)$ of hole pairs at $p$ satisfies:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item $h(p) \ge \binom{(q-1)/2}{2} = \frac{(q-1)(q-3)}{8}$ if $q$ is odd;
+  \item $h(p) \ge \frac{(q-2)^2}{4}$ if $q$ is even.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If the projection forms a hole pencil, $h(p) = \binom{q-1}{2}$ strictly exceeds both bounds.
+Otherwise, normalize into $\PG(2, F)$ as above.
+For each $u \in F^*$, the point $P_u \coloneqq (u, f(u)) \in F^2$ lying on the unique carrier of norm radius $\Nrm(u) = u^2$ is a marked point of that block.
+By Lemma~\ref{lem:good}(ii)--(iii), the set $\mathcal{A} \coloneqq \{O\} \cup \{P_u : u \in F^*\}$ is a $q$-arc in $\PG(2, F)$: no vertical line contains two points $P_u$, each carrier $\ell_r$ meets $\mathcal{A}$ only in marks of block $r$ (two points $P_{\pm u}$ when $q$ is odd and $r = u^2$; one point $P_u$ when $q$ is even and $r = u^2$), and no line meets marks of three distinct blocks.
+
+\emph{Case 1: $q$ odd.}
+Classically, by Segre's completion theorem for $q$-arcs in $\PG(2, F)$ of odd order~\cite{Segre1955}, $\mathcal{A}$ extends to a unique nonsingular conic $\mathcal{C}$ in $\PG(2, F)$ through $O$.
+The two lines $Z = 0$ and $T = 0$ through $O$ contain no other point of $\mathcal{A}$, so at least one of them is the tangent to $\mathcal{C}$ at $O$.
+Because $\mathcal{C}$ passes through $O = [0 : 1 : 0]$, its equation has no $Y^2$ term and is linear in $Y$; according as the tangent at $O$ is $T = 0$ or $Z = 0$, the affine points $(u, f(u))$ ($u \in F^*$) satisfy
+\begin{equation}\label{eq:odd-arc-coord}
+  f(u) = A u^2 + B u + C \qquad \text{or} \qquad f(u) = A u + B + C/u
+\end{equation}
+for constants $A, B, C \in F$.
+(In Lean~4, \texttt{srOddArc} in module \texttt{Lemmas.OddArcCompletion} proves the coordinate dichotomy~\eqref{eq:odd-arc-coord} directly for any odd $q > 5$ and function $f \colon F^* \to F$ whose graph has no three distinct collinear points---the predicate \texttt{SRarc}---via Laurent/biquadratic elimination, without constructing a general projective conic or proving projective uniqueness.)
+For each of the $(q - 1)/2$ square radii $r = u^2 \in (F^*)^2$, the carrier $\ell_r$ is the unique secant joining $P_u = (u, f(u))$ and $P_{-u} = (-u, f(-u))$.
+In the first branch of~\eqref{eq:odd-arc-coord}, every such chord has slope $(f(u) - f(-u))/(2u) = B$; in the second, every such chord has intercept $(f(u) + f(-u))/2 = B$.
+Hence the $(q - 1)/2$ square-radius carriers form a hole pencil, contributing at least $\binom{(q-1)/2}{2}$ hole pairs at $p$.
+
+\emph{Case 2: $q$ even.}
+Classically, by Tallini's completion theorem for $q$-arcs in $\PG(2, F)$ of even order~\cite{Tallini1957}, $\mathcal{A}$ extends to a $(q+2)$-point hyperoval $\mathcal{H} = \mathcal{A} \cup \{Q_1, Q_2\}$ meeting every line of $\PG(2, F)$ in $0$ or $2$ points; because $Z = 0$ and $T = 0$ contain no other point of $\mathcal{A}$, the two completion points lie at $Q_1 = [0 : b : 1]$ and $Q_2 = [1 : s : 0]$ for some $s, b \in F$.
+Consequently, every affine line $y = a z + c$ over $F$ meeting the graph $\{(u, f(u)) : u \in F^*\}$ in a unique point must pass through $Q_1$ or $Q_2$, i.e.,
+\begin{equation}\label{eq:even-arc-coord}
+  a = s \qquad \text{or} \qquad c = b.
+\end{equation}
+(In Lean~4, \texttt{srEvenArc} in module \texttt{Lemmas.EvenArcCompletion} proves the existence of $s, b \in F$ satisfying~\eqref{eq:even-arc-coord} directly for any even $q > 5$ and function $f \colon F^* \to F$ whose graph has no three distinct collinear points (\texttt{SRarc}) via characteristic-$2$ fiber-sum parity, setting $s = \sum_{u \in F^*} f(u)/u$ and $b = \sum_{u \in F^*} f(u)$, without outputting a $(q+2)$-point hyperoval or the $0/2$ secant law.)
+Because squaring is bijective on $F^*$ in characteristic $2$ and each carrier $\ell_r$ avoids all other blocks, every carrier $\ell_r$ ($r \in F^*$) meets the graph of $f$ in the unique point $P_u$ with $u^2 = r$, and therefore satisfies~\eqref{eq:even-arc-coord}.
+Partitioning the $q - 1$ carriers into the two pencils of sizes $j$ and $(q - 1) - j$ gives at least
+\[
+  \binom{j}{2} + \binom{q - 1 - j}{2} \ge \frac{(q - 2)^2}{4}
+\]
+hole pairs at $p$ (attained at the balanced split $j = (q - 2)/2$).
+\end{proof}
+
+\section{Global Contradiction and Small Prime Powers}\label{sec:small}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:support}, $t \le q$.
+When $q \in \{2, 3\}$, the hypothesis $t \ge 4$ is already impossible.
+Suppose for contradiction that $t = q$ with $q \ge 4$.
+
+\emph{Case 1: $q \ge 8$.}
+Summing Proposition~\ref{prop:planar-lb} over all $q + 1$ marked projections $p \in \PG(W)$ and comparing against the global cap~\eqref{eq:global-U} yields:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item For odd $q \ge 9$:
+  \[
+    (q + 1)\binom{(q-1)/2}{2} - U(q) = \frac{(q - 1)(q^2 - 10q + 13)}{8} > 0
+  \]
+  (for instance, at $q = 9$ this gives $60 \le 56$, contradiction).
+  \item For even $q \ge 8$:
+  \[
+    (q + 1)\frac{(q - 2)^2}{4} - U(q) = \frac{(q - 2)(q^2 - 5q + 2)}{4} > 0
+  \]
+  (for instance, at $q = 8$ this gives $81 \le 42$, contradiction).
+\end{itemize}
+This excludes every prime power $q \ge 8$.
+
+\emph{Case 2: $q = 7$ (more generally, any $q \equiv 3 \pmod 4$ with $q \ge 4$).}
+Write $q = 4m + 3$ (for $q = 7$, $m = 1$) and set $e \coloneqq (q + 1)(2m + 1) = (q^2 - 1)/2$, so that $u \mapsto u^e \in \{\pm 1\}$ is the quadratic character $\chi_K$ on $K^*$.
+Fix an $F$-basis $(u_i, v_i)$ of each $U_i$ ($i = 0, \dots, q-1$), and define the symmetric array $D_{ij} \in K^*$ by $D_{ij} \coloneqq \det(u_i, v_i, u_j, v_j)$ for $i \ne j$ (nonzero by Lemma~\ref{lem:support}) and $D_{ii} \coloneqq 1$.
+Because swapping two adjacent column pairs is an even permutation of four columns, $D_{ji} = D_{ij}$ for all $i, j$.
+
+Fix $i$ and pass to the quotient coordinates of Proposition~\ref{prop:norm-circles} modulo $W_i$.
+For each $j \ne i$, the projected basis of $U_j$ has coordinates $(x_j, a_j x_j^q), (x_j', a_j (x_j')^q)$ in $B \cong K^2$, where $x_j, x_j' \in K$ are $F$-independent and $\Nrm(a_j)$ ranges bijectively over $F^*$ as $j$ varies.
+Therefore
+\[
+  D_{ij} = d_i\, a_j\, \delta_j, \qquad \delta_j \coloneqq x_j (x_j')^q - x_j' x_j^q \in K^*,
+\]
+where $d_i \in K^*$ depends only on $i$.
+Each Moore-type factor $\delta_j$ satisfies $\delta_j^q = -\delta_j$, hence $\delta_j^{q+1} = -\delta_j^2$, and raising to the odd power $2m + 1$ gives $\delta_j^e = (-1)^{2m+1} \delta_j^{4m+2} = -\delta_j^{q-1} = 1$ (since $\delta_j^{q-1} = -1$).
+Likewise, $d_i^{(q-1)e} = (d_i^{q^2-1})^{2m+1} = 1$, and $a_j^e = \Nrm(a_j)^{2m+1}$.
+Multiplying over all $j \ne i$ and using Wilson's identity $\prod_{r \in F^*} r = -1$ gives the row-product sign
+\[
+  \Bigl(\prod_{j=0}^{q-1} D_{ij}\Bigr)^e = \Bigl(\prod_{r \in F^*} r\Bigr)^{2m+1} = (-1)^{2m+1} = -1.
+\]
+Taking the product over all $q$ rows yields $(\prod_{i, j} D_{ij})^e = (-1)^q = -1$.
+On the other hand, because $D_{ji} = D_{ij}$ and $D_{ii} = 1$, the full product $\prod_{i,j} D_{ij} = \bigl(\prod_{i < j} D_{ij}\bigr)^2$ is a square in $K^*$, so its $e$-th power equals $+1$, contradicting $1 \ne -1$ in odd characteristic.
+(Combinatorially, at $q = 7$ this says that the undirected graph on $\{0, \dots, 6\}$ with an edge $\{i, j\}$ whenever $D_{ij} \in (K^*)^2$ would be $3$-regular on $7$ vertices, violating handshake parity $7 \cdot 3 \equiv 1 \pmod 2$; our Lean~4 formalization implements the direct algebraic character-product argument above in \texttt{NormRowSign}, \texttt{OffDiagSquare}, and \texttt{ParityContradiction}.)
+
+\emph{Case 3: $q \in \{4, 5\}$.}
+Fix two anchor blocks of radii $r, s \in F^*$.
+As $p$ varies over the $q + 1$ marked points of $\PG(W)$, the intersection direction $(M_s - M_r)^{-1}(p)$ varies over $q + 1$ distinct points of $\PG(1, K)$, so at least $q - 1 \ge 3$ projections have finite nonzero intersection direction $h \in K^*$, which cannot lie on $C_r$ or $C_s$ (Lemma~\ref{lem:good}(ii)).
+Applying an affine shear and vertical rescaling in $y$ (subtracting the first anchor's affine function and dividing by the relative slope) maps the two anchor carriers to $y = 0$ and $y = z - h$, and rescaling $(z, y)$ by $h^{-1}$ normalizes the intersection direction to $h = 1$ (shifting the two anchor radii to $r', s' \in F^* \setminus \{1\}$ with $r' \ne s'$ and leaving a third block of radius $1$, since $q - 1 \ge 3$ distinct radii exhaust $F^*$).
+In this normalized frame, the third carrier $y = c z + d$ of norm radius $1$ must satisfy:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item $c x + d \ne 0$ for all $x \in C_{r'}$, and $c y + d \ne y - 1$ for all $y \in C_{s'}$;
+  \item for every $z \in C_1$, $w = c z + d$ avoids $\{0, z - 1\}$ and every secant height $(z - x)(y - 1)/(y - x)$ over $x \in C_{r'}$, $y \in C_{s'}$.
+\end{enumerate}
+Since every finite field of order $16$ or $25$ is isomorphic to the explicit quadratic models $E_{16} = \F_4[v]/(v^2 - v - \gamma)$ (with $\F_4 = \F_2[\gamma]/(\gamma^2 - \gamma - 1)$) and $E_{25} = \F_5[\sqrt{2}]$, an exhaustive finite check over all distinct anchor pairs $(r', s')$ in $F^* \setminus \{1\}$ and all $(c, d) \in K^2$ verifies that no carrier $(c, d)$ survives in either field (\texttt{SRSmallCert.cert16} and \texttt{SRSmallCert.cert25}, evaluated purely in the Lean kernel via \texttt{decide +kernel}).
+Thus $t = q$ is impossible for every prime power $q$, completing the proof that $t \le q - 1$.
+\end{proof}
+
+\section{Formal Verification in Lean~4}\label{sec:lean}
+
+The complete proof of Theorem~\ref{thm:main} is formalized end to end in Lean~4 using toolchain \texttt{leanprover/\allowbreak lean4:v4.35.0} and Mathlib revision \texttt{56a00585}, with no external oracles, no \texttt{sorry}, and no \texttt{native\_decide}.
+The transitive import closure of \texttt{src/Main.lean} comprises $78$ Lean modules totaling $2{,}562$ lines (out of $80$ files / $2{,}564$ lines under \texttt{src/}, the two unimported files being \texttt{Statements} and \texttt{Lemmas.Init}).
+Figure~\ref{fig:lean-arch} and Table~\ref{tab:msrd-modules} summarize the verified Lean~4 architecture and delineate the exact formal results proved in each module group.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=softborder, fill=softbg, rounded corners=3pt, align=center, inner sep=4pt, line width=0.65pt, minimum height=1.65cm},
+  root/.style={draw=accent, fill=accent!8, rounded corners=3pt, align=center, inner sep=4.5pt, line width=0.9pt},
+  arr/.style={-{Stealth[length=4.5pt,width=3.5pt]}, draw=accent!80, line width=0.7pt},
+  node distance=5.5mm and 6mm
+]
+  \node[box, text width=4.2cm] (quot) {\textbf{Quotient \& Norm Circles}\\ \texttt{BlockQuotient}, \texttt{NormPartition}\\ $t \le q$, norm circles $C_r$, $M_r - M_s$};
+  \node[box, right=6mm of quot, text width=4.2cm] (proj) {\textbf{Projections \& Budget}\\ \texttt{MarkedProjection}, \texttt{HolePairBudget}\\ \texttt{SRgood}, $\sum_p \texttt{SRload} \le 2(q-1)(q-2)$};
+  \node[box, right=6mm of proj, text width=4.3cm] (net) {\textbf{Affine Indicator Witness}\\ \texttt{SRNetLow}, \texttt{SRArrowLow}, \texttt{TripleWitness}\\ nonzero $\lambda_i \in F^*$ giving (\textbf{S}) or (\textbf{I})};
+
+  \node[box, below=5.5mm of quot, text width=4.1cm, minimum height=2.15cm] (small) {\textbf{Small Fields ($q \in \{4,5\}$)}\\ \texttt{SmallNormalize},\\ \texttt{FiniteField45Certificate}\\ \texttt{decide +kernel} in $E_{16}, E_{25}$};
+  \node[box, below=5.5mm of proj, text width=4.1cm, minimum height=2.15cm] (seven) {\textbf{Parity ($q \equiv 3 \bmod 4$)}\\ \texttt{NormRowSign}, \texttt{OffDiagSquare},\\ \texttt{OddBracketParity}\\ character-product contradiction};
+  \node[box, below=5.5mm of net, text width=4.55cm, minimum height=2.15cm] (lift) {\textbf{Lift \& Arc Bounds ($q > 5$)}\\ \texttt{SingularLift}, \texttt{BinaryFiberBound}\\ \texttt{OddArcCompletion}, \texttt{EvenArcCompletion}\\ \texttt{HolePlaneAssembly} $\to$ \texttt{CountContradiction}};
+
+  \node[root, below=5.5mm of seven, text width=12.6cm] (main) {\textbf{Root Theorem (\texttt{src/Main.lean} $\to$ \texttt{srSaturation} in \texttt{Lemmas.Saturation})}\\ Literal match to frozen \texttt{Challenge.lean}: \texttt{MSRDFullBlocksDim4.msrd\_full\_blocks\_dim4\_m2}};
+
+  \draw[arr] (quot) -- (proj);
+  \draw[arr] (proj) -- (net);
+  \draw[arr] (quot.south) -- (small.north);
+  \draw[arr] (quot.south east) -- (seven.north west);
+  \draw[arr] (net.south) -- (lift.north);
+  \draw[arr] (proj.south east) -- (lift.north west);
+  \draw[arr] (small.south) -- (main.north -| small.south);
+  \draw[arr] (seven.south) -- (main.north);
+  \draw[arr] (lift.south) -- (main.north -| lift.south);
+\end{tikzpicture}
+\caption{Module-level dependency flow of the formally verified Lean~4 proof of Theorem~\ref{thm:main}.}
+\label{fig:lean-arch}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Formally verified content of the Lean~4 modules in the import closure of \texttt{src/Main.lean}. Conceptual exposition in Sections~\ref{sec:hermitian}--\ref{sec:small} that is not formalized as a separate Lean theorem (projective Hermitian rank classification, projective conic/hyperoval objects, and the $3$-regular graph at $q=7$) is explicitly separated below.}
+\label{tab:msrd-modules}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.40\textwidth}}
+\toprule
+\textbf{Stage} & \textbf{Key Lean modules} & \textbf{Formally verified content} \\
+\midrule
+Quotient \& norm circles & \texttt{BlockQuotient}, \texttt{TwoMissing}, \texttt{FrobeniusGraphs}, \texttt{NormPartition} & Support complementarity, $t \le q$, vanishing centers, norm-circle radius bijection $C_r$, invertible $M_r - M_s$. \\
+Global hole-pair budget & \texttt{MarkedProjection}, \texttt{HolePairBudget} & Planar avoidance (\texttt{SRgood}) and two-hit bound on ordered pairs (\texttt{SRload}, \texttt{srColumns}: $\sum_p \texttt{SRload} \le 2(q-1)(q-2)$). \\
+Affine Hermitian witness & \texttt{SRHermitianBaseFree}, \texttt{SRNetLow}, \texttt{SRArrowLow}, \texttt{SRCarrierNetBranch}, \texttt{TripleWitness} & Base-freeness of the three carrier forms, affine indicator-sum evaluation (\texttt{srNetLow}, \texttt{srArrowEval}/\texttt{srArrowLow}), and nonzero $\lambda_i \in F^*$ satisfying the algebraic (\textbf{S})/(\textbf{I}) equations (\texttt{srWitness}). \\
+Quadratic lift ($q \le 5$) & \texttt{SlopeCocycle}, \texttt{SingularLift}, \texttt{BinaryFiberBound}, \texttt{AffineTriangle\allowbreak Alternatives} & Triangle cocycle vanishing, totally singular linear graph over $F^3$, and binary discriminant bound $q \le 5$ in both characteristics. \\
+Coordinate $q$-arc bounds & \texttt{OddArcCompletion}, \texttt{EvenArcCompletion}, \texttt{HoleOddChords}, \texttt{HoleEvenLoad}, \texttt{HolePlaneAssembly}, \texttt{HolePencils} & For $q > 5$ and \texttt{SRarc} (no three distinct graph points collinear): coordinate dichotomy \texttt{srOddArc} ($Au^2+Bu+C$ or $Au+B+C/u$, odd $q$), unique-intersection slope/intercept dichotomy \texttt{srEvenArc} ($a=s$ or $c=b$, even $q$), constant-pencil branch, and planar \texttt{SRload} lower bounds. \\
+Global \& small fields & \texttt{CountContradiction}, \texttt{NormRowSign}, \texttt{OffDiagSquare}, \texttt{ParityContradiction}, \texttt{OddBracketParity}, \texttt{FiniteField45Certificate}, \texttt{Saturation}, \texttt{Main} & Incidence excess for $q \ge 8$, quadratic-character product parity for $q \equiv 3 \pmod 4$ (discharging $q = 7$), \texttt{decide +kernel} scans in $E_{16}, E_{25}$ with field-isomorphism transport, and final assembly of \texttt{msrd\_full\_blocks\_dim4\_m2}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Verification certificate.}
+Unqualified \texttt{lake build} ($9{,}128$ jobs, $0$ errors) and \texttt{lake build Main} ($9{,}126$ jobs, $0$ errors) both succeed.
+The verified declaration \texttt{msrd\_full\_blocks\_dim4\_m2} (in namespace \texttt{MSRDFullBlocksDim4}) depends solely on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The frozen challenge file \texttt{Challenge.lean} (SHA-256 \texttt{3b11bfa8\dots 38ef21d}) and solution entry point \texttt{src/Main.lean} (SHA-256 \texttt{074752c3\dots 8d329a}) are accepted by \texttt{lake comparator} in \texttt{plain} mode under both the independent \texttt{nanoda} kernel and the default Lean~4 kernel (\texttt{Your solution is okay!}, exit code $0$).
+As noted in Remark~\ref{rem:scope}, the coding-theoretic MSRD/subspace-system correspondence and the sharpness construction via linearized Reed--Solomon codes for $q \ge 5$ are external to Lean~4.
+\FloatBarrier
+
+{\raggedright
+\begin{thebibliography}{13}
+
+\bibitem{AlfaranoBorelloNeriRavagnani2022}
+G.~N. Alfarano, M.~Borello, A.~Neri, and A.~Ravagnani,
+\emph{Linear cutting blocking sets and minimal codes in the rank metric},
+J.~Combin.\ Theory Ser.~A \textbf{192} (2022), 105658.
+
+\bibitem{AstoreZullo2026}
+V.~Astore and F.~Zullo,
+\emph{On the length of maximum sum-rank distance codes},
+preprint, \href{https://arxiv.org/abs/2610.23633}{arXiv:2610.23633} [cs.IT], October 16, 2026.
+
+\bibitem{Ball2012}
+S.~Ball,
+\emph{On sets of vectors of a finite vector space in which every subset of basis size is a basis},
+J.~Eur.\ Math.\ Soc.\ \textbf{14} (2012), 733--748.
+
+\bibitem{ByrneGluesingRavagnani2021}
+E.~Byrne, H.~Gluesing-Luerssen, and A.~Ravagnani,
+\emph{Fundamental properties of sum-rank-metric codes},
+IEEE Trans.\ Inform.\ Theory \textbf{67} (2021), no.~10, 6456--6475.
+
+\bibitem{He2026}
+Z.~He,
+\emph{The unique exceptional full-block profile for maximum sum-rank distance systems},
+Zenodo preprint, DOI: \href{https://doi.org/10.5281/zenodo.24767534}{10.5281/zenodo.24767534}, December 3, 2026.
+
+\bibitem{MartinezPenas2018}
+U.~Mart\'inez-Pe\~nas,
+\emph{Skew and linearized Reed--Solomon codes and maximum sum rank distance codes over any division ring},
+J.~Algebra \textbf{504} (2018), 587--612.
+
+\bibitem{NeriSantonastasoZullo2023}
+A.~Neri, P.~Santonastaso, and F.~Zullo,
+\emph{The geometry of one-weight codes in the sum-rank metric},
+J.~Combin.\ Theory Ser.~A \textbf{194} (2023), 105703.
+
+\bibitem{Orr1973}
+W.~F. Orr,
+\emph{The Miquelian inversive plane $IP(q)$ and the associated projective planes},
+Ph.D.\ thesis, University of Wisconsin, Madison, 1973.
+
+\bibitem{SantonastasoZullo2024}
+P.~Santonastaso and F.~Zullo,
+\emph{On subspace designs},
+EMS Surv.\ Math.\ Sci.\ \textbf{11} (2024), no.~1, 1--62.
+
+\bibitem{SantonastasoZullo2026}
+P.~Santonastaso and F.~Zullo,
+\emph{Invariants for sum-rank metric codes},
+Ann.\ Mat.\ Pura Appl.\ (4) \textbf{205} (2026), no.~3, 1331--1371.
+
+\bibitem{Segre1955}
+B.~Segre,
+\emph{Curve razionali normali e $k$-archi negli spazi finiti},
+Ann.\ Mat.\ Pura Appl.\ (4) \textbf{39} (1955), 357--379.
+
+\bibitem{Tallini1957}
+G.~Tallini,
+\emph{Sui $q$-archi di un piano lineare finito di caratteristica $p = 2$},
+Atti Accad.\ Naz.\ Lincei Rend.\ Cl.\ Sci.\ Fis.\ Mat.\ Nat.\ (8) \textbf{23} (1957), 242--245.
+
+\bibitem{Thas1973}
+J.~A. Thas,
+\emph{Flocks of finite egglike inversive planes},
+in \emph{Finite Geometric Structures and Their Applications} (C.I.M.E., Bressanone, 1972),
+Edizioni Cremonese, Rome, 1973, pp.~189--191.
+
+\bibitem{Zhang2026}
+Y.~Zhang,
+\emph{A complete solution to Astore--Zullo Problem 6.16},
+Zenodo archive (version \texttt{astore-zullo-problem-6-16-v1.0.0}), DOI: \href{https://doi.org/10.5281/zenodo.24594633}{10.5281/zenodo.24594633}, November 27, 2026.
+
+\end{thebibliography}
+}
+
+\end{document}

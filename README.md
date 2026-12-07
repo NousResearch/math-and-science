@@ -10,6 +10,14 @@ accompanies it.
 
 ## Results
 
+### December 6, 2026
+
+| Result | Paper | Artifacts |
+| --- | --- | --- |
+| [The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions](msrd_full_blocks_dim4_m2/) | [PDF](msrd_full_blocks_dim4_m2/paper.pdf) · [TeX](msrd_full_blocks_dim4_m2/paper.tex) | [Lean 4](msrd_full_blocks_dim4_m2/lean/) |
+| [Spectral Consistency and the Spectral Tur&aacute;n Problem for the Regular Icosahedron](spectral_turan_icosahedron/) | [PDF](spectral_turan_icosahedron/paper.pdf) · [TeX](spectral_turan_icosahedron/paper.tex) | [Lean 4](spectral_turan_icosahedron/lean/) |
+| [The Spectral Wegner Conjecture up to Spectral Radius 3/&radic;2](spectral_wegner_3_over_sqrt2/) | [PDF](spectral_wegner_3_over_sqrt2/paper.pdf) · [TeX](spectral_wegner_3_over_sqrt2/paper.tex) | [Lean 4](spectral_wegner_3_over_sqrt2/lean/) |
+
 ### December 3, 2026
 
 | Result | Paper | Artifacts |

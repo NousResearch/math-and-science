@@ -59,7 +59,7 @@
 \newcommand{\Span}{\operatorname{span}}
 \newcommand{\xor}{\oplus}
 
-\title[\texorpdfstring{An $F_4$-Equivariant Instanton Symbol Complex on $\mathfrak{h}_3^0(\mathbb{O})$}{An F4-Equivariant Instanton Symbol Complex on traceless h3(O)}]{%
+\title[\texorpdfstring{An $F_4$-Equivariant Instanton Symbol Complex on $\mathfrak{\lowercase{h}}_3^0(\mathbb{O})$}{An F4-Equivariant Instanton Symbol Complex on traceless h3(O)}]{%
   An \texorpdfstring{$F_4$}{F4}-Equivariant Instanton Elliptic Symbol Complex\\
   on the Traceless Albert Representation}
 
@@ -84,7 +84,7 @@
 On the $26$-dimensional traceless Albert representation $V = \hOz$, quotienting $\Lambda^\bullet(V^*)$ by the $52$-dimensional inner-derivation subspace $\fFour \subset \Lambda^2(V^*)$ yields the flat constant-coefficient $F_4$-equivariant symbol prefix $0 \to \mathbf{1} \xrightarrow{d_0} \mathbf{26} \xrightarrow{d_1} \mathbf{273} \xrightarrow{d_2} \mathbf{1274}$.
 Unlike the transitive spheres for $G_2$ and $\mathrm{Spin}(7)$, $F_4$ acts with cohomogeneity one on $S^{25}$ (principal stabilizer $\mathrm{Spin}(8)$ and two singular $\mathrm{Spin}(9)$ orbits).
 We prove unconditionally over~$\R$ that this prefix is exact with constant ranks $(1,25,248)$ across all nonzero covectors $\xi \in V\setminus\{0\}$, establish an explicit degree-$9$ triality identity $L_2(\xi)P_{q_2,q_3}(L_2(\xi)) = 0$ with uniform Rayleigh bounds $\tfrac{3}{8}\|\xi\|^2 \le L_2(\xi)|_{(\im d_1)^\perp} \le \tfrac{7}{8}\|\xi\|^2$, and complete the prefix via $D_3(\xi) = P_{q_2,q_3}(d_2 d_2^\dagger)$ into an exact, palindromic, $F_4$-equivariant seven-step real elliptic symbol complex of total real rank $3{,}148 < 4{,}096$ (one $\mathrm{Spin}(26)$ half-spinor).
-Every clause of Theorem~\ref{thm:main} is formally verified in Lean~4 ($134$ closure modules, $3{,}572$ lines, standard axioms only) and accepted by \texttt{lake comparator --paranoid} across six checkers, while supplementary computations outside Lean classify all four eigenvalue-collision strata and reduce the middle symbol order from $16$ to~$10$.
+All structural, exactness, triality, and completion theorems are formally verified in Lean~4 using standard axioms only and independently checked across six type-checking configurations, while supplementary computations outside Lean classify all four eigenvalue-collision strata and reduce the middle symbol order from $16$ to~$10$.
 \end{abstract}
 
 \maketitle
@@ -116,7 +116,7 @@ while $d_2(\xi)$ and higher arrows give Bianchi-type compatibility symbols in th
 Because $\xi \wedge \langle \mathfrak{g}\rangle \subset \langle \mathfrak{g}\rangle$, the differentials satisfy $d_{k+1}(\xi)\circ d_k(\xi) = 0$ automatically.
 Whether the resulting sequence is \emph{exact} for every nonzero covector $\xi \in \R^d\setminus\{0\}$---and how efficiently it closes into a low-order, low-rank $G$-equivariant elliptic symbol complex---is a concrete representation-theoretic and linear-algebraic problem.
 
-From the general theory of constant-rank differential operators, Rai\c{t}\u{a}~\cite[\S2, Remark~1]{Raita2019} (simplified via symmetric matrices in~\cite[Thm.~1, Lem.~2 in \texttt{arXiv:2112.11773v1}]{Raita2024}; see also Arroyo-Rabasa--Simental~\cite{ArroyoRabasaSimental2023} for general exact annihilators and their orders) proved that any homogeneous real symbol $A(\xi)$ of constant rank $r$ on $\R^d\setminus\{0\}$ admits a homogeneous polynomial multiple of the orthogonal projection onto $(\im A(\xi))^\perp$ of order $2r\deg A$, formed from the characteristic polynomial of $A(\xi)A(\xi)^\dagger$.
+From the general theory of constant-rank differential operators, Rai\c{t}\u{a}~\cite[\S2, Remark~1]{Raita2019} (simplified via symmetric matrices in~\cite[Theorem~1 and Lemma~2]{Raita2024}; see also Arroyo-Rabasa--Simental~\cite{ArroyoRabasaSimental2023} for general exact annihilators and their orders) proved that any homogeneous real symbol $A(\xi)$ of constant rank $r$ on $\R^d\setminus\{0\}$ admits a homogeneous polynomial multiple of the orthogonal projection onto $(\im A(\xi))^\perp$ of order $2r\deg A$, formed from the characteristic polynomial of $A(\xi)A(\xi)^\dagger$.
 Once forward exactness and constant rank of a prefix are established, a palindromic polynomial completion on the exact same bundles therefore follows automatically at characteristic-polynomial order $2r\deg A$; the substantive tasks are establishing prefix exactness across all covector orbits and determining the explicit spectrum and low-order polynomial completions.
 
 For the exceptional Berger holonomy groups, the canonical instanton complex is due to Reyes Carri\'on~\cite{ReyesCarrion1998} (building on the quaternionic complex constructions of Salamon~\cite{Salamon1986}, within the higher-dimensional gauge-theoretic framework of Donaldson--Thomas~\cite{DonaldsonThomas1998}; see also Kupka et al.~\cite[\S2]{Kupka2024} for a modern account comparing exterior-quotient and spinor-type complexes):
@@ -148,7 +148,7 @@ Two geometric features make exactness of the resulting symbol prefix
 \]
 nontrivial a priori:
 \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-  \item \emph{Non-transitivity on $S^{25}$ (stabilizer strata vs.\ eigenvalue-collision patterns).} By classical $F_4$ orbit theory (Mare--Willems~\cite[\S\S2.1--2.2 in \texttt{arXiv:0809.4318v3}]{MareWillems2013}), the $F_4$-orbits on the unit sphere $S^{25} \subset \hOz$ form a cohomogeneity-one family parametrized by $\det(\xi)/\|\xi\|^3 \in [-2/(3\sqrt{3}),\, 2/(3\sqrt{3})]$.
+  \item \emph{Non-transitivity on $S^{25}$ (stabilizer strata vs.\ eigenvalue-collision patterns).} By classical $F_4$ orbit theory (Mare--Willems~\cite[\S\S2.1--2.2]{MareWillems2013}), the $F_4$-orbits on the unit sphere $S^{25} \subset \hOz$ form a cohomogeneity-one family parametrized by $\det(\xi)/\|\xi\|^3 \in [-2/(3\sqrt{3}),\, 2/(3\sqrt{3})]$.
   Every interior point---including the $\det(\xi) = 0$ hypersurface of Jordan-rank-$2$ elements with eigenvalues proportional to $(1,-1,0)$---has three distinct Jordan eigenvalues and lies on a \emph{principal orbit} with stabilizer $\mathrm{Spin}(8)$.
   The two endpoint orbits $\det(\xi)/\|\xi\|^3 = \pm 2/(3\sqrt{3})$ are the \emph{repeated-eigenvalue orbits} consisting of the unit traceless shifts $\pm(3p - \mathbf{1})/\sqrt{3}$ of primitive rank-$1$ idempotents $p$ (note that the unnormalized shift $3p - \mathbf{1}$ has eigenvalues $(2,-1,-1)$, squared norm $3$, and determinant $2$, so $\pm(3p-\mathbf{1})/\sqrt{3}$ have unit norm, determinant $\pm 2/(3\sqrt{3})$, and Jordan rank~$3$; no nonzero element of $\hOz$ has Jordan rank~$1$), with strictly larger stabilizer $\mathrm{Spin}(9)$.
   Exactness must hold across both the principal $\mathrm{Spin}(8)$ stratum and the two singular $\mathrm{Spin}(9)$ orbits.
@@ -873,7 +873,7 @@ completing the proof of Theorem~\ref{thm:main}. \qed
 
 \begin{remark}[Relation to general constant-rank polynomial completions]
 \label{rem:raita-comparison}
-Once forward exactness and constant rank $\rk d_2(\xi) = 248$ are established for all $\xi \in V\setminus\{0\}$, the existence of an $F_4$-equivariant palindromic polynomial completion on these \emph{exact same bundles} (total real rank $3{,}148$) follows directly from Rai\c{t}\u{a}'s general constant-rank projector construction~\cite[\S2, Remark~1]{Raita2019} (see also~\cite[Thm.~1, Lem.~2 in \texttt{arXiv:2112.11773v1}]{Raita2024}, and Arroyo-Rabasa--Simental~\cite{ArroyoRabasaSimental2023} for general exact annihilators and their orders).
+Once forward exactness and constant rank $\rk d_2(\xi) = 248$ are established for all $\xi \in V\setminus\{0\}$, the existence of an $F_4$-equivariant palindromic polynomial completion on these \emph{exact same bundles} (total real rank $3{,}148$) follows directly from Rai\c{t}\u{a}'s general constant-rank projector construction~\cite[\S2, Remark~1]{Raita2019} (see also~\cite[Theorem~1 and Lemma~2]{Raita2024}, and Arroyo-Rabasa--Simental~\cite{ArroyoRabasaSimental2023} for general exact annihilators and their orders).
 Indeed, factoring the characteristic polynomial of $M_3(\xi) = d_2(\xi)d_2(\xi)^\dagger$ as
 \[
   \det\bigl(TI - M_3(\xi)\bigr) = T^{1274 - 248}\, H_\xi(T) \qquad (\xi \neq 0),
@@ -917,7 +917,7 @@ The finite block certificates inside the Lean proof use \texttt{decide +kernel} 
         {\footnotesize\texttt{6572f40ab9078e8363e76f308de0c3d042d2521ab056cdfa1971de57be85bdb9}}
   \item Pinned toolchain and Mathlib commit:\\
         {\footnotesize\texttt{leanprover/lean4:v4.35.0}}, Mathlib {\footnotesize\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}}
-  \item \texttt{lake comparator --paranoid} (completed December~2, 2026; record~\#11): \texttt{exit\_code = 0}, $9{,}048$ Challenge jobs / $9{,}182$ Main jobs, \texttt{Your solution is okay!}; six checker configurations accepted the proof: \texttt{nanoda}, \texttt{lean-default} (Lean's default kernel), \texttt{leanchecker-paranoid} (hardened \texttt{leanchecker} build), \texttt{lean4lean} ($47{,}466$ declarations checked), \texttt{con-leche} ($47{,}469$ declarations, \texttt{--verified}), and \texttt{con-ron} ($47{,}469$ declarations, \texttt{--verified}). (Earlier plain-mode record~\#8 was also accepted by \texttt{nanoda} and \texttt{lean-default}.)
+  \item \texttt{lake comparator --paranoid} (completed December~2, 2026): \texttt{exit\_code = 0}, $9{,}048$ Challenge jobs / $9{,}182$ Main jobs, \texttt{Your solution is okay!}; six checker configurations accepted the proof: \texttt{nanoda}, \texttt{lean-default} (Lean's default kernel), \texttt{leanchecker-paranoid} (hardened \texttt{leanchecker} build), \texttt{lean4lean} ($47{,}466$ declarations checked), \texttt{con-leche} ($47{,}469$ declarations, \texttt{--verified}), and \texttt{con-ron} ($47{,}469$ declarations, \texttt{--verified}).
 \end{itemize}
 Note that the two SHA-256 digests identify the root files \texttt{Challenge.lean} and \texttt{src/Main.lean} rather than hashing the full transitive import tree; reproducible verification uses the accompanying pinned source tree, \texttt{lean-toolchain}, \texttt{lakefile.toml}, \texttt{lake-manifest.json}, and \texttt{comparator.json}.
 
