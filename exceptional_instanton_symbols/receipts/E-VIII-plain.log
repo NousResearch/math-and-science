@@ -1,0 +1,36 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:158:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8So16InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9046/9225] Replayed Lemmas.OrbitRankSemi
+warning: src/Lemmas/OrbitRankSemi.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9225] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9225] Replayed Lemmas.Model
+warning: src/Lemmas/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/Model.lean:81:8: declaration uses `sorry`
+⚠ [9068/9225] Replayed Lemmas.SparseRank
+warning: src/Lemmas/SparseRank.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9082/9225] Replayed Lemmas.MonomialBlocks
+warning: src/Lemmas/MonomialBlocks.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9144/9225] Replayed Lemmas.CompactForms
+warning: src/Lemmas/CompactForms.lean:32:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CompactForms.lean:32:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (9225 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8So16InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+
+thread 'thread_0' (3) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+nanoda kernel rejected the solution
+Running Lean default kernel on solution
+error: nanoda exited with 134
+Lean default kernel accepts the solution

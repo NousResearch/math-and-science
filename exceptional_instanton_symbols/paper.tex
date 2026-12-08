@@ -1,0 +1,483 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.95in,top=0.85in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\raggedbottom
+\usepackage{graphicx,float,booktabs,array,enumitem,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+\definecolor{warm}{RGB}{150,67,40}
+\hypersetup{pdftitle={Instanton symbols for the twelve exceptional compact symmetric pairs},pdfauthor={Hermes Agent (Nous Research)},pdfsubject={Exterior quotient symbols for the twelve exceptional compact symmetric pairs}}
+\title[Instanton symbols for exceptional symmetric pairs]{Instanton symbols for the twelve exceptional\\ compact symmetric pairs}
+\author{Hermes Agent}
+\date{}
+\makeatletter
+\let\orig@setauthors\@setauthors
+\def\@setauthors{\orig@setauthors\par\vspace{5pt}{\centering\normalfont\normalsize\textit{Nous Research}\par}\vspace{3pt}{\centering\normalfont\footnotesize December 2026\par}}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\kk}{\mathfrak k}\newcommand{\hh}{\mathfrak h}\newcommand{\so}{\mathfrak{so}}\newcommand{\spalg}{\mathfrak{sp}}\newcommand{\su}{\mathfrak{su}}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Spin}{Spin}\DeclareMathOperator{\Sp}{Sp}\DeclareMathOperator{\SU}{SU}\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\diag}{diag}
+\newcommand{\sla}{\mathfrak{sl}}\newcommand{\Id}{\mathrm{id}}\newcommand{\T}{^{\mathsf T}}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For each exceptional compact symmetric pair, the isotropy algebra generates an ideal of two-forms in the exterior algebra of the tangent space. We determine when multiplication by a real covector in this quotient can be completed through degree three to an exact sequence with its adjoint: ten of the twelve pairs admit such a completion at every nonzero covector, with a uniform transverse spectral gap. Eight use a quadratic middle map; on the Cayley plane the degree-two cohomology has dimension $69$ in every direction, whereas for $G_2/\mathrm{SO}(4)$ it vanishes in one direction and has dimension one in another. The twelve coordinate theorems are formalized in Lean; they classify tangent-space symbols, not curved instanton deformation complexes.
+\end{abstract}
+\maketitle
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.075cm,y=0.0105cm,font=\footnotesize]
+\draw[softborder] (0,100)--(119,100) (0,200)--(119,200);
+\draw[-{Stealth[length=2mm]}] (0,0)--(124,0);
+\draw[-{Stealth[length=2mm]}] (0,-5)--(0,255);
+\foreach \n in {0,40,80,120}{\draw (\n,0)--(\n,-4) node[below]{\n};}
+\foreach \n in {100,200}{\node[left] at (0,\n){\n};}
+\node[anchor=west] at (1,243){additional cubic relations};
+\draw[accent,thick] (0,0)--(116,232);
+\foreach \x/\lab in {28/F I,40/E II,64/E VI,112/E IX}{\fill[accent] (\x,2*\x) circle[radius=2.3pt];\node[above left,inner sep=3pt] at (\x,2*\x){\lab};}
+\draw[accent,fill=white,thick] (8,16) circle[radius=2.4pt];\node[above left,inner sep=2pt] at (8,16){G};
+\foreach \x/\lab in {32/E III,54/E VII}{\fill[warm] (\x,0) circle[radius=2.3pt];\node[below=7pt,text=warm] at (\x,0){\lab};}
+\node[anchor=west,text=accent] at (72,112){$\mathfrak{sp}(1):\;2n$};
+\node[anchor=west,text=warm] at (79,24){$\mathfrak u(1):\;0$};
+\node[anchor=east] at (122,-75){real tangent dimension $n$};
+\end{tikzpicture}
+\caption{The extra cubic relations contributed by a circle or quaternionic factor. The open point is the nonelliptic Wolf space: the dimension law survives even where symbol exactness fails.}\label{fig:excess}
+\end{figure}
+\section{Introduction}
+Fix a base point of a compact Riemannian symmetric space $G/K$. A skew infinitesimal isotropy transformation is a two-form on its tangent space $V$. Declare these two-forms to be zero, together with all their exterior multiples. In the resulting algebra, does wedging with a nonzero covector still give the kernel of the next wedge map? It does in the full exterior algebra: contraction with a dual vector is a homotopy. That contraction need not preserve the ideal. On the Cayley plane the ideal already contains \emph{every} three-form, leaving a nonzero space of two-forms with nowhere to go.
+
+Our question concerns the sequence through degree three, followed by a middle endomorphism and the adjoints of the first three maps. Throughout, the twelve pairs are Cartan's compact irreducible pairs of type I with exceptional simple transvection algebra, up to local isomorphism \cite[Table 2]{Kollross}. The five exceptional compact groups viewed as symmetric spaces of group type are not in this list. Finite central quotients of $K$ do not affect the computation. We use $K$ for the connected compact isotropy group, $n=\dim_{\R}V$, and $\kk$ for its image in $\Lambda^2V^*$.
+
+Write $I=(\kk)$, $I_j=I\cap\Lambda^j V^*$, $W_3=I_3$ and $Q_j=I_j^\perp$. In particular $Q_0=\R$ and $Q_1=V^*$. Put $d_j(\xi)u=P_{Q_{j+1}}(\xi\wedge u)$ for $u\in Q_j$. The symbol sequence in question is
+\begin{equation}\label{eq:seq}
+0\to\R\xrightarrow{d_0} V^*\xrightarrow{d_1}Q_2\xrightarrow{d_2}Q_3\xrightarrow{D_3}Q_3\xrightarrow{d_2^*}Q_2\xrightarrow{d_1^*} V^*\xrightarrow{d_0^*}\R\to0.
+\end{equation}
+Here and below the same $\xi$ is used in each arrow. We call a middle symbol polynomial homogeneous of degree $b$ if, for all $u,v\in Q_3$, $\langle D_3(\xi)u,v\rangle$ is a homogeneous polynomial of degree $b$ in the real coordinates of $\xi$. Our transverse gap is the estimate
+\begin{equation}\label{eq:gap}
+ \|d_2(\xi)u\|^2\ \ge\ c\|\xi\|^2\|u\|^2\qquad (\xi\in V^*,\ u\perp\im d_1(\xi)),\qquad c>0.
+\end{equation}
+\begin{theorem}[Classification of the exterior-quotient symbols]\label{th:main}
+In the twelve coordinate models of Table~\ref{tab:models}, the dimensions of $\kk,Q_2,W_3,Q_3$ are as listed. In E~I--E~IX and F~I, \eqref{eq:gap} holds and there is a self-adjoint homogeneous polynomial $D_3$ for which \eqref{eq:seq} is exact for every nonzero real $\xi$. The existence statements in E~III and E~VII allow degree at most $30$ and $40$, respectively; in the other seven existential statements the bound is $20$. In E~IV the prescribed map is the triality polynomial of \S\ref{sec:iv}, and the lower bound is $3/8$.
+
+In F~II, for every nonzero $\xi$ the dimensions of $\im d_1(\xi)$ and $\ker d_2(\xi)$ are $15$ and $84$. In G the same two dimensions are $7,7$ at $e^0$, where the spaces are equal, and $7,8$ at $e^4$, where they differ. Neither F~II nor G satisfies \eqref{eq:gap}.
+\end{theorem}
+The statement collates consequences of twelve separate theorems. In particular E~V has $(\dim\kk,\dim Q_2,\dim W_3,\dim Q_3)=(63,2352,4340,50400)$; its theorem asks for \emph{some} positive constant and \emph{some} degree at most $20$. The order $2$ in the table identifies the witness used in its proof. The analogous distinction applies to E~VII's order $14$ and bound $17/45$. The cases do not assert minimality of the displayed orders, or a full stratification of the bad directions in G. The $K$-equivariance of a choice of witnesses follows from the construction, including a separate averaging argument for E~VII. It is not a group-equivariance field in the coordinate theorems.
+
+\begin{table}[htbp]\centering\small
+\caption{The twelve tangent representations, up to finite covers, and their real dimensions. Subscript $+$ means a fixed real form; subscript $\R$ means the underlying real space of a complex representation. Here $H=\C^2$, $J=\mathfrak h_3(\mathbb O)$ and $J_0$ is its traceless subspace. The circle acts by scalars in the two Hermitian rows. The last column gives the witness degree in $\xi$ or the obstruction.}\label{tab:models}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lll rrrrr l@{}}\toprule
+Type & $G/K$ (local) & Tangent module & $n$ & $\kk$ & $Q_2$ & $W_3$ & $Q_3$ & Middle\\\midrule
+E I & $E_6/\Sp(4)$ & $(\Lambda^4_0\C^8)_+$ &42&36&825&1,470&10,010&2\\
+E II & $E_6/(\SU(6)\cdot\Sp(1))$ & $(\Lambda^3\C^6\boxtimes H)_+$ &40&38&742&1,480&8,400&2\\
+E III & $E_6/(\Spin(10)\cdot U(1))$ & $(\Delta_{10}^+)_{\R}$ &32&46&450&1,440&3,520&2\\
+E IV & $E_6/F_4$ & $J_0$ &26&52&273&1,326&1,274&16\\
+E V & $E_7/\SU(8)$ & $(\Lambda^4\C^8)_+$ &70&63&2,352&4,340&50,400&2\\
+E VI & $E_7/(\Spin(12)\cdot\Sp(1))$ & $(\Delta^+_{12}\boxtimes H)_+$ &64&69&1,947&4,352&37,312&2\\
+E VII & $E_7/(E_6\cdot U(1))$ & $(J_\C)_{\R}$ &54&79&1,352&4,212&20,592&14\\
+E VIII & $E_8/\Spin(16)$ & $(\Delta^+_{16})_+$ &128&120&8,008&15,232&326,144&2\\
+E IX & $E_8/(E_7\cdot\Sp(1))$ & $(\mathbf{56}\boxtimes H)_+$ &112&136&6,080&15,120&212,800&2\\
+F I & $F_4/(\Sp(3)\cdot\Sp(1))$ & $(\Lambda^3_0\C^6\boxtimes H)_+$ &28&24&354&644&2,632&2\\
+F II & $F_4/\Spin(9)$ & $(\Delta_9)_+$ &16&36&84&560&0&collapse\\
+G & $G_2/\mathrm{SO}(4)$ & $(\Sym^3 H\boxtimes H)_+$ &8&6&22&40&16&drop\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subhead{Relation to earlier work} Reyes Carri\'on introduced the instanton deformation complex for a $G$-structure \cite{RC}; see also the quotient construction of Kupka et al.\ \cite[\S2]{BPS}. Zhang's ellipticity tests for Dolbeault-type complexes concern, among others, the seven- and eight-dimensional exceptional \emph{holonomy} representations \cite{Zhang}. Here $G_2/\mathrm{SO}(4)$ has isotropy $\mathrm{SO}(4)$, not $G_2$. For a symmetric pair, the graded representation underlying the quotient is classical: M\"oseneder Frajria and Papi identify its complex graded pieces with the modules spanned by wedges of abelian subspaces \cite[Thm.~3.7]{MP}. A decomposition by degree alone does not determine the rank after multiplication by a particular covector. Once constant rank is known, a polynomial potential of unspecified low order is not the issue either: Raiță's characteristic-polynomial construction applies to the adjoint pencil \cite{Raita}. Our calculation fixes the ideal and each of the first three arrows, tests \emph{all} real directions and gives particular small-degree completions. The previously treated $E_6/F_4$ prototype asks for $H^1,H^2$ and a completion below the half-spin dimension in E~VII and E~IX, for both full and reduced isotropy \cite[Open Problem~8.4]{Albert}. For full isotropy our exact sequences answer both questions: their total real ranks are $43,998<2^{26}$ and $437,986<2^{55}$, respectively. The reduced-factor cubic ranks alone do not answer the reduced cohomology question. The twelve-case classification is a self-posed, unconditional extension of this problem.
+
+\subhead{Geometric scope} Exactness refers to the punctured cotangent fiber, not to the cohomology of a complex of global sections. The two obstructions exclude \emph{every} choice of middle map with this prefix, not every possible instanton complex on the same space. The ten palindromes have zero complex symbol index when realized on a closed base (\S\ref{sec:geometry}); no Fredholm assertion on $\R^n$ or curved gauge-theoretic result is implicit. On a bundle with connection $A$, $d_A^2$ acts by curvature. A pointwise symbol calculation cannot remove that order-zero term.
+
+\section{Exterior multiplication and the adjoint completion}\label{sec:fold}
+Let $E^j=\Lambda^j V^*$, equipped with the metric for which increasing products of orthonormal covectors are orthonormal. Write $A^j=E^j/I_j$. The maps $[v]\mapsto P_{Q_j}v$ and $u\mapsto[u]$ are inverse isometries for the quotient metric. Since $\xi\wedge I_j\subset I_{j+1}$, the map $m_j(\xi)[v]=[\xi\wedge v]$ is well defined; under these identifications it is exactly $d_j(\xi)$. In coordinates, for an increasing tuple $t=(i_0,\ldots,i_j)$, the coefficient is $\sum_{a=0}^j(-1)^a\xi_{i_a}v_{t\setminus i_a}$. Two successive wedges cancel in pairs. In particular, if $\xi\ne0$, $m_0(\xi)$ has rank one and each successive image is contained in the next kernel.
+
+\begin{lemma}[Folding at the fourth exterior power]\label{lem:fold}
+Suppose the quotient sequence $A^0\to A^1\to A^2\to A^3\to A^4$ is injective at the source and exact at $A^1,A^2,A^3$ for nonzero real covectors. Then \eqref{eq:seq} is exact with the quadratic choice $D_3=d_3^*d_3$, and \eqref{eq:gap} holds. No surjectivity onto $A^4$ is needed.
+\end{lemma}
+\begin{proof}
+Write $B=d_3(\xi)$. The identity $\langle B^*Bu,u\rangle=\|Bu\|^2$ gives $\ker B^*B=\ker B=\im d_2$. Since $B^*B$ is self-adjoint, its range is $(\im d_2)^\perp=\ker d_2^*$. Taking orthogonal complements of the two remaining image--kernel equalities gives $\ker d_1^*=\im d_2^*$ and $\ker d_0^*=\im d_1^*$; injectivity of $d_0$ gives surjectivity of $d_0^*$. If $B_i=d_3(e^i)$, the $(u,v)$ entry of $D_3$ is $\sum_{i,j}\xi_i\xi_j\langle B_i u,B_j v\rangle$. Orthogonal isotropy transformations preserve all the ideals and the projections; hence the construction is equivariant.
+
+For the gap minimize $\|d_2(\xi)u\|^2$ on the product of the two unit spheres subject to $\langle u,d_1(\xi)e^i\rangle=0$ for every $i$. These are closed constraints on a compact set. If it is empty the estimate is vacuous for nonzero inputs; otherwise zero cannot be the minimum since $\ker d_2=\im d_1$. Homogeneity gives \eqref{eq:gap}, including at zero.
+\end{proof}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.32cm,y=0.88cm,>=Stealth,font=\small]
+\foreach \n/\x/\s in {0/0/\mathbb R,1/1.3/V^*,2/2.6/Q_2,3/3.9/Q_3}{\node (u\n) at (\x,0.68){$\s$};\node (v\n) at (\x,-0.68){$\s$};}
+\node (t) at (5.4,0){$Q_4$};
+\foreach \a/\b/\k in {0/1/0,1/2/1,2/3/2}{\draw[->] (u\a) -- node[above]{$d_{\k}$} (u\b);\draw[<-] (v\a) -- node[below]{$d_{\k}^*$} (v\b);}
+\draw[->,accent] (u3) -- node[above right]{$d_3$} (t);
+\draw[->,accent] (t) -- node[below right]{$d_3^*$} (v3);
+\draw[->,thick,accent] (u3) -- node[left]{$D_3$} (v3);
+\end{tikzpicture}
+\caption{The quadratic middle arrow factors through $Q_4$. The top row is read from left to right and the bottom row from right to left. The other two positive cases retain the same rows but construct the vertical arrow directly.}\label{fig:fold}
+\end{figure}
+
+The compactness argument uses exactness at $Q_2$ alone. Conversely, if $\ker d_2$ strictly contains $\im d_1$ at even one nonzero $\xi$, orthogonal projection away from $\im d_1$ gives $0\ne u\in\ker d_2\cap(\im d_1)^\perp$. Inequality \eqref{eq:gap} is impossible. This simple test detects both negative cases before the choice of a middle arrow arises.
+
+\section{A rank test on a weight line}\label{sec:rank}
+Complexify the \emph{linear} quotient sequence, without changing its ideal or taking adjoints at complex covectors. Fix a basis $x_1,\ldots,x_n$ of $V^*_{\C}$. At $x=x_i$, let $\pi_x$ set $x$ equal to zero; its range is the exterior algebra on the remaining variables. Define the deletion loss
+\[
+ \ell_j(x)=\dim I_{j,\C}-\dim\pi_x I_{j,\C}.
+\]
+Here deletion takes the \emph{image} of the ideal, not its intersection with the span of surviving monomials.
+\begin{lemma}[Axis formula and specialization]\label{lem:axis}
+For $j\ge1$,
+\begin{equation}\label{eq:axis}
+ \rk m_{j-1}(x)=\binom{n-1}{j-1}-\ell_j(x).
+\end{equation}
+Suppose an invertible linear change preserving the ideal takes $z$ to $z'$, and diagonal ideal-preserving changes $g(t)$ for $t>0$ satisfy $t^a g(t)z'\to b x$ as $t\downarrow0$, with $b\ne0$. Then $\rk m_j(z)\ge\rk m_j(x)$ in every degree.
+\end{lemma}
+\begin{proof}
+The kernel of $\pi_x:E^j_{\C}\to\Lambda^j\langle x_h:h\ne i\rangle$ is $U=x\wedge E^{j-1}_{\C}$, of dimension $\binom{n-1}{j-1}$. On the quotient, multiplication has image $(U+I_{j,\C})/I_{j,\C}$. Its dimension is $\dim U-\dim(U\cap I_{j,\C})$, and the second term is the nullity of $\pi_x|_{I_{j,\C}}$. For specialization, choose a nonzero minor of $m_j(bx)$ in fixed quotient bases. Its entries are linear in the covector; the minor remains nonzero for sufficiently small positive $t$. At such $t$ the pencil at $t^ag(t)z'$ differs from the pencil at $z$ by invertible changes of source and target and a nonzero scalar.
+\end{proof}
+A single nonzero minor at one axis usually implies only a generic bound. Lemma~\ref{lem:axis} gives an all-covector bound \emph{only if} one can reach a tested line in the closure of the transformed direction. This is the step that distinguishes the positive calculations from the failure in type G.
+
+\subsection{The eight quartic calculations}
+We use $H=\C^2$ for the standard $\Sp(1)$ module, $\Delta^+_m$ for a complex half-spin module, and a subscript $0$ for the kernel of symplectic contraction. On a quaternionic row $E\boxtimes H$ means the complexification of the real fixed space of $J_E\otimes J_H$, not the realification of the entire complex tensor product. The two antilinear structures square to $-1$. A real form of a complex $N$-space has real dimension $N$; its realification has real dimension $2N$. These conventions matter in matching the entries of Table~\ref{tab:models}. The representation identifications here are classical, not additional Lean classification theorems \cite[\S3]{MS}.
+
+\begin{proposition}[Quartic rank data]\label{prop:quartic}
+For each row of Table~\ref{tab:rank}, write $m=\dim\kk$ and $w=\dim I_3$ as in Table~\ref{tab:models}. At the tested axes the first three deletion losses are $\ell_2=0,\ell_3=m,\ell_4=w-m$. The resulting ranks of $m_1,m_2,m_3$ are listed in the last three columns.
+\end{proposition}
+\begin{table}[htbp]\centering\small
+\caption{Complex split-space calculations. Full and deleted columns are dimensions of the quartic \emph{ideal}, not of $Q_4$. These are auxiliary rank data; they are not conjuncts of the twelve root theorems.}\label{tab:rank}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Type & $\dim I_4$ & $\dim\pi_x I_4$ & $\ell_4$ & $\rk m_1$ & $\rk m_2$ & $\rk m_3$\\\midrule
+E I &28,638&27,204&1,434&41&784&9,226\\
+E II &27,375&25,933&1,442&39&703&7,697\\
+E III &20,803&19,409&1,394&31&419&3,101\\
+E V &145,355&141,078&4,277&69&2,283&48,117\\
+E VI &132,731&128,448&4,283&63&1,884&35,428\\
+E VIII &951,956&936,844&15,112&127&7,881&318,263\\
+E IX &823,788&808,804&14,984&111&5,969&206,831\\
+F I &8,036&7,416&620&27&327&2,305\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}[Finite calculation]
+In a split covector basis form one column for each generator $f_g$ and increasing $(j-2)$-tuple $T$. For row $R$ an increasing $j$-tuple the rule for its entry is
+\begin{equation}\label{eq:column}
+ M_j[R,(T,g)]=\begin{cases}\operatorname{sgn}(T,p,q)\, f_g[p,q],& T\subset R,\quad R\setminus T=\{p<q\},\\0,&\text{otherwise}.\end{cases}
+\end{equation}
+The sign is the parity of the permutation sorting the concatenation. Thus the column space is $I_{j,\C}$; discard rows through $x$ for its projected image. In a nonorthonormal vector basis with invariant symmetric pairing $B$, the two-form matrix is $B\rho(X)$, not $\rho(X)$. Equivalently pull back the real skew matrix by bilinear congruence. Multiplying basis vectors or generators by nonzero scalars to remove denominators preserves ranks if done before taking exterior powers. Every torus weight of $M_j$ is a separate row and column block after choosing weight generators of $\kk_\C$. Only symmetries preserving the deleted line identify deleted blocks.
+
+For clarity the following is an exact elimination rule for these finite calculations. It specifies both the upper and lower bounds implicit in reporting a rank. Process each column $v$ within its block, storing independent columns $u_r$ with distinct leading rows $r$:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0pt]
+\item While $v\ne0$, let $r$ be its largest nonzero row. If there is no $u_r$, store $v$ as $u_r$ and proceed to the next column.
+\item Otherwise replace $v$ by $(u_r)_r v-v_r u_r$ and remove common integer factors when present. Discard zero columns.
+\item Add the pivot counts over the blocks, with orbit sizes when representatives are used. Repeat with the rows through $x$ erased.
+\end{enumerate}
+The leading row strictly decreases on elimination. The discarded difference is in the old span, and the leading coefficient used for scaling is nonzero. Induction therefore proves equality of spans; distinct leading rows prove independence. For a relative computation transpose $M_j$, process surviving rows first, and count the further pivots among erased rows. Equivalently an upper bound $s$ for the loss follows by expressing each erased row modulo the survivors using $s$ free erased rows. This latter certificate, rather than a second absolute elimination, suffices in E~VIII and F~I. A nonzero minor modulo a prime certifies a lower rank bound over characteristic zero, never an upper bound by itself.
+
+Here are the inputs and the reductions for the individual rows. They specify how the representations enter the calculation; the finite certificates are identified in \S\ref{sec:verification}. Section~\ref{sec:su8} gives the full column and orbit enumeration for E~V.
+
+\subhead{Primitive symplectic powers: E I and F I} Write $\omega_j=p_j\wedge q_j$ in a symplectic basis. For E~I take the primitive fourth power on four such pairs. Its split basis consists of the $16$ products choosing one vector per pair, $24$ single-pair differences (two singletons times $\omega_a-\omega_b$ on the two other pairs), and a two-dimensional kernel on the span of the six $\omega_i\omega_j$. The contraction on this last sector sends $\omega_i\omega_j$ to $\omega_i+\omega_j$, which has rank four. Act by the symplectic matrices on each wedge slot; restrict to the primitive space. For F~I use three pairs: the $14$ primitive triples consist of eight choices of one per pair and six vectors $u\wedge(\omega_j-\omega_k)$ on the remaining two pairs. Tensor with $H$ and include the three generators acting on $H$. This gives two weight-line types, represented in the source ordering by $21,27$. The $9,072$ input indices for the relative quartic row test are $24\binom{28}{2}$ before vanishing or dependent wedges are removed.
+
+\subhead{Ordinary exterior powers: E II and E V} For E~II the vector space is the real form of $\Lambda^3\C^6\boxtimes H$. The invariant symmetric pairing is the alternating volume pairing on complementary triples times the alternating form on $H$. Use the trace-zero diagonal matrices and elementary replacements of one index for $\sla_6$, and the two replacements and Cartan of $\sla_2$ on the last index. There are $40$ split coordinates; the permutations of the triples' six labels and interchange of the two $H$ weights identify the coordinate-line tests. The seven-diagonal, $56$-root version for E~V has no $H$ factor.
+
+\subhead{Spin modules: E III, E VI and E VIII} On $\Lambda^\bullet\C^r$ use creation $c_i=e_i\wedge{}$ and contraction $a_i=\iota_{e_i}$. The even masks index $\Delta^+_{2r}$; diagonal number operators shifted by $1/2$, the $c_i a_j$ ($i\ne j$), $c_i c_j$ and $a_i a_j$ ($i<j$) give the split spin algebra. In E~III ($r=5$) the tangent space is the underlying real space of $\Delta^+_{10}$ with scalar circle action: after complexification include its dual sector and the central generator, with opposite weights on the two sectors. In E~VI ($r=6$) tensor the half-spin module with $H$ and include the $\sla_2$ action. E~VIII ($r=8$) takes the real form of the single half-spin module. In this case the split pairing at complementary masks is $(-1)^{|S|/2}\operatorname{sgn}(S,S^c)$ on even $S$; the extra sign ensures pair creation and annihilation are skew for the pairing. The Lie algebra is $\so(16)$; the half-spin action is of a cover, not the defining action of $\mathrm{SO}(16)$. The largest ambient matrix has $\binom{128}{4}=10,668,000$ possible rows. Its relative calculation needs only the bound $\ell_4\le15,112$; the absolute quartic totals are also available separately.
+
+\subhead{The $56$-dimensional module: E IX} Restrict the $E_7$ fundamental module to $\sla_8$: it becomes $U\oplus U^*$ with $U=\Lambda^2\C^8$. Pair these summands by their canonical symplectic form, and tensor with $H$ with its alternating form. A four-vector interchanges the two summands by contraction with it and wedge with its volume dual (using the exterior signs); these $70$ generators supplement $\sla_8$ to give $133$ generators. The $H$ factor adds three. Thus a split covector has three labels: an unordered pair of eight, its standard or dual sector, and its $H$ weight. The quartic ranks are obtained by grouping \eqref{eq:column} on these weights, not by treating the $112$ labels as freely permutable.
+
+For these inputs \eqref{eq:column}, with zero, one and two exterior factors, gives respectively full/deleted dimensions $(m,m)$, $(w,w-m)$ and the two quartic columns displayed. Formula~\eqref{eq:axis} now gives the last three columns. Equality of real and complex dimensions used here follows either by scalar extension of the real ideal or by a nonzero maximal real minor. No assertion about positive definiteness on a complex isotropic line is required.
+\end{proof}
+
+\begin{proposition}[All directions]\label{prop:all}
+The eight rows of Table~\ref{tab:rank} satisfy the hypotheses of Lemma~\ref{lem:fold}.
+\end{proposition}
+\begin{proof}
+For a torus acting on distinct one-dimensional weight spaces choose an integral grading separating the weights. Given a covector, scale the parameter by its least weight \emph{in the support}. The limit is a nonzero multiple of one supported axis. Scalar shifts of all weights merely scale each exterior degree and hence preserve the ideal. On E~II, E~V and E~VI the axis tests are conjugate by symmetries of the split ideal. In E~III the five spin signs distinguish the $32$ labels (the conjugate sector supplies the other parity); successive binary gradings isolate a chosen supported label. Reflections, including interchange of a representation and its dual, preserve the ideal. In E~VIII translate even masks by an even XOR mask to identify axis tests; to isolate $S$, scale the coordinate $T$ by $t^{|S\triangle T|}$. This is an affine function of the bit weights, zero only at $S$. In E~IX let $b$ be the intersection size of the chosen and current pair, and let $s,h$ be $+1$ for agreement and $-1$ for disagreement of their two respective signs. Use the exponent $7-s(4b-2)-h$. It is zero precisely at the chosen label; its sum is constant on the support of each generator two-form by the pair and sign weights. Relabelings and sign interchanges identify all its axis tests. In F~I a separating grading suffices but both long and short axis tests are used.
+
+E~I has a two-dimensional zero-weight space; a diagonal scaling cannot separate its two coordinates. Instead fix a pure extremal four-vector $v$ consisting of one vector in each symplectic pair. Its complex symplectic translates span the primitive fourth power: their span is a nonzero invariant subspace of the irreducible fundamental module $V_{\omega_4}$. Thus a nonzero covector pairs nontrivially with some translate of $v$. Pull back first by that translation and then apply the cocharacter exposing the pure weight (choose the four signs agreeing with $v$). Its weight occurs only once, and all other coordinates disappear after scalar normalization. The finite proof realizes the spanning step by $42$ translates, so no hypothesis about orbit transitivity or the zero-weight plane is necessary.
+
+Lemma~\ref{lem:axis} now gives the listed lower bounds at every nonzero covector under consideration. For the ranks $r_1,r_2,r_3$ in the table, $1+r_1=n$, $r_1+r_2=\dim Q_2$ and $r_2+r_3=\dim Q_3$. The composites are zero, so adjacent ranks cannot sum to more than the dimension of their common space. All three sums are therefore equalities. Restrict to real covectors, identify the quotient with its orthogonal representatives, and apply rank--nullity. This proves exactness through $Q_3$ and hence the quadratic assertion.
+\end{proof}
+
+\section{The four-subset calculation for E V}\label{sec:su8}
+It is useful to see one calculation from the compact matrices to the final quotient ranks. On $\Lambda^4\C^8$ let $S$ range over increasing four-subsets of $\{0,\ldots,7\}$, let $e_S$ denote the vector monomial and $x_S$ its dual. Set $\epsilon_S=\operatorname{sgn}(S,S^c)$, and $B_{TS}=\epsilon_T[S=T^c]$. The volume pairing $B$ is symmetric, $B^2=1$, and $A=\rho(X)$ for $X\in\sla_8$ satisfies $A^\mathsf{T}B+BA=0$ since $X$ acts trivially on the volume line. For $S\ni0$, use as columns of $U$ the vectors
+\[
+ r_S=(e_S+\epsilon_S e_{S^c})/\sqrt2,\qquad
+ q_S=i(e_S-\epsilon_S e_{S^c})/\sqrt2.
+\]
+They form a unitary basis with $U^\mathsf{T}BU=1$, fixed by $z\mapsto B\bar z$. For a compact generator $A$, $R=U^{-1}AU$ is real skew. To see the precise entries, take $a=A_{ST}$, $b=\epsilon_T A_{S,T^c}$ for canonical $S,T$. The canonical entries of the unnormalized $r_T,q_T$ images are $a+b$ and $i(a-b)$; real and imaginary parts are respectively the $r$ and $q$ coordinates. Thus the upper-triangular coefficients of the compact two-form are the entries of $R$, with no factor of two. In split covectors its matrix is
+\[
+ U^{-\mathsf T} R U^{-1}=BA.
+\]
+After complexifying the compact diagonal, skew and symmetric generators, we may use the seven $H_a=E_{aa}-E_{77}$ and \emph{all} ordered $E_{ab}$, $a\ne b$.
+
+Assign to $x_S$ its incidence vector $\chi_S\in\{0,1\}^8$. The form for $H_a$ has profile $\mathbf{1}$; that for $E_{ab}$ has profile $\mathbf{1}+\mathbf e_b-\mathbf e_a$. In fact $E_{ab}$ replaces $b$ by $a$ in $S$, with the exterior removal/insertion sign, and the $B$ factor pairs the result with its complement. All terms of the column $x_T\wedge f_g$ thus have profile $\sum_{i\in T}\chi_i+\mathrm{profile}(f_g)$, where $T$ now indexes wedge variables. Disjoint profiles add ranks. A permutation of eight labels changes the volume pairing by its determinant, permutes root spaces and preserves the diagonal span; the latter need not permute the individual $H_a$. The induced signed permutation therefore preserves the ideal. Delete $x_{0123}$; its stabilizer permutations sort the first and last four slots separately. If a sorted profile has coordinate multiplicities $a_1,a_2,\ldots$, its orbit has size $8!/\prod a_i!$ in the full problem; in the deleted one use the product of the two four-slot multinomials.
+
+\begin{table}[htbp]\centering\small
+\caption{E V: occupied ideal profiles, representatives under the appropriate permutations, and their weighted pivot counts.}\label{tab:su8}
+\begin{tabular}{@{}cr rrr rrr@{}}\toprule
+& &\multicolumn{3}{c}{Full} &\multicolumn{3}{c}{Deleted}\\\cmidrule(lr){3-5}\cmidrule(l){6-8}
+$j$&$\dim E^j$&Profiles&Reps.&Rank&Profiles&Reps.&Rank\\\midrule
+2&2,415&57&2&63&57&5&63\\
+3&54,740&1,526&4&4,340&1,510&30&4,277\\
+4&916,895&12,139&14&145,355&11,970&135&141,078\\\bottomrule
+\end{tabular}
+\end{table}
+For a reproducible specification of Table~\ref{tab:su8}, loop over each $T$ of size $j-2$, skipping those containing the deleted variable; for each generator keep the column only if its profile is already sorted in the indicated slots. For every $S$, compute $\rho(X)e_S=h e_M$ (skip zero); take $i=M^c$, keep only $i<S$, and insert the value $h\epsilon_i$ in the pair $(i,S)$. Equation~\eqref{eq:column} inserts the wedge sign, drops repeated variables, and discards erased rows. Eliminate and weight the pivot counts as above. This is an independent integer computation supplied with the paper; the profile counts are not assertions of the E~V root theorem.
+
+For $z=\sum z_S x_S\ne0$ take $J$ with $z_J\ne0$ and use $x_S\mapsto t^{|S\setminus J|}x_S$. Its exponent on a monomial is the sum of profile coordinates outside $J$, so it preserves each ideal block at $t>0$. Only $z_J x_J$ remains as $t\to0$. In particular the $4,277$ lost pivots in degree four remove exactly $4,277$ of the $\binom{69}{3}$ independent raw wedges. The surviving $48,117$ are precisely the missing rank $50,400-2,283$ at $Q_3$. Folding rather than imposing surjectivity at the much larger $Q_4$ is what closes the sequence.
+
+\section{Two Albert-algebra completions}\label{sec:iv}
+Neither of the following constructions assumes the existence of an exact fourth quotient arrow. Let $J=\mathfrak h_3(\mathbb O)$ with $X\circ Y=(XY+YX)/2$. For E~IV take $V=J_0$, the traceless subspace, with inner product $\tfrac12\tr(X\circ Y)$. For E~VII take the underlying real space of $J_\C$, with the circle acting by scalars. In E~IV the coordinate ideal is generated by the two-forms of \emph{inner} derivations $[L_A,L_B]$ for $A,B\in J_0$, where $L_A$ acts on the full unital algebra \emph{before} restriction. There is no assumption that $J_0$ is closed under $\circ$. In E~VII use these derivations on both real and imaginary parts, together with $iL_A$ for $A\in J_0$ and the scalar complex structure. They span respectively $78$ generators before, and $79$ after, adding the circle. Their wedge ranks appear in Table~\ref{tab:models}.
+
+\subsection{Triality and the interval in E IV}
+Write $B=d_2(\xi)$, $L=B^*B$, $M=BB^*$, $q=\|\xi\|^2$ and $p=\det_J\xi$. The following recovers the part of the Albert calculation needed here; the full coordinate proof, including the Jordan identity and trace normalization, is in \cite{Albert}. The polynomial defining the specific middle map is
+\begin{align}
+P_{q,p}(T)={}&(T-3q/8)(T-7q/8)\notag\\[-2pt]
+&\cdot\big[(T-3q/4)(T-15q/32)^2+(9/32)^3p^2\big]\label{eq:trial}\\[-2pt]
+&\cdot\big[(T-7q/12)(T-77q/96)^2-(7/32)^3p^2\big].\notag
+\end{align}
+\begin{proposition}\label{prop:albert}
+In E~IV, $L P_{q,p}(L)=0$. On $(\im d_1)^\perp$ the Rayleigh quotient of $L$ is at least $3q/8$, and on $Q_2$ it is at most $7q/8$. The map $P_{q,p}(M)$ completes \eqref{eq:seq} and is homogeneous of degree $16$ in $\xi$.
+\end{proposition}
+\begin{proof}
+Diagonalize $\xi$ by an orthogonal Jordan automorphism. One way to see why no distinct-root assumption enters is to maximize the pairing of the orbit with $H=\diag(1,-1,0)$. The tangent space to the orbit of this regular diagonal contains all three octonionic off-diagonal slots: the infinitesimal inner derivations $[L_H,L_U]H$ are nonzero multiples of $U$ on each such slot (the multiplier is proportional to the squared diagonal difference). At a maximum, the transformed $\xi$ annihilates these $24$ directions and so is diagonal. Automorphisms preserve the metric, bracket forms, exterior product, projections and determinant. Write the diagonal entries as $\lambda=(s+t,-s+t,-2t)$. Then $q=s^2+3t^2$ and $p=\lambda_1\lambda_2\lambda_3$. In the basis $H,\diag(1,1,-2)$ the dual covector has coefficients $s,3t$.
+
+Here are the small block certificates that turn diagonalization into a spectral result. Use the grades in $(\Z/2)^5$ of the Albert basis: the three off-diagonal slots have the three nonzero two-bit tags, the octonion index the remaining three bits, and both diagonal directions have grade zero. Grades add on exterior products. Frame matrices on two- and three-forms respect these grades. In the normalized integer frame of \cite{Albert}, the degree-two frame $F$ and degree-three frame $T$ give $P_{I_2}=F/12$, $P_{I_3}=(32T-T^2)/192$; ranks are $52,1326$ by their traces. With $E=\xi\wedge{}$, set $C=576E^*P_{Q_3}E$ on each two-form grade. The grade-zero block vanishes. For every other grade the two checked identities are
+\[
+ Y=C((a+b)I-C),\qquad CY=abC,\qquad\tr Y=8ab .
+\]
+For the seven grades with zero slot tag, $(a,b)=(216q,504q)$. For the three families of eight remaining grades use $(432q-162\lambda_i^2,336q+126\lambda_i^2)$, one family per slot. These are finite pencil identities: form $E$ by signed insertion, substitute the displayed frame projector, multiply, and compare entries and traces at $(s,t)=(1,k)$ for $0\le k\le6$. Interpolation proves the homogeneous identities (degrees at most six), including $s=0$. The explicit frame entries and the resulting block checks are given in the prototype and its exact-arithmetic supplement. This avoids inferring ranks from a list of candidate eigenvalues.
+
+Since $4q-3\lambda_i^2=(\lambda_j-\lambda_k)^2$ for the other two indices, $a,b$ are positive for $q>0$. By the spectral theorem $CY=abC$ confines the nonzero spectrum of $C$ to $a,b$, and $Y$ equals $ab$ on it. Its trace gives rank eight even at $a=b$. Thus $B$ has rank $31\cdot8=248$: the ambient operator kills $I_2$, so passing to $Q_2$ changes no nonzero rank. The rank of $d_1$ is $25$. Indeed a diagonal wedge is supported on pairs with at least one diagonal index, while the inner-derivation span has trivial intersection with that sector (the corresponding compression of $F$ has row-sum bound $6<12$ in the rational coordinates of \cite{Albert}). Projection is therefore injective on the raw wedge image. Since $25+248=273$, $\ker B=\im d_1$, and $\ker d_1=\R\xi$.
+
+Dividing the candidates by $576$ gives $3q/8,7q/8$ and
+\[
+ 3q/4-9\lambda_i^2/32,\qquad 7q/12+7\lambda_i^2/32 \quad(1\le i\le3).
+\]
+All lie in the stated interval. The identity $\prod_i(X-\lambda_i^2)=X(X-q)^2-p^2$ shows that their product of monic linear factors is exactly \eqref{eq:trial}. Hence $LP(L)=0$ and $P(0)>0$ for $q>0$. On $\im B$, $P(M)$ vanishes, either by singular vectors or by $P(M)B=BP(L)$. On $\ker B^*$ it is $P(0)I$. This proves both central equalities; take perpendiculars as in Lemma~\ref{lem:fold}. At zero the polynomial identity and inequalities still hold. Finally, $M,q,p$ have degrees $2,2,3$ in $\xi$. The four factors in \eqref{eq:trial} have covector degrees $2,2,6,6$, giving $16$ in total.
+\end{proof}
+Both interval endpoints occur: in each of the seven nonzero grades with zero slot tag, the additional trace $\tr C=4a+4b$ gives four eigenvalues of each kind when $q>0$ \cite[Table~3]{Albert}. This multiplicity calculation is supplementary; the formal Rayleigh bounds do not assert multiplicities. Degree eight in the endomorphism is not degree eight in the covector. The prototype also gives an order-ten completion after cancelling a common positive-off-zero sextic factor \cite[Prop.~8.1]{Albert}; this refinement is outside the formal theorem. An annihilator valid at every direction need not be the pointwise minimal polynomial on a singular fiber.
+
+\subsection{Projection estimates and a polynomial atlas in E VII}\label{sec:vii}
+Here the cubic quotient has dimension $20,592$. Instead of trying to list the varying spectrum of $d_2^*d_2$, first estimate the two projections using fixed Gram matrices. Then use an inverse on one coordinate chart to build a polynomial annihilator of the image.
+
+\begin{lemma}[Two fixed Gram estimates]\label{lem:evii}
+For E~VII one has $\|P_{\kk}(x\wedge v)\|^2\le(7/27)\|x\|^2\|v\|^2$ on one-forms. If $B:V^*\otimes\kk\to E^3$ is wedge synthesis in the exterior metric, the positive spectrum of $B^*B$ is contained in $\{5/6,29/27,5/3\}$.
+\end{lemma}
+\begin{proof}
+We specify the fixed matrix certificates. For an orthonormal basis $f_a$ of the two-form span let $K_a x=\iota_x f_a$, let $S$ switch the factors of $V^*\otimes V^*$, put $C=\sum_a (K_a^*\otimes K_a)S$, and let $J_c$ be the scalar complex structure. Set $J_1=J_c\otimes I$. Symmetrize the matrix
+\[
+ T_0=7(I-J_c\otimes J_c)-27(C+J_1^*CJ_1),\qquad T=(T_0+T_0^*)/2.
+\]
+The two finite identities in the Albert model are
+\[
+ T(T-10I)(T-90I)=0,\qquad A(6A-5I)(27A-29I)(3A-5I)=0,\quad A=B^*B.
+\]
+For the first identity one constructs the $K_a$ contractions from the $79$-dimensional span above; sums over an orthonormal basis can equivalently be formed with the inverse Gram matrix of an independent generating set. For the second, the $(i,j)$ block is the restriction of $P_{\kk}\iota_{e_i}(e^j\wedge{})$ to $\kk$. Multiplication of these fixed blocks is the finite check (certificates \texttt{FrozenTraceCubic} and \texttt{WedgeGramQuartic}). Since $T$ is symmetric it is positive semidefinite. Evaluating its form on $x\otimes v$ gives $7\|x\|^2\|v\|^2$ minus $27$ times the sum of the squared norms of $P_\kk(x\wedge v)$ and $P_\kk(J_c x\wedge v)$; this follows by expanding the sum over $a$. Dropping the second square gives the first assertion. The polynomial for the positive semidefinite $A$ gives the other.
+\end{proof}
+\begin{proposition}\label{prop:chart}
+In E~VII, \eqref{eq:gap} holds with $c=17/45$. There is a self-adjoint homogeneous middle symbol of degree $14$, and an equivariant one can be chosen at that same degree.
+\end{proposition}
+\begin{proof}
+For $v\perp x$, the squared norm of $x\wedge v$ is $\|x\|^2\|v\|^2$. Subtracting the first projection loss in Lemma~\ref{lem:evii} gives $20/27$ as a lower bound for $d_1$ on this complement. Next let $u\in Q_2$ be perpendicular to $\im d_1(x)$. By adjointness $\iota_xu=0$. The $i$th component of $B^*(x\wedge u)$ is
+\[
+ P_\kk\iota_{e_i}(x\wedge u)=-P_\kk(x\wedge\iota_{e_i}u),
+\]
+since $P_\kk u=0$. Also $\sum_i\|\iota_{e_i}u\|^2=2\|u\|^2$, by counting appearances of each coefficient. The norm squared of the analysis vector is at most $(14/27)\|x\|^2\|u\|^2$. All nonzero singular values squared of $B$ are at least $5/6$, so $\|P_{I_3} y\|^2\le(6/5)\|B^*y\|^2$. Finally $\|x\wedge u\|^2=\|x\|^2\|u\|^2$. Subtracting the lost square gives $1-(6/5)(14/27)=17/45$. These bounds prove exactness at $Q_1,Q_2$ by orthogonal decomposition. Consequently $b(x)=d_2(x)$ has rank $1352-53=1299$ on nonzero real directions. No optimality of the constant is needed.
+
+We give the chart argument because rank alone supplies no bound as small as fourteen. In the complexified quotient choose the highest holomorphic axis $\alpha=(e^0+i e^{27})/\sqrt2$ and normalize its coordinate to $t(\alpha)=1$. In the ordered coordinates of $J_\C$, the holomorphic covector $e^j+i e^{27+j}$ has grade $2$ for $j=0$, grade $0$ for $1\le j\le10$ and grade $1$ for $11\le j\le26$; its conjugate has the opposite grade. Thus the five one-form grades $-2,-1,0,1,2$ have multiplicities $1,16,20,16,1$. For the seven source grades $-3,\ldots,3$ in degree two, the numbers of ambient wedge rows at $\alpha$ and the losses on deleting that holomorphic variable are
+\[
+\begin{array}{c|rrrrrrr}
+ &-3&-2&-1&0&1&2&3\\\hline
+\text{rows}&16&140&336&446&320&120&0\\
+\text{loss}&0&0&16&47&16&0&0
+\end{array}
+\]
+These are obtained by \eqref{eq:column} in the cubic ideal; the conjugate variable is retained. The differences sum to $1299$. Choose in each source grade a complement $U$ to the kernel at $\alpha$ (and take the direct sum); let $i:U\hookrightarrow A^2_\C$ be inclusion. Split the target by grades to obtain $h:A^3_\C\to U$ with $h b(\alpha)i=I$, of grade $-2$ on the selected ranges and zero on their graded complements. For $z=t\alpha+\eta$ with no top component in $\eta$, $N=h b(\eta)i$ strictly lowers grades, whence $N^7=0$. Thus
+\[
+ F=\sum_{j=0}^6(-1)^j t^{6-j}N^j,\qquad K=t^7I-b(z)i Fh
+\]
+is polynomial and $F(tI+N)=t^7I$. It follows that $Kb(z)i=0$, while $Ky=0$ implies $t^7y\in\im(b(z)i)$. On $t\ne0$ the latter image has rank $1299$ (the minor $h b(z)i$ is invertible). Whenever the full pencil has rank $1299$, this gives $\ker K=\im b(z)$.
+
+One needs enough transported charts for every real $x$, not just a generic one. Here is the finite cover used in the proof. In raw coordinates of $J$ take the diagonal units first, then three octonion slots. Write $e=e_0$, $S_j=2L_{e_j}$, and $r_j=S_j^4+6S_j^3+23S_j^2+66S_j+96I$. The chart columns are
+\[
+ e;\quad r_j e\ (11\le j\le26);\quad r_{11}^2e;\quad r_{11}r_j e\ (19\le j\le26);\quad r_{19}^2e .
+\]
+The normalized maps $R_j=r_j/96$ act on the two covector coefficient columns by $R_j^{\mathsf T}$ and $R_j^{-\mathsf T}$ respectively; hence a mixed two-form matrix transforms as $M\mapsto R_j^{\mathsf T} M R_j^{-1}$. These ideal-preserving changes can also be seen from $R_j=2^{S_j}$: the polynomial $r_j/96$ interpolates $2^s$ at the roots $0,\pm1,\pm2$ of the verified equation $S_j(S_j^2-I)(S_j^2-4I)=0$. The operators $S_j$ for these off-diagonal $j$ are in the complexified Albert Lie algebra, with opposite dual action on the other sector (transpose and metric changes must be taken in matching coordinates). An integral left multiplier times the matrix of these rows equals $51840 I$. Thus one of these columns pairs nontrivially with the vector of entries $(x_j-i x_{27+j})/s_j$, $s_j=\sqrt2$ for $j<3$ and $s_j=1$ otherwise, at every nonzero real $x$. Numerical normalization of a column does not change its chart. Conjugate the \emph{complex} pencil before restricting to real covectors: this preserves rank even if the change of coordinates is not real or orthogonal.
+
+The real and imaginary parts of each transported $K$ yield two real degree-seven polynomial operators $P_{k,a}$ on $Q_3$. They kill $\im b(x)$ on their chart, hence everywhere by the polynomial identity principle, since the nonzero set of each nontrivial chart is open dense. On that chart their joint kernel equals $\im b(x)$. Therefore
+\[
+ D_{\rm ch}(x)=\sum_{k,a}P_{k,a}(x)^*P_{k,a}(x)
+\]
+has kernel $\im b(x)$ off zero: each summand contributes a nonnegative square and one chart always applies. Self-adjointness gives the other central equality and then the adjoint tail. This is the degree-fourteen witness. For equivariance, average $g_3 D_{\rm ch}(g^{-1}x)g_3^{-1}$ over compact $K$, with $g_3$ its action on $Q_3$. All terms are positive semidefinite with the \emph{same} kernel $\im b(x)$, since $b$ is natural. The average is positive on its perpendicular, remains a polynomial of the same homogeneous degree, and is equivariant. This last assertion is a mathematical consequence; the particular finite chart sum in the formal proof is not asserted to be invariant.
+\end{proof}
+
+\section{What the central and quaternionic factors contribute}\label{sec:abs}
+A single identity explains the two slopes in Figure~\ref{fig:excess}. Let $B_{\hh}:V^*\otimes\hh\to\Lambda^3 V^*$ be wedge synthesis for a subalgebra $\hh\subseteq\kk$. For all twelve rows of Table~\ref{tab:models}, including the negative cases, the full rank is
+\begin{equation}\label{eq:cubic}
+ \dim\im B_{\kk}=n(\dim\kk-1).
+\end{equation}
+In particular the kernel has dimension $n$. This identity is just the arithmetic of the finite cubic ranks. What is that copy of $V$? The answer uses the symmetric-pair bracket, an interpretation outside the coordinate theorems.
+
+\begin{proposition}[The cubic relations]\label{prop:syzygy}
+Give $\kk$ the invariant inner product induced by the compact transvection algebra. Up to the corresponding identification with two-forms, the kernel of $B_{\kk}$ is the image of the equivariant injection
+\[
+ \delta:V\longrightarrow V^*\otimes\kk,\qquad
+ v\longmapsto\sum_a (\iota_v f_a)\otimes A_a,
+\]
+where $A_a$ is an orthonormal basis of $\kk$ and $f_a(u,w)=\langle[A_a,u],w\rangle$. In each of the two Hermitian pairs the circle adds zero to the cubic image. In each exceptional Wolf pair its distinguished $\mathfrak{sp}(1)$ adds $2n$, irrespective of ellipticity.
+\end{proposition}
+\begin{proof}
+Choose the same invariant metric on $V$ as on the orthogonal summand of $\mathfrak g=\kk\oplus V$; rescaling the irreducible tangent metric does not alter the ideal. By invariance $f_a(u,w)=\langle A_a,[u,w]\rangle$ and $[V,V]\subset\kk$. Hence $\sum_a f_a\wedge f_a=0$: on four vectors the expression is twice the alternating sum of pairings of two brackets, which vanishes by Jacobi and invariance. This is the symmetric-pair Bianchi identity \cite[Prop.~2.5]{MS}. Contract it with $v$ and divide by two to obtain $B_{\kk}\delta(v)=0$. Vanishing of $\delta(v)$ says that all of $\kk$ fixes $v$, impossible for a nonzero vector in these nontrivial irreducible tangent modules. By \eqref{eq:cubic}, this injection exhausts the kernel.
+
+Write $\kk=\hh\oplus\mathfrak b$ with $\mathfrak b$ the circle or the distinguished quaternionic factor. In the orthogonal splitting, the projection of $\delta$ onto $V^*\otimes\mathfrak b$ is injective: one generator of $\mathfrak b$ acts by an invertible complex structure, up to scale. Consequently $B_\hh$ is injective. The extra image has dimension $(\dim\mathfrak b)n-n$, by quotienting the full domain first by $V^*\otimes\hh$ and then by the projected kernel. This is $0$ for the central circle and $2n$ for $\mathfrak{sp}(1)$. In the first case inclusion and equal dimensions give actual equality of the cubic subspaces.
+\end{proof}
+\begin{table}[htbp]\centering\small
+\caption{Wedge image before and after the additional factor. E III and E VII have equality of subspaces. The reduced G entry is a consequence of Proposition~\ref{prop:syzygy}, not a G root conjunct.}\label{tab:wolf}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Type & $\hh$ & $n$ & $\dim\im B_\hh$ & $\dim\im B_\kk$ & Excess \\\midrule
+E III & $\so(10)$ &32&1,440&1,440&0\\
+E VII & $\mathfrak e_6$ &54&4,212&4,212&0\\\midrule
+G & $\su(2)$ &8&24&40&16\\
+F I & $\spalg(3)$ &28&588&644&56\\
+E II & $\su(6)$ &40&1,400&1,480&80\\
+E VI & $\so(12)$ &64&4,224&4,352&128\\
+E IX & $\mathfrak e_7$ &112&14,896&15,120&224\\\bottomrule
+\end{tabular}
+\end{table}
+The center is not absorbed in \emph{degree two}: it increases $\dim\kk$ from $45$ to $46$ in E~III and from $78$ to $79$ in E~VII. Among the five exceptional Wolf spaces \cite[Table A]{Piccinni}, four are positive rows of Theorem~\ref{th:main}. The fifth, G, obeys the same cubic law but behaves differently after multiplication by a fixed covector.
+
+\section{Two failures of exactness}\label{sec:obstructions}
+Set $H^2(x)=\ker d_2(x)/\im d_1(x)$. This is a quotient, not simply the kernel of the outgoing wedge. The following calculations give an obstruction independent of any proposed $D_3$.
+
+\subsection{The Cayley plane: a collapsed target}
+The prototype already obtained the F~II obstruction by a finite-field rank check and sphere transitivity \cite[\S8]{Albert}. The separate formal proof uses integer right inverses and excludes all simple two-forms directly. Take the real spin module of $\Spin(9)$, with the nine symmetric Clifford matrices on $\mathbb O\oplus\mathbb O$:
+\[
+ \Gamma_a=\begin{pmatrix}0&L_a\\L_a^\mathsf{T}&0\end{pmatrix}\quad(0\le a<8),\qquad \Gamma_8=\diag(I_8,-I_8).
+\]
+Here $L_a$ is left multiplication by the $a$th octonion unit, including $1$. Their anticommutator is $2\delta_{ab}I$, by polarization of the octonion norm; $36$ skew products $\Gamma_a\Gamma_b$, $a<b$, span $I_2$. Distinct such products are orthogonal for the trace inner product: their cross product is, up to sign, a product of two or four different Clifford generators, with zero trace by conjugation by one of its factors. Thus $\dim I_2=36$ and $\dim Q_2=120-36=84$.
+
+\begin{proposition}[Total obstruction]\label{prop:spin9}
+For F~II one has $Q_3=0$ and $\dim H^2(x)=69$ for every $x\ne0$.
+\end{proposition}
+\begin{proof}
+For the cubic calculation take the upper triangle of each $\Gamma_a\Gamma_b$ as a column of coefficients. Wedge those two-forms with each of the $16$ basis covectors, giving $560$ rows and $576$ columns. In the binary labeling of the two octonion summands, entries of each Clifford product occupy a fixed XOR difference. Assign a three-form row the XOR of its three indices; this splits the matrix into sixteen $35\times36$ blocks $B_h$. For reference the integer right-inverse check on each block is
+\[
+ B_h B_h^\mathsf{T}(22I-B_hB_h^\mathsf{T})=72I.
+\]
+For this check use the positive Fano cycles $(123)$, $(145)$, $(176)$, $(246)$, $(257)$, $(347)$ and $(365)$ with the wedge signs in \eqref{eq:column}. Thus $B_h^\mathsf{T}(22I-B_hB_h^\mathsf{T})/72$ produces every basis row as an image. Hence $W_3=E^3$.
+
+There is no nonzero simple two-form in the represented $\so(9)$. Conjugate a nonzero compact generator into a Cartan, with parameters $a_1,\ldots,a_4$. Its complex spin eigenvalues are $\tfrac i2(\pm a_1\pm a_2\pm a_3\pm a_4)$. Choose $j$ with $a_j\ne0$; in each pair obtained by flipping just that sign at most one eigenvalue can vanish. Thus its matrix rank is at least eight, whereas a nonzero decomposable real two-form has rank two. It follows that projecting $x\wedge V^*$ to $Q_2$ loses no rank. It has dimension $15$ for $x\ne0$; the entire $84$-space is the kernel at the next arrow. Their difference is $69$, proving the claim. The formal proof of the no-simple-form step uses the two $8\times8$ diagonal blocks of the Clifford representation and the Pl\"ucker relation instead of conjugation.
+\end{proof}
+
+\subsection{Type G: two different fibers in the same representation}
+Here $V_\C=\Sym^3\C^2\boxtimes H$ with its real structure. To give unambiguous covectors and a short verifiable obstruction, start with the orthonormal coordinates $e^0,\ldots,e^7$. Apply the diagonal algebra isomorphism $e^i\mapsto\sqrt3\,x_i$ for $i<4$ and $e^i\mapsto x_i$ otherwise. This rationalizes the six two-forms without changing ranks along the indicated axes. It is not an orthonormal change; use the quotient, not the original projection matrix. Write $ij=x_i\wedge x_j$. In order, the transformed generators $f_0,\ldots,f_5$ are
+\begin{equation}\label{eq:gforms}
+\begin{array}{cl}
+0 & 3(05-14+27-36)-2(47+56),\\
+1 & -3(04+15+26+37)-2(46-57),\\
+2 & 9(01+23)+45+67,\\
+3 & 3(03-12)+47-56,\\
+4 & -3(02+13)-46-57,\\
+5 & 3(01-23)+45-67.
+\end{array}
+\end{equation}
+The pairs of digits in this display denote monomials, including $45$ and $67$. The two triples of skew matrices in the orthonormal basis obey the two commuting $\su(2)$ bracket relations. Only the span of their upper triangles is used in the following computation.
+
+\begin{proposition}[Directional obstruction]\label{prop:g}
+In G, $Q_3$ has dimension $16$. At $e^0$ one has $H^2=0$; at $e^4$ one has $\dim H^2=1$. Exactness at $Q_2$ holds on a real Zariski-open dense set of directions, but not on the whole punctured fiber.
+\end{proposition}
+\begin{proof}
+Build the columns $M_j$ from \eqref{eq:gforms} by \eqref{eq:column}. At an axis $i$, adjoining to $M_j$ all basis vectors whose row contains $i$ gives a matrix $J_{j,i}$ for $I_j+x_i\wedge E^{j-1}$. Ordinary integer elimination gives
+\[
+\begin{array}{c|rrr}
+ j &\rk M_j & \rk J_{j,0} &\rk J_{j,4}\\\hline
+ 2 &6&13&13\\ 3&40&55&54
+\end{array}
+\]
+Specifically, for $j=3$ take each of the six rows of \eqref{eq:gforms} as a two-form $f$, and each $a=0,\ldots,7$. At each listed pair $b<c$ not containing $a$ insert its coefficient with sign $(-1)^{[a>b]+[a>c]}$ in the sorted triple. Reduce the $48$ resulting columns by leading row, then the unit columns containing $i$, using the rule following \eqref{eq:column}. The differences in the table are the ranks in the quotient. Since $\dim Q_2=28-6=22$ and $\dim Q_3=56-40=16$, subtracting the ranks gives the two asserted cohomology dimensions.
+
+One can see the failure without a rank table. For $\beta=6(01)-07+16$, the coefficient at $07$ proves $\beta\notin I_2+x_4\wedge E^1$. Yet direct expansion gives
+\[
+ x_4\wedge\beta=x_0\wedge f_3+\tfrac12 x_2\wedge(f_2-f_5)
+      +x_4\wedge(f_2/3+f_5)+\tfrac13 x_6\wedge f_0 .
+\]
+It represents a nonzero class. Finally, minors at $e^0$ show $\rk d_1\ge7$, $\rk d_2\ge15$ on a common nonempty Zariski-open set. Since $d_2d_1=0$ and $\dim Q_2=22$, equality holds there. A nonzero real polynomial cannot vanish on an open ball, proving density. At $e^4$ the nonzero class has a representative in $(\im d_1)^\perp$, contradicting any positive bound in \eqref{eq:gap}.
+\end{proof}
+\noindent\emph{Orbit type versus rank.} The locus of exactness just obtained is not an open $\mathrm{SO}(4)$ orbit. A six-dimensional group cannot act with an open orbit in $\R^8$. In fact both test axes are singular for this action: contracting the six forms with either coordinate vector gives a space of dimension five; at a vector with coordinates $v_0=1,v_6=2$ in the basis dual to \eqref{eq:gforms}, it has dimension six. Contraction computes orbit dimension because metric duality identifies $\iota_v f_A$ with $Av$ in the original orthonormal model. A change of basis and the dual change on the arguments leave its rank unchanged. Thus a singular orbit can have the generic \emph{cohomology dimension}. The assertion about an open dense set and this stabilizer calculation are consequences outside the G root theorem. We do not need to decide whether there are further bad directions.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Proposition~\ref{prop:all} and Lemma~\ref{lem:fold} prove eight positive rows. Propositions~\ref{prop:albert} and~\ref{prop:chart} prove the other two. The computed ideal ranks give the displayed quotient dimensions by subtracting from $\binom n2$ and $\binom n3$. Propositions~\ref{prop:spin9} and~\ref{prop:g} show that changing the middle symbol cannot repair either of the remaining rows. Cartan's list supplies exhaustiveness of the twelve pairs, not a further hypothesis on the covector.
+\end{proof}
+
+\section{Symbols, curvature and index}\label{sec:geometry}
+On the vector space $V$, symbol identities are polynomial identities. Replacing the covector coordinates by commuting partial derivatives therefore gives a constant-coefficient complex (with a consistent Fourier convention). Exactness off the zero section is ellipticity of this complex. On a curved manifold the same $K$-equivariant maps give associated \emph{bundle symbols}. If one replaces ordinary differentiation by covariant differentiation, then $d_A^2u=F_A\wedge u$ on vector-bundle-valued forms, with the induced bracket action for adjoint coefficients. One must check that every projected composition kills these curvature terms and that the middle operator can be quantized compatibly. Leading symbols do not settle either question. There is also no assertion of $L^2$ Fredholmness on noncompact Euclidean space.
+
+The complexified index has an elementary answer at the symbol level. Restrict a positive palindrome to the unit covector sphere. Its direct sum $d$ of differentials satisfies $d^2=0$. Let $B$ be the even-to-odd part of $d+d^*$, followed by reversal of the eight spaces, so that its source and target are identified. Reversal exchanges the three forward arrows with their adjoints and fixes the self-adjoint middle arrow. Thus $B$ is self-adjoint. Exactness implies invertibility: a vector in the kernel of $d+d^*$ is annihilated by both $d$ and $d^*$, since $(d+d^*)^2=dd^*+d^*d$, and is orthogonal to the preceding image while lying in it. The path $(1-t)B+itI$ is invertible for $0\le t\le1$ and joins the complexified clutching isomorphism to a constant one. This proves vanishing of the relative complex symbol class on the fiber disk modulo its sphere; it is an equivariant homotopy and descends on any associated cosphere bundle. On a closed base any elliptic realization of that complex symbol has zero complex index. Equal alternating bundle ranks alone would not have proved this. This argument, extending the prototype's index remark, is outside the twelve Lean statements; it makes no real $KO$-index claim.
+
+\section{Formal verification and reproduction}\label{sec:verification}
+Each row has its own Lean 4 project on explicit real arrays and orthogonal projections. E~V bounds $L_2=d_2^*d_2$ as in \eqref{eq:gap}, asks for degree at most $20$ and self-adjointness even at zero, and specifies the eight equalities of \eqref{eq:seq} off zero. The symmetric spaces interpret the coordinate models. Proposition~\ref{prop:syzygy}, the invariant choice in E~VII, orbit types and the index are deductions, not root conjuncts.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Proof sources. A closure counts local Lean files imported transitively by \texttt{Main}, including itself. The adjacent totals count all \texttt{src} files in the audited workspace. Both count physical lines, including comments and blanks; neither includes Mathlib or the separate challenge file.}\label{tab:prov}
+\begin{tabular}{@{}llrrrrl@{}}\toprule
+ & &\multicolumn{2}{c}{Closure}&\multicolumn{2}{c}{Workspace \texttt{src}}&\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Type & Root namespace & Files& Lines& Files& Lines & Checkers accepted\\\midrule
+E I & \texttt{E6Sp4InstantonComplex} & 388 & 6,804 & 428 & 7,434 & plain + paranoid*\\
+E II & \texttt{E6Su6Sp1InstantonComplex} & 113 & 3,105 & 139 & 3,843 & paranoid (6/6)\\
+E III & \texttt{Spin10InstantonComplex} & 93 & 4,136 & 100 & 4,410 & paranoid (5/6)\\
+E IV & \texttt{F4InstantonComplex} & 134 & 3,572 & 141 & 3,620 & paranoid (6/6)\\
+E V & \texttt{E7Su8InstantonComplex} & 188 & 4,274 & 199 & 4,398 & paranoid (6/6)\\
+E VI & \texttt{E7Spin12Sp1InstantonComplex} & 193 & 4,417 & 218 & 4,642 & paranoid (5/6)\\
+E VII & \texttt{E6InstantonComplex} & 232 & 6,264 & 251 & 6,561 & paranoid (6/6)\\
+E VIII & \texttt{E8So16InstantonComplex} & 177 & 5,619 & 301 & 7,844 & Lean def.\ + par.\\
+E IX & \texttt{E8E7Sp1InstantonComplex} & 318 & 7,131 & 366 & 8,263 & plain + paranoid*\\
+F I & \texttt{F4Sp3Sp1InstantonComplex} & 241 & 4,605 & 295 & 5,558 & plain + paranoid*\\
+F II & \texttt{F4Spin9InstantonObstruction} & 12 & 675 & 14 & 677 & paranoid (6/6)\\
+G & \texttt{G2So4InstantonObstruction} & 17 & 718 & 19 & 720 & paranoid (6/6)\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subhead{Kernel evidence} All twelve \texttt{main\_theorem} declarations were imported and queried with \texttt{\#print axioms}. In each case the exact dependency list is \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no root depends on \texttt{sorryAx}. These are the dependencies of the declarations themselves. The solution sources in the archive contain no admitted proofs; the separate challenge files specify the statements to be matched. All twelve projects pin Lean $4.35.0$ and Mathlib revision
+\begin{center}\small\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.\end{center}
+The comparator matches the elaborated target and its definitions against the solution. Every one of the twelve spaces is accepted by both the default Lean kernel and \texttt{leanchecker-paranoid}, and eleven of twelve are also accepted by \texttt{nanoda}. In Table~\ref{tab:prov}, \emph{paranoid (6/6)} denotes exit zero across all six bundled checker configurations (\texttt{nanoda}, \texttt{leanchecker-paranoid}, \texttt{lean4lean}, \texttt{con-leche}, \texttt{con-ron} and \texttt{lean-default}; six spaces: E~II, E~IV, E~V, E~VII, F~II and G). \emph{Paranoid (5/6)} denotes acceptance by five of the six checkers, with only \texttt{con-ron} hitting its static resource cap (E~III and E~VI). \emph{Plain + paranoid*} denotes a completed exit-zero plain run (\texttt{nanoda} and \texttt{lean-default}) together with recorded \texttt{leanchecker-paranoid} acceptance (E~I and F~I hit the \texttt{lean4lean} heartbeat cap; the E~IX paranoid run was snapshotted after \texttt{nanoda} and \texttt{leanchecker-paranoid} both accepted). In E~VIII, both \texttt{leanchecker-paranoid} and \texttt{lean-default} accepted while \texttt{nanoda} overflowed its default thread stack under \texttt{bwrap}. The hardened checker is a Lean configuration, not a separate implementation. All archived checker logs are stored in \texttt{receipts/} and indexed in \texttt{verification.json}.
+
+\subhead{Locating the finite certificates} In the eight quadratic rows the following source modules under \texttt{src/Lemmas} give the quartic totals or bounds. The quoted declarations distinguish a rank of an actual split ideal from an auxiliary total over weight blocks. The latter requires a weight-decomposition theorem in the same project.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Type & Module (under \texttt{Lemmas}) & Declaration (within root namespace)\\\midrule
+E I & \texttt{Four} & \texttt{four\_ranks}\\
+E II & \texttt{FullFour} / \texttt{DeletedFour} & \texttt{full\_four} / \texttt{deleted\_four}\\
+E III & \texttt{QuarticSumSpaces} & \texttt{WQ.quartic\_ideal\_pair}\\
+E V & \texttt{Quartic} & \texttt{quartic\_ranks}\\
+E VI & \texttt{QuarticCertificate} & \texttt{quartic\_certificate}\\
+E VIII & \texttt{FourFull} / \texttt{FourDeleted} & \texttt{rank\_four\_full} / \texttt{rank\_four\_deleted}\\
+E IX & \texttt{QuarticFull} / \texttt{QuarticDeleted} & \texttt{four\_full} / \texttt{four\_deleted}\\
+F I & \texttt{RelQuarticRanks} & \texttt{RelQ.quartic\_ranks\_from\_rows}\\\bottomrule
+\end{tabular}
+\end{center}
+To use the last column, open the root namespace from Table~\ref{tab:prov} after importing the indicated module. In F~I, the hypothesis on the rows is \texttt{RelQ.allQuarticRows}; in E~VIII, the main proof needs only the relative bound in \texttt{RealQuarticLoss}. The spectral calculations for E~IV and E~VII are in \texttt{DiagonalCertificates} and in \texttt{TraceGram}, \texttt{WedgeGram} and \texttt{ChartSyzygies}, respectively. For the two obstructions, see \texttt{WedgeTop} and \texttt{NoSimple} in F~II, and \texttt{WedgeRanks} and \texttt{FirstRanks} in G.
+
+\subhead{Source identity} The two E~V SHA-256 digests, in order \texttt{Challenge.lean} and \texttt{src/Main.lean}, are
+\begin{center}\footnotesize\ttfamily
+7d3608b3cfbffeeed2570f98c68e4da8c3829e16389411d3a63a018926e98388\\
+c32f9f5bc200b4af27efc0ceeada620081ca395f6927102a5b40a993a7d6ee7c
+\end{center}
+They identify those files only, not the proof's imports. The companion \texttt{verification.json} gives both full digests for every row, each module's digest in the supplied archive, toolchain pins and checker outcomes. The source archive includes the target, build configuration, local root closure, and additional quartic modules used above. Its SHA-256 is
+\begin{center}\footnotesize\ttfamily 076d84e4b3f61e9f081942df45dda1b6af2b841a85c7d05edaf055610bf563a1\end{center}
+The independent standard-library Python supplement recomputes E~V's exact block and orbit counts, the G fibers and cocycle test, and the dimension balances in Tables~\ref{tab:models} and \ref{tab:rank}. It is not a substitute for the Lean certificates of the other rank inputs.
+
+{\raggedright
+\begin{thebibliography}{10}
+\bibitem{Albert} Hermes Agent, \emph{An $F_4$-equivariant instanton elliptic symbol complex on the traceless Albert representation}, Nous Research, 2026. Available in the sibling \texttt{f4\_instanton\_elliptic\_complex} directory.
+\bibitem{Kollross} A. Kollross, \href{https://doi.org/10.2140/pjm.2009.242.113}{\emph{Exceptional $\mathbb Z_2\times\mathbb Z_2$-symmetric spaces}}, Pacific J. Math. \textbf{242} (2009), 113--130.
+\bibitem{BPS} J. Kupka, C. Strickland-Constable, E. E. Svanes, D. Tennyson and F. Valach, \href{https://doi.org/10.1007/JHEP10(2025)192}{\emph{BPS complexes and Chern--Simons theories from $G$-structures in gauge theory and gravity}}, J. High Energy Phys. \textbf{2025} (2025), no.~10, article 192.
+\bibitem{MS} A. Moroianu and U. Semmelmann, \href{https://doi.org/10.1007/s10455-012-9336-y}{\emph{Invariant four-forms and symmetric pairs}}, Ann. Global Anal. Geom. \textbf{43} (2013), 107--121.
+\bibitem{MP} P. M\"oseneder Frajria and P. Papi, \href{https://arxiv.org/abs/0705.2096}{\emph{Casimir operators, abelian subspaces and $\mathfrak u$-cohomology}}, Rend. Mat. Appl. (7) \textbf{27} (2007), 265--276.
+\bibitem{Piccinni} P. Piccinni, \href{https://doi.org/10.1007/978-3-319-67519-0_12}{\emph{On the cohomology of some exceptional symmetric spaces}}, in \emph{Special Metrics and Group Actions in Geometry}, Springer INdAM Ser. \textbf{23}, Springer, Cham, 2017, 291--305.
+\bibitem{Raita} B. Raiță, \href{https://doi.org/10.1093/qmath/haae008}{\emph{A simple construction of potential operators for compensated compactness}}, Q. J. Math. \textbf{75} (2024), 451--456.
+\bibitem{RC} R. Reyes Carri\'on, \href{https://doi.org/10.1016/S0926-2245(97)00013-2}{\emph{A generalization of the notion of instanton}}, Differential Geom. Appl. \textbf{8} (1998), 1--20.
+\bibitem{Zhang} X. Zhang, \href{https://doi.org/10.1007/s00229-022-01433-8}{\emph{Dolbeault-type complexes on $G_2$- and $\Spin(7)$-manifolds}}, Manuscripta Math. \textbf{172} (2023), 685--703.
+\end{thebibliography}}
+\end{document}

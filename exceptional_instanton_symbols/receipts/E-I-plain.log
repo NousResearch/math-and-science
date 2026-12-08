@@ -1,0 +1,391 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Built Challenge (5.9s)
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:208:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E6Sp4InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9436] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9436] Replayed Lemmas.Frozen
+warning: src/Lemmas/Frozen.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9052/9436] Replayed Lemmas.TrAlt
+warning: src/Lemmas/TrAlt.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/TrAlt.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9068/9436] Replayed Lemmas.OrbitMatrices
+warning: src/Lemmas/OrbitMatrices.lean: imports `Mathlib.Tactic.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9080/9436] Replayed Lemmas.OrbitAtoms
+warning: src/Lemmas/OrbitAtoms.lean:9:83: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [orbitAtom_apply, Function.comp_apply, Pi.basisFun_apply, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/OrbitAtoms.lean:15:56: `AlternatingMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  A̵l̵t̵e̵r̵n̵a̵t̵i̵n̵g̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: src/Lemmas/OrbitAtoms.lean:15:81: `AlternatingMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  A̵l̵t̵e̵r̵n̵a̵t̵i̵n̵g̵M̵a̵p̵.̵smul_apply
+⚠ [9089/9436] Replayed Lemmas.ThreeFast
+warning: src/Lemmas/ThreeFast.lean:17:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/ThreeFast.lean:21:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/ThreeFast.lean:25:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/ThreeFast.lean:17:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ThreeFast.lean:21:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ThreeFast.lean:25:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9090/9436] Replayed Lemmas.ThreeWeight
+warning: src/Lemmas/ThreeWeight.lean:19:124: Unused tactic linter: `contradiction` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9098/9436] Replayed Lemmas.OrbitTransSpec
+warning: src/Lemmas/OrbitTransSpec.lean:13:67: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:16:141: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:18:134: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:16:121: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/OrbitTransSpec.lean:13:63: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:13:67: Unused tactic linter: `first
+| omega
+| ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:16:121: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:16:141: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:18:130: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:18:134: Unused tactic linter: `first
+| omega
+| ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9101/9436] Replayed Lemmas.TorusRank
+warning: src/Lemmas/TorusRank.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9112/9436] Replayed Lemmas.Q4CertEntry
+warning: src/Lemmas/Q4CertEntry.lean:23:153: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/Q4CertEntry.lean:23:149: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/Q4CertEntry.lean:23:153: Unused tactic linter: `omega` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9120/9436] Replayed Lemmas.Q4Buckets
+warning: src/Lemmas/Q4Buckets.lean: imports `Mathlib.Tactic.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9122/9436] Replayed Lemmas.Q4FineBridge
+warning: src/Lemmas/Q4FineBridge.lean:9:8: automatically included section variable(s) unused in theorem `_private.Lemmas.Q4FineBridge.0.E6Sp4InstantonComplex.Q4Fine.vanishes`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Lemmas/Q4FineBridge.lean:44:0: automatically included section variable(s) unused in theorem `E6Sp4InstantonComplex.Q4Fine.piece_eval`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9123/9436] Replayed Lemmas.Q4FineScatter
+warning: src/Lemmas/Q4FineScatter.lean:12:25: This simp argument is unused:
+  Array.getElem?_replicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [scatter, b.isLt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9124/9436] Replayed Lemmas.Q4FineBuckets
+warning: src/Lemmas/Q4FineBuckets.lean: imports `Mathlib.Tactic.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9140/9436] Replayed Lemmas.Q4CheckpointZeroData
+warning: src/Lemmas/Q4CheckpointZeroData.lean: imports `Mathlib.Tactic.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Lemmas/Q4CheckpointZeroData.lean:13:0: [Elab.command] [0.654753] ✅️ theorem deletedWindow288 : (List.range' 288 8).all deletedCheck0 = true := by
+      decide +kernel
+  [Elab.definition.value] [0.653683] ✅️ E6Sp4InstantonComplex.Q4Checkpoint.deletedWindow288
+    [Elab.step] [0.653564] ✅️ decide +kernel
+      [Elab.step] [0.653543] ✅️ decide +kernel
+        [Elab.step] [0.653488] ✅️ decide +kernel
+          [addDecl] [0.653010] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Checkpoint.deletedWindow288._proof_1]
+            [Kernel] [0.652899] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Checkpoint.deletedWindow288._proof_1]
+info: src/Lemmas/Q4CheckpointZeroData.lean:12:0: [Elab.command] [0.655022] ✅️ set_option trace.profiler.threshold 100 in
+    theorem deletedWindow288 : (List.range' 288 8).all deletedCheck0 = true := by decide +kernel
+ℹ [9146/9436] Replayed Lemmas.Q4Deleted12
+info: src/Lemmas/Q4Deleted12.lean:12:0: [Elab.command] [51.169389] ✅️ private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 12) := by decide +kernel
+  [Elab.definition.value] [51.167588] ✅️ _private.Lemmas.Q4Deleted12.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [51.167455] ✅️ decide +kernel
+      [Elab.step] [51.167431] ✅️ decide +kernel
+        [Elab.step] [51.167410] ✅️ decide +kernel
+          [addDecl] [51.166772] ✅️ adding declarations [_private.Lemmas.Q4Deleted12.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [51.166655] ✅️ typechecking declarations [_private.Lemmas.Q4Deleted12.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+info: src/Lemmas/Q4Deleted12.lean:11:0: [Elab.command] [51.169684] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 12) := by decide +kernel
+ℹ [9148/9436] Replayed Lemmas.Q4Deleted24
+info: src/Lemmas/Q4Deleted24.lean:12:0: [Elab.command] [221.911808] ✅️ private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 24) := by decide +kernel
+  [Elab.definition.value] [221.909792] ✅️ _private.Lemmas.Q4Deleted24.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [221.909645] ✅️ decide +kernel
+      [Elab.step] [221.909621] ✅️ decide +kernel
+        [Elab.step] [221.909591] ✅️ decide +kernel
+          [addDecl] [221.908980] ✅️ adding declarations [_private.Lemmas.Q4Deleted24.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [221.908835] ✅️ typechecking declarations [_private.Lemmas.Q4Deleted24.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+info: src/Lemmas/Q4Deleted24.lean:11:0: [Elab.command] [221.912061] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 24) := by decide +kernel
+ℹ [9149/9436] Replayed Lemmas.Q4Deleted26
+info: src/Lemmas/Q4Deleted26.lean:12:0: [Elab.command] [277.462473] ✅️ private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 26) := by decide +kernel
+  [Elab.definition.value] [277.460964] ✅️ _private.Lemmas.Q4Deleted26.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [277.460849] ✅️ decide +kernel
+      [Elab.step] [277.460828] ✅️ decide +kernel
+        [Elab.step] [277.460809] ✅️ decide +kernel
+          [addDecl] [277.460275] ✅️ adding declarations [_private.Lemmas.Q4Deleted26.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [277.460159] ✅️ typechecking declarations [_private.Lemmas.Q4Deleted26.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+info: src/Lemmas/Q4Deleted26.lean:11:0: [Elab.command] [277.462715] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 26) := by decide +kernel
+ℹ [9150/9436] Replayed Lemmas.Q4Deleted28
+info: src/Lemmas/Q4Deleted28.lean:12:0: [Elab.command] [34.964318] ✅️ private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 28) := by decide +kernel
+  [Elab.definition.value] [34.962673] ✅️ _private.Lemmas.Q4Deleted28.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [34.962555] ✅️ decide +kernel
+      [Elab.step] [34.962532] ✅️ decide +kernel
+        [Elab.step] [34.962510] ✅️ decide +kernel
+          [addDecl] [34.962028] ✅️ adding declarations [_private.Lemmas.Q4Deleted28.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [34.961882] ✅️ typechecking declarations [_private.Lemmas.Q4Deleted28.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+info: src/Lemmas/Q4Deleted28.lean:11:0: [Elab.command] [34.964573] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 28) := by decide +kernel
+ℹ [9151/9436] Replayed Lemmas.Q4Deleted30Rows
+info: src/Lemmas/Q4Deleted30Rows.lean:9:0: [Elab.command] [0.322773] ✅️ theorem hxs : bucket 30 = xs := by decide +kernel
+  [Elab.definition.value] [0.321644] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.hxs
+    [Elab.step] [0.321508] ✅️ decide +kernel
+      [Elab.step] [0.321487] ✅️ decide +kernel
+        [Elab.step] [0.321463] ✅️ decide +kernel
+          [addDecl] [0.320026] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hxs._proof_1]
+            [Kernel] [0.319915] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hxs._proof_1]
+info: src/Lemmas/Q4Deleted30Rows.lean:11:0: [Elab.command] [6.911213] ✅️ theorem hrs : xs.map (q4FastPackedRow true) = rs := by decide +kernel
+  [Elab.definition.value] [6.909107] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.hrs
+    [Elab.step] [6.908995] ✅️ decide +kernel
+      [Elab.step] [6.908976] ✅️ decide +kernel
+        [Elab.step] [6.908954] ✅️ decide +kernel
+          [addDecl] [6.907583] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hrs._proof_1]
+            [Kernel] [6.907460] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hrs._proof_1]
+ℹ [9152/9436] Replayed Lemmas.Q4Deleted30Data
+info: src/Lemmas/Q4Deleted30Data.lean:9:0: [Elab.command] [0.769706] ✅️ theorem hn : count d rs.length = deletedRanks 30 := by decide +kernel
+  [Elab.definition.value] [0.768119] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.hn
+    [Elab.step] [0.767979] ✅️ decide +kernel
+      [Elab.step] [0.767957] ✅️ decide +kernel
+        [Elab.step] [0.767936] ✅️ decide +kernel
+          [addDecl] [0.767504] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hn._proof_1]
+            [Kernel] [0.767398] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hn._proof_1]
+ℹ [9153/9436] Replayed Lemmas.Q4Deleted30Prefix
+info: src/Lemmas/Q4Deleted30Prefix.lean:14:0: [Elab.command] [2.238731] ✅️ theorem h0 : (z.take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [2.237734] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.h0
+    [Elab.step] [2.237613] ✅️ decide +kernel
+      [Elab.step] [2.237593] ✅️ decide +kernel
+        [Elab.step] [2.237573] ✅️ decide +kernel
+          [addDecl] [2.237120] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.h0._proof_1]
+            [Kernel] [2.237007] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.h0._proof_1]
+info: src/Lemmas/Q4Deleted30Prefix.lean:16:0: [Elab.command] [7.100466] ✅️ theorem h1 : (a.take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [7.099286] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.h1
+    [Elab.step] [7.099175] ✅️ decide +kernel
+      [Elab.step] [7.099155] ✅️ decide +kernel
+        [Elab.step] [7.099133] ✅️ decide +kernel
+          [addDecl] [7.098786] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.h1._proof_1]
+            [Kernel] [7.098674] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.h1._proof_1]
+ℹ [9154/9436] Replayed Lemmas.Q4DeletedLane32Data
+info: src/Lemmas/Q4DeletedLane32Data.lean:13:0: [Elab.command] [6.036073] ✅️ theorem hrs : xs.map (q4FastPackedRow true) = rs := by decide +kernel
+  [Elab.definition.value] [6.034051] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.hrs
+    [Elab.step] [6.033945] ✅️ decide +kernel
+      [Elab.step] [6.033929] ✅️ decide +kernel
+        [Elab.step] [6.033911] ✅️ decide +kernel
+          [addDecl] [6.032793] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.hrs._proof_1]
+            [Kernel] [6.032685] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.hrs._proof_1]
+info: src/Lemmas/Q4DeletedLane32Data.lean:12:0: [Elab.command] [6.036287] ✅️ set_option trace.profiler.threshold 200 in
+    theorem hrs : xs.map (q4FastPackedRow true) = rs := by decide +kernel
+info: src/Lemmas/Q4DeletedLane32Data.lean:16:0: [Elab.command] [0.716217] ✅️ theorem hn : count d rs.length = deletedRanks 32 := by decide +kernel
+  [Elab.definition.value] [0.714889] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.hn
+    [Elab.step] [0.714778] ✅️ decide +kernel
+      [Elab.step] [0.714756] ✅️ decide +kernel
+        [Elab.step] [0.714738] ✅️ decide +kernel
+          [addDecl] [0.714399] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.hn._proof_1]
+            [Kernel] [0.714297] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.hn._proof_1]
+info: src/Lemmas/Q4DeletedLane32Data.lean:15:0: [Elab.command] [0.716402] ✅️ set_option trace.profiler.threshold 200 in
+    theorem hn : count d rs.length = deletedRanks 32 := by decide +kernel
+ℹ [9155/9436] Replayed Lemmas.Q4DeletedLane32A
+info: src/Lemmas/Q4DeletedLane32A.lean:10:0: [Elab.command] [2.528592] ✅️ theorem h0 : (z.take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [2.527400] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.h0
+    [Elab.step] [2.527285] ✅️ decide +kernel
+      [Elab.step] [2.527266] ✅️ decide +kernel
+        [Elab.step] [2.527246] ✅️ decide +kernel
+          [addDecl] [2.526774] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h0._proof_1]
+            [Kernel] [2.526669] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h0._proof_1]
+info: src/Lemmas/Q4DeletedLane32A.lean:9:0: [Elab.command] [2.528773] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h0 : (z.take 256).all q = true := by decide +kernel
+info: src/Lemmas/Q4DeletedLane32A.lean:13:0: [Elab.command] [3.455244] ✅️ theorem h1 : ((z.drop 256).take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [3.454057] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.h1
+    [Elab.step] [3.453955] ✅️ decide +kernel
+      [Elab.step] [3.453937] ✅️ decide +kernel
+        [Elab.step] [3.453920] ✅️ decide +kernel
+          [addDecl] [3.453609] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h1._proof_1]
+            [Kernel] [3.453519] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h1._proof_1]
+info: src/Lemmas/Q4DeletedLane32A.lean:12:0: [Elab.command] [3.455392] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h1 : ((z.drop 256).take 256).all q = true := by decide +kernel
+ℹ [9157/9436] Replayed Lemmas.Q4DeletedLane32C
+info: src/Lemmas/Q4DeletedLane32C.lean:9:0: [Elab.command] [4.151990] ✅️ theorem h4 : (yy.take 96).all q = true := by decide +kernel
+  [Elab.definition.value] [4.150854] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.h4
+    [Elab.step] [4.150732] ✅️ decide +kernel
+      [Elab.step] [4.150711] ✅️ decide +kernel
+        [Elab.step] [4.150693] ✅️ decide +kernel
+          [addDecl] [4.150223] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h4._proof_1]
+            [Kernel] [4.150106] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h4._proof_1]
+info: src/Lemmas/Q4DeletedLane32C.lean:8:0: [Elab.command] [4.152160] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h4 : (yy.take 96).all q = true := by decide +kernel
+info: src/Lemmas/Q4DeletedLane32C.lean:12:0: [Elab.command] [14.801354] ✅️ theorem h5 : ((yy.drop 96).take 96).all q = true := by decide +kernel
+  [Elab.definition.value] [14.800048] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.h5
+    [Elab.step] [14.799901] ✅️ decide +kernel
+      [Elab.step] [14.799879] ✅️ decide +kernel
+        [Elab.step] [14.799855] ✅️ decide +kernel
+          [addDecl] [14.799530] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h5._proof_1]
+            [Kernel] [14.799401] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h5._proof_1]
+info: src/Lemmas/Q4DeletedLane32C.lean:11:0: [Elab.command] [14.801542] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h5 : ((yy.drop 96).take 96).all q = true := by decide +kernel
+ℹ [9178/9436] Replayed Lemmas.Q4FastFullWindow16
+info: src/Lemmas/Q4FastFullWindow16.lean:9:0: [Elab.command] [25.565544] ✅️ private theorem h16 : q4FastFine16 := by unfold q4FastFine16; decide +kernel
+  [Elab.definition.value] [25.564643] ✅️ _private.Lemmas.Q4FastFullWindow16.0.E6Sp4InstantonComplex.Q4Replay.h16
+    [Elab.step] [25.564525] ✅️ unfold q4FastFine16; decide +kernel
+      [Elab.step] [25.564508] ✅️ unfold q4FastFine16; decide +kernel
+        [Elab.step] [25.564422] ✅️ decide +kernel
+          [addDecl] [25.563935] ✅️ adding declarations [_private.Lemmas.Q4FastFullWindow16.0.E6Sp4InstantonComplex.Q4Replay.h16._proof_1]
+            [Kernel] [25.563815] ✅️ typechecking declarations [_private.Lemmas.Q4FastFullWindow16.0.E6Sp4InstantonComplex.Q4Replay.h16._proof_1]
+info: src/Lemmas/Q4FastFullWindow16.lean:8:0: [Elab.command] [25.565751] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem h16 : q4FastFine16 := by unfold q4FastFine16; decide +kernel
+ℹ [9181/9436] Replayed Lemmas.Q4Full48First
+info: src/Lemmas/Q4Full48First.lean:7:0: [Elab.command] [19.784282] ✅️ theorem full48first : q4FastFineWindow false 48 4 = 200 := by decide +kernel
+  [Elab.definition.value] [19.782396] ✅️ E6Sp4InstantonComplex.Q4Replay.full48first
+    [Elab.step] [19.782276] ✅️ decide +kernel
+      [Elab.step] [19.782255] ✅️ decide +kernel
+        [Elab.step] [19.782232] ✅️ decide +kernel
+          [addDecl] [19.781788] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.full48first._proof_1]
+            [Kernel] [19.781625] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.full48first._proof_1]
+ℹ [9190/9436] Replayed Lemmas.Q4Full460Pair
+info: src/Lemmas/Q4Full460Pair.lean:3:0: E6Sp4InstantonComplex.Q4Replay.full448q0 : q4FastFineWindow false 448 4 = 186
+ℹ [9192/9436] Replayed Lemmas.Q4PackedHalves
+info: src/Lemmas/Q4PackedHalves.lean:7:0: E6Sp4InstantonComplex.Q4Replay.packed_halves (a l m s t : ℕ) (h : q4FastFineWindow false a l = s)
+  (h' : q4FastFineWindow false (a + l) m = t) : q4FastFineWindow false a (l + m) = s + t
+ℹ [9195/9436] Replayed Lemmas.Q4FullWindow160
+info: src/Lemmas/Q4FullWindow160.lean:8:0: [Elab.command] [8.895200] ✅️ private theorem hsrc : windowInputs 160 16 = srcs := by decide +kernel
+  [Elab.definition.value] [8.894095] ✅️ _private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hsrc
+    [Elab.step] [8.893967] ✅️ decide +kernel
+      [Elab.step] [8.893948] ✅️ decide +kernel
+        [Elab.step] [8.893925] ✅️ decide +kernel
+          [addDecl] [8.892123] ✅️ adding declarations [_private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hsrc._proof_1]
+            [Kernel] [8.892005] ✅️ typechecking declarations [_private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hsrc._proof_1]
+info: src/Lemmas/Q4FullWindow160.lean:10:0: [Elab.command] [16.547304] ✅️ private theorem hr : windowCheck srcs = 446 := by decide +kernel
+  [Elab.definition.value] [16.545907] ✅️ _private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [16.545808] ✅️ decide +kernel
+      [Elab.step] [16.545788] ✅️ decide +kernel
+        [Elab.step] [16.545769] ✅️ decide +kernel
+          [addDecl] [16.545430] ✅️ adding declarations [_private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [16.545320] ✅️ typechecking declarations [_private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+ℹ [9207/9436] Replayed Lemmas.Q4KernelQuarter192
+info: src/Lemmas/Q4KernelQuarter192.lean:7:0: 'E6Sp4InstantonComplex.Q4Replay.quarter192' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9219/9436] Replayed Lemmas.Q4KernelFullBucket0
+info: src/Lemmas/Q4KernelFullBucket0.lean:7:0: 'E6Sp4InstantonComplex.Q4Replay.fullBucket0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9246/9436] Replayed Lemmas.Q4R9MQ128
+info: src/Lemmas/Q4R9MQ128.lean:7:0: 'E6Sp4InstantonComplex.Q4Replay.r9MQ128' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9249/9436] Replayed Lemmas.Q4R9MQ152
+info: src/Lemmas/Q4R9MQ152.lean:7:0: E6Sp4InstantonComplex.Q4Replay.r9MQ152 : q4FastFineWindow false 152 4 = 327
+ℹ [9297/9436] Replayed Lemmas.Q4SparseG0B0Data
+info: src/Lemmas/Q4SparseG0B0Data.lean:14:0: [Elab.command] [0.370849] ✅️ theorem hxs : bucket 0 = xs := by decide +kernel
+  [Elab.definition.value] [0.369612] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hxs
+    [Elab.step] [0.369491] ✅️ decide +kernel
+      [Elab.step] [0.369467] ✅️ decide +kernel
+        [Elab.step] [0.369447] ✅️ decide +kernel
+          [addDecl] [0.368033] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hxs._proof_1]
+            [Kernel] [0.367938] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hxs._proof_1]
+info: src/Lemmas/Q4SparseG0B0Data.lean:15:0: [Elab.command] [7.832811] ✅️ theorem hrs : xs.map (q4FastPackedRow true) = rs := by decide +kernel
+  [Elab.definition.value] [7.830518] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hrs
+    [Elab.step] [7.830409] ✅️ decide +kernel
+      [Elab.step] [7.830389] ✅️ decide +kernel
+        [Elab.step] [7.830367] ✅️ decide +kernel
+          [addDecl] [7.829105] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hrs._proof_1]
+            [Kernel] [7.829019] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hrs._proof_1]
+info: src/Lemmas/Q4SparseG0B0Data.lean:16:0: [Elab.command] [0.951174] ✅️ theorem hn : count d rs.length = deletedRanks 0 := by decide +kernel
+  [Elab.definition.value] [0.949753] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hn
+    [Elab.step] [0.949641] ✅️ decide +kernel
+      [Elab.step] [0.949613] ✅️ decide +kernel
+        [Elab.step] [0.949595] ✅️ decide +kernel
+          [addDecl] [0.949228] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hn._proof_1]
+            [Kernel] [0.949146] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hn._proof_1]
+info: src/Lemmas/Q4SparseG0B0Data.lean:17:0: [Elab.command] [7.584867] ✅️ theorem front : (z.take 512).all q = true := by decide +kernel
+  [Elab.definition.value] [7.583545] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.front
+    [Elab.step] [7.583432] ✅️ decide +kernel
+      [Elab.step] [7.583411] ✅️ decide +kernel
+        [Elab.step] [7.583390] ✅️ decide +kernel
+          [addDecl] [7.583035] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.front._proof_1]
+            [Kernel] [7.582947] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.front._proof_1]
+info: src/Lemmas/Q4SparseG0B0Data.lean:18:0: [Elab.command] [6.170651] ✅️ theorem heavy : ((z.drop 1167).take 1).all q = true := by decide +kernel
+  [Elab.definition.value] [6.169256] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.heavy
+    [Elab.step] [6.169129] ✅️ decide +kernel
+      [Elab.step] [6.169108] ✅️ decide +kernel
+        [Elab.step] [6.169089] ✅️ decide +kernel
+          [addDecl] [6.168778] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.heavy._proof_1]
+            [Kernel] [6.168701] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.heavy._proof_1]
+ℹ [9299/9436] Replayed Lemmas.Q4SparseChunker
+info: src/Lemmas/Q4SparseChunker.lean:22:0: 'E6Sp4InstantonComplex.Q4Replay.Lane.MG0.testRows' depends on axioms: [propext]
+ℹ [9335/9436] Replayed Lemmas.Q4DeletedLane14A
+info: src/Lemmas/Q4DeletedLane14A.lean:10:0: [Elab.command] [2.201140] ✅️ theorem h0 : (z.take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [2.200085] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B14.h0
+    [Elab.step] [2.199971] ✅️ decide +kernel
+      [Elab.step] [2.199952] ✅️ decide +kernel
+        [Elab.step] [2.199932] ✅️ decide +kernel
+          [addDecl] [2.199431] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B14.h0._proof_1]
+            [Kernel] [2.199316] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B14.h0._proof_1]
+info: src/Lemmas/Q4DeletedLane14A.lean:9:0: [Elab.command] [2.201280] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h0 : (z.take 256).all q = true := by decide +kernel
+info: src/Lemmas/Q4DeletedLane14A.lean:13:0: [Elab.command] [5.542699] ✅️ theorem h1 : ((z.drop 256).take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [5.541499] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B14.h1
+    [Elab.step] [5.541399] ✅️ decide +kernel
+      [Elab.step] [5.541383] ✅️ decide +kernel
+        [Elab.step] [5.541364] ✅️ decide +kernel
+          [addDecl] [5.541076] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B14.h1._proof_1]
+            [Kernel] [5.540985] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B14.h1._proof_1]
+info: src/Lemmas/Q4DeletedLane14A.lean:12:0: [Elab.command] [5.542886] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h1 : ((z.drop 256).take 256).all q = true := by decide +kernel
+Build completed successfully (9436 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E6Sp4InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

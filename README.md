@@ -10,6 +10,12 @@ accompanies it.
 
 ## Results
 
+### December 7, 2026
+
+| Result | Paper | Artifacts |
+| --- | --- | --- |
+| [Instanton Symbols for the Twelve Exceptional Compact Symmetric Pairs](exceptional_instanton_symbols/) | [PDF](exceptional_instanton_symbols/paper.pdf) · [TeX](exceptional_instanton_symbols/paper.tex) | [Lean 4 (12 spaces)](exceptional_instanton_symbols/lean/) · [Python checks](exceptional_instanton_symbols/supplementary_checks.py) · [Manifest](exceptional_instanton_symbols/verification.json) |
+
 ### December 6, 2026
 
 | Result | Paper | Artifacts |

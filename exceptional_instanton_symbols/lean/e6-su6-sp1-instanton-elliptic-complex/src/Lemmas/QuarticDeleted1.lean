@@ -1,0 +1,7 @@
+import Lemmas.QuarticDeletedRange
+namespace E6Su6Sp1InstantonComplex.RankSlice.DeletedCert
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 16384
+set_option Elab.async false
+delrange low1 1 7 1 1328
+end E6Su6Sp1InstantonComplex.RankSlice.DeletedCert

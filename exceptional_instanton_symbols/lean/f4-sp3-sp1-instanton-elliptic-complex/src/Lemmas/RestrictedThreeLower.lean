@@ -1,0 +1,42 @@
+import Lemmas.DeleteCert00
+import Lemmas.DeleteCertA
+import Lemmas.DeleteCertB
+import Lemmas.DeleteCertC
+import Lemmas.DeleteCertD
+import Lemmas.DeleteCertE
+import Lemmas.DeleteCertF
+import Lemmas.DeleteCertG
+namespace F4Sp3Sp1InstantonComplex
+open DeleteRank
+theorem restricted_three_lower (i : Fin 28) : 620 ≤ Module.finrank ℂ (C3a.map (erase i)) := by
+  apply stream_lower
+  fin_cases i
+  exact cert00
+  exact cert01
+  exact cert02
+  exact cert03
+  exact cert04
+  exact cert05
+  exact cert06
+  exact cert07
+  exact cert08
+  exact cert09
+  exact cert10
+  exact cert11
+  exact cert12
+  exact cert13
+  exact cert14
+  exact cert15
+  exact cert16
+  exact cert17
+  exact cert18
+  exact cert19
+  exact cert20
+  exact cert21
+  exact cert22
+  exact cert23
+  exact cert24
+  exact cert25
+  exact cert26
+  exact cert27
+end F4Sp3Sp1InstantonComplex

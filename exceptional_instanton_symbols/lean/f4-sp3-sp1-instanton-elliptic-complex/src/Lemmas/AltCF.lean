@@ -1,0 +1,41 @@
+import Lemmas.DeleteEquiv
+import Mathlib.LinearAlgebra.ExteriorPower.Basis
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+namespace F4Sp3Sp1InstantonComplex
+noncomputable section
+abbrev CV := Fin 28 → ℂ
+abbrev AltCF (k : ℕ) := CV [⋀^Fin k]→ₗ[ℂ] ℂ
+abbrev cb := Pi.basisFun ℂ (Fin 28)
+def tupleEmb (k : ℕ) : IncTuple k ≃ (Fin k ↪o Fin 28) where
+  toFun t := OrderEmbedding.ofStrictMono t.val t.property
+  invFun t := ⟨t,t.strictMono⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+def altIdx (k : ℕ) := (tupleEmb k).trans Set.powersetCard.ofFinEmbEquiv
+def cfAlt (k : ℕ) : CF k ≃ₗ[ℂ] AltCF k :=
+  ((Module.Basis.exteriorPower k cb).reindex (altIdx k).symm).constr ℂ ≪≫ₗ exteriorPower.alternatingMapLinearEquiv.symm
+theorem cfAlt_apply {k} (a : CF k) (t : IncTuple k) : cfAlt k a (cb ∘ t.val) = a t := by
+  change ((Module.Basis.exteriorPower k cb).reindex (altIdx k).symm).constr ℂ a (exteriorPower.ιMulti ℂ k (cb ∘ t.val)) = a t
+  convert Module.Basis.constr_basis ((Module.Basis.exteriorPower k cb).reindex (altIdx k).symm) ℂ a t using 2
+  simp [Module.Basis.reindex_apply,exteriorPower.basis_apply,exteriorPower.ιMulti_family,altIdx,tupleEmb]; rfl
+theorem cfAlt_inv {k} (a : AltCF k) (t : IncTuple k) : (cfAlt k).symm a t = a (cb ∘ t.val) := by simpa using (cfAlt_apply ((cfAlt k).symm a) t).symm
+abbrev cpull (e : CV ≃ₗ[ℂ] CV) (k : ℕ) : CF k ≃ₗ[ℂ] CF k := cfAlt k ≪≫ₗ AlternatingMap.domLCongr ℂ ℂ (Fin k) ℂ e.symm ≪≫ₗ (cfAlt k).symm
+def cpull1 (e : CV ≃ₗ[ℂ] CV) : CV ≃ₗ[ℂ] CV := cb.constr ℂ ≪≫ₗ (e.symm.arrowCongr (LinearEquiv.refl ℂ ℂ)) ≪≫ₗ (cb.constr ℂ).symm
+theorem cpull_apply {k} (e : CV ≃ₗ[ℂ] CV) (a : CF k) (t : IncTuple k) : cpull e k a t = cfAlt k a (fun j => e (cb (t.val j))) := cfAlt_inv _ _
+theorem cfAlt_wedge {k} (z : CV) (a : CF k) : cfAlt (k+1) (cwedge z a) = AlternatingMap.alternatizeUncurryFin ((cb.constr ℂ z).smulRight (cfAlt k a)) := by
+  apply (cfAlt (k+1)).symm.injective
+  ext t
+  rw [LinearEquiv.symm_apply_apply,cfAlt_inv,AlternatingMap.alternatizeUncurryFin_apply]
+  change (∑ j : Fin (k+1), (-1:ℂ)^(j:ℕ) * z (t.val j) * a (delT t j)) = _
+  apply Finset.sum_congr rfl; intro j _
+  change _ = _ • (((cb.constr ℂ z) (cb (t.val j))) • ((cfAlt k a) (cb ∘ (delT t j).val)))
+  rw [cfAlt_apply,Module.Basis.constr_basis]; simp [mul_assoc]
+theorem cpull_wedge {k} (e : CV ≃ₗ[ℂ] CV) (z : CV) (a : CF k) : cpull e (k+1) (cwedge z a) = cwedge (cpull1 e z) (cpull e k a) := by
+  funext t
+  rw [cpull_apply,cfAlt_wedge,AlternatingMap.alternatizeUncurryFin_apply]
+  change _ = ∑ j : Fin (k+1), (-1:ℂ)^(j:ℕ) * cpull1 e z (t.val j) * cpull e k a (delT t j)
+  apply Finset.sum_congr rfl; intro j _; rw [cpull_apply]
+  change (-1:ℤ)^(j:ℕ) • ((cb.constr ℂ z (e (cb (t.val j)))) • (cfAlt k a (fun r => e (cb ((delT t j).val r))))) = _ * (cb.constr ℂ z (e (cb (t.val j)))) * _
+  simp [mul_assoc]
+end
+end F4Sp3Sp1InstantonComplex

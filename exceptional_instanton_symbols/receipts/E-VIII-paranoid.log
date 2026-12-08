@@ -1,0 +1,256 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:158:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8So16InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9046/9225] Replayed Lemmas.OrbitRankSemi
+warning: src/Lemmas/OrbitRankSemi.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9225] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9225] Replayed Lemmas.Model
+warning: src/Lemmas/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9060/9225] Replayed Lemmas.SparseRank
+warning: src/Lemmas/SparseRank.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9095/9225] Replayed Lemmas.MonomialBlocks
+warning: src/Lemmas/MonomialBlocks.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9157/9225] Replayed Lemmas.CompactForms
+warning: src/Lemmas/CompactForms.lean:32:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CompactForms.lean:32:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (9225 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8So16InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+
+thread 'thread_3' (6) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+nanoda kernel rejected the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Lemmas.FullQuarticAssembly.0.E8So16InstantonComplex.checked._proof_1_1: lean4lean took 4274
+[anonymous]:thmDecl _private.Lemmas.QuarticSparseSeventyOne.0.E8So16InstantonComplex.QuarticSparse.del._proof_1_1: lean4lean took 12372
+[anonymous]:thmDecl _private.Lemmas.CubicOrbitSmall.0.E8So16InstantonComplex.v2._proof_1: lean4lean took 2573
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left2._proof_1_1: lean4lean took 14930
+[anonymous]:thmDecl _private.Lemmas.XorCoordinates.0.E8So16InstantonComplex.parity._proof_1_1: lean4lean took 97649
+[anonymous]:thmDecl _private.Lemmas.TwoSupport.0.E8So16InstantonComplex.hits_all._proof_1_1: lean4lean took 40053
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_5: lean4lean took 2027
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_9: lean4lean took 1937
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_3: lean4lean took 1758
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_13: lean4lean took 2263
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_8: lean4lean took 2123
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_7: lean4lean took 2045
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_1: lean4lean took 2432
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_6: lean4lean took 1945
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_10: lean4lean took 2130
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_12: lean4lean took 2296
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_4: lean4lean took 1841
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_15: lean4lean took 2028
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_2: lean4lean took 1560
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_14: lean4lean took 2197
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.rawOK._proof_1_11: lean4lean took 2084
+[anonymous]:thmDecl _private.Lemmas.AxisCharacter.0.E8So16InstantonComplex.bOK._proof_1_1: lean4lean took 1064
+[anonymous]:thmDecl _private.Lemmas.AxisSparseMatrix.0.E8So16InstantonComplex.atOK._proof_1_1: lean4lean took 2993
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_10: lean4lean took 1971
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_9: lean4lean took 2176
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_11: lean4lean took 2129
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_5: lean4lean took 2030
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_7: lean4lean took 2119
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_1: lean4lean took 1265
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_8: lean4lean took 1782
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_15: lean4lean took 1863
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_6: lean4lean took 1841
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_13: lean4lean took 1814
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_14: lean4lean took 1890
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_2: lean4lean took 1630
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_4: lean4lean took 1604
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_3: lean4lean took 1690
+[anonymous]:thmDecl _private.Lemmas.AxisTranslation.0.E8So16InstantonComplex.certificate._proof_1_12: lean4lean took 1541
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_39: lean4lean took 1108
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_41: lean4lean took 1083
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_40: lean4lean took 1173
+[anonymous]:thmDecl E8So16InstantonComplex.Neutral.pivA3._proof_1: lean4lean took 15301
+[anonymous]:thmDecl E8So16InstantonComplex.swInvol._proof_1_1: lean4lean took 1342
+[anonymous]:thmDecl E8So16InstantonComplex.swQbit._proof_1_1: lean4lean took 2573
+[anonymous]:thmDecl _private.Lemmas.ModeSwap.0.E8So16InstantonComplex.swSgnInv._proof_1_1: lean4lean took 1185
+[anonymous]:thmDecl E8So16InstantonComplex.swSgnSame._proof_1_1: lean4lean took 1304
+[anonymous]:thmDecl E8So16InstantonComplex.swMask._proof_1_1: lean4lean took 1022
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_2: lean4lean took 2148
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_11: lean4lean took 2259
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_12: lean4lean took 2552
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_3: lean4lean took 2468
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_7: lean4lean took 2465
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_13: lean4lean took 2695
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_14: lean4lean took 2371
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_15: lean4lean took 2408
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_4: lean4lean took 2087
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_9: lean4lean took 2152
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_10: lean4lean took 2363
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_5: lean4lean took 2182
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_8: lean4lean took 2109
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_6: lean4lean took 2296
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c1._proof_1_1: lean4lean took 4787
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_2: lean4lean took 2128
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_12: lean4lean took 2179
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_15: lean4lean took 2241
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_5: lean4lean took 2104
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_13: lean4lean took 2288
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_1: lean4lean took 4971
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_3: lean4lean took 2372
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_10: lean4lean took 2120
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_14: lean4lean took 2478
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_8: lean4lean took 2656
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_9: lean4lean took 2932
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_6: lean4lean took 2734
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_7: lean4lean took 2191
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_11: lean4lean took 2113
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c4._proof_1_4: lean4lean took 2267
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_12: lean4lean took 2186
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_14: lean4lean took 2123
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_7: lean4lean took 2198
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_4: lean4lean took 2239
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_11: lean4lean took 2525
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_8: lean4lean took 2257
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_15: lean4lean took 2231
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_10: lean4lean took 2276
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_2: lean4lean took 2384
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_3: lean4lean took 2163
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_5: lean4lean took 2148
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_1: lean4lean took 5021
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_13: lean4lean took 2414
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_6: lean4lean took 2271
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c3._proof_1_9: lean4lean took 2365
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_7: lean4lean took 2161
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_12: lean4lean took 2200
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_3: lean4lean took 2293
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_9: lean4lean took 2311
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_6: lean4lean took 2130
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_11: lean4lean took 2436
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_4: lean4lean took 2329
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_8: lean4lean took 2182
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_14: lean4lean took 2213
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_10: lean4lean took 2277
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_1: lean4lean took 4710
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_13: lean4lean took 2475
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_2: lean4lean took 2344
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_5: lean4lean took 2379
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c5._proof_1_15: lean4lean took 2396
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_15: lean4lean took 2420
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_6: lean4lean took 2206
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_2: lean4lean took 2178
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_7: lean4lean took 2033
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_13: lean4lean took 2248
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_1: lean4lean took 5135
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_4: lean4lean took 2141
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_10: lean4lean took 2322
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_14: lean4lean took 2141
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_9: lean4lean took 2261
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_5: lean4lean took 2461
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_3: lean4lean took 2282
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_11: lean4lean took 2459
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_8: lean4lean took 2131
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c2._proof_1_12: lean4lean took 2246
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_14: lean4lean took 2125
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_2: lean4lean took 2295
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_15: lean4lean took 2177
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_3: lean4lean took 2424
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_12: lean4lean took 2116
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_9: lean4lean took 2310
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_10: lean4lean took 2110
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_4: lean4lean took 2383
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_7: lean4lean took 2099
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_5: lean4lean took 2224
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_8: lean4lean took 2223
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_6: lean4lean took 2233
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_11: lean4lean took 2373
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_13: lean4lean took 2339
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c0._proof_1_1: lean4lean took 4841
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_7: lean4lean took 2279
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_1: lean4lean took 5134
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_5: lean4lean took 2160
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_6: lean4lean took 2210
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_15: lean4lean took 2146
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_3: lean4lean took 2184
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_10: lean4lean took 2261
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_2: lean4lean took 2597
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_4: lean4lean took 2632
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_11: lean4lean took 2701
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_8: lean4lean took 2385
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_9: lean4lean took 2374
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_13: lean4lean took 2125
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_14: lean4lean took 2255
+[anonymous]:thmDecl _private.Lemmas.ModeSwapEntries.0.E8So16InstantonComplex.c6._proof_1_12: lean4lean took 2189
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.part02._proof_1_1: lean4lean took 17801
+[anonymous]:thmDecl _private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1: lean4lean took 243559
+[anonymous]:thmDecl E8So16InstantonComplex.c3_nodup._proof_1_1: lean4lean took 1134
+[anonymous]:thmDecl _private.Lemmas.NeutralSeven.0.E8So16InstantonComplex.Neutral.hpb._proof_1: lean4lean took 21024
+[anonymous]:thmDecl _private.Lemmas.FockSymmetry.0.E8So16InstantonComplex.atarget._proof_1_1: lean4lean took 3281
+[anonymous]:thmDecl _private.Lemmas.CubicRepColumns.0.E8So16InstantonComplex.CRep.mate_ok._proof_1_1: lean4lean took 31709
+[anonymous]:thmDecl _private.Lemmas.CubicOrbitSmall.0.E8So16InstantonComplex.v0._proof_1: lean4lean took 1358
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_deleted._proof_38: lean4lean took 2974
+[anonymous]:thmDecl _private.Lemmas.QuarticSupport.0.E8So16InstantonComplex.pairbound._proof_1_1: lean4lean took 21370
+[anonymous]:thmDecl _private.Lemmas.SplitModel.0.E8So16InstantonComplex.cmasks._proof_1_1: lean4lean took 2063
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.part01._proof_1_1: lean4lean took 19517
+[anonymous]:thmDecl _private.Lemmas.QuarticSmallRepsDiagonal.0.E8So16InstantonComplex.row._proof_1: lean4lean took 1246
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.right3._proof_1_1: lean4lean took 21512
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_four._proof_40: lean4lean took 1106
+[anonymous]:thmDecl _private.Lemmas.QuarticSparseSeventyOne.0.E8So16InstantonComplex.QuarticSparse.full._proof_1_1: lean4lean took 17460
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_two._proof_42: lean4lean took 1125
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_6: lean4lean took 1058
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_38: lean4lean took 2897
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_25: lean4lean took 1290
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_34: lean4lean took 1266
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_37: lean4lean took 1507
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_12: lean4lean took 1127
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_15: lean4lean took 1495
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_22: lean4lean took 1524
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_eight._proof_10: lean4lean took 1284
+[anonymous]:thmDecl _private.Lemmas.QuarticAutoMidA.0.E8So16InstantonComplex.checks._proof_1_1: lean4lean took 418080
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.part00._proof_1_1: lean4lean took 52263
+[anonymous]:thmDecl _private.Lemmas.CubicTotals.0.E8So16InstantonComplex.c3_ways._proof_1_1: lean4lean took 1579
+[anonymous]:thmDecl E8So16InstantonComplex.c3_cases_complete._proof_1_1: lean4lean took 1709
+[anonymous]:thmDecl _private.Lemmas.CentralCharacters.0.E8So16InstantonComplex.Central.rows._proof_1_1: lean4lean took 29120
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left0._proof_1_1: lean4lean took 52829
+[anonymous]:thmDecl E8So16InstantonComplex.c3_central_six._proof_17: lean4lean took 1195
+[anonymous]:thmDecl E8So16InstantonComplex.Central.freeze_ok._proof_1_1: lean4lean took 8514
+[anonymous]:thmDecl E8So16InstantonComplex.Central.band_zero._proof_1_1: lean4lean took 53799
+[anonymous]:thmDecl E8So16InstantonComplex.Central.band_two._proof_1_1: lean4lean took 52128
+[anonymous]:thmDecl E8So16InstantonComplex.Central.band_three._proof_1_1: lean4lean took 50507
+[anonymous]:thmDecl E8So16InstantonComplex.Central.band_one._proof_1_1: lean4lean took 48527
+[anonymous]:thmDecl _private.Lemmas.CentralSeeds.0.E8So16InstantonComplex.Central.smallCheck._proof_1_1: lean4lean took 1064
+[anonymous]:thmDecl _private.Lemmas.CentralCharacters.0.E8So16InstantonComplex.Central.cols._proof_1_1: lean4lean took 16886
+[anonymous]:thmDecl _private.Lemmas.QuarticOrbitCount.0.E8So16InstantonComplex.weighted_eval._proof_1_1: lean4lean took 24911
+[anonymous]:thmDecl _private.Lemmas.CompactChange.0.E8So16InstantonComplex.ofIx._proof_1_1: lean4lean took 8499
+[anonymous]:thmDecl _private.Lemmas.DelMedium262.0.E8So16InstantonComplex.checked._proof_1_1: lean4lean took 222225
+[anonymous]:thmDecl _private.Lemmas.CompactChange.0.E8So16InstantonComplex.toIx._proof_1_1: lean4lean took 9862
+[anonymous]:thmDecl _private.Lemmas.DeletedOrbitCount.0.E8So16InstantonComplex.valCheck._proof_1_1: lean4lean took 1402
+[anonymous]:thmDecl E8So16InstantonComplex.Neutral.ea0._proof_1: lean4lean took 3682
+[anonymous]:thmDecl _private.Lemmas.RealQuadraticDimensions.0.E8So16InstantonComplex.diag._proof_1_1: lean4lean took 19104
+[anonymous]:thmDecl E8So16InstantonComplex.QuarticSparse.rank16._proof_1_1: lean4lean took 7613
+[anonymous]:thmDecl E8So16InstantonComplex.QuarticSparse.rank16._proof_1_2: lean4lean took 7136
+[anonymous]:thmDecl _private.Lemmas.DeletedAssemblyReps.0.E8So16InstantonComplex.cok._proof_1_1: lean4lean took 8051
+[anonymous]:thmDecl E8So16InstantonComplex.DelMedium.D268.h2._proof_1_1: lean4lean took 9797
+[anonymous]:thmDecl _private.Lemmas.QuarticSmallRepsDiagonal.0.E8So16InstantonComplex.widths._proof_1_1: lean4lean took 11475
+[anonymous]:thmDecl _private.Lemmas.QuarticSmallRepsDiagonal.0.E8So16InstantonComplex.minor._proof_1_1: lean4lean took 10272
+[anonymous]:thmDecl _private.Lemmas.QuarticSparseDeletedTwoThirtyFour.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1: lean4lean took 142438
+[anonymous]:thmDecl _private.Lemmas.QuarticSmallRepsSixteen.0.E8So16InstantonComplex.checkI._proof_1_1: lean4lean took 5741
+[anonymous]:thmDecl _private.Lemmas.NeutralOne.0.E8So16InstantonComplex.Neutral.hec._proof_1: lean4lean took 8018
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.access_ok._proof_1_1: lean4lean took 26349
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.part03._proof_1_1: lean4lean took 20373
+[anonymous]:thmDecl E8So16InstantonComplex.Neutral.src_ok: lean4lean took 12923
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left3._proof_1_1: lean4lean took 17159
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left1._proof_1_1: lean4lean took 42543
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left4._proof_1_1: lean4lean took 13556
+uncaught exception: at E8So16InstantonComplex.Neutral.leftOK: (kernel) deterministic timeout
+lean4lean kernel rejected the solution
+Running nanoda kernel on solution
+
+thread 'thread_0' (3) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+nanoda kernel rejected the solution
+Running con-leche kernel on solution

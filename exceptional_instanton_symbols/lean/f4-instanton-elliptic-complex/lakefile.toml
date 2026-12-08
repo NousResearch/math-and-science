@@ -1,0 +1,24 @@
+name = "f4_instanton_elliptic_complex"
+srcDir = "src"
+defaultTargets = ["Lemmas", "Main"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Lemmas"
+globs = ["Lemmas.+"]
+
+[[lean_lib]]
+name = "Main"
+roots = ["Statements", "Main"]
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = ".."

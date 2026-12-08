@@ -1,0 +1,735 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:182:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E6Su6Sp1InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9161] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9161] Replayed Lemmas.Frozen
+warning: src/Lemmas/Frozen.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9056/9161] Replayed Lemmas.TransportAlt
+warning: src/Lemmas/TransportAlt.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/TransportAlt.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9060/9161] Replayed Lemmas.TransportMix
+warning: src/Lemmas/TransportMix.lean:39:127: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9071/9161] Replayed Lemmas.RankExactTable
+warning: src/Lemmas/RankExactTable.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9074/9161] Replayed Lemmas.RankFastThree
+warning: src/Lemmas/RankFastThree.lean:17:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/RankFastThree.lean:21:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/RankFastThree.lean:25:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/RankFastThree.lean:17:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/RankFastThree.lean:21:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/RankFastThree.lean:25:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9078/9161] Replayed Lemmas.RankFastFour
+warning: src/Lemmas/RankFastFour.lean:23:84: This simp argument is unused:
+  ← Fin.lt_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encode, key, pack, Fin.tail, h]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankFastFour.lean:24:70: This simp argument is unused:
+  ← Fin.lt_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encode, h]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankFastFour.lean:27:84: This simp argument is unused:
+  ← Fin.lt_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encode, key, pack, Fin.tail, h]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankFastFour.lean:28:70: This simp argument is unused:
+  ← Fin.lt_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encode, h]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankFastFour.lean:31:84: This simp argument is unused:
+  ← Fin.lt_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encode, key, pack, Fin.tail, h]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankFastFour.lean:32:70: This simp argument is unused:
+  ← Fin.lt_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encode, h]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankFastFour.lean:35:66: This simp argument is unused:
+  ← Fin.lt_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encode, h, key, pack, Fin.tail]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankFastFour.lean:36:70: This simp argument is unused:
+  ← Fin.lt_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encode, h]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankFastFour.lean:23:99: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/RankFastFour.lean:27:99: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/RankFastFour.lean:31:99: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/RankFastFour.lean:35:99: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/RankFastFour.lean:23:99: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/RankFastFour.lean:27:99: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/RankFastFour.lean:31:99: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/RankFastFour.lean:35:99: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9082/9161] Replayed Lemmas.RankQuarticBuckets
+warning: src/Lemmas/RankQuarticBuckets.lean:21:73: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankQuarticBuckets.lean:21:82: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankQuarticBuckets.lean:23:122: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/RankQuarticBuckets.lean:23:131: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9100/9161] Replayed Lemmas.QuarticBulk32A
+info: src/Lemmas/QuarticBulk32A.lean:6:0: E6Su6Sp1InstantonComplex.FullIndex.mid32a : RankSlice.segmentRank 32 8 = 671
+ℹ [9101/9161] Replayed Lemmas.QuarticBulk40
+info: src/Lemmas/QuarticBulk40.lean:6:0: E6Su6Sp1InstantonComplex.FullIndex.mid40 : RankSlice.segmentRank 40 8 = 438
+ℹ [9102/9161] Replayed Lemmas.QuarticBulk48
+info: src/Lemmas/QuarticBulk48.lean:6:0: E6Su6Sp1InstantonComplex.FullIndex.mid48 : RankSlice.segmentRank 48 16 = 347
+ℹ [9103/9161] Replayed Lemmas.QuarticBulk64
+info: src/Lemmas/QuarticBulk64.lean:6:0: E6Su6Sp1InstantonComplex.FullIndex.mid64 : RankSlice.segmentRank 64 64 = 102
+ℹ [9104/9161] Replayed Lemmas.QuarticBulk128
+info: src/Lemmas/QuarticBulk128.lean:6:0: E6Su6Sp1InstantonComplex.FullIndex.mid128 : RankSlice.segmentRank 128 32 = 697
+ℹ [9108/9161] Replayed Lemmas.QuarticBulk224
+info: src/Lemmas/QuarticBulk224.lean:6:0: E6Su6Sp1InstantonComplex.FullIndex.mid224 : RankSlice.segmentRank 224 32 = 659
+ℹ [9109/9161] Replayed Lemmas.QuarticBulk256
+info: src/Lemmas/QuarticBulk256.lean:6:0: E6Su6Sp1InstantonComplex.FullIndex.mid256 : RankSlice.segmentRank 256 128 = 129
+ℹ [9111/9161] Replayed Lemmas.QuarticBulk176
+info: src/Lemmas/QuarticBulk176.lean:7:0: E6Su6Sp1InstantonComplex.FullIndex.mid176 : RankSlice.segmentRank 176 8 = 753
+ℹ [9112/9161] Replayed Lemmas.QuarticBulk184
+info: src/Lemmas/QuarticBulk184.lean:7:0: E6Su6Sp1InstantonComplex.FullIndex.mid184b : RankSlice.segmentRank 184 7 = 710
+ℹ [9119/9161] Replayed Lemmas.QuarticBulkCore
+info: src/Lemmas/QuarticBulkCore.lean:22:0: E6Su6Sp1InstantonComplex.FullCore.core28 : segmentRank 28 4 = 519
+ℹ [9121/9161] Replayed Lemmas.QuarticBulk5
+info: src/Lemmas/QuarticBulk5.lean:7:0: E6Su6Sp1InstantonComplex.FullCore.core5 : RankSlice.segmentRank 5 5 = 954
+ℹ [9124/9161] Replayed Lemmas.FullFour
+info: src/Lemmas/FullFour.lean:13:0: E6Su6Sp1InstantonComplex.FullCore.core15 : RankSlice.segmentRank 15 5 = 825
+⚠ [9126/9161] Replayed Lemmas.QuarticScreenIndex
+warning: src/Lemmas/QuarticScreenIndex.lean:39:107: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [screenCols, List.mem_flatMap, List.mem_finRange, true_and, List.mem_map, Prod.exists,
+    Prod.mk.injEq, Prod.snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuarticScreenIndex.lean:39:116: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [screenCols, List.mem_flatMap, List.mem_finRange, true_and, List.mem_map, Prod.exists,
+    Prod.mk.injEq, Prod.fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9127/9161] Replayed Lemmas.QuarticPairTable
+warning: src/Lemmas/QuarticPairTable.lean:24:134: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/QuarticPairTable.lean:24:134: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [9128/9161] Replayed Lemmas.QuarticDeletedChunk
+info: src/Lemmas/QuarticDeletedChunk.lean:32:0: E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.study : claim 384 16 49
+⚠ [9150/9161] Replayed Lemmas.LowestWeight
+warning: src/Lemmas/LowestWeight.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (9161 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E6Su6Sp1InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankFast.pairs_eq._proof_1_1: lean4lean took 18761
+[anonymous]:thmDecl _private.Lemmas.RankQuarticBuckets.0.E6Su6Sp1InstantonComplex.RankSlice.offEq._proof_1_1: lean4lean took 7375
+[anonymous]:thmDecl _private.Lemmas.RankQuarticBuckets.0.E6Su6Sp1InstantonComplex.RankSlice.slotSpec._proof_1_1: lean4lean took 1347
+[anonymous]:thmDecl _private.Lemmas.QuarticFullIndex.0.E6Su6Sp1InstantonComplex.FullIndex.leftChk._proof_1_1: lean4lean took 5783
+[anonymous]:thmDecl _private.Lemmas.QuarticFullIndex.0.E6Su6Sp1InstantonComplex.FullIndex.rightChk._proof_1_1: lean4lean took 6366
+[anonymous]:thmDecl _private.Lemmas.QuarticPairTable.0.E6Su6Sp1InstantonComplex.RankSlice.sounds._proof_1_1: lean4lean took 4658
+[anonymous]:thmDecl _private.Lemmas.QuarticPairTable.0.E6Su6Sp1InstantonComplex.RankSlice.covers._proof_1_1: lean4lean took 4127
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low16_b18._proof_1: lean4lean took 7192
+[anonymous]:thmDecl _private.Lemmas.SuThree.0.E6Su6Sp1InstantonComplex.su3_run._proof_1_1: lean4lean took 33931
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_172._proof_1: lean4lean took 5392
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b1002._proof_1: lean4lean took 6524
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKD._proof_1_5: lean4lean took 10984
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKD._proof_1_4: lean4lean took 12126
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKD._proof_1_8: lean4lean took 2351
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKD._proof_1_2: lean4lean took 11194
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKD._proof_1_7: lean4lean took 2127
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKD._proof_1_6: lean4lean took 1729
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKD._proof_1_1: lean4lean took 11862
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKD._proof_1_3: lean4lean took 11323
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_194._proof_1: lean4lean took 10552
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.weightZero._proof_1: lean4lean took 86730
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low8_b14._proof_1: lean4lean took 19759
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_48._proof_1_1: lean4lean took 1132
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_162._proof_1: lean4lean took 3372
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.h988._proof_1_1: lean4lean took 13898
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1016_b1019._proof_1: lean4lean took 8387
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_37._proof_1_1: lean4lean took 7704
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low24_b24._proof_1: lean4lean took 14885
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_93: lean4lean took 1343
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c672._proof_1_1: lean4lean took 2185
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c416._proof_1_1: lean4lean took 1861
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1016_b1021._proof_1: lean4lean took 16431
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high864_b888._proof_1: lean4lean took 1322
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a64._proof_1_1: lean4lean took 3295
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low16_b16._proof_1: lean4lean took 15828
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_44: lean4lean took 1252
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_187._proof_1: lean4lean took 11800
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_176._proof_1: lean4lean took 14561
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_9: lean4lean took 11848
+[anonymous]:thmDecl _private.Lemmas.AxisAction.0.E6Su6Sp1InstantonComplex.injA._proof_1_1: lean4lean took 1250
+[anonymous]:thmDecl _private.Lemmas.RankQuarticBlocks.0.E6Su6Sp1InstantonComplex.RankSlice.weight2._proof_1_1: lean4lean took 22228
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_71: lean4lean took 1093
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_100: lean4lean took 1250
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_24: lean4lean took 1215
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_83: lean4lean took 1176
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_82: lean4lean took 1268
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_84: lean4lean took 1249
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_97: lean4lean took 1184
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_7: lean4lean took 1198
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_101: lean4lean took 1196
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_61: lean4lean took 1216
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_25: lean4lean took 1190
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_103: lean4lean took 1177
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_42: lean4lean took 1800
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_86: lean4lean took 1372
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_79: lean4lean took 1737
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_45: lean4lean took 1309
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_96: lean4lean took 1215
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_47: lean4lean took 1209
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_41: lean4lean took 1726
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_65: lean4lean took 1190
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_18: lean4lean took 1287
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_53: lean4lean took 1080
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_19: lean4lean took 1230
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_11: lean4lean took 1264
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_32: lean4lean took 1255
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_33: lean4lean took 1323
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_59: lean4lean took 1252
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_102: lean4lean took 1213
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_60: lean4lean took 1237
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_27: lean4lean took 1208
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_8: lean4lean took 1270
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_81: lean4lean took 1628
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_80: lean4lean took 1611
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_28: lean4lean took 1294
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_15: lean4lean took 1265
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_73: lean4lean took 1176
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_20: lean4lean took 1309
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_109: lean4lean took 1259
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_23: lean4lean took 1353
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_21: lean4lean took 1236
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_99: lean4lean took 1160
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_98: lean4lean took 1155
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_92: lean4lean took 1255
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_90: lean4lean took 1144
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_63: lean4lean took 1145
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_78: lean4lean took 1615
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_17: lean4lean took 1255
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_6: lean4lean took 1230
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_39: lean4lean took 1748
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_72: lean4lean took 1098
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_106: lean4lean took 1302
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_29: lean4lean took 1224
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_91: lean4lean took 1239
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_16: lean4lean took 1218
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_64: lean4lean took 1167
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_55: lean4lean took 1055
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_54: lean4lean took 1107
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_9: lean4lean took 1217
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_94: lean4lean took 1183
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_89: lean4lean took 1231
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_10: lean4lean took 1181
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_34: lean4lean took 1235
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_30: lean4lean took 1177
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_1: lean4lean took 4003
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_26: lean4lean took 1218
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_105: lean4lean took 1227
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_95: lean4lean took 1143
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_56: lean4lean took 1123
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_66: lean4lean took 1138
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_51: lean4lean took 1237
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_87: lean4lean took 1338
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_43: lean4lean took 1722
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_5: lean4lean took 1796
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_48: lean4lean took 1259
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_107: lean4lean took 1225
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_67: lean4lean took 1123
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_69: lean4lean took 1137
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_50: lean4lean took 1212
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_85: lean4lean took 1256
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_77: lean4lean took 1578
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_40: lean4lean took 2204
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_70: lean4lean took 1060
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_46: lean4lean took 1291
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_4: lean4lean took 1675
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_3: lean4lean took 1683
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_14: lean4lean took 1280
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_68: lean4lean took 1037
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_49: lean4lean took 1278
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_62: lean4lean took 1112
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_57: lean4lean took 1110
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_88: lean4lean took 1227
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_22: lean4lean took 1225
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_58: lean4lean took 1050
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_31: lean4lean took 1266
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_13: lean4lean took 1208
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_104: lean4lean took 1259
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_12: lean4lean took 1275
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_108: lean4lean took 1336
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_111: lean4lean took 1335
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_52: lean4lean took 1362
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_2: lean4lean took 1864
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_110: lean4lean took 1387
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.axis_certificate._proof_1_35: lean4lean took 1183
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.central0._proof_1: lean4lean took 104536
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_6: lean4lean took 12635
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a52._proof_1: lean4lean took 3627
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_5._proof_1: lean4lean took 8433
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_145._proof_1_1: lean4lean took 1158
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.h968._proof_1_1: lean4lean took 5171
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high864_b884._proof_1: lean4lean took 1581
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_12._proof_1: lean4lean took 16899
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_181._proof_1: lean4lean took 4794
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high768_b780._proof_1: lean4lean took 1432
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high864_b864._proof_1: lean4lean took 9071
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_175._proof_1: lean4lean took 11736
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b214._proof_1: lean4lean took 7163
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_5: lean4lean took 12339
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_4: lean4lean took 12328
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_1: lean4lean took 13772
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_10: lean4lean took 11989
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_7: lean4lean took 11895
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_2: lean4lean took 13454
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_8: lean4lean took 12429
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKA._proof_1_3: lean4lean took 13118
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_2: lean4lean took 12642
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_4: lean4lean took 11878
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_1: lean4lean took 11920
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_9: lean4lean took 13185
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_10: lean4lean took 12292
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_6: lean4lean took 12333
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_5: lean4lean took 12505
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_3: lean4lean took 12195
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_7: lean4lean took 12280
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKB._proof_1_8: lean4lean took 12993
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_6: lean4lean took 12387
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_2: lean4lean took 12106
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_8: lean4lean took 12060
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_1: lean4lean took 12014
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_5: lean4lean took 12467
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_4: lean4lean took 11952
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_7: lean4lean took 12273
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_3: lean4lean took 12921
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_9: lean4lean took 16270
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.trOKC._proof_1_10: lean4lean took 29890
+[anonymous]:thmDecl Field.finSepDegree_eq_finrank_of_isSeparable: lean4lean took 1032
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.weights_injective._proof_1_1: lean4lean took 1792
+[anonymous]:thmDecl _private.Lemmas.Grading.0.E6Su6Sp1InstantonComplex.weight_support._proof_1_1: lean4lean took 90649
+[anonymous]:thmDecl _private.Lemmas.SplitTwo.0.E6Su6Sp1InstantonComplex.TwoRank.cert._proof_1_1: lean4lean took 9449
+[anonymous]:thmDecl _private.Lemmas.FullThree.0.E6Su6Sp1InstantonComplex.full3_run._proof_1_1: lean4lean took 199331
+[anonymous]:thmDecl _private.Lemmas.DeletedThree.0.E6Su6Sp1InstantonComplex.del3_run._proof_1_1: lean4lean took 55665
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_15._proof_1: lean4lean took 16813
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_19._proof_1: lean4lean took 8529
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_18._proof_1: lean4lean took 8458
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_16._proof_1: lean4lean took 16440
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_17._proof_1: lean4lean took 7923
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.middle191._proof_1: lean4lean took 24954
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_190._proof_1: lean4lean took 17764
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_188._proof_1: lean4lean took 17964
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_185._proof_1: lean4lean took 15772
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_184._proof_1: lean4lean took 18396
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_186._proof_1: lean4lean took 5486
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_189._proof_1: lean4lean took 12881
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_177._proof_1: lean4lean took 13494
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_180._proof_1: lean4lean took 5537
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_182._proof_1: lean4lean took 7083
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_183._proof_1: lean4lean took 11331
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_179._proof_1: lean4lean took 11577
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_178._proof_1: lean4lean took 5794
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_45._proof_1_1: lean4lean took 6163
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_47._proof_1_1: lean4lean took 1541
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_42._proof_1_1: lean4lean took 6376
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_46._proof_1_1: lean4lean took 2171
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_43._proof_1_1: lean4lean took 6240
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_40._proof_1_1: lean4lean took 2596
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_41._proof_1_1: lean4lean took 2797
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_44._proof_1_1: lean4lean took 2193
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_51._proof_1_1: lean4lean took 1117
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_55._proof_1_1: lean4lean took 1264
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_54._proof_1_1: lean4lean took 1336
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_49._proof_1_1: lean4lean took 2000
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_52._proof_1_1: lean4lean took 1489
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_50._proof_1_1: lean4lean took 1133
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_158._proof_1_1: lean4lean took 3921
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_150._proof_1_1: lean4lean took 1140
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_155._proof_1_1: lean4lean took 3142
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_153._proof_1_1: lean4lean took 3036
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_151._proof_1_1: lean4lean took 1111
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_152._proof_1_1: lean4lean took 3121
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_157._proof_1_1: lean4lean took 3376
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_154._proof_1_1: lean4lean took 4027
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_159._proof_1_1: lean4lean took 1672
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_148._proof_1_1: lean4lean took 3235
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_156._proof_1_1: lean4lean took 3718
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_146._proof_1_1: lean4lean took 3725
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_149._proof_1_1: lean4lean took 3298
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_164._proof_1: lean4lean took 5064
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_167._proof_1: lean4lean took 12534
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_160._proof_1: lean4lean took 18018
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_165._proof_1: lean4lean took 3552
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_163._proof_1: lean4lean took 13489
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_166._proof_1: lean4lean took 4443
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_161._proof_1: lean4lean took 17676
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_173._proof_1: lean4lean took 5439
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_169._proof_1: lean4lean took 4904
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_174._proof_1: lean4lean took 5719
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_170._proof_1: lean4lean took 5872
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_171._proof_1: lean4lean took 3885
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_168._proof_1: lean4lean took 6070
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_36._proof_1_1: lean4lean took 8349
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_33._proof_1_1: lean4lean took 6669
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_35._proof_1_1: lean4lean took 9026
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_38._proof_1_1: lean4lean took 9242
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_32._proof_1_1: lean4lean took 3686
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_34._proof_1_1: lean4lean took 7208
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_39._proof_1_1: lean4lean took 6309
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_228._proof_1_1: lean4lean took 2298
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_230._proof_1_1: lean4lean took 2136
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_235._proof_1_1: lean4lean took 1010
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_236._proof_1_1: lean4lean took 1921
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_227._proof_1_1: lean4lean took 4046
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_226._proof_1_1: lean4lean took 5528
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_237._proof_1_1: lean4lean took 1842
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_233._proof_1_1: lean4lean took 4353
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_245._proof_1_1: lean4lean took 1611
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_229._proof_1_1: lean4lean took 5616
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_250._proof_1_1: lean4lean took 1270
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_225._proof_1_1: lean4lean took 4819
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_234._proof_1_1: lean4lean took 3979
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_231._proof_1_1: lean4lean took 2163
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_232._proof_1_1: lean4lean took 1621
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_224._proof_1_1: lean4lean took 3785
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_219._proof_1: lean4lean took 18851
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_222._proof_1: lean4lean took 14248
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_221._proof_1: lean4lean took 11295
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_218._proof_1: lean4lean took 4848
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_217._proof_1: lean4lean took 2879
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_216._proof_1: lean4lean took 3267
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_220._proof_1: lean4lean took 2884
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_223._proof_1: lean4lean took 1423
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_209._proof_1: lean4lean took 4289
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_208._proof_1: lean4lean took 5381
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_213._proof_1: lean4lean took 5258
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_210._proof_1: lean4lean took 4453
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_212._proof_1: lean4lean took 4942
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_211._proof_1: lean4lean took 3346
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_215._proof_1: lean4lean took 10124
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_214._proof_1: lean4lean took 5505
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_199._proof_1: lean4lean took 11719
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_197._proof_1: lean4lean took 13434
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_192._proof_1: lean4lean took 13376
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_196._proof_1: lean4lean took 6158
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_195._proof_1: lean4lean took 10384
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_198._proof_1: lean4lean took 13134
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_193._proof_1: lean4lean took 11644
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_203._proof_1: lean4lean took 13206
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_200._proof_1: lean4lean took 10672
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_202._proof_1: lean4lean took 7197
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_205._proof_1: lean4lean took 15643
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_204._proof_1: lean4lean took 7608
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_206._proof_1: lean4lean took 13805
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_201._proof_1: lean4lean took 5387
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_207._proof_1: lean4lean took 9503
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullIndex.frank_396._proof_1_1: lean4lean took 1022
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_3._proof_1: lean4lean took 16480
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_1._proof_1: lean4lean took 13916
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_2._proof_1: lean4lean took 14887
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_4._proof_1: lean4lean took 14934
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_10._proof_1: lean4lean took 8370
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_13._proof_1: lean4lean took 8444
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_11._proof_1: lean4lean took 8260
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_14._proof_1: lean4lean took 15252
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_7._proof_1: lean4lean took 15210
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_9._proof_1: lean4lean took 9384
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_8._proof_1: lean4lean took 15718
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_6._proof_1: lean4lean took 15442
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_20._proof_1: lean4lean took 5513
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_27._proof_1: lean4lean took 6569
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_21._proof_1: lean4lean took 7854
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_23._proof_1: lean4lean took 6451
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_24._proof_1: lean4lean took 12794
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_25._proof_1: lean4lean took 5414
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_26._proof_1: lean4lean took 4788
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_22._proof_1: lean4lean took 7087
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_28._proof_1: lean4lean took 12102
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_30._proof_1: lean4lean took 11242
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_31._proof_1: lean4lean took 9964
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.FullCore.frank_29._proof_1: lean4lean took 4529
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low24_b31._proof_1: lean4lean took 12371
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low24_b30._proof_1: lean4lean took 14518
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low24_b27._proof_1: lean4lean took 6791
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low24_b29._proof_1: lean4lean took 4957
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low24_b25._proof_1: lean4lean took 5752
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low24_b26._proof_1: lean4lean took 4828
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low24_b28._proof_1: lean4lean took 15163
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low1_b5._proof_1: lean4lean took 8161
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low1_b4._proof_1: lean4lean took 16165
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low1_b6._proof_1: lean4lean took 17133
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low1_b2._proof_1: lean4lean took 15284
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low1_b1._proof_1: lean4lean took 15922
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low1_b3._proof_1: lean4lean took 17326
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low1_b7._proof_1: lean4lean took 17600
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high864_b868._proof_1: lean4lean took 7238
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high864_b872._proof_1: lean4lean took 4687
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high864_b880._proof_1: lean4lean took 1860
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high864_b876._proof_1: lean4lean took 4524
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high864_b892._proof_1: lean4lean took 1062
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b856._proof_1: lean4lean took 7105
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b862._proof_1: lean4lean took 6786
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b846._proof_1: lean4lean took 9961
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b860._proof_1: lean4lean took 7207
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b854._proof_1: lean4lean took 6182
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b848._proof_1: lean4lean took 10282
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b834._proof_1: lean4lean took 11656
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b850._proof_1: lean4lean took 6530
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b858._proof_1: lean4lean took 4620
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b836._proof_1: lean4lean took 11419
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b844._proof_1: lean4lean took 9656
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b832._proof_1: lean4lean took 28573
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b852._proof_1: lean4lean took 7620
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b838._proof_1: lean4lean took 9181
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b840._proof_1: lean4lean took 11002
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high832_b842._proof_1: lean4lean took 7355
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b204._proof_1: lean4lean took 8935
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b212._proof_1: lean4lean took 6304
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b196._proof_1: lean4lean took 9092
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b202._proof_1: lean4lean took 8718
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b220._proof_1: lean4lean took 5916
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b216._proof_1: lean4lean took 4299
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b192._proof_1: lean4lean took 11924
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b194._proof_1: lean4lean took 11838
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b206._proof_1: lean4lean took 12098
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b200._proof_1: lean4lean took 7600
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b208._proof_1: lean4lean took 6243
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b210._proof_1: lean4lean took 5365
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b222._proof_1: lean4lean took 5211
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b218._proof_1: lean4lean took 6760
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low192_b198._proof_1: lean4lean took 10785
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b810._proof_1: lean4lean took 6105
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b824._proof_1: lean4lean took 8616
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b814._proof_1: lean4lean took 5793
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b808._proof_1: lean4lean took 6190
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b820._proof_1: lean4lean took 8935
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b800._proof_1: lean4lean took 3128
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b812._proof_1: lean4lean took 5714
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b826._proof_1: lean4lean took 10624
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b822._proof_1: lean4lean took 6682
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b804._proof_1: lean4lean took 6172
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b830._proof_1: lean4lean took 10673
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b818._proof_1: lean4lean took 10715
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b802._proof_1: lean4lean took 7929
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b828._proof_1: lean4lean took 8623
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b806._proof_1: lean4lean took 4730
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high800_b816._proof_1: lean4lean took 7390
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low16_b22._proof_1: lean4lean took 7791
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low16_b19._proof_1: lean4lean took 8111
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low16_b23._proof_1: lean4lean took 8570
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low16_b17._proof_1: lean4lean took 7968
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low16_b21._proof_1: lean4lean took 8269
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low16_b20._proof_1: lean4lean took 6107
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a60._proof_1: lean4lean took 1654
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a32._proof_1: lean4lean took 17029
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a44._proof_1: lean4lean took 8370
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a40._proof_1: lean4lean took 11819
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a48._proof_1: lean4lean took 4170
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a36._proof_1: lean4lean took 17191
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a56._proof_1: lean4lean took 2704
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a144._proof_1_1: lean4lean took 4418
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a96._proof_1_1: lean4lean took 1683
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a136._proof_1_1: lean4lean took 2152
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a152._proof_1_1: lean4lean took 8823
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.a128._proof_1_1: lean4lean took 1355
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c736._proof_1_1: lean4lean took 2081
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c448._proof_1_1: lean4lean took 1584
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c384._proof_1_1: lean4lean took 4485
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c640._proof_1_1: lean4lean took 4734
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c288._proof_1_1: lean4lean took 1397
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c256._proof_1_1: lean4lean took 2038
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c608._proof_1_1: lean4lean took 4238
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c320._proof_1_1: lean4lean took 1612
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c576._proof_1_1: lean4lean took 1706
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c480._proof_1_1: lean4lean took 1409
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c512._proof_1_1: lean4lean took 1388
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c544._proof_1_1: lean4lean took 1389
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c704._proof_1_1: lean4lean took 1384
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.c352._proof_1_1: lean4lean took 4278
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b993._proof_1: lean4lean took 11343
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b995._proof_1: lean4lean took 5013
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b997._proof_1: lean4lean took 6890
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b1005._proof_1: lean4lean took 7286
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b1007._proof_1: lean4lean took 7663
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b1000._proof_1: lean4lean took 13884
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b994._proof_1: lean4lean took 10325
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b996._proof_1: lean4lean took 11826
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b999._proof_1: lean4lean took 5278
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b1004._proof_1: lean4lean took 5481
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b1001._proof_1: lean4lean took 7070
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b1003._proof_1: lean4lean took 6810
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b998._proof_1: lean4lean took 5155
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b1006._proof_1: lean4lean took 6884
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high992_b992._proof_1: lean4lean took 2582
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.h896._proof_1_1: lean4lean took 2219
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.h928._proof_1_1: lean4lean took 2455
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.h984._proof_1_1: lean4lean took 12062
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.h980._proof_1_1: lean4lean took 7583
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.h960._proof_1_1: lean4lean took 3174
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.h976._proof_1_1: lean4lean took 4969
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b182._proof_1: lean4lean took 9456
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b166._proof_1: lean4lean took 6953
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b174._proof_1: lean4lean took 8267
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b176._proof_1: lean4lean took 9209
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b178._proof_1: lean4lean took 7249
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b184._proof_1: lean4lean took 9194
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b162._proof_1: lean4lean took 5237
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b172._proof_1: lean4lean took 4935
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b170._proof_1: lean4lean took 4389
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b186._proof_1: lean4lean took 6837
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b160._proof_1: lean4lean took 6749
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b180._proof_1: lean4lean took 6706
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b188._proof_1: lean4lean took 12285
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b164._proof_1: lean4lean took 4570
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b190._proof_1: lean4lean took 25213
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low160_b168._proof_1: lean4lean took 5716
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.edge224_b248._proof_1_1: lean4lean took 1802
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.edge224_b232._proof_1_1: lean4lean took 6531
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.edge224_b240._proof_1_1: lean4lean took 2959
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.edge224_b224._proof_1_1: lean4lean took 12043
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low8_b13._proof_1: lean4lean took 8922
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low8_b10._proof_1: lean4lean took 8093
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low8_b15._proof_1: lean4lean took 17060
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low8_b11._proof_1: lean4lean took 8638
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low8_b12._proof_1: lean4lean took 18309
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low8_b8._proof_1: lean4lean took 15055
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.low8_b9._proof_1: lean4lean took 10192
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1008_b1013._proof_1: lean4lean took 7978
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1008_b1010._proof_1: lean4lean took 13014
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1008_b1015._proof_1: lean4lean took 11454
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1008_b1009._proof_1: lean4lean took 14751
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1008_b1014._proof_1: lean4lean took 12122
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1008_b1008._proof_1: lean4lean took 18365
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1008_b1011._proof_1: lean4lean took 8753
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1008_b1012._proof_1: lean4lean took 14091
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1016_b1022._proof_1: lean4lean took 15171
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1016_b1016._proof_1: lean4lean took 13227
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1016_b1020._proof_1: lean4lean took 12255
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1016_b1023._proof_1: lean4lean took 15689
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1016_b1018._proof_1: lean4lean took 13440
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high1016_b1017._proof_1: lean4lean took 13939
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high768_b772._proof_1: lean4lean took 1351
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high768_b776._proof_1: lean4lean took 1105
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high768_b792._proof_1: lean4lean took 4476
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high768_b784._proof_1: lean4lean took 1903
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high768_b796._proof_1: lean4lean took 6200
+[anonymous]:thmDecl E6Su6Sp1InstantonComplex.RankSlice.DeletedCert.high768_b788._proof_1: lean4lean took 4542
+checked 65863 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 65866 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 65866 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

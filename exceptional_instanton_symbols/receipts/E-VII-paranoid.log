@@ -1,0 +1,764 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:181:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E6InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9280] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9280] Replayed Lemmas.Frozen
+warning: src/Lemmas/Frozen.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9052/9280] Replayed Lemmas.AlbertCoordinateMaps
+warning: src/Lemmas/AlbertCoordinateMaps.lean:55:52: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9059/9280] Replayed Lemmas.DerivFormConjugation
+warning: src/Lemmas/DerivFormConjugation.lean:14:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/DerivFormConjugation.lean:14:35: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9060/9280] Replayed Lemmas.DerivMetricPivot
+warning: src/Lemmas/DerivMetricPivot.lean:11:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/DerivMetricPivot.lean:11:58: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/DerivMetricPivot.lean:11:66: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/DerivMetricPivot.lean:18:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9065/9280] Replayed Lemmas.PivotReconstruction
+warning: src/Lemmas/PivotReconstruction.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9079/9280] Replayed Lemmas.CubicLiteralData
+info: src/Lemmas/CubicLiteralData.lean:40:0: 132
+info: src/Lemmas/CubicLiteralData.lean:41:0: 22
+⚠ [9098/9280] Replayed Lemmas.KahlerWedgeAbsorption
+warning: src/Lemmas/KahlerWedgeAbsorption.lean:48:27: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: src/Lemmas/KahlerWedgeAbsorption.lean:49:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/KahlerWedgeAbsorption.lean:52:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/KahlerWedgeAbsorption.lean:52:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/KahlerWedgeAbsorption.lean:52:55: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/KahlerWedgeAbsorption.lean:52:76: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9107/9280] Replayed Lemmas.TraceSparseGram
+warning: src/Lemmas/TraceSparseGram.lean:15:43: This simp argument is unused:
+  List.filterMap_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9135/9280] Replayed Lemmas.TraceGradeBlocks
+warning: src/Lemmas/TraceGradeBlocks.lean:37:68: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9136/9280] Replayed Lemmas.TraceLocalEntries
+warning: src/Lemmas/TraceLocalEntries.lean: imports `Mathlib.Data.List.NodupEquivFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9157/9280] Replayed Lemmas.WedgeGramReplay
+warning: src/Lemmas/WedgeGramReplay.lean: imports `Mathlib.Data.List.NodupEquivFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9164/9280] Replayed Lemmas.WedgeGramSignatures
+info: src/Lemmas/WedgeGramSignatures.lean:29:0: 35
+ℹ [9196/9280] Replayed Lemmas.WedgeGramBlockProducts
+info: src/Lemmas/WedgeGramBlockProducts.lean:10:0: 'E6InstantonComplex.wgBlockProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9199/9280] Replayed Lemmas.ExactOfGap
+warning: src/Lemmas/ExactOfGap.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9202/9280] Replayed Lemmas.NilpotentChart
+warning: src/Lemmas/NilpotentChart.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/NilpotentChart.lean:12:10: This simp argument is unused:
+  mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_mul_assoc, smul_smul, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/NilpotentChart.lean:12:25: This simp argument is unused:
+  smul_mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_smul_comm, smul_smul, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9205/9280] Replayed Lemmas.FilteredChart
+warning: src/Lemmas/FilteredChart.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9209/9280] Replayed Lemmas.HighestWallAxes
+warning: src/Lemmas/HighestWallAxes.lean:42:65: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲_̲o̲f̲_̲e̲q̲_̲f̲a̲l̲s̲e̲
+warning: src/Lemmas/HighestWallAxes.lean:42:100: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲_̲o̲f̲_̲e̲q̲_̲f̲a̲l̲s̲e̲
+warning: src/Lemmas/HighestWallAxes.lean:42:135: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲_̲o̲f̲_̲e̲q̲_̲f̲a̲l̲s̲e̲
+warning: src/Lemmas/HighestWallAxes.lean:42:170: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲_̲o̲f̲_̲e̲q̲_̲f̲a̲l̲s̲e̲
+warning: src/Lemmas/HighestWallAxes.lean:46:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/HighestWallAxes.lean:46:55: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/HighestWallAxes.lean:46:64: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/HighestWallAxes.lean:46:73: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9211/9280] Replayed Lemmas.HighestBlockSections
+warning: src/Lemmas/HighestBlockSections.lean:47:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/Lemmas/HighestBlockSections.lean:48:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/Lemmas/HighestBlockSections.lean:49:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9225/9280] Replayed Lemmas.ChartFrameMixed
+warning: src/Lemmas/ChartFrameMixed.lean:21:74: This simp argument is unused:
+  ident
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tfScale, pc, mc, hr, hh, Bool.false_eq_true, ite_false, sb, Pi.basisFun_apply, Pi.smul_apply,
+    smul_eq_mul, ident, Pi.single_apply, Fin.ext_iff, Fin.val_castAdd, Fin.val_natAdd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/ChartFrameMixed.lean:47:75: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/ChartFrameMixed.lean:47:99: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/ChartFrameMixed.lean:47:71: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ChartFrameMixed.lean:47:75: Unused tactic linter: `simp [Complex.I_sq]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ChartFrameMixed.lean:47:95: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ChartFrameMixed.lean:47:99: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ChartFrameMixed.lean:53:55: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ChartFrameMixed.lean:53:67: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ChartFrameMixed.lean:53:91: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9227/9280] Replayed Lemmas.HighestRawPair
+warning: src/Lemmas/HighestRawPair.lean:34:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/HighestRawPair.lean:34:24: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9228/9280] Replayed Lemmas.HighestRawDiag
+warning: src/Lemmas/HighestRawDiag.lean:25:9: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/HighestRawDiag.lean:27:11: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/HighestRawDiag.lean:28:11: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/HighestRawDiag.lean:31:9: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/HighestRawDiag.lean:32:9: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9229/9280] Replayed Lemmas.HighestDeleteKernel
+warning: src/Lemmas/HighestDeleteKernel.lean:10:91: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/HighestDeleteKernel.lean:17:84: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/HighestDeleteKernel.lean:18:105: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/HighestDeleteKernel.lean:42:5: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9234/9280] Replayed Lemmas.HighestIdealIntegral
+warning: src/Lemmas/HighestIdealIntegral.lean:23:143: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/HighestIdealIntegral.lean:23:143: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9236/9280] Replayed Lemmas.HighestDeletedIdeal
+warning: src/Lemmas/HighestDeletedIdeal.lean:18:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/HighestDeletedIdeal.lean:18:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9237/9280] Replayed Lemmas.HighestTailRanks
+warning: src/Lemmas/HighestTailRanks.lean:7:162: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/HighestTailRanks.lean:7:224: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/HighestTailRanks.lean:7:162: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/HighestTailRanks.lean:7:224: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9242/9280] Replayed Lemmas.HighestLowSound
+warning: src/Lemmas/HighestLowSound.lean:29:107: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9243/9280] Replayed Lemmas.HighestLowWitness
+warning: src/Lemmas/HighestLowWitness.lean:27:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [9265/9280] Replayed Lemmas.ChartAdWords
+warning: src/Lemmas/ChartAdWords.lean:14:139: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/ChartAdWords.lean:14:139: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9270/9280] Replayed Lemmas.ChartAdSound
+warning: src/Lemmas/ChartAdSound.lean:41:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/ChartAdSound.lean:41:30: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9277/9280] Replayed Lemmas.SquareKernel
+warning: src/Lemmas/SquareKernel.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (9280 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E6InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Lemmas.ChartAlbertInverse.0.E6InstantonComplex.cert._proof_1_1: lean4lean took 5215
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_20: lean4lean took 7861
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4b._proof_1_7: lean4lean took 4656
+[anonymous]:thmDecl _private.Lemmas.TraceBatch4.0.E6InstantonComplex.TraceGr.h2._proof_1_1: lean4lean took 8114
+[anonymous]:thmDecl _private.Lemmas.WedgeGramSupport.0.E6InstantonComplex.fullJ._proof_1_1: lean4lean took 6661
+[anonymous]:thmDecl _private.Lemmas.WedgeGramSupport.0.E6InstantonComplex.hgAxis._proof_1_1: lean4lean took 1447
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_10: lean4lean took 5637
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch2._proof_1_3: lean4lean took 7020
+[anonymous]:thmDecl E6InstantonComplex.tfGram1._proof_1_4: lean4lean took 3307
+[anonymous]:thmDecl E6InstantonComplex.tfGram1._proof_1_3: lean4lean took 3322
+[anonymous]:thmDecl E6InstantonComplex.tfGram1._proof_1_6: lean4lean took 3346
+[anonymous]:thmDecl E6InstantonComplex.tfGram1._proof_1_2: lean4lean took 3382
+[anonymous]:thmDecl E6InstantonComplex.tfGram1._proof_1_8: lean4lean took 3385
+[anonymous]:thmDecl E6InstantonComplex.tfGram1._proof_1_1: lean4lean took 2689
+[anonymous]:thmDecl E6InstantonComplex.tfGram1._proof_1_5: lean4lean took 3443
+[anonymous]:thmDecl E6InstantonComplex.tfGram1._proof_1_7: lean4lean took 3355
+[anonymous]:thmDecl E6InstantonComplex.tfGram4._proof_1_6: lean4lean took 3183
+[anonymous]:thmDecl E6InstantonComplex.tfGram4._proof_1_7: lean4lean took 3201
+[anonymous]:thmDecl E6InstantonComplex.tfGram4._proof_1_2: lean4lean took 3108
+[anonymous]:thmDecl E6InstantonComplex.tfGram4._proof_1_3: lean4lean took 3222
+[anonymous]:thmDecl E6InstantonComplex.tfGram4._proof_1_1: lean4lean took 3274
+[anonymous]:thmDecl E6InstantonComplex.tfGram4._proof_1_5: lean4lean took 3187
+[anonymous]:thmDecl E6InstantonComplex.tfGram4._proof_1_4: lean4lean took 3210
+[anonymous]:thmDecl E6InstantonComplex.tfGram4._proof_1_8: lean4lean took 3224
+[anonymous]:thmDecl E6InstantonComplex.tfGram0._proof_1_1: lean4lean took 2662
+[anonymous]:thmDecl E6InstantonComplex.tfGram0._proof_1_3: lean4lean took 3393
+[anonymous]:thmDecl E6InstantonComplex.tfGram0._proof_1_4: lean4lean took 3418
+[anonymous]:thmDecl E6InstantonComplex.tfGram0._proof_1_5: lean4lean took 3330
+[anonymous]:thmDecl E6InstantonComplex.tfGram0._proof_1_7: lean4lean took 3386
+[anonymous]:thmDecl E6InstantonComplex.tfGram0._proof_1_8: lean4lean took 3396
+[anonymous]:thmDecl E6InstantonComplex.tfGram0._proof_1_2: lean4lean took 3382
+[anonymous]:thmDecl E6InstantonComplex.tfGram0._proof_1_6: lean4lean took 3430
+[anonymous]:thmDecl E6InstantonComplex.tfGram7._proof_1_7: lean4lean took 1284
+[anonymous]:thmDecl E6InstantonComplex.tfGram7._proof_1_5: lean4lean took 1303
+[anonymous]:thmDecl E6InstantonComplex.tfGram7._proof_1_2: lean4lean took 1255
+[anonymous]:thmDecl E6InstantonComplex.tfGram7._proof_1_3: lean4lean took 1256
+[anonymous]:thmDecl E6InstantonComplex.tfGram7._proof_1_8: lean4lean took 1363
+[anonymous]:thmDecl E6InstantonComplex.tfGram7._proof_1_4: lean4lean took 1280
+[anonymous]:thmDecl E6InstantonComplex.tfGram7._proof_1_1: lean4lean took 1276
+[anonymous]:thmDecl E6InstantonComplex.tfGram7._proof_1_6: lean4lean took 1268
+[anonymous]:thmDecl E6InstantonComplex.tfGram6._proof_1_8: lean4lean took 1414
+[anonymous]:thmDecl E6InstantonComplex.tfGram6._proof_1_4: lean4lean took 3244
+[anonymous]:thmDecl E6InstantonComplex.tfGram6._proof_1_7: lean4lean took 1274
+[anonymous]:thmDecl E6InstantonComplex.tfGram6._proof_1_5: lean4lean took 1285
+[anonymous]:thmDecl E6InstantonComplex.tfGram6._proof_1_6: lean4lean took 1266
+[anonymous]:thmDecl E6InstantonComplex.tfGram6._proof_1_3: lean4lean took 3238
+[anonymous]:thmDecl E6InstantonComplex.tfGram6._proof_1_1: lean4lean took 3232
+[anonymous]:thmDecl E6InstantonComplex.tfGram6._proof_1_2: lean4lean took 3223
+[anonymous]:thmDecl E6InstantonComplex.tfGram5._proof_1_6: lean4lean took 3226
+[anonymous]:thmDecl E6InstantonComplex.tfGram5._proof_1_4: lean4lean took 3192
+[anonymous]:thmDecl E6InstantonComplex.tfGram5._proof_1_8: lean4lean took 3175
+[anonymous]:thmDecl E6InstantonComplex.tfGram5._proof_1_5: lean4lean took 3245
+[anonymous]:thmDecl E6InstantonComplex.tfGram5._proof_1_2: lean4lean took 3215
+[anonymous]:thmDecl E6InstantonComplex.tfGram5._proof_1_1: lean4lean took 3207
+[anonymous]:thmDecl E6InstantonComplex.tfGram5._proof_1_7: lean4lean took 3244
+[anonymous]:thmDecl E6InstantonComplex.tfGram5._proof_1_3: lean4lean took 3218
+[anonymous]:thmDecl E6InstantonComplex.tfGram8._proof_1_1: lean4lean took 1271
+[anonymous]:thmDecl E6InstantonComplex.tfGram8._proof_1_8: lean4lean took 1355
+[anonymous]:thmDecl E6InstantonComplex.tfGram8._proof_1_3: lean4lean took 1304
+[anonymous]:thmDecl E6InstantonComplex.tfGram8._proof_1_7: lean4lean took 1314
+[anonymous]:thmDecl E6InstantonComplex.tfGram8._proof_1_2: lean4lean took 1300
+[anonymous]:thmDecl E6InstantonComplex.tfGram8._proof_1_4: lean4lean took 1350
+[anonymous]:thmDecl E6InstantonComplex.tfGram8._proof_1_5: lean4lean took 1288
+[anonymous]:thmDecl E6InstantonComplex.tfGram8._proof_1_6: lean4lean took 1276
+[anonymous]:thmDecl E6InstantonComplex.tfGram9._proof_1_2: lean4lean took 1286
+[anonymous]:thmDecl E6InstantonComplex.tfGram9._proof_1_7: lean4lean took 1269
+[anonymous]:thmDecl E6InstantonComplex.tfGram9._proof_1_6: lean4lean took 1279
+[anonymous]:thmDecl E6InstantonComplex.tfGram9._proof_1_5: lean4lean took 1264
+[anonymous]:thmDecl E6InstantonComplex.tfGram9._proof_1_4: lean4lean took 1285
+[anonymous]:thmDecl E6InstantonComplex.tfGram9._proof_1_8: lean4lean took 1308
+[anonymous]:thmDecl E6InstantonComplex.tfGram9._proof_1_1: lean4lean took 1301
+[anonymous]:thmDecl E6InstantonComplex.tfGram9._proof_1_3: lean4lean took 1262
+[anonymous]:thmDecl E6InstantonComplex.tfGram3._proof_1_6: lean4lean took 3135
+[anonymous]:thmDecl E6InstantonComplex.tfGram3._proof_1_2: lean4lean took 3218
+[anonymous]:thmDecl E6InstantonComplex.tfGram3._proof_1_8: lean4lean took 3197
+[anonymous]:thmDecl E6InstantonComplex.tfGram3._proof_1_4: lean4lean took 3141
+[anonymous]:thmDecl E6InstantonComplex.tfGram3._proof_1_7: lean4lean took 3182
+[anonymous]:thmDecl E6InstantonComplex.tfGram3._proof_1_1: lean4lean took 3216
+[anonymous]:thmDecl E6InstantonComplex.tfGram3._proof_1_5: lean4lean took 3224
+[anonymous]:thmDecl E6InstantonComplex.tfGram3._proof_1_3: lean4lean took 3189
+[anonymous]:thmDecl E6InstantonComplex.tfGram2._proof_1_5: lean4lean took 3410
+[anonymous]:thmDecl E6InstantonComplex.tfGram2._proof_1_2: lean4lean took 3437
+[anonymous]:thmDecl E6InstantonComplex.tfGram2._proof_1_1: lean4lean took 2654
+[anonymous]:thmDecl E6InstantonComplex.tfGram2._proof_1_6: lean4lean took 3446
+[anonymous]:thmDecl E6InstantonComplex.tfGram2._proof_1_4: lean4lean took 3394
+[anonymous]:thmDecl E6InstantonComplex.tfGram2._proof_1_8: lean4lean took 3425
+[anonymous]:thmDecl E6InstantonComplex.tfGram2._proof_1_3: lean4lean took 3469
+[anonymous]:thmDecl E6InstantonComplex.tfGram2._proof_1_7: lean4lean took 3415
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2b._proof_1: lean4lean took 6726
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_15: lean4lean took 9428
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_8: lean4lean took 10489
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_13: lean4lean took 11494
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_26: lean4lean took 1423
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_23: lean4lean took 5131
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_10: lean4lean took 9045
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_16: lean4lean took 7986
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_25: lean4lean took 2736
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_24: lean4lean took 4132
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_17: lean4lean took 6804
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_12: lean4lean took 12331
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_18: lean4lean took 6004
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_1: lean4lean took 11440
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_21: lean4lean took 7239
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_22: lean4lean took 6502
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_5: lean4lean took 11535
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_9: lean4lean took 9517
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_3: lean4lean took 10621
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_14: lean4lean took 9716
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_7: lean4lean took 10145
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_6: lean4lean took 10443
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_11: lean4lean took 8363
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_4: lean4lean took 11480
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_19: lean4lean took 4583
+[anonymous]:thmDecl E6InstantonComplex.DSp.coeffCert._proof_1_2: lean4lean took 10949
+[anonymous]:thmDecl E6InstantonComplex.wgBasis._proof_2: lean4lean took 2356
+[anonymous]:thmDecl _private.Lemmas.TraceBatch6.0.E6InstantonComplex.TraceGr.h3._proof_1_1: lean4lean took 7331
+[anonymous]:thmDecl _private.Lemmas.TraceDual.0.E6InstantonComplex.tfInvCheck._proof_1_1: lean4lean took 4185
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_3: lean4lean took 5172
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_12: lean4lean took 2333
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_21: lean4lean took 2887
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade13._proof_1: lean4lean took 12695
+[anonymous]:thmDecl _private.Lemmas.WedgeGramHalfTransport.0.E6InstantonComplex.WGPacked.Half.gradeL._proof_1_3: lean4lean took 2495
+[anonymous]:thmDecl _private.Lemmas.WedgeGramHalfTransport.0.E6InstantonComplex.WGPacked.Half.gradeL._proof_1_4: lean4lean took 1170
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_18: lean4lean took 3178
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchB._proof_1_3: lean4lean took 31936
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_8: lean4lean took 5003
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_12: lean4lean took 1446
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_3: lean4lean took 1800
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_5: lean4lean took 1700
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_2: lean4lean took 1806
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_31: lean4lean took 1213
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_11: lean4lean took 1599
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_13: lean4lean took 1484
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_34: lean4lean took 1113
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_17: lean4lean took 1399
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_9: lean4lean took 1696
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_23: lean4lean took 1025
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_16: lean4lean took 1471
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_14: lean4lean took 1531
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_35: lean4lean took 1110
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_22: lean4lean took 1117
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_6: lean4lean took 1718
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_18: lean4lean took 1323
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_28: lean4lean took 1257
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_7: lean4lean took 1755
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_37: lean4lean took 1068
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_29: lean4lean took 1269
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_21: lean4lean took 1170
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_10: lean4lean took 1637
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_33: lean4lean took 1139
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_20: lean4lean took 1296
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_19: lean4lean took 1291
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_32: lean4lean took 1148
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_12: lean4lean took 1606
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_30: lean4lean took 1255
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_39: lean4lean took 1023
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_8: lean4lean took 1721
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_4: lean4lean took 1892
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_15: lean4lean took 1400
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_1: lean4lean took 1839
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.literalPairExact._proof_1_36: lean4lean took 1089
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_17: lean4lean took 1460
+[anonymous]:thmDecl _private.Lemmas.TraceBatch4.0.E6InstantonComplex.TraceGr.h4._proof_1_1: lean4lean took 8216
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4b._proof_1_4: lean4lean took 5216
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade27._proof_1: lean4lean took 12579
+[anonymous]:thmDecl _private.Lemmas.TraceBatch6.0.E6InstantonComplex.TraceGr.h1._proof_1_1: lean4lean took 7106
+[anonymous]:thmDecl _private.Lemmas.TraceBatch6.0.E6InstantonComplex.TraceGr.h7._proof_1_1: lean4lean took 7266
+[anonymous]:thmDecl _private.Lemmas.TraceBatch6.0.E6InstantonComplex.TraceGr.h2._proof_1_1: lean4lean took 7121
+[anonymous]:thmDecl _private.Lemmas.TraceBatch6.0.E6InstantonComplex.TraceGr.h4._proof_1_1: lean4lean took 7224
+[anonymous]:thmDecl _private.Lemmas.TraceBatch6.0.E6InstantonComplex.TraceGr.h6._proof_1_1: lean4lean took 7335
+[anonymous]:thmDecl _private.Lemmas.TraceBatch6.0.E6InstantonComplex.TraceGr.h5._proof_1_1: lean4lean took 7325
+[anonymous]:thmDecl _private.Lemmas.TraceBatch6.0.E6InstantonComplex.TraceGr.h0._proof_1_1: lean4lean took 7187
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade26._proof_1: lean4lean took 12627
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade28._proof_1: lean4lean took 12402
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade29._proof_1: lean4lean took 12372
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade30._proof_1: lean4lean took 12310
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade25._proof_1: lean4lean took 12082
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade24._proof_1: lean4lean took 12082
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade31._proof_1: lean4lean took 12225
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3a._proof_1_6: lean4lean took 6443
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade23._proof_1_1: lean4lean took 12769
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.pass_literal._proof_28: lean4lean took 4181
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3a._proof_1_2: lean4lean took 6503
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_12: lean4lean took 2306
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade19._proof_1: lean4lean took 12804
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3b._proof_1_1: lean4lean took 6614
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade15._proof_1: lean4lean took 12401
+[anonymous]:thmDecl _private.Lemmas.WedgeGramDotReplay.0.E6InstantonComplex.WGPacked.Q.dotsOK._proof_1: lean4lean took 3212
+[anonymous]:thmDecl _private.Lemmas.WedgeGramDotReplay.0.E6InstantonComplex.WGPacked.Q.grades._proof_1: lean4lean took 4178
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade08._proof_1: lean4lean took 13682
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade10._proof_1: lean4lean took 12204
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade12._proof_1: lean4lean took 12369
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade14._proof_1: lean4lean took 12097
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade11._proof_1: lean4lean took 12260
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade09._proof_1: lean4lean took 13886
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch7._proof_5: lean4lean took 7203
+[anonymous]:thmDecl _private.Lemmas.TraceBatch5.0.E6InstantonComplex.TraceGr.h7._proof_1_1: lean4lean took 7324
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3b._proof_1_2: lean4lean took 6800
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3b._proof_1_6: lean4lean took 6687
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3b._proof_1_3: lean4lean took 6539
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3b._proof_1_7: lean4lean took 6704
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3b._proof_1_4: lean4lean took 6877
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3b._proof_1_5: lean4lean took 6685
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3a._proof_1_5: lean4lean took 6627
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3a._proof_1_1: lean4lean took 6680
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3a._proof_1_3: lean4lean took 6658
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb3a._proof_1_4: lean4lean took 6785
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2b._proof_6: lean4lean took 6675
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_10: lean4lean took 1471
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch1._proof_1_3: lean4lean took 7379
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch1._proof_1_6: lean4lean took 7447
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch1._proof_1_2: lean4lean took 7442
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch1._proof_1_5: lean4lean took 7439
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch1._proof_1_8: lean4lean took 7414
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch1._proof_1_7: lean4lean took 7408
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch1._proof_1_4: lean4lean took 7627
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch1._proof_1_1: lean4lean took 7672
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchC._proof_1_7: lean4lean took 33924
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.off0._proof_1_1: lean4lean took 1006
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4b._proof_1_2: lean4lean took 5275
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4b._proof_1_3: lean4lean took 5132
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4b._proof_1_1: lean4lean took 4968
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4b._proof_1_6: lean4lean took 4969
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4b._proof_1_5: lean4lean took 4777
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4a._proof_1_2: lean4lean took 3212
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4a._proof_1_3: lean4lean took 4771
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4a._proof_1_1: lean4lean took 3227
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4a._proof_1_4: lean4lean took 4861
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4a._proof_1_6: lean4lean took 5214
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb4a._proof_1_5: lean4lean took 4958
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch0._proof_1_8: lean4lean took 8812
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch2._proof_1_2: lean4lean took 7763
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch2._proof_1_7: lean4lean took 7695
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch2._proof_1_5: lean4lean took 7765
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch2._proof_1_6: lean4lean took 7372
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch2._proof_1_4: lean4lean took 7470
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch2._proof_1_8: lean4lean took 7610
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch2._proof_1_1: lean4lean took 7517
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch3._proof_1_2: lean4lean took 7490
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch3._proof_1_3: lean4lean took 7354
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch3._proof_1_7: lean4lean took 7402
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch3._proof_1_6: lean4lean took 7335
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch3._proof_1_4: lean4lean took 7363
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch3._proof_1_1: lean4lean took 7284
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch3._proof_1_8: lean4lean took 7451
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch3._proof_1_5: lean4lean took 7401
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch0._proof_1_7: lean4lean took 8405
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch0._proof_1_4: lean4lean took 8248
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch0._proof_1_5: lean4lean took 8263
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch0._proof_1_1: lean4lean took 13192
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch0._proof_1_2: lean4lean took 8474
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch0._proof_1_6: lean4lean took 8463
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch0._proof_1_3: lean4lean took 8533
+[anonymous]:thmDecl _private.Lemmas.TraceBatch4.0.E6InstantonComplex.TraceGr.h0._proof_1_1: lean4lean took 12510
+[anonymous]:thmDecl _private.Lemmas.TraceBatch4.0.E6InstantonComplex.TraceGr.h7._proof_1_1: lean4lean took 8461
+[anonymous]:thmDecl _private.Lemmas.TraceBatch4.0.E6InstantonComplex.TraceGr.h6._proof_1_1: lean4lean took 8511
+[anonymous]:thmDecl _private.Lemmas.TraceBatch4.0.E6InstantonComplex.TraceGr.h3._proof_1_1: lean4lean took 8161
+[anonymous]:thmDecl _private.Lemmas.TraceBatch4.0.E6InstantonComplex.TraceGr.h5._proof_1_1: lean4lean took 8148
+[anonymous]:thmDecl _private.Lemmas.TraceBatch4.0.E6InstantonComplex.TraceGr.h1._proof_1_1: lean4lean took 8278
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch7._proof_4: lean4lean took 7248
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch7._proof_8: lean4lean took 7111
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch7._proof_1: lean4lean took 7097
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch7._proof_2: lean4lean took 7176
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch7._proof_7: lean4lean took 7171
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch7._proof_3: lean4lean took 7314
+[anonymous]:thmDecl E6InstantonComplex.TraceGr.batch7._proof_6: lean4lean took 7208
+[anonymous]:thmDecl _private.Lemmas.TraceBatch5.0.E6InstantonComplex.TraceGr.h4._proof_1_1: lean4lean took 7283
+[anonymous]:thmDecl _private.Lemmas.TraceBatch5.0.E6InstantonComplex.TraceGr.h6._proof_1_1: lean4lean took 7471
+[anonymous]:thmDecl _private.Lemmas.TraceBatch5.0.E6InstantonComplex.TraceGr.h3._proof_1_1: lean4lean took 7583
+[anonymous]:thmDecl _private.Lemmas.TraceBatch5.0.E6InstantonComplex.TraceGr.h5._proof_1_1: lean4lean took 7511
+[anonymous]:thmDecl _private.Lemmas.TraceBatch5.0.E6InstantonComplex.TraceGr.h1._proof_1_1: lean4lean took 7401
+[anonymous]:thmDecl _private.Lemmas.TraceBatch5.0.E6InstantonComplex.TraceGr.h2._proof_1_1: lean4lean took 7293
+[anonymous]:thmDecl _private.Lemmas.TraceBatch5.0.E6InstantonComplex.TraceGr.h0._proof_1_1: lean4lean took 7314
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_3: lean4lean took 4603
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_10: lean4lean took 4484
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_7: lean4lean took 4916
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_5: lean4lean took 4508
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_9: lean4lean took 4315
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_2: lean4lean took 4620
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_1: lean4lean took 4455
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_11: lean4lean took 4551
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_4: lean4lean took 4829
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_13: lean4lean took 4451
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_6: lean4lean took 4899
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb0._proof_1_12: lean4lean took 4848
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_3: lean4lean took 5118
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_10: lean4lean took 5173
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_5: lean4lean took 5370
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_1: lean4lean took 4853
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_4: lean4lean took 4992
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_9: lean4lean took 5462
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_11: lean4lean took 5456
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_13: lean4lean took 5786
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_6: lean4lean took 4903
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_12: lean4lean took 5356
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_7: lean4lean took 5437
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_2: lean4lean took 5166
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb5._proof_1_8: lean4lean took 5243
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2b._proof_4: lean4lean took 6794
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2b._proof_5: lean4lean took 6591
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2b._proof_7: lean4lean took 6515
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2b._proof_2: lean4lean took 6651
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2b._proof_3: lean4lean took 6514
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2a._proof_2: lean4lean took 6229
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2a._proof_1: lean4lean took 6237
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2a._proof_4: lean4lean took 6157
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2a._proof_3: lean4lean took 6225
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2a._proof_5: lean4lean took 6164
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb2a._proof_6: lean4lean took 6836
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_4: lean4lean took 5140
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_6: lean4lean took 5193
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_5: lean4lean took 5136
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_10: lean4lean took 5286
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_13: lean4lean took 6303
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_8: lean4lean took 5209
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_7: lean4lean took 5412
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_1: lean4lean took 4994
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_12: lean4lean took 6114
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_11: lean4lean took 5691
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_9: lean4lean took 5379
+[anonymous]:thmDecl E6InstantonComplex.RCSparse.cb1._proof_1_2: lean4lean took 5058
+[anonymous]:thmDecl _private.Lemmas.ChartFrame.0.E6InstantonComplex.inverse_cert._proof_1_1: lean4lean took 4325
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_23: lean4lean took 1385
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_11: lean4lean took 1362
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_16: lean4lean took 1376
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_7: lean4lean took 1355
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_25: lean4lean took 1401
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_22: lean4lean took 1366
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_24: lean4lean took 1374
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_6: lean4lean took 1363
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_21: lean4lean took 1377
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_19: lean4lean took 1407
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_5: lean4lean took 1407
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_18: lean4lean took 1465
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_26: lean4lean took 1458
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_20: lean4lean took 1448
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_14: lean4lean took 1433
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_13: lean4lean took 1430
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_1: lean4lean took 1397
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_9: lean4lean took 1409
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_2: lean4lean took 1433
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_8: lean4lean took 1412
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_3: lean4lean took 1369
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_4: lean4lean took 1389
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_27: lean4lean took 1413
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.literal_ok._proof_15: lean4lean took 1427
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_20: lean4lean took 2340
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_24: lean4lean took 2637
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_22: lean4lean took 2536
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_23: lean4lean took 2853
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_13: lean4lean took 2322
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_27: lean4lean took 2788
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_17: lean4lean took 3147
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_15: lean4lean took 2883
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_26: lean4lean took 2831
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_14: lean4lean took 2813
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_25: lean4lean took 2811
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_16: lean4lean took 2926
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass3._proof_19: lean4lean took 3182
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_31: lean4lean took 1128
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_35: lean4lean took 1153
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_4: lean4lean took 1725
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_34: lean4lean took 1710
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_6: lean4lean took 3931
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_8: lean4lean took 4094
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_11: lean4lean took 6033
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_7: lean4lean took 4610
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_32: lean4lean took 1429
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_37: lean4lean took 1509
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_5: lean4lean took 3023
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_36: lean4lean took 1285
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_38: lean4lean took 1473
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_9: lean4lean took 5351
+[anonymous]:thmDecl E6InstantonComplex.HB.Mid.pass2._proof_33: lean4lean took 1362
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_16: lean4lean took 2565
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_13: lean4lean took 2397
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_5: lean4lean took 2722
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_11: lean4lean took 2226
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_6: lean4lean took 2713
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_2: lean4lean took 2731
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_7: lean4lean took 2765
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_3: lean4lean took 2758
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_9: lean4lean took 2200
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_14: lean4lean took 2507
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_10: lean4lean took 2126
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_1: lean4lean took 2633
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_15: lean4lean took 2423
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_4: lean4lean took 2742
+[anonymous]:thmDecl E6InstantonComplex.HB.Four.classify._proof_1_8: lean4lean took 2760
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.pass_literal._proof_40: lean4lean took 2172
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.pass_literal._proof_39: lean4lean took 2330
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.pass_literal._proof_42: lean4lean took 2013
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.pass_literal._proof_45: lean4lean took 1709
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.pass_literal._proof_41: lean4lean took 2265
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.pass_literal._proof_46: lean4lean took 1687
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.pass_literal._proof_44: lean4lean took 1957
+[anonymous]:thmDecl E6InstantonComplex.HB.Low.pass_literal._proof_43: lean4lean took 2063
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchB._proof_1_5: lean4lean took 32540
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchB._proof_1_4: lean4lean took 17198
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchB._proof_1_8: lean4lean took 17380
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchB._proof_1_7: lean4lean took 31418
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchB._proof_1_2: lean4lean took 16612
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchB._proof_1_1: lean4lean took 31714
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchB._proof_1_6: lean4lean took 16997
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchA._proof_1_6: lean4lean took 17283
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchA._proof_1_3: lean4lean took 31884
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchA._proof_1_8: lean4lean took 16947
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchA._proof_1_4: lean4lean took 17163
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchA._proof_1_7: lean4lean took 31842
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchA._proof_1_2: lean4lean took 16849
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchA._proof_1_1: lean4lean took 31743
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchA._proof_1_5: lean4lean took 31559
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchD._proof_1_5: lean4lean took 31711
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchD._proof_1_3: lean4lean took 31487
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchD._proof_1_7: lean4lean took 31665
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchD._proof_1_2: lean4lean took 17066
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchD._proof_1_1: lean4lean took 31237
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchD._proof_1_8: lean4lean took 16489
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchD._proof_1_6: lean4lean took 17319
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchD._proof_1_4: lean4lean took 17155
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchC._proof_1_5: lean4lean took 32427
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchC._proof_1_4: lean4lean took 17083
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchC._proof_1_8: lean4lean took 16876
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchC._proof_1_1: lean4lean took 31039
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchC._proof_1_3: lean4lean took 31385
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchC._proof_1_2: lean4lean took 17047
+[anonymous]:thmDecl E6InstantonComplex.ChartAd.batchC._proof_1_6: lean4lean took 17528
+[anonymous]:thmDecl E6InstantonComplex.wgIndependent: lean4lean took 4219
+[anonymous]:thmDecl E6InstantonComplex.wgRepr: lean4lean took 4935
+[anonymous]:thmDecl E6InstantonComplex.wgQuartic_of_integer: lean4lean took 29925
+[anonymous]:thmDecl _private.Lemmas.WedgeGramLookup.0.E6InstantonComplex.WGPacked.ax._proof_1_1: lean4lean took 1337
+[anonymous]:thmDecl _private.Lemmas.WedgeGramSparseCross.0.E6InstantonComplex.WGPacked.axes_exact._proof_1_1: lean4lean took 1324
+[anonymous]:thmDecl _private.Lemmas.WedgeGramSparseCross.0.E6InstantonComplex.WGPacked.xor_inv._proof_1_1: lean4lean took 1363
+[anonymous]:thmDecl _private.Lemmas.WedgeGramPackedReplay.0.E6InstantonComplex.WGPacked.ax._proof_1_1: lean4lean took 1317
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.group0._proof_2: lean4lean took 9020
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.group0._proof_6: lean4lean took 9110
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.group0._proof_1: lean4lean took 9038
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.group0._proof_8: lean4lean took 9126
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.group0._proof_7: lean4lean took 9128
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.group0._proof_3: lean4lean took 9177
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.group0._proof_4: lean4lean took 9225
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.group0._proof_5: lean4lean took 9024
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade16._proof_1_1: lean4lean took 12696
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade18._proof_1_1: lean4lean took 12811
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade17._proof_1_1: lean4lean took 12858
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade20._proof_1: lean4lean took 12688
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade22._proof_1_1: lean4lean took 12763
+[anonymous]:thmDecl E6InstantonComplex.WGPacked.Q.grade21._proof_1: lean4lean took 12598
+checked 67494 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 67497 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 67497 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

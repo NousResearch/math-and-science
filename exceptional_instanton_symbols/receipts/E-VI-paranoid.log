@@ -1,0 +1,463 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:165:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E7Spin12Sp1InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9241] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9241] Replayed Lemmas.Frozen
+warning: src/Lemmas/Frozen.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9053/9241] Replayed Lemmas.TrAlt
+warning: src/Lemmas/TrAlt.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/TrAlt.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9058/9241] Replayed Lemmas.TrMix
+warning: src/Lemmas/TrMix.lean:13:112: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/TrMix.lean:13:112: Unused tactic linter: `simp [splitForm]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [9079/9241] Replayed Lemmas.CubicPairData
+info: src/Lemmas/CubicPairData.lean:7:0: 69
+⚠ [9080/9241] Replayed Lemmas.SparseElimination
+warning: src/Lemmas/SparseElimination.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9083/9241] Replayed Lemmas.CubicFast
+warning: src/Lemmas/CubicFast.lean:17:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CubicFast.lean:21:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CubicFast.lean:25:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CubicFast.lean:17:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CubicFast.lean:21:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CubicFast.lean:25:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: src/Lemmas/CubicFast.lean:35:0: some 4352
+⚠ [9095/9241] Replayed Lemmas.CubicSupport
+warning: src/Lemmas/CubicSupport.lean:11:46: This simp argument is unused:
+  Nat.xor_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tag_sorted, tagPair, Nat.xor_comm, Nat.xor_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/CubicSupport.lean:10:124: Unused tactic linter: `contradiction` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9127/9241] Replayed Lemmas.LowestWeight
+warning: src/Lemmas/LowestWeight.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9133/9241] Replayed Lemmas.AxisExterior
+warning: src/Lemmas/AxisExterior.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/AxisExterior.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9141/9241] Replayed Lemmas.QuarticColumnWeight
+warning: src/Lemmas/QuarticColumnWeight.lean:14:37: This simp argument is unused:
+  ite_eq_left_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_eq_left h1] at hn
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuarticColumnWeight.lean:21:25: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tgt, active, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuarticColumnWeight.lean:21:28: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tgt, active, h1, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuarticColumnWeight.lean:36:63: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9142/9241] Replayed Lemmas.QuarticOrbitSpan
+warning: src/Lemmas/QuarticOrbitSpan.lean:15:78: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/QuarticOrbitSpan.lean:15:74: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/QuarticOrbitSpan.lean:15:78: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9144/9241] Replayed Lemmas.QuarticWeylAction
+warning: src/Lemmas/QuarticWeylAction.lean:18:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/QuarticWeylAction.lean:18:80: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9149/9241] Replayed Lemmas.QuarticWeylFull
+warning: src/Lemmas/QuarticWeylFull.lean:18:51: This simp argument is unused:
+  hq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [act, sg, h, flipA, flipNeg, hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuarticWeylFull.lean:19:68: This simp argument is unused:
+  sg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [act, h, flipA, flipNeg, hq, hq', h1, h2, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuarticWeylFull.lean:19:71: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [act, sg, flipA, flipNeg, hq, hq', h1, h2, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuarticWeylFull.lean:19:90: This simp argument is unused:
+  hq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [act, sg, h, flipA, flipNeg, hq, h1, h2, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9151/9241] Replayed Lemmas.QuarticOrbitAssembly
+info: src/Lemmas/QuarticOrbitAssembly.lean:10:0: 'E7Spin12Sp1InstantonComplex.quartic_orbit_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9241 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E7Spin12Sp1InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFc._proof_1_5: lean4lean took 9721
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH20._proof_1: lean4lean took 1793
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB01_spec_r18._proof_1: lean4lean took 1270
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFj._proof_1_3: lean4lean took 8454
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.pair7._proof_1: lean4lean took 9649
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.pair6._proof_1: lean4lean took 9960
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.pair8._proof_1: lean4lean took 6486
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.pair4._proof_1: lean4lean took 9699
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.pair5._proof_1: lean4lean took 9724
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.pair0._proof_1: lean4lean took 8818
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.pair3._proof_1: lean4lean took 10028
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.pair1._proof_1: lean4lean took 10170
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.pair2._proof_1: lean4lean took 9789
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB06a_spec_r0._proof_1: lean4lean took 41130
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFl._proof_1_2: lean4lean took 6160
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFg._proof_1_2: lean4lean took 9125
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNHeavy_spec_r0._proof_1: lean4lean took 52113
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH8._proof_1: lean4lean took 2592
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n3._proof_1: lean4lean took 14704
+[anonymous]:thmDecl _private.Lemmas.QuarticSumAssembly.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.treeList._proof_1_2: lean4lean took 1810
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFj._proof_1_4: lean4lean took 10117
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH16._proof_1: lean4lean took 2012
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.high_deleted_345._proof_1_1: lean4lean took 130532
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB01_spec_r21._proof_1: lean4lean took 2618
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB04d_spec_r0._proof_1: lean4lean took 20299
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB01_spec_r22._proof_1: lean4lean took 2049
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFi._proof_1_4: lean4lean took 8874
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFb._proof_1_2: lean4lean took 9292
+[anonymous]:thmDecl _private.Lemmas.PackedHighDeleted220.0.E7Spin12Sp1InstantonComplex.PackedFour.hr._proof_1_1: lean4lean took 25234
+[anonymous]:thmDecl _private.Lemmas.AxisCert45.0.E7Spin12Sp1InstantonComplex.AxisTable.c4._proof_1_1: lean4lean took 6165
+[anonymous]:thmDecl _private.Lemmas.QuarticColumnWeight.0.E7Spin12Sp1InstantonComplex.small._proof_1_1: lean4lean took 5205
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNLight_spec_r12._proof_1: lean4lean took 2959
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH20._proof_1: lean4lean took 1759
+[anonymous]:thmDecl _private.Lemmas.PackedHighDeleted220.0.E7Spin12Sp1InstantonComplex.PackedFour.hm'._proof_1_1: lean4lean took 10562
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.del3._proof_1_1: lean4lean took 30499
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.del5._proof_1_1: lean4lean took 30645
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.del2._proof_1_1: lean4lean took 30620
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.tag_bound._proof_1_1: lean4lean took 6665
+[anonymous]:thmDecl _private.Lemmas.CubicPick.0.E7Spin12Sp1InstantonComplex.CubicCert.pickG_eq._proof_1_1: lean4lean took 5575
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.del6._proof_1_1: lean4lean took 29205
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.del7._proof_1_1: lean4lean took 29267
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.del4._proof_1_1: lean4lean took 31749
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.del1._proof_1_1: lean4lean took 30231
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.del0._proof_1_1: lean4lean took 33579
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH10._proof_1: lean4lean took 2042
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH6._proof_1: lean4lean took 1684
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH21._proof_1: lean4lean took 6460
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH2._proof_1: lean4lean took 6141
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH14._proof_1: lean4lean took 1766
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH5._proof_1: lean4lean took 6025
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH18._proof_1: lean4lean took 1780
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH3._proof_1: lean4lean took 6358
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH0._proof_1: lean4lean took 6480
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH17._proof_1: lean4lean took 1907
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH7._proof_1: lean4lean took 1798
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH19._proof_1: lean4lean took 1861
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH9._proof_1: lean4lean took 1897
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH4._proof_1: lean4lean took 6364
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH22._proof_1: lean4lean took 3519
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH12._proof_1: lean4lean took 1731
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH15._proof_1: lean4lean took 1836
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH11._proof_1: lean4lean took 1861
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH13._proof_1: lean4lean took 1794
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputDeleted.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.deletedLitH1._proof_1: lean4lean took 6333
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidDeleted.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n1._proof_1: lean4lean took 15281
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidDeleted.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n4._proof_1: lean4lean took 8719
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m4._proof_1: lean4lean took 7389
+[anonymous]:thmDecl _private.Lemmas.AxisCert01.0.E7Spin12Sp1InstantonComplex.AxisTable.c0._proof_1_1: lean4lean took 6048
+[anonymous]:thmDecl _private.Lemmas.AxisCert01.0.E7Spin12Sp1InstantonComplex.AxisTable.c1._proof_1_1: lean4lean took 6065
+[anonymous]:thmDecl _private.Lemmas.AxisCert45.0.E7Spin12Sp1InstantonComplex.AxisTable.c5._proof_1_1: lean4lean took 6339
+[anonymous]:thmDecl _private.Lemmas.AxisCert23.0.E7Spin12Sp1InstantonComplex.AxisTable.c3._proof_1_1: lean4lean took 6028
+[anonymous]:thmDecl _private.Lemmas.AxisCert23.0.E7Spin12Sp1InstantonComplex.AxisTable.c2._proof_1_1: lean4lean took 6043
+[anonymous]:thmDecl _private.Lemmas.AxisSparse.0.E7Spin12Sp1InstantonComplex.AxisTable.tag_inj._proof_1_1: lean4lean took 1350
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.AxisTable.dest_valid._proof_1_1: lean4lean took 2997
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_2: lean4lean took 2531
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.high_deleted_324._proof_1_1: lean4lean took 125197
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB04a_spec_r0._proof_1: lean4lean took 9524
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidDeleted.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n3._proof_1: lean4lean took 15898
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNLight_spec_r2._proof_1: lean4lean took 1090
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH16._proof_1: lean4lean took 1869
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m3._proof_1: lean4lean took 12365
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n3._proof_1: lean4lean took 12184
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n4._proof_1: lean4lean took 8100
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH12._proof_1: lean4lean took 1980
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r0._proof_1: lean4lean took 1880
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB05a_spec_r0._proof_1: lean4lean took 26083
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_1: lean4lean took 4431
+[anonymous]:thmDecl _private.Lemmas.AxisTranslateData.0.E7Spin12Sp1InstantonComplex.AxisTable.skewCol._proof_1_1: lean4lean took 8212
+[anonymous]:thmDecl _private.Lemmas.QuarticWeylFlip.0.E7Spin12Sp1InstantonComplex.QuarticWeyl.flip_letter._proof_1_1: lean4lean took 1143
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB03c_spec_r0._proof_1: lean4lean took 7681
+[anonymous]:thmDecl _private.Lemmas.Grading.0.E7Spin12Sp1InstantonComplex.weight_col._proof_1_1: lean4lean took 3879
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFj._proof_1_1: lean4lean took 8702
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidFull.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m4._proof_1: lean4lean took 8098
+[anonymous]:thmDecl _private.Lemmas.QuarticWeylSwapData.0.E7Spin12Sp1InstantonComplex.QuarticWeyl.c0._proof_1_1: lean4lean took 8246
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.Cert.central_full_replay._proof_1: lean4lean took 116975
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFg._proof_1_6: lean4lean took 8660
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB01_spec_r16._proof_1: lean4lean took 1387
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFc._proof_1_4: lean4lean took 8657
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNLight_spec_r7._proof_1: lean4lean took 2438
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNLight_spec_r1._proof_1: lean4lean took 1789
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNLight_spec_r9._proof_1: lean4lean took 2115
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNLight_spec_r0._proof_1: lean4lean took 2462
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNLight_spec_r3._proof_1: lean4lean took 2927
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNLight_spec_r4._proof_1: lean4lean took 1799
+[anonymous]:thmDecl _private.Lemmas.QuarticWeylSwapData.0.E7Spin12Sp1InstantonComplex.QuarticWeyl.c1._proof_1_1: lean4lean took 8051
+[anonymous]:thmDecl _private.Lemmas.QuarticWeylSwapData.0.E7Spin12Sp1InstantonComplex.QuarticWeyl.c3._proof_1_1: lean4lean took 7889
+[anonymous]:thmDecl _private.Lemmas.QuarticWeylSwapData.0.E7Spin12Sp1InstantonComplex.QuarticWeyl.c2._proof_1_1: lean4lean took 7859
+[anonymous]:thmDecl _private.Lemmas.QuarticWeylSwapData.0.E7Spin12Sp1InstantonComplex.QuarticWeyl.c4._proof_1_1: lean4lean took 7997
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_root65_batch._proof_1_7: lean4lean took 1522
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r1._proof_1: lean4lean took 3072
+[anonymous]:thmDecl _private.Lemmas.PackedHighDeleted241.0.E7Spin12Sp1InstantonComplex.PackedFour.hs._proof_1_1: lean4lean took 9866
+[anonymous]:thmDecl _private.Lemmas.PackedHighDeleted241.0.E7Spin12Sp1InstantonComplex.PackedFour.hm'._proof_1_1: lean4lean took 9997
+[anonymous]:thmDecl _private.Lemmas.PackedHighDeleted241.0.E7Spin12Sp1InstantonComplex.PackedFour.hr._proof_1_1: lean4lean took 45142
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNHeavy_spec_r1._proof_1: lean4lean took 67688
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m0._proof_1: lean4lean took 7144
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidFull.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m0._proof_1: lean4lean took 7892
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_equal_signs._proof_1_1: lean4lean took 23115
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_equal_signs._proof_1_2: lean4lean took 19916
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.full1._proof_1_1: lean4lean took 32888
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB03d_spec_r0._proof_1: lean4lean took 22431
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH22._proof_1: lean4lean took 3731
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r6._proof_1: lean4lean took 3841
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH3._proof_1: lean4lean took 6756
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH2._proof_1: lean4lean took 6582
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB05b_spec_r0._proof_1: lean4lean took 31012
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB06b_spec_r0._proof_1: lean4lean took 62388
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB04b_spec_r0._proof_1: lean4lean took 28639
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB04c_spec_r0._proof_1: lean4lean took 28375
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB01_spec_r20._proof_1: lean4lean took 1950
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB01_spec_r19._proof_1: lean4lean took 1199
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB01_spec_r17._proof_1: lean4lean took 1207
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB03c_spec_r1._proof_1: lean4lean took 7570
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB03a_spec_r1._proof_1: lean4lean took 4498
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB03a_spec_r0._proof_1: lean4lean took 8428
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB03b_spec_r1._proof_1: lean4lean took 8074
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB03b_spec_r0._proof_1: lean4lean took 8310
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r3._proof_1: lean4lean took 2377
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r4._proof_1: lean4lean took 2058
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r10._proof_1: lean4lean took 4148
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r7._proof_1: lean4lean took 3105
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r11._proof_1: lean4lean took 6894
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r2._proof_1: lean4lean took 2959
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r8._proof_1: lean4lean took 6262
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r5._proof_1: lean4lean took 3220
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delB02_spec_r9._proof_1: lean4lean took 2906
+[anonymous]:thmDecl _private.Lemmas.PackedHighInput346.0.E7Spin12Sp1InstantonComplex.PackedFour.he._proof_1_1: lean4lean took 17515
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFl._proof_1_3: lean4lean took 6437
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFl._proof_1_1: lean4lean took 4834
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFd._proof_1_6: lean4lean took 8375
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFd._proof_1_4: lean4lean took 8413
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFd._proof_1_5: lean4lean took 8343
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFd._proof_1_3: lean4lean took 8208
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFd._proof_1_1: lean4lean took 8113
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFd._proof_1_2: lean4lean took 8759
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFj._proof_1_6: lean4lean took 9443
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFj._proof_1_2: lean4lean took 8597
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFj._proof_1_5: lean4lean took 8410
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFf._proof_1_6: lean4lean took 8579
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFf._proof_1_5: lean4lean took 8854
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFf._proof_1_3: lean4lean took 9092
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFf._proof_1_4: lean4lean took 8959
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFf._proof_1_2: lean4lean took 8846
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFf._proof_1_1: lean4lean took 8393
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFe._proof_1_1: lean4lean took 8950
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFe._proof_1_2: lean4lean took 9722
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFe._proof_1_6: lean4lean took 8959
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFe._proof_1_5: lean4lean took 8686
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFe._proof_1_4: lean4lean took 9419
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFe._proof_1_3: lean4lean took 11418
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFh._proof_1_5: lean4lean took 8365
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFh._proof_1_6: lean4lean took 8892
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFh._proof_1_4: lean4lean took 9216
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFh._proof_1_3: lean4lean took 8711
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFh._proof_1_1: lean4lean took 8404
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFh._proof_1_2: lean4lean took 8570
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFi._proof_1_2: lean4lean took 8852
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFi._proof_1_6: lean4lean took 8599
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFi._proof_1_3: lean4lean took 9161
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFi._proof_1_5: lean4lean took 8765
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFi._proof_1_1: lean4lean took 8852
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFc._proof_1_1: lean4lean took 8922
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFc._proof_1_2: lean4lean took 8618
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFc._proof_1_3: lean4lean took 8867
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFc._proof_1_6: lean4lean took 9412
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFa._proof_1_4: lean4lean took 6374
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFa._proof_1_6: lean4lean took 6207
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFa._proof_1_2: lean4lean took 6207
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFa._proof_1_5: lean4lean took 6300
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFa._proof_1_1: lean4lean took 6262
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFa._proof_1_3: lean4lean took 6345
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFb._proof_1_5: lean4lean took 8678
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFb._proof_1_3: lean4lean took 9432
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFb._proof_1_6: lean4lean took 8470
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFb._proof_1_1: lean4lean took 8315
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFb._proof_1_4: lean4lean took 8538
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFk._proof_1_1: lean4lean took 9447
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFk._proof_1_3: lean4lean took 8503
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFk._proof_1_2: lean4lean took 8529
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFk._proof_1_4: lean4lean took 8417
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFk._proof_1_6: lean4lean took 8693
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFk._proof_1_5: lean4lean took 8868
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFg._proof_1_3: lean4lean took 8589
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFg._proof_1_5: lean4lean took 8875
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFg._proof_1_1: lean4lean took 8964
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.trFg._proof_1_4: lean4lean took 9159
+[anonymous]:thmDecl _private.Lemmas.SplitTwo.0.E7Spin12Sp1InstantonComplex.TwoRank.cert._proof_1_1: lean4lean took 4898
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.full0._proof_1_1: lean4lean took 31914
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.full6._proof_1_1: lean4lean took 31348
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.full2._proof_1_1: lean4lean took 40291
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.full3._proof_1_1: lean4lean took 38574
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.full7._proof_1_1: lean4lean took 33368
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.full4._proof_1_1: lean4lean took 32348
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.full5._proof_1_1: lean4lean took 33382
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.spin7._proof_1_1: lean4lean took 24031
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.spin0._proof_1_1: lean4lean took 24406
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.spin4._proof_1: lean4lean took 25385
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.spin2._proof_1_1: lean4lean took 24573
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.spin1._proof_1_1: lean4lean took 23904
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.spin6._proof_1_1: lean4lean took 23825
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.spin5._proof_1_1: lean4lean took 23963
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.CubicCert.spin3._proof_1_1: lean4lean took 23726
+[anonymous]:thmDecl _private.Lemmas.Grading.0.E7Spin12Sp1InstantonComplex.weights_injective._proof_1_1: lean4lean took 1365
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_root65_batch._proof_1_6: lean4lean took 1536
+[anonymous]:thmDecl _private.Lemmas.PackedHighInput242.0.E7Spin12Sp1InstantonComplex.PackedFour.hs._proof_1_1: lean4lean took 12038
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_deleted_one._proof_1_1: lean4lean took 2852
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n2._proof_1: lean4lean took 16886
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH0._proof_1: lean4lean took 6667
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNMedium_spec_r0._proof_1: lean4lean took 8253
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.high_src_345._proof_1_1: lean4lean took 17077
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH4._proof_1: lean4lean took 6644
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n0._proof_1: lean4lean took 7570
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH13._proof_1: lean4lean took 1881
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.high_src_346._proof_1_1: lean4lean took 15701
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH5._proof_1: lean4lean took 6665
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m1._proof_1: lean4lean took 12716
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m4._proof_1: lean4lean took 7731
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n0._proof_1: lean4lean took 7703
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n1._proof_1: lean4lean took 12499
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n2._proof_1: lean4lean took 17907
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m0._proof_1: lean4lean took 7335
+[anonymous]:thmDecl _private.Lemmas.QuarticSumPlus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m2._proof_1: lean4lean took 17895
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m3._proof_1: lean4lean took 12275
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m1._proof_1: lean4lean took 12018
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n1._proof_1: lean4lean took 13617
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m2._proof_1: lean4lean took 17191
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMinus.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n4._proof_1: lean4lean took 8652
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidDeleted.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n0._proof_1: lean4lean took 9174
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidDeleted.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.n2._proof_1: lean4lean took 16867
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.QuarticSumBits.edgeChecks._proof_1_1: lean4lean took 22064
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidFull.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m2._proof_1: lean4lean took 17277
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidFull.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m1._proof_1: lean4lean took 14895
+[anonymous]:thmDecl _private.Lemmas.QuarticSumMidFull.0.E7Spin12Sp1InstantonComplex.QuarticSumBits.m3._proof_1: lean4lean took 14850
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_9: lean4lean took 10170
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH11._proof_1: lean4lean took 1818
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH19._proof_1: lean4lean took 1774
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH18._proof_1: lean4lean took 1783
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_11: lean4lean took 1275
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.large_131._proof_1_1: lean4lean took 39466
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.central_source_eq._proof_1_1: lean4lean took 23995
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH17._proof_1: lean4lean took 2100
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH1._proof_1: lean4lean took 6793
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH7._proof_1: lean4lean took 1910
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH15._proof_1: lean4lean took 1891
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH21._proof_1: lean4lean took 6485
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH14._proof_1: lean4lean took 1780
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH6._proof_1: lean4lean took 1804
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH10._proof_1: lean4lean took 1743
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH9._proof_1: lean4lean took 1742
+[anonymous]:thmDecl _private.Lemmas.PackedCentralInputFull.0.E7Spin12Sp1InstantonComplex.PackedFour.Cert.fullLitH8._proof_1: lean4lean took 1773
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.central_full._proof_1_1: lean4lean took 1706
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_equal_signs_z0._proof_1_1: lean4lean took 61485
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_equal_signs_z0._proof_1_2: lean4lean took 51249
+[anonymous]:thmDecl _private.Lemmas.PackedHighInput242.0.E7Spin12Sp1InstantonComplex.PackedFour.hm'._proof_1_1: lean4lean took 10463
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.high_full_242._proof_1_1: lean4lean took 32897
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_root65_batch._proof_1_3: lean4lean took 5689
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_root65_batch._proof_1_5: lean4lean took 1794
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_root65_batch._proof_1_2: lean4lean took 10055
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_root65_batch._proof_1_8: lean4lean took 1605
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_root65_batch._proof_1_4: lean4lean took 5098
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.qc_root65_batch._proof_1_1: lean4lean took 9941
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_5: lean4lean took 1072
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_3: lean4lean took 2042
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_7: lean4lean took 2007
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_6: lean4lean took 3516
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_4: lean4lean took 4405
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.medium_full._proof_1_8: lean4lean took 36934
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.packed_full_75._proof_1_1: lean4lean took 9462
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.high_full_346._proof_1_1: lean4lean took 153346
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNHeavy_spec_r2._proof_1: lean4lean took 45085
+[anonymous]:thmDecl _private.Lemmas.PackedHighDeleted237.0.E7Spin12Sp1InstantonComplex.PackedFour.hm'._proof_1_1: lean4lean took 11570
+[anonymous]:thmDecl _private.Lemmas.PackedHighDeleted237.0.E7Spin12Sp1InstantonComplex.PackedFour.hs._proof_1_1: lean4lean took 12054
+[anonymous]:thmDecl _private.Lemmas.PackedHighDeleted237.0.E7Spin12Sp1InstantonComplex.PackedFour.hr._proof_1_1: lean4lean took 73914
+[anonymous]:thmDecl _private.Lemmas.PackedHighInput345.0.E7Spin12Sp1InstantonComplex.PackedFour.he._proof_1_1: lean4lean took 20869
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.central_deleted._proof_1_1: lean4lean took 1999
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.Cert.central_deleted_replay._proof_1: lean4lean took 108443
+[anonymous]:thmDecl _private.Lemmas.PackedHighDeleted220.0.E7Spin12Sp1InstantonComplex.PackedFour.hs._proof_1_1: lean4lean took 12912
+[anonymous]:thmDecl _private.Lemmas.PackedHighInput324.0.E7Spin12Sp1InstantonComplex.PackedFour.he._proof_1_1: lean4lean took 19042
+[anonymous]:thmDecl _private.Lemmas.InheritMoreRanks.0.E7Spin12Sp1InstantonComplex.InheritMore.audit._proof_1_1: lean4lean took 4564
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNMedium_spec_r4._proof_1: lean4lean took 9898
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNMedium_spec_r3._proof_1: lean4lean took 4564
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNMedium_spec_r1._proof_1: lean4lean took 9024
+[anonymous]:thmDecl E7Spin12Sp1InstantonComplex.PackedFour.delNMedium_spec_r2._proof_1: lean4lean took 8780
+[anonymous]:thmDecl _private.Lemmas.QuarticCertificate.0.E7Spin12Sp1InstantonComplex.deleted_coverage._proof_1_1: lean4lean took 4265
+checked 65755 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 65758 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: declined: arena: expr constructor at capacity
+ [at theorem E7Spin12Sp1InstantonComplex.PackedFour.high_full_346._proof_1_1, fold position 65276] (--verified) t=251.763s
+con-ron kernel rejected the solution
+Running Lean default kernel on solution
+error: con-ron exited with 2
+Lean default kernel accepts the solution

@@ -1,0 +1,950 @@
+Resolving dependencies
+Building Challenge
+✔ [3/91] Built Batteries.Classes.RatCast (330ms)
+✔ [4/98] Built Batteries.Lean.TagAttribute (412ms)
+✔ [5/113] Built Batteries.Util.LibraryNote (571ms)
+✔ [6/113] Built Batteries.Tactic.Unreachable (518ms)
+✔ [7/113] Built Batteries.Data.Except (445ms)
+✔ [8/113] Built Batteries.Lean.Position (475ms)
+✔ [9/113] Built Batteries.Control.Lemmas (400ms)
+✔ [10/113] Built Batteries.Control.ForInStep.Basic (382ms)
+✔ [11/113] Built Batteries.Data.Array.Init.Lemmas (360ms)
+✔ [12/132] Built Batteries.Lean.EStateM (562ms)
+✔ [13/132] Built Batteries.Data.BitVec.Basic (395ms)
+✔ [14/141] Built Batteries.Tactic.SeqFocus (694ms)
+✔ [15/141] Built Batteries.Data.Array.Pairwise (530ms)
+✔ [16/141] Built Batteries.Data.Nat.Basic (529ms)
+✔ [17/141] Built Batteries.Data.Bool (509ms)
+✔ [18/153] Built Batteries.Data.ByteSlice (633ms)
+✔ [19/153] Built Batteries.Lean.HashMap (483ms)
+✔ [20/162] Built Batteries.Control.LawfulMonadState (882ms)
+✔ [21/162] Built Batteries.Data.FloatArray (525ms)
+✔ [22/165] Built Batteries.Lean.AttributeExtra (666ms)
+✔ [23/165] Built Batteries.Tactic.Init (1.1s)
+✔ [24/165] Built Batteries.Tactic.Lint.Basic (1.1s)
+✔ [25/165] Built Batteries.CodeAction.Attr (1.0s)
+✔ [26/165] Built Batteries.CodeAction.Deprecated (967ms)
+✔ [27/165] Built Batteries.Control.ForInStep.Lemmas (590ms)
+✔ [28/165] Built Batteries.Data.Array.Match (963ms)
+✔ [29/165] Built Batteries.Data.AssocList.Basic (901ms)
+✔ [30/165] Built Batteries.Data.ByteArray (874ms)
+✔ [31/165] Built Batteries.Data.DList.Basic (769ms)
+✔ [32/165] Built Batteries.Data.Float.Basic (728ms)
+✔ [33/165] Built Batteries.Data.List.ArrayMap (666ms)
+✔ [34/165] Built Batteries.Data.List.Init.Lemmas (603ms)
+✔ [35/165] Built Batteries.Data.NameSet (537ms)
+✔ [36/165] Built Batteries.Data.Nat.Bitwise.Lemmas (548ms)
+✔ [37/165] Built Batteries.Data.Range.Lemmas (469ms)
+✔ [38/168] Built Batteries.Data.RunningStats (631ms)
+✔ [39/168] Built Batteries.Data.String.AsciiCasing (511ms)
+✔ [40/168] Built Batteries.Data.String.Basic (565ms)
+✔ [41/168] Built Batteries.Util.Panic (491ms)
+✔ [42/169] Built Batteries.Data.Array.Merge (1.1s)
+✔ [43/170] Built Batteries.Classes.Cast (828ms)
+✔ [44/170] Built Batteries.Control.AlternativeMonad (883ms)
+✔ [45/170] Built Batteries.Lean.Except (575ms)
+✔ [46/174] Built Batteries.Linter.UnreachableTactic (994ms)
+✔ [47/174] Built Batteries.Recycling.MonadSatisfying.Basic (909ms)
+✔ [48/174] Built Batteries.Control.ForInStep (404ms)
+✔ [49/174] Built Batteries.Data.Nat.Lemmas (745ms)
+✔ [50/174] Built Batteries.Data.Float.Lemmas (1.1s)
+✔ [51/174] Built Batteries.Data.HashMap.Basic (617ms)
+✔ [52/174] Built Batteries.Data.Stream (819ms)
+✔ [53/174] Built Batteries.Lean.Expr (680ms)
+✔ [54/174] Built Batteries.Lean.Float (402ms)
+✔ [55/174] Built Batteries.Lean.HashSet (662ms)
+✔ [56/174] Built Batteries.Lean.IO.Process (639ms)
+✔ [57/174] Built Batteries.Lean.Meta.Expr (567ms)
+✔ [58/174] Built Batteries.Lean.PersistentHashMap (571ms)
+✔ [59/174] Built Batteries.Lean.Meta.Inaccessible (591ms)
+✔ [60/174] Built Batteries.Lean.MonadBacktrack (508ms)
+✔ [61/177] Built Batteries.Data.List.Interleave (1.2s)
+✔ [62/182] Built Batteries.Control.OptionT (697ms)
+✔ [63/182] Built Batteries.Data.DList.Lemmas (591ms)
+✔ [64/182] Built Batteries.Data.Float.Rat (687ms)
+✔ [65/182] Built Batteries.Data.List.Matcher (665ms)
+✔ [66/182] Built Batteries.Data.Nat.Bitwise (609ms)
+✔ [67/182] Built Batteries.Data.Range (609ms)
+✔ [68/182] Built Batteries.Data.String.Legacy (1.1s)
+✔ [69/182] Built Batteries.Lean.Json (645ms)
+✔ [70/182] Built Batteries.Lean.LawfulMonad (803ms)
+✔ [71/182] Built Batteries.Lean.LawfulMonadLift (804ms)
+✔ [72/182] Built Batteries.Lean.Meta.UnusedNames (669ms)
+✔ [73/184] Built Batteries.Lean.PersistentHashSet (703ms)
+✔ [74/184] Built Batteries.Lean.Syntax (509ms)
+✔ [75/188] Built Batteries.Data.Fin.OfBits (397ms)
+✔ [76/188] Built Batteries.Data.Random.MersenneTwister (1.3s)
+✔ [77/188] Built Batteries.Data.String.Matcher (553ms)
+✔ [78/188] Built Batteries.Lean.NameMapAttribute (848ms)
+✔ [79/188] Built Batteries.Lean.System.IO (476ms)
+✔ [80/192] Built Batteries.Classes.SatisfiesM (457ms)
+✔ [81/192] Built Batteries.Data.BinaryHeap.Basic (1.8s)
+✔ [82/192] Built Batteries.Data.Int (536ms)
+✔ [83/192] Built Batteries.Data.HashMap (502ms)
+✔ [84/192] Built Batteries.Recycling.MonadSatisfying.List (528ms)
+✔ [85/192] Built Batteries.Lean.Meta.Basic (655ms)
+✔ [86/192] Built Batteries.Lean.Meta.DiscrTree (488ms)
+✔ [87/192] Built Batteries.Lean.Meta.Simp (982ms)
+✔ [88/198] Built Batteries.Linter.UnnecessarySeqFocus (1.2s)
+✔ [89/198] Built Batteries.CodeAction.Basic (1.2s)
+✔ [90/198] Built Batteries.Data.DList (473ms)
+✔ [91/198] Built Batteries.Data.Float (516ms)
+✔ [92/198] Built Batteries.Data.Rat.Float (455ms)
+✔ [93/198] Built Batteries.Recycling.MonadSatisfying.Lean (592ms)
+✔ [94/198] Built Batteries.Tactic.Exact (632ms)
+✔ [95/198] Built Batteries.Tactic.Lint.Misc (1.2s)
+✔ [96/198] Built Batteries.Data.Fin.Basic (860ms)
+✔ [97/198] Built Batteries.Data.Random (500ms)
+✔ [98/199] Built Batteries.Data.MLList.Basic (1.0s)
+✔ [99/199] Built Batteries.Data.Nat.Bisect (1.4s)
+✔ [101/205] Built Batteries.Data.List.Monadic (490ms)
+✔ [102/205] Built Batteries.Tactic.Lint.TypeClass (730ms)
+✔ [103/212] Built Batteries.Lean.Meta.InstantiateMVars (607ms)
+✔ [104/223] Built Batteries.Lean.Meta.SavedState (710ms)
+✔ [105/223] Built Batteries.Tactic.Congr (1.2s)
+✔ [106/223] Built Batteries.Tactic.Instances (1.1s)
+✔ [107/223] Built Batteries.Util.Pickle (584ms)
+✔ [108/225] Built Batteries.Tactic.Alias (1.8s)
+✔ [109/225] Built Batteries.Data.Rat (551ms)
+✔ [110/225] Built Batteries.Tactic.Lemma (1.1s)
+✔ [111/227] Built Batteries.Linter (744ms)
+✔ [112/227] Built Batteries.Recycling.MonadSatisfying.Array (1.5s)
+✔ [113/227] Built Batteries.Data.BitVec.Lemmas (966ms)
+✔ [115/227] Built Batteries.Data.MLList.Heartbeats (591ms)
+✔ [116/227] Built Batteries.Lean.SatisfiesM (701ms)
+✔ [117/227] Built Batteries.Lean.Util.EnvSearch (726ms)
+✔ [118/227] Built Batteries.Tactic.NoMatch (1.1s)
+✔ [119/227] Built Batteries.Tactic.PermuteGoals (1.1s)
+✔ [120/227] Built Batteries.Util.Cache (839ms)
+✔ [121/240] Built Batteries.Data.MLList.IO (592ms)
+✔ [122/240] Built Batteries.Data.Nat (563ms)
+✔ [123/240] Built Batteries.Tactic.PrintDependents (1.1s)
+✔ [124/240] Built Batteries.Tactic.PrintOpaques (1.0s)
+✔ [125/254] Built Batteries.Data.List.Basic (3.2s)
+✔ [126/254] Built Batteries.Tactic.Case (1.7s)
+✔ [127/254] Built Batteries.Tactic.Lint.Simp (1.4s)
+✔ [128/254] Built Batteries.Tactic.ShowUnused (1.1s)
+✔ [129/254] Built Batteries.Util.ExtendedBinder (1.0s)
+✔ [130/254] Built ImportGraph.Lean.Syntax (628ms)
+✔ [131/304] Built Batteries.CodeAction.Misc (2.2s)
+✔ [132/304] Built Batteries.Control.Nondet.Basic (944ms)
+✔ [133/304] Built Batteries.Tactic.OpenPrivate (1.4s)
+✔ [134/304] Built ImportGraph.Lean.MessageData (738ms)
+✔ [135/304] Built ImportGraph.Lean.EnvExtension (663ms)
+✔ [136/304] Built ImportGraph.Imports.ImportGraph (641ms)
+✔ [137/304] Built ImportGraph.Lean.Environment (568ms)
+✔ [138/304] Built ImportGraph.Graph.TransitiveClosure (564ms)
+✔ [139/359] Built Batteries.Data.Array.Monadic (470ms)
+✔ [140/359] Built Batteries.Data.Fin.Fold (1.1s)
+✔ [141/359] Built ImportGraph.Util.Modules (717ms)
+✔ [143/369] Built Batteries.Recycling.MonadSatisfying.Vector (560ms)
+✔ [144/393] Built Batteries.Data.MLList (568ms)
+✔ [145/393] Built ImportGraph.Shake.Core (1.0s)
+✔ [146/393] Built ImportGraph.Lean.Json (1.0s)
+✔ [147/393] Built ImportGraph.Widget.Collapsible (879ms)
+✔ [149/397] Built Batteries.Logic (805ms)
+✔ [150/397] Built ImportGraph.Imports.FromSource (681ms)
+✔ [151/403] Built Batteries.Data.List.Pairwise (660ms)
+✔ [152/403] Built Batteries.Tactic.HelpCmd (2.2s)
+✔ [153/403] Built Batteries.Tactic.Lint.Frontend (2.0s)
+✔ [154/403] Built ImportGraph.Widget.Copy (988ms)
+✔ [155/415] Built Batteries.Data.Fin.Lemmas (1.6s)
+✔ [156/415] Built ImportGraph.Imports.Redundant (577ms)
+✔ [157/421] Built Batteries.Data.AssocList.Lemmas (933ms)
+✔ [158/421] Built ImportGraph.Shake.EnvExtension (783ms)
+✔ [159/421] Built ImportGraph.Widget.GoToModule (1.3s)
+✔ [160/438] Built Batteries.Data.Vector.Monadic (586ms)
+✔ [161/438] Built Qq.ForLean.ToExpr (660ms)
+✔ [162/438] Built Qq.Typ (701ms)
+✔ [163/450] Built Batteries.Tactic.PrintPrefix (1.3s)
+✔ [164/450] Built Batteries.Tactic.Trans (2.1s)
+✔ [165/450] Built ImportGraph.Imports.RequiredModules (959ms)
+✔ [166/450] Built Qq.ForLean.ReduceEval (805ms)
+✔ [167/450] Built Qq.SortLocalDecls (733ms)
+✔ [168/450] Built Aesop.Forward.LevelIndex (605ms)
+✔ [169/450] Built Aesop.Forward.PremiseIndex (560ms)
+✔ [170/511] Built Batteries.Recycling.MonadSatisfying (823ms)
+✔ [171/511] Built ImportGraph.WorkspaceModel.Base (991ms)
+✔ [172/511] Built ImportGraph.Tools.ImportDiff (1.0s)
+✔ [173/511] Built Qq.ForLean.Do (843ms)
+✔ [174/511] Built Aesop.Nanos (667ms)
+✔ [175/511] Built Aesop.Index.DiscrTreeConfig (600ms)
+✔ [176/536] Built Batteries.Data.AssocList (458ms)
+✔ [177/536] Built Batteries.Tactic.GeneralizeProofs (2.9s)
+✔ [178/536] Built Batteries.Tactic.Lint (672ms)
+✔ [179/536] Built Mathlib.Tactic.Linter.DirectoryDependency (1.4s)
+✔ [180/536] Built Aesop.Util.UnorderedArraySet (700ms)
+✔ [181/536] Built Aesop.Util.OrderedHashSet (630ms)
+✔ [182/536] Built Aesop.Percent (630ms)
+✔ [183/536] Built Aesop.Script.Tactic (600ms)
+✔ [184/536] Built Aesop.Script.GoalWithMVars (584ms)
+✔ [185/601] Built Batteries.CodeAction.Match (1.3s)
+✔ [186/601] Built Aesop.Options.Public (708ms)
+✔ [187/601] Built Aesop.Forward.SlotIndex (493ms)
+✔ [188/601] Built Aesop.RuleSet.Name (442ms)
+✔ [189/622] Built Aesop.Rule.Name (863ms)
+✔ [191/659] Built Batteries.Tactic.SqueezeScope (2.7s)
+✔ [192/659] Built ImportGraph.Tools.RedundantImports (863ms)
+✔ [193/659] Built Aesop.Check (718ms)
+✔ [194/659] Built Aesop.Util.UnionFind (630ms)
+✔ [203/681] Built Batteries.Data.UnionFind.Basic (2.6s)
+✔ [204/681] Built ImportGraph.Imports.Pretty (1.8s)
+✔ [205/681] Built ImportGraph.Shake.Basic (1.3s)
+✔ [206/681] Built Aesop.ElabM (658ms)
+✔ [207/681] Built Aesop.Util.Tactic (619ms)
+✔ [208/681] Built Aesop.Frontend.Basic (527ms)
+✔ [209/833] Built ImportGraph.WorkspaceModel.Summary.Core (714ms)
+✔ [210/833] Built ImportGraph.Tools.MinImports (783ms)
+✔ [211/833] Built Aesop.Util.Unfold (786ms)
+✔ [212/833] Built Aesop.Constants (446ms)
+✔ [213/1062] Built Aesop.Script.OptimizeSyntax (715ms)
+✔ [214/1062] Built Aesop.Search.Expansion.Simp (666ms)
+✔ [215/1062] Built Aesop.Exception (571ms)
+✔ [216/1242] Built Batteries.CodeAction (654ms)
+✔ [217/1242] Built Aesop.Script.TacticState (622ms)
+✔ [218/1242] Built Aesop.Options.Internal (468ms)
+✔ [219/1242] Built Aesop.RuleTac.RuleTerm (544ms)
+✔ [220/1242] Built Aesop.RuleSet.Filter (519ms)
+✔ [221/1242] Built Plausible.Shrinkable (571ms)
+✔ [222/1242] Built Plausible.Attr (521ms)
+✔ [223/1242] Built LeanSearchClient.Basic (475ms)
+✔ [224/1377] Built Plausible.Random (667ms)
+✔ [225/1377] Built ProofWidgets.Compat (530ms)
+✔ [226/1797] Built ImportGraph.WorkspaceModel.Summary.Cache (484ms)
+✔ [227/1797] Built ProofWidgets.Util (713ms)
+✔ [228/1947] Built Batteries.Util.ProofWanted (3.3s)
+✔ [229/1947] Built Aesop.RuleTac.ElabRuleTerm (796ms)
+✔ [230/2219] Built ImportGraph.Shake.Algebra (834ms)
+✔ [231/2237] Built Batteries.Data.UnionFind.Lemmas (888ms)
+✔ [232/2237] Built Mathlib.Tactic.Linter.Header (1.4s)
+✔ [233/2239] Built ImportGraph.WorkspaceModel.Summary.Get (624ms)
+✔ [234/2240] Built Plausible.Gen (1.1s)
+✔ [235/2244] Built Batteries.Tactic.Basic (871ms)
+✔ [236/2244] Built Batteries.Data.UnionFind (679ms)
+✔ [237/2244] Built ImportGraph.WorkspaceModel.Model (1.5s)
+✔ [238/2244] Built Aesop.Util.Basic (2.0s)
+✔ [239/2244] Built Aesop.Util.Tactic.Unfold (1.5s)
+✔ [240/2245] Built ProofWidgets.Component.Basic (1.2s)
+✔ [241/2245] Built ProofWidgets.Cancellable (1.2s)
+✔ [242/2246] Built Batteries.Data.BinaryHeap.WF (4.8s)
+✔ [243/2246] Built Mathlib.Tactic.DeclarationNames (935ms)
+✔ [244/2246] Built Mathlib.Util.CodeActions.BinderPlicity (936ms)
+✔ [245/2246] Built Aesop.Util.EqualUpToIds (2.7s)
+✔ [246/2247] Built Mathlib.Lean.Elab.Tactic.Meta (1.1s)
+✔ [247/2247] Built Mathlib.Util.ParseCommand (962ms)
+✔ [248/2247] Built Mathlib.Tactic.TypeStar (964ms)
+✔ [249/2313] Built ImportGraph.WorkspaceModel.Summary (716ms)
+✔ [250/2313] Built Mathlib.Tactic.Lemma (981ms)
+✔ [251/2313] Built Mathlib.Tactic.Linter.PrivateModule (1.1s)
+✔ [252/2313] Built Mathlib.Tactic.Linter.TacticDocumentation (1.1s)
+✔ [253/2313] Built Mathlib.Tactic.Linter.UnusedTacticExtension (1.2s)
+✔ [254/2313] Built Plausible.DeriveShrinkable (1.7s)
+✔ [255/2450] Built Mathlib.Lean.Linter (1.1s)
+✔ [256/2450] Built Mathlib.Tactic.Linter.AuxLemma (1.1s)
+✔ [257/2563] Built Mathlib.Lean.Environment (1.2s)
+✔ [258/2563] Built Mathlib.Tactic.Linter.InternalConstructor (1.2s)
+✔ [259/2563] Built Mathlib.Tactic.Linter.Multigoal (1.3s)
+✔ [260/2733] Built Batteries.Data.List.Scan (1.7s)
+✔ [261/2733] Built Mathlib.Tactic.Linter.DeprecatedSyntaxLinter (1.4s)
+✔ [262/2733] Built Mathlib.Tactic.Linter.HashCommandLinter (1.4s)
+✔ [263/2733] Built Mathlib.Tactic.Linter.HaveILetI (1.5s)
+✔ [264/2733] Built Mathlib.Tactic.Linter.OldObtain (1.4s)
+✔ [265/2733] Built Plausible.Arbitrary (903ms)
+✔ [266/2759] Built Mathlib.Tactic.AdaptationNote (1.5s)
+✔ [267/2759] Built LeanSearchClient.Syntax (2.1s)
+✔ [268/2934] Built Mathlib.Tactic.Linter.DocPrime (1.5s)
+✔ [269/2934] Built Mathlib.Tactic.MinImports (1.7s)
+✔ [270/2934] Built Aesop.RuleTac.Forward.Basic (997ms)
+✔ [271/2952] Built Mathlib.Lean.Expr.Basic (1.6s)
+✔ [272/2952] Built Mathlib.Tactic.Linter.EmptyLine (1.8s)
+✔ [273/2952] Built Aesop.Script.Util (888ms)
+✔ [274/2952] Built Aesop.Script.CtorNames (1.2s)
+✔ [275/3008] Built Batteries.Classes.Order (1.2s)
+✔ [276/3008] Built ProofWidgets.Component.MakeEditLink (1.1s)
+✔ [277/3039] Built Mathlib.Util.CodeActions (1.1s)
+✔ [278/3039] Built Aesop.EMap (1.4s)
+✔ [279/3039] Built Plausible.ArbitraryFueled (525ms)
+✔ [280/3039] Built ProofWidgets.Component.Panel.Basic (1.3s)
+✔ [281/3201] Built Mathlib.Tactic.Linter.DocString (1.9s)
+✔ [282/3201] Built Mathlib.Tactic.Linter.Lint (1.2s)
+✔ [283/3201] Built Mathlib.Tactic.Linter.Whitespace (2.1s)
+✔ [284/3201] Built Mathlib.Lean.ContextInfo (1.1s)
+✔ [285/3576] Built Mathlib.Lean.Elab.InfoTree (983ms)
+✔ [286/3576] Built Aesop.Forward.Substitution (1.6s)
+✔ [287/3576] Built Aesop.Tracing (1.7s)
+✔ [288/3633] Built ImportGraph.WorkspaceModel.Build (1.3s)
+✔ [289/3633] Built Mathlib.Tactic.Linter.UnusedTactic (1.3s)
+✔ [290/3876] Built Mathlib.Tactic.Linter.FlexibleLinter (2.6s)
+✔ [291/3876] Built Mathlib.Tactic.Lift (1.5s)
+✔ [292/3876] Built Mathlib.Data.Ineq (729ms)
+✔ [293/3906] Built ImportGraph.Shake.DeclNeeds (3.5s)
+✔ [294/3906] Built Plausible.Sampleable (1.1s)
+✔ [295/4472] Built Aesop.RulePattern.Cache (687ms)
+✔ [296/4551] Built Batteries.Data.UInt (1.3s)
+✔ [297/4551] Built Mathlib.Tactic.Linter.Style (2.2s)
+✔ [298/4645] Built Batteries.Data.Char.Basic (1.4s)
+✔ [299/4645] Built Mathlib.Tactic.ExtractGoal (1.5s)
+✔ [300/4645] Built Aesop.Index.Basic (967ms)
+✔ [301/4645] Built Mathlib.Tactic.Linter.MinImports (1.6s)
+✔ [302/4911] Built Batteries.Data.PairingHeap (1.6s)
+✔ [303/4911] Built Qq.Macro (4.0s)
+✔ [304/4911] Built Aesop.Util.Tactic.Ext (1.1s)
+✔ [305/4911] Built LeanSearchClient.LoogleSyntax (1.9s)
+✔ [306/5095] Built Mathlib.Tactic.TacticAnalysis (1.5s)
+✔ [307/5095] Built Plausible.Functions (936ms)
+✔ [308/5173] Built Batteries.Data.List.Lemmas (6.3s)
+✔ [309/5328] Built Aesop.Script.Step (1.3s)
+✔ [310/5546] Built Mathlib.Tactic.Linter.UnusedInstancesInType (1.5s)
+✔ [311/5622] Built Aesop.Stats.Basic (1.6s)
+✔ [312/5622] Built Plausible.DeriveArbitrary (1.9s)
+✔ [313/5843] Built LeanSearchClient (726ms)
+✔ [314/5843] Built ProofWidgets.Data.Html (3.3s)
+✔ [315/6023] Built Batteries.Data.Char.AsciiCasing (1.0s)
+✔ [316/6413] Built Aesop.Script.UScript (722ms)
+✔ [317/6413] Built Aesop.Script.SScript (791ms)
+✔ [318/6528] Built ImportGraph.Shake.Workspace (1.9s)
+✔ [319/6528] Built ImportGraph.Shake.Environment (1.9s)
+✔ [320/6528] Built Qq.Commands (1.1s)
+✔ [321/6559] Built Batteries.Data.List.Count (1.1s)
+✔ [322/6559] Built Aesop.BaseM (723ms)
+✔ [323/6559] Built Aesop.Stats.Extension (698ms)
+✔ [324/6559] Built Aesop.Stats.File (764ms)
+✔ [325/6559] Built Plausible.Testable (2.1s)
+✔ [326/6734] Built Batteries.Data.Array.Lemmas (1.2s)
+✔ [327/6734] Built Qq.Delab (1.4s)
+✔ [328/6860] Built Batteries.Recycling.RBTree.Basic (3.0s)
+✔ [329/6860] Built ProofWidgets.Component.FilterDetails (802ms)
+✔ [330/7135] Built Batteries.Data.Vector.Basic (1.9s)
+✔ [331/7135] Built Batteries.Data.Char (685ms)
+✔ [332/7371] Built Batteries.Data.List.Perm (1.4s)
+✔ [333/7371] Built Aesop.Script.Check (647ms)
+✔ [334/7371] Built ProofWidgets.Component.OfRpcMethod (995ms)
+✔ [335/7821] Built Batteries.Data.Fin.Coding (2.1s)
+✔ [336/7821] Built Aesop.Script.ScriptM (602ms)
+✔ [337/7821] Built ProofWidgets.Component.RefreshComponent (1.2s)
+✔ [338/8035] Built ImportGraph.Tools.NormImports (807ms)
+✔ [339/8297] Built Batteries.Data.List (409ms)
+✔ [340/8297] Built Batteries.Data.RBMap.Basic (620ms)
+✔ [341/8297] Built Aesop.Stats.Report (837ms)
+✔ [342/8333] Built Qq.MetaM (741ms)
+✔ [343/8333] Built Aesop.Script.UScriptToSScript (1.1s)
+✔ [344/8333] Built Plausible.Tactic (899ms)
+✔ [345/8519] Built Aesop.RuleTac.GoalDiff (1.0s)
+✔ [346/8754] Built Batteries.Data.String.Lemmas (3.0s)
+✔ [348/8754] Built Mathlib.Tactic.Linter.OverlappingInstances (1.9s)
+✔ [349/8754] Built Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms (350ms)
+✔ [350/8868] Built Batteries.Data.Fin (624ms)
+✔ [351/9024] Built Batteries.Data.Array.Basic (2.9s)
+✔ [352/9024] Built Aesop.RulePattern (1.3s)
+✔ [355/9048] Built Mathlib.Tactic.TacticAnalysis.Declarations (2.5s)
+✔ [356/9048] Built Qq.Simp (579ms)
+✔ [357/9048] Built Qq.MatchImpl (592ms)
+✔ [358/9048] Built Plausible (523ms)
+✔ [359/9048] Built Batteries.Data.BinomialHeap.Basic (4.4s)
+✔ [360/9048] Built ImportGraph.Tools.FindHome (1.7s)
+✔ [361/9048] Built Aesop.RuleTac.Basic (652ms)
+✔ [362/9048] Built Mathlib.Tactic.Linter.DeclType (615ms)
+✔ [363/9048] Built Aesop.Script.StructureStatic (801ms)
+✔ [364/9048] Built Qq.AssertInstancesCommute (944ms)
+✔ [365/9048] Built ProofWidgets.Component.HtmlDisplay (659ms)
+✔ [366/9048] Built ImportGraph.Tools (541ms)
+✔ [369/9048] Built Aesop.Script.SpecificTactics (1.5s)
+✔ [579/9048] Built ProofWidgets.Component.PenroseDiagram (828ms)
+✔ [580/9048] Built ProofWidgets.Presentation.Expr (858ms)
+✔ [591/9048] Built Batteries.Data.BinomialHeap.Lemmas (546ms)
+✔ [688/9048] Built Aesop.Search.Expansion.Basic (501ms)
+✔ [699/9048] Built Aesop.Script.StructureDynamic (1.2s)
+✔ [813/9048] Built Aesop.Forward.RuleInfo (910ms)
+✔ [814/9048] Built Aesop.RuleTac.Tactic (606ms)
+✔ [815/9048] Built Batteries.Data.Array.Scan (1.1s)
+✔ [816/9048] Built Aesop.RuleTac.Preprocess (396ms)
+✔ [817/9048] Built Batteries.Data.BinomialHeap (428ms)
+✔ [818/9048] Built Batteries.Recycling.RBTree.WF (2.3s)
+✔ [819/9048] Built Aesop.RuleTac.Apply (520ms)
+✔ [820/9048] Built Batteries.Data.Array (281ms)
+✔ [821/9048] Built Aesop.Rule.Forward (411ms)
+✔ [822/9048] Built Aesop.RuleTac.Cases (576ms)
+✔ [823/9048] Built Aesop.Script.Main (508ms)
+✔ [824/9048] Built Batteries.Data.RBMap.Alter (420ms)
+✔ [825/9048] Built Batteries.Data.RBMap.WF (416ms)
+✔ [826/9048] Built Batteries.Recycling.RBTree.Depth (499ms)
+✔ [827/9048] Built Aesop.Forward.Match.Types (433ms)
+✔ [829/9048] Built Batteries.Data.Vector.Lemmas (778ms)
+✔ [830/9048] Built Batteries.Recycling.RBTree.Alter (846ms)
+✔ [831/9048] Built Batteries.Data.Vector (251ms)
+✔ [832/9048] Built Batteries.Data.RBMap.Depth (396ms)
+✔ [833/9048] Built Aesop.RuleTac.Descr (397ms)
+✔ [834/9048] Built Qq.Match (2.2s)
+✔ [835/9048] Built Aesop.Rule.Basic (384ms)
+✔ [837/9048] Built Qq (379ms)
+✔ [886/9048] Built Aesop.Rule (576ms)
+✔ [887/9048] Built Aesop.RuleSet.Member (465ms)
+✔ [888/9048] Built Aesop.Tree.UnsafeQueue (509ms)
+✔ [889/9048] Built Batteries.Data.BinaryHeap.Lemmas (1.0s)
+✔ [890/9048] Built Aesop.Forward.Match (939ms)
+✔ [891/9048] Built Aesop.Builder.Basic (473ms)
+✔ [892/9048] Built Batteries.Data.BinaryHeap (362ms)
+✔ [893/9048] Built Batteries.Recycling.RBTree.Lemmas (2.5s)
+✔ [894/9048] Built Aesop.Builder.Cases (514ms)
+✔ [895/9048] Built Aesop.Builder.NormSimp (503ms)
+✔ [896/9048] Built Aesop.Builder.Tactic (476ms)
+✔ [897/9048] Built Aesop.Builder.Apply (471ms)
+✔ [898/9048] Built Aesop.Builder.Unfold (469ms)
+✔ [899/9048] Built Aesop.Tree.Data.ForwardRuleMatches (564ms)
+✔ [903/9048] Built Aesop.Builder.Constructors (563ms)
+✔ [904/9048] Built Batteries.Data.RBMap.Lemmas (402ms)
+✔ [905/9048] Built Batteries.Recycling.RBTree (425ms)
+✔ [906/9048] Built Aesop.Builder.Default (397ms)
+✔ [907/9048] Built Aesop.Builder.Forward (891ms)
+✔ [908/9048] Built Aesop.RuleTac.Forward (1.1s)
+✔ [909/9048] Built Batteries.Data.RBMap (407ms)
+✔ [911/9048] Built Aesop.RuleTac (363ms)
+✔ [912/9048] Built Aesop.Frontend.RuleExpr (1.4s)
+✔ [926/9048] Built Aesop.Forward.State (3.0s)
+✔ [938/9048] Built Aesop.Tree.Data (1.0s)
+✔ [943/9048] Built Aesop.Search.Queue.Class (362ms)
+✔ [945/9048] Built Aesop.Tree.RunMetaM (479ms)
+✔ [946/9048] Built Aesop.Tree.Traversal (457ms)
+✔ [951/9048] Built Aesop.Search.Queue (521ms)
+✔ [952/9048] Built Aesop.Tree.State (543ms)
+✔ [957/9048] Built Aesop.Tree.Tracing (756ms)
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:247:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, F4InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9182] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9182] Replayed Lemmas.AlbertCore
+warning: src/Lemmas/AlbertCore.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9050/9182] Replayed Lemmas.AlbertOrbitCoordinates
+warning: src/Lemmas/AlbertOrbitCoordinates.lean:12:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/AlbertOrbitCoordinates.lean:12:85: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9051/9182] Replayed Lemmas.CompactConstrainedOrbit
+warning: src/Lemmas/CompactConstrainedOrbit.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9057/9182] Replayed Lemmas.CompactOrbitNormal
+warning: src/Lemmas/CompactOrbitNormal.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9063/9182] Replayed Lemmas.OrbitPolynomialSamples
+warning: src/Lemmas/OrbitPolynomialSamples.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9066/9182] Replayed Lemmas.FrameQA
+warning: src/Lemmas/FrameQA.lean:40:79: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/FrameQA.lean:40:79: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9080/9182] Replayed Lemmas.RotationRawColumns
+warning: src/Lemmas/RotationRawColumns.lean:78:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/RotationRawColumns.lean:78:40: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9098/9182] Replayed Lemmas.FrameCompactGram
+warning: src/Lemmas/FrameCompactGram.lean:22:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/FrameCompactGram.lean:23:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/FrameCompactGram.lean:25:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/FrameCompactGram.lean:26:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/FrameCompactGram.lean:27:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/FrameCompactGram.lean:28:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9113/9182] Replayed Lemmas.FrameIntegerTriple
+warning: src/Lemmas/FrameIntegerTriple.lean:11:11: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/FrameIntegerTriple.lean:13:11: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9139/9182] Replayed Lemmas.Interpolation
+warning: src/Lemmas/Interpolation.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9142/9182] Replayed Lemmas.DiagonalDegreeSamples
+warning: src/Lemmas/DiagonalDegreeSamples.lean:23:27: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: src/Lemmas/DiagonalDegreeSamples.lean:25:52: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: src/Lemmas/DiagonalDegreeSamples.lean:26:157: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: src/Lemmas/DiagonalDegreeSamples.lean:27:27: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [9167/9182] Replayed Lemmas.DiagonalBlockConsequences
+warning: src/Lemmas/DiagonalBlockConsequences.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9171/9182] Replayed Lemmas.DiagonalSectorDisjoint
+warning: src/Lemmas/DiagonalSectorDisjoint.lean:18:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [9176/9182] Replayed Lemmas.WedgeComplex
+warning: src/Lemmas/WedgeComplex.lean:25:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/WedgeComplex.lean:25:32: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/WedgeComplex.lean:38:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Q2]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Build completed successfully (9182 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, F4InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t24._proof_9: lean4lean took 3445
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t26._proof_7: lean4lean took 3746
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t7._proof_6: lean4lean took 3548
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesE._proof_1_3: lean4lean took 12032
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t6._proof_1: lean4lean took 2118
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t5._proof_1: lean4lean took 2096
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t13._proof_1: lean4lean took 2107
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t14._proof_1: lean4lean took 2148
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t22._proof_1: lean4lean took 2198
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t15._proof_1: lean4lean took 2103
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t20._proof_1: lean4lean took 2045
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t2._proof_1: lean4lean took 2012
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t12._proof_1: lean4lean took 2139
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t26._proof_1: lean4lean took 2172
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t10._proof_1: lean4lean took 2169
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t17._proof_1: lean4lean took 2005
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t4._proof_1: lean4lean took 1984
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t18._proof_1: lean4lean took 2115
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t11._proof_1: lean4lean took 2069
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t24._proof_1: lean4lean took 2082
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t19._proof_1: lean4lean took 2047
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t8._proof_1: lean4lean took 2155
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t0._proof_1: lean4lean took 2011
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t3._proof_1: lean4lean took 2096
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t9._proof_1: lean4lean took 2257
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t25._proof_1: lean4lean took 2138
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t1._proof_1: lean4lean took 1946
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t16._proof_1: lean4lean took 2077
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t21._proof_1: lean4lean took 2118
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t23._proof_1: lean4lean took 2173
+[anonymous]:thmDecl _private.Lemmas.RotationRawProduct.0.F4InstantonComplex.RotCert.t7._proof_1: lean4lean took 2126
+[anonymous]:thmDecl F4InstantonComplex.RotCert.comm_check._proof_1_1: lean4lean took 1081
+[anonymous]:thmDecl _private.Lemmas.RotationMixedColumn.0.F4InstantonComplex.RotCert.trmix0._proof_1_1: lean4lean took 1613
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t15._proof_4: lean4lean took 3695
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t15._proof_1: lean4lean took 3546
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t15._proof_8: lean4lean took 3565
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t15._proof_3: lean4lean took 3586
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t15._proof_7: lean4lean took 3577
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t15._proof_5: lean4lean took 3579
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t15._proof_9: lean4lean took 3578
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t15._proof_6: lean4lean took 3736
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t15._proof_2: lean4lean took 3560
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t17._proof_8: lean4lean took 3542
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t17._proof_1: lean4lean took 3637
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t17._proof_2: lean4lean took 3569
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t17._proof_9: lean4lean took 3614
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t17._proof_6: lean4lean took 3538
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t17._proof_7: lean4lean took 3550
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t17._proof_4: lean4lean took 3548
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t17._proof_5: lean4lean took 3557
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t17._proof_3: lean4lean took 3604
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t18._proof_4: lean4lean took 3534
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t18._proof_8: lean4lean took 3660
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t18._proof_9: lean4lean took 3607
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t18._proof_7: lean4lean took 3626
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t18._proof_2: lean4lean took 3576
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t18._proof_6: lean4lean took 3594
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t18._proof_5: lean4lean took 3877
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t18._proof_3: lean4lean took 3661
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t18._proof_1: lean4lean took 3728
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t16._proof_5: lean4lean took 3627
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t16._proof_7: lean4lean took 3675
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t16._proof_9: lean4lean took 3654
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t16._proof_6: lean4lean took 3660
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t16._proof_2: lean4lean took 3724
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t16._proof_1: lean4lean took 3739
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t16._proof_4: lean4lean took 3762
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t16._proof_8: lean4lean took 3856
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYHi.0.F4InstantonComplex.RotCert.t16._proof_3: lean4lean took 3841
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t19._proof_9: lean4lean took 3616
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t19._proof_6: lean4lean took 3628
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t19._proof_2: lean4lean took 3554
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t19._proof_5: lean4lean took 3541
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t19._proof_8: lean4lean took 3590
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t19._proof_1: lean4lean took 3545
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t19._proof_4: lean4lean took 3681
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t19._proof_7: lean4lean took 3507
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t19._proof_3: lean4lean took 3604
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t20._proof_4: lean4lean took 3809
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t20._proof_2: lean4lean took 3705
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t20._proof_1: lean4lean took 3728
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t20._proof_9: lean4lean took 3740
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t20._proof_5: lean4lean took 3739
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t20._proof_8: lean4lean took 3793
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t20._proof_6: lean4lean took 3720
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t20._proof_3: lean4lean took 3997
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t20._proof_7: lean4lean took 3758
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t21._proof_6: lean4lean took 3658
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t21._proof_7: lean4lean took 3643
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t21._proof_4: lean4lean took 3830
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t21._proof_5: lean4lean took 3875
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t21._proof_3: lean4lean took 3670
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t21._proof_2: lean4lean took 3749
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t21._proof_9: lean4lean took 3720
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t21._proof_8: lean4lean took 3756
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t21._proof_1: lean4lean took 3761
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t22._proof_9: lean4lean took 3817
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t22._proof_2: lean4lean took 3729
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t22._proof_5: lean4lean took 3689
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t22._proof_3: lean4lean took 3659
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t22._proof_4: lean4lean took 3659
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t22._proof_7: lean4lean took 3738
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t22._proof_1: lean4lean took 3602
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t22._proof_6: lean4lean took 3670
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZLo.0.F4InstantonComplex.RotCert.t22._proof_8: lean4lean took 3951
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t24._proof_6: lean4lean took 3756
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t24._proof_3: lean4lean took 3621
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t24._proof_4: lean4lean took 3744
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t24._proof_5: lean4lean took 3780
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t24._proof_7: lean4lean took 3736
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t24._proof_8: lean4lean took 3788
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t24._proof_2: lean4lean took 3652
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t24._proof_1: lean4lean took 3708
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t26._proof_9: lean4lean took 3837
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t26._proof_6: lean4lean took 3723
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t26._proof_2: lean4lean took 3738
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t26._proof_8: lean4lean took 3782
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t26._proof_3: lean4lean took 3834
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t26._proof_5: lean4lean took 3874
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t26._proof_1: lean4lean took 3768
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t26._proof_4: lean4lean took 3741
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t23._proof_3: lean4lean took 3799
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t23._proof_5: lean4lean took 3799
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t23._proof_7: lean4lean took 3530
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t23._proof_9: lean4lean took 3498
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t23._proof_4: lean4lean took 3671
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t23._proof_2: lean4lean took 3872
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t23._proof_6: lean4lean took 3688
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t23._proof_8: lean4lean took 3705
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t23._proof_1: lean4lean took 3817
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t25._proof_5: lean4lean took 3893
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t25._proof_2: lean4lean took 3711
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t25._proof_6: lean4lean took 3784
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t25._proof_8: lean4lean took 3652
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t25._proof_1: lean4lean took 3555
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t25._proof_9: lean4lean took 3746
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t25._proof_7: lean4lean took 3849
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t25._proof_4: lean4lean took 3849
+[anonymous]:thmDecl _private.Lemmas.RotationTestsZHi.0.F4InstantonComplex.RotCert.t25._proof_3: lean4lean took 3966
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t11._proof_6: lean4lean took 3742
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t11._proof_5: lean4lean took 3350
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t11._proof_3: lean4lean took 3316
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t11._proof_7: lean4lean took 3351
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t11._proof_4: lean4lean took 3455
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t11._proof_2: lean4lean took 3465
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t11._proof_8: lean4lean took 3683
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t11._proof_1: lean4lean took 3827
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t11._proof_9: lean4lean took 3866
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t13._proof_3: lean4lean took 3927
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t13._proof_5: lean4lean took 3557
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t13._proof_8: lean4lean took 3564
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t13._proof_4: lean4lean took 3577
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t13._proof_6: lean4lean took 3580
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t13._proof_9: lean4lean took 3691
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t13._proof_7: lean4lean took 3829
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t13._proof_2: lean4lean took 3859
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t13._proof_1: lean4lean took 3997
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t12._proof_5: lean4lean took 3780
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t12._proof_1: lean4lean took 3678
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t12._proof_7: lean4lean took 3748
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t12._proof_8: lean4lean took 3688
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t12._proof_4: lean4lean took 3672
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t12._proof_6: lean4lean took 3780
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t12._proof_3: lean4lean took 3773
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t12._proof_9: lean4lean took 3859
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t12._proof_2: lean4lean took 3789
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t14._proof_8: lean4lean took 3715
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t14._proof_6: lean4lean took 3726
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t14._proof_3: lean4lean took 3727
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t14._proof_5: lean4lean took 3618
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t14._proof_9: lean4lean took 3798
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t14._proof_2: lean4lean took 3702
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t14._proof_4: lean4lean took 3846
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t14._proof_7: lean4lean took 4017
+[anonymous]:thmDecl _private.Lemmas.RotationTestsYLo.0.F4InstantonComplex.RotCert.t14._proof_1: lean4lean took 3772
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t6._proof_3: lean4lean took 3802
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t6._proof_8: lean4lean took 3702
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t6._proof_4: lean4lean took 3694
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t6._proof_6: lean4lean took 3669
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t6._proof_1: lean4lean took 3868
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t6._proof_9: lean4lean took 3832
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t6._proof_5: lean4lean took 4027
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t6._proof_7: lean4lean took 4000
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t6._proof_2: lean4lean took 3627
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t4._proof_1: lean4lean took 3574
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t4._proof_7: lean4lean took 3826
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t4._proof_8: lean4lean took 3795
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t4._proof_4: lean4lean took 3736
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t4._proof_3: lean4lean took 3756
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t4._proof_5: lean4lean took 3889
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t4._proof_9: lean4lean took 3924
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t4._proof_2: lean4lean took 3768
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t4._proof_6: lean4lean took 3597
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t5._proof_2: lean4lean took 3627
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t5._proof_3: lean4lean took 3636
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t5._proof_1: lean4lean took 3700
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t5._proof_9: lean4lean took 3806
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t5._proof_5: lean4lean took 3650
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t5._proof_4: lean4lean took 4005
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t5._proof_6: lean4lean took 3784
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t5._proof_8: lean4lean took 3575
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t5._proof_7: lean4lean took 3528
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t3._proof_2: lean4lean took 3602
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t3._proof_7: lean4lean took 3546
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t3._proof_5: lean4lean took 3525
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t3._proof_6: lean4lean took 3638
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t3._proof_4: lean4lean took 3494
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t3._proof_1: lean4lean took 3618
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t3._proof_3: lean4lean took 3403
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t3._proof_8: lean4lean took 3315
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXLo.0.F4InstantonComplex.RotCert.t3._proof_9: lean4lean took 3306
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t8._proof_5: lean4lean took 3656
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t8._proof_2: lean4lean took 3596
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t8._proof_4: lean4lean took 3616
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t8._proof_1: lean4lean took 3653
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t8._proof_3: lean4lean took 3617
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t8._proof_6: lean4lean took 3827
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t8._proof_7: lean4lean took 3734
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t8._proof_9: lean4lean took 3555
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t8._proof_8: lean4lean took 3830
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t7._proof_7: lean4lean took 3542
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t7._proof_3: lean4lean took 3629
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t7._proof_5: lean4lean took 3718
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t7._proof_8: lean4lean took 3760
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t7._proof_2: lean4lean took 3827
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t7._proof_4: lean4lean took 3768
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t7._proof_1: lean4lean took 3598
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t7._proof_9: lean4lean took 3408
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t10._proof_5: lean4lean took 3441
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t10._proof_2: lean4lean took 3627
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t10._proof_9: lean4lean took 3635
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t10._proof_8: lean4lean took 3706
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t10._proof_6: lean4lean took 3646
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t10._proof_4: lean4lean took 3793
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t10._proof_3: lean4lean took 3625
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t10._proof_1: lean4lean took 3957
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t10._proof_7: lean4lean took 3614
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t9._proof_3: lean4lean took 3724
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t9._proof_9: lean4lean took 3673
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t9._proof_1: lean4lean took 3633
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t9._proof_7: lean4lean took 3679
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t9._proof_6: lean4lean took 3670
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t9._proof_2: lean4lean took 3801
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t9._proof_5: lean4lean took 3820
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t9._proof_4: lean4lean took 3630
+[anonymous]:thmDecl _private.Lemmas.RotationTestsXHi.0.F4InstantonComplex.RotCert.t9._proof_8: lean4lean took 3888
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_23: lean4lean took 2212
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_6: lean4lean took 3572
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_12: lean4lean took 2310
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_23: lean4lean took 7529
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_6: lean4lean took 8264
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_16: lean4lean took 7652
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_7: lean4lean took 8278
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_9: lean4lean took 7364
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_19: lean4lean took 7293
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_4: lean4lean took 8436
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_5: lean4lean took 8435
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_14: lean4lean took 7810
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_17: lean4lean took 7589
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_15: lean4lean took 7713
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_21: lean4lean took 7766
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_31: lean4lean took 7644
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_8: lean4lean took 8830
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_11: lean4lean took 7604
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_29: lean4lean took 7392
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_12: lean4lean took 7544
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_30: lean4lean took 7390
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_3: lean4lean took 8571
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_2: lean4lean took 8595
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_10: lean4lean took 7446
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_24: lean4lean took 7751
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_26: lean4lean took 7451
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_32: lean4lean took 7509
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_18: lean4lean took 7572
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_22: lean4lean took 7503
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_1: lean4lean took 5566
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_25: lean4lean took 7409
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_28: lean4lean took 7651
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_20: lean4lean took 7564
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_27: lean4lean took 7483
+[anonymous]:thmDecl _private.Lemmas.FrameTraces.0.F4InstantonComplex.triple_table._proof_1_13: lean4lean took 7598
+[anonymous]:thmDecl F4InstantonComplex.frame2._proof_3: lean4lean took 2179
+[anonymous]:thmDecl F4InstantonComplex.frame2._proof_4: lean4lean took 2021
+[anonymous]:defnDecl F4InstantonComplex.frame2: lean4lean took 1807
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_26: lean4lean took 1792
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_19: lean4lean took 1827
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_20: lean4lean took 1836
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_5: lean4lean took 2853
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_29: lean4lean took 1801
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_32: lean4lean took 1860
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_7: lean4lean took 2851
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_2: lean4lean took 2836
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_22: lean4lean took 1818
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_23: lean4lean took 1844
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_9: lean4lean took 1686
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_30: lean4lean took 1906
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_14: lean4lean took 1766
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_24: lean4lean took 1794
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_3: lean4lean took 2830
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_8: lean4lean took 2905
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_31: lean4lean took 1782
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_27: lean4lean took 1879
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_21: lean4lean took 1800
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_28: lean4lean took 1815
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_12: lean4lean took 1858
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_4: lean4lean took 2931
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_18: lean4lean took 1862
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_11: lean4lean took 1808
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_10: lean4lean took 1755
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_17: lean4lean took 1603
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_6: lean4lean took 2772
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_16: lean4lean took 1767
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_13: lean4lean took 1850
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_15: lean4lean took 1808
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.lookup_all._proof_1_25: lean4lean took 1677
+[anonymous]:thmDecl F4InstantonComplex.frame2_column: lean4lean took 2510
+[anonymous]:thmDecl F4InstantonComplex.frame3_trace_rational: lean4lean took 11435
+[anonymous]:thmDecl _private.Lemmas.FrameTripleBlocks.0.F4InstantonComplex.FrameCert.triple_nodup._proof_1_1: lean4lean took 10094
+[anonymous]:thmDecl F4InstantonComplex.frame2_trace._proof_1_1: lean4lean took 3439
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesH._proof_1_1: lean4lean took 12999
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchD._proof_1_2: lean4lean took 14357
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchD._proof_1_1: lean4lean took 13954
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchD._proof_1_3: lean4lean took 17214
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchD._proof_1_4: lean4lean took 13891
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_11: lean4lean took 2485
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchG._proof_1_4: lean4lean took 14882
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchG._proof_1_2: lean4lean took 13684
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchG._proof_1_1: lean4lean took 13701
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchG._proof_1_3: lean4lean took 14093
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesA._proof_1_4: lean4lean took 21681
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesF._proof_1_2: lean4lean took 13138
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchA._proof_1_3: lean4lean took 19237
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesF._proof_1_4: lean4lean took 13148
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesF._proof_1_1: lean4lean took 13153
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesF._proof_1_3: lean4lean took 12659
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesA._proof_1_3: lean4lean took 21102
+[anonymous]:thmDecl _private.Lemmas.FrameCubicBatchB.0.F4InstantonComplex.FrameCert.rightB._proof_1_1: lean4lean took 59271
+[anonymous]:thmDecl F4InstantonComplex.frame2_range: lean4lean took 2406
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_19: lean4lean took 2345
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_4: lean4lean took 3633
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_25: lean4lean took 2291
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_8: lean4lean took 3697
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_20: lean4lean took 2274
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_7: lean4lean took 3674
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_29: lean4lean took 2465
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_16: lean4lean took 2358
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_14: lean4lean took 2373
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_5: lean4lean took 3595
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_24: lean4lean took 2211
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_30: lean4lean took 2275
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_2: lean4lean took 3542
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_26: lean4lean took 2312
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_13: lean4lean took 2281
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_27: lean4lean took 2332
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_31: lean4lean took 2482
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_9: lean4lean took 2227
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_28: lean4lean took 2405
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_32: lean4lean took 2494
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_15: lean4lean took 2520
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_17: lean4lean took 2542
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_21: lean4lean took 2297
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_10: lean4lean took 2189
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_18: lean4lean took 2220
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_3: lean4lean took 3401
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.squareOK_all._proof_1_22: lean4lean took 2290
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.gb_nodup._proof_1_1: lean4lean took 9553
+[anonymous]:thmDecl F4InstantonComplex.frame2_square_of_cert: lean4lean took 1289
+[anonymous]:thmDecl _private.Lemmas.DiagonalSectorDisjoint.0.F4InstantonComplex.dscaled: lean4lean took 1041
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchH._proof_1_4: lean4lean took 13112
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchH._proof_1_3: lean4lean took 14415
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchH._proof_1_2: lean4lean took 14597
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchH._proof_1_1: lean4lean took 13142
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchF._proof_1_1: lean4lean took 14390
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchA._proof_1_2: lean4lean took 18893
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesC._proof_1_1: lean4lean took 12567
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesC._proof_1_3: lean4lean took 12110
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesC._proof_1_2: lean4lean took 12767
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesC._proof_1_4: lean4lean took 12161
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesH._proof_1_2: lean4lean took 12386
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesH._proof_1_4: lean4lean took 12705
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesH._proof_1_3: lean4lean took 12366
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesA._proof_1_2: lean4lean took 20849
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesD._proof_1_4: lean4lean took 12485
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesD._proof_1_1: lean4lean took 12404
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesD._proof_1_2: lean4lean took 12742
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesD._proof_1_3: lean4lean took 12483
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesB._proof_1_3: lean4lean took 20814
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesB._proof_1_4: lean4lean took 21300
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesB._proof_1_1: lean4lean took 21407
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesB._proof_1_2: lean4lean took 21101
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesG._proof_1_2: lean4lean took 12713
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesG._proof_1_1: lean4lean took 12759
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesG._proof_1_4: lean4lean took 12622
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesG._proof_1_3: lean4lean took 12928
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesE._proof_1_1: lean4lean took 12508
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesE._proof_1_2: lean4lean took 12538
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.Diag.gradesE._proof_1_4: lean4lean took 12613
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchF._proof_1_2: lean4lean took 14512
+[anonymous]:thmDecl _private.Lemmas.FrameCubicBatchC.0.F4InstantonComplex.FrameCert.leftC._proof_1_1: lean4lean took 42635
+[anonymous]:thmDecl _private.Lemmas.FrameCubicBatchB.0.F4InstantonComplex.FrameCert.leftB._proof_1_1: lean4lean took 63697
+[anonymous]:thmDecl F4InstantonComplex.frame3_range: lean4lean took 1243
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchE._proof_1_3: lean4lean took 13638
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchE._proof_1_4: lean4lean took 14036
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchE._proof_1_1: lean4lean took 13495
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchE._proof_1_2: lean4lean took 13687
+[anonymous]:thmDecl _private.Lemmas.FrameCubicBatchC.0.F4InstantonComplex.FrameCert.rightC._proof_1_1: lean4lean took 47254
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchA._proof_1_1: lean4lean took 9345
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchA._proof_1_4: lean4lean took 17688
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchF._proof_1_3: lean4lean took 14281
+[anonymous]:thmDecl F4InstantonComplex.FrameCert.cubic_batchF._proof_1_4: lean4lean took 13411
+checked 47466 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 47469 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 47469 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

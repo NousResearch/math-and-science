@@ -1,0 +1,827 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:208:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E6Sp4InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9436] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9436] Replayed Lemmas.Frozen
+warning: src/Lemmas/Frozen.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9052/9436] Replayed Lemmas.TrAlt
+warning: src/Lemmas/TrAlt.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/TrAlt.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9068/9436] Replayed Lemmas.OrbitMatrices
+warning: src/Lemmas/OrbitMatrices.lean: imports `Mathlib.Tactic.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9080/9436] Replayed Lemmas.OrbitAtoms
+warning: src/Lemmas/OrbitAtoms.lean:9:83: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [orbitAtom_apply, Function.comp_apply, Pi.basisFun_apply, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/OrbitAtoms.lean:15:56: `AlternatingMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  A̵l̵t̵e̵r̵n̵a̵t̵i̵n̵g̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: src/Lemmas/OrbitAtoms.lean:15:81: `AlternatingMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  A̵l̵t̵e̵r̵n̵a̵t̵i̵n̵g̵M̵a̵p̵.̵smul_apply
+⚠ [9096/9436] Replayed Lemmas.ThreeFast
+warning: src/Lemmas/ThreeFast.lean:17:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/ThreeFast.lean:21:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/ThreeFast.lean:25:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/ThreeFast.lean:17:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ThreeFast.lean:21:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/ThreeFast.lean:25:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9097/9436] Replayed Lemmas.ThreeWeight
+warning: src/Lemmas/ThreeWeight.lean:19:124: Unused tactic linter: `contradiction` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9105/9436] Replayed Lemmas.OrbitTransSpec
+warning: src/Lemmas/OrbitTransSpec.lean:13:67: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:16:141: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:18:134: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:16:121: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/OrbitTransSpec.lean:13:63: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:13:67: Unused tactic linter: `first
+| omega
+| ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:16:121: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:16:141: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:18:130: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/OrbitTransSpec.lean:18:134: Unused tactic linter: `first
+| omega
+| ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9108/9436] Replayed Lemmas.TorusRank
+warning: src/Lemmas/TorusRank.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9122/9436] Replayed Lemmas.Q4CertEntry
+warning: src/Lemmas/Q4CertEntry.lean:23:153: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/Q4CertEntry.lean:23:149: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/Q4CertEntry.lean:23:153: Unused tactic linter: `omega` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9130/9436] Replayed Lemmas.Q4Buckets
+warning: src/Lemmas/Q4Buckets.lean: imports `Mathlib.Tactic.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9132/9436] Replayed Lemmas.Q4FineBridge
+warning: src/Lemmas/Q4FineBridge.lean:9:8: automatically included section variable(s) unused in theorem `_private.Lemmas.Q4FineBridge.0.E6Sp4InstantonComplex.Q4Fine.vanishes`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Lemmas/Q4FineBridge.lean:44:0: automatically included section variable(s) unused in theorem `E6Sp4InstantonComplex.Q4Fine.piece_eval`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9133/9436] Replayed Lemmas.Q4FineScatter
+warning: src/Lemmas/Q4FineScatter.lean:12:25: This simp argument is unused:
+  Array.getElem?_replicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [scatter, b.isLt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9134/9436] Replayed Lemmas.Q4FineBuckets
+warning: src/Lemmas/Q4FineBuckets.lean: imports `Mathlib.Tactic.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9144/9436] Replayed Lemmas.Q4FastFullWindow16
+info: src/Lemmas/Q4FastFullWindow16.lean:9:0: [Elab.command] [25.565544] ✅️ private theorem h16 : q4FastFine16 := by unfold q4FastFine16; decide +kernel
+  [Elab.definition.value] [25.564643] ✅️ _private.Lemmas.Q4FastFullWindow16.0.E6Sp4InstantonComplex.Q4Replay.h16
+    [Elab.step] [25.564525] ✅️ unfold q4FastFine16; decide +kernel
+      [Elab.step] [25.564508] ✅️ unfold q4FastFine16; decide +kernel
+        [Elab.step] [25.564422] ✅️ decide +kernel
+          [addDecl] [25.563935] ✅️ adding declarations [_private.Lemmas.Q4FastFullWindow16.0.E6Sp4InstantonComplex.Q4Replay.h16._proof_1]
+            [Kernel] [25.563815] ✅️ typechecking declarations [_private.Lemmas.Q4FastFullWindow16.0.E6Sp4InstantonComplex.Q4Replay.h16._proof_1]
+info: src/Lemmas/Q4FastFullWindow16.lean:8:0: [Elab.command] [25.565751] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem h16 : q4FastFine16 := by unfold q4FastFine16; decide +kernel
+ℹ [9147/9436] Replayed Lemmas.Q4Full48First
+info: src/Lemmas/Q4Full48First.lean:7:0: [Elab.command] [19.784282] ✅️ theorem full48first : q4FastFineWindow false 48 4 = 200 := by decide +kernel
+  [Elab.definition.value] [19.782396] ✅️ E6Sp4InstantonComplex.Q4Replay.full48first
+    [Elab.step] [19.782276] ✅️ decide +kernel
+      [Elab.step] [19.782255] ✅️ decide +kernel
+        [Elab.step] [19.782232] ✅️ decide +kernel
+          [addDecl] [19.781788] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.full48first._proof_1]
+            [Kernel] [19.781625] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.full48first._proof_1]
+ℹ [9154/9436] Replayed Lemmas.Q4FullWindow160
+info: src/Lemmas/Q4FullWindow160.lean:8:0: [Elab.command] [8.895200] ✅️ private theorem hsrc : windowInputs 160 16 = srcs := by decide +kernel
+  [Elab.definition.value] [8.894095] ✅️ _private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hsrc
+    [Elab.step] [8.893967] ✅️ decide +kernel
+      [Elab.step] [8.893948] ✅️ decide +kernel
+        [Elab.step] [8.893925] ✅️ decide +kernel
+          [addDecl] [8.892123] ✅️ adding declarations [_private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hsrc._proof_1]
+            [Kernel] [8.892005] ✅️ typechecking declarations [_private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hsrc._proof_1]
+info: src/Lemmas/Q4FullWindow160.lean:10:0: [Elab.command] [16.547304] ✅️ private theorem hr : windowCheck srcs = 446 := by decide +kernel
+  [Elab.definition.value] [16.545907] ✅️ _private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [16.545808] ✅️ decide +kernel
+      [Elab.step] [16.545788] ✅️ decide +kernel
+        [Elab.step] [16.545769] ✅️ decide +kernel
+          [addDecl] [16.545430] ✅️ adding declarations [_private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [16.545320] ✅️ typechecking declarations [_private.Lemmas.Q4FullWindow160.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+⚠ [9172/9436] Replayed Lemmas.Q4CheckpointZeroData
+warning: src/Lemmas/Q4CheckpointZeroData.lean: imports `Mathlib.Tactic.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Lemmas/Q4CheckpointZeroData.lean:13:0: [Elab.command] [0.654753] ✅️ theorem deletedWindow288 : (List.range' 288 8).all deletedCheck0 = true := by
+      decide +kernel
+  [Elab.definition.value] [0.653683] ✅️ E6Sp4InstantonComplex.Q4Checkpoint.deletedWindow288
+    [Elab.step] [0.653564] ✅️ decide +kernel
+      [Elab.step] [0.653543] ✅️ decide +kernel
+        [Elab.step] [0.653488] ✅️ decide +kernel
+          [addDecl] [0.653010] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Checkpoint.deletedWindow288._proof_1]
+            [Kernel] [0.652899] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Checkpoint.deletedWindow288._proof_1]
+info: src/Lemmas/Q4CheckpointZeroData.lean:12:0: [Elab.command] [0.655022] ✅️ set_option trace.profiler.threshold 100 in
+    theorem deletedWindow288 : (List.range' 288 8).all deletedCheck0 = true := by decide +kernel
+ℹ [9176/9436] Replayed Lemmas.Q4SparseG0B0Data
+info: src/Lemmas/Q4SparseG0B0Data.lean:14:0: [Elab.command] [0.370849] ✅️ theorem hxs : bucket 0 = xs := by decide +kernel
+  [Elab.definition.value] [0.369612] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hxs
+    [Elab.step] [0.369491] ✅️ decide +kernel
+      [Elab.step] [0.369467] ✅️ decide +kernel
+        [Elab.step] [0.369447] ✅️ decide +kernel
+          [addDecl] [0.368033] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hxs._proof_1]
+            [Kernel] [0.367938] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hxs._proof_1]
+info: src/Lemmas/Q4SparseG0B0Data.lean:15:0: [Elab.command] [7.832811] ✅️ theorem hrs : xs.map (q4FastPackedRow true) = rs := by decide +kernel
+  [Elab.definition.value] [7.830518] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hrs
+    [Elab.step] [7.830409] ✅️ decide +kernel
+      [Elab.step] [7.830389] ✅️ decide +kernel
+        [Elab.step] [7.830367] ✅️ decide +kernel
+          [addDecl] [7.829105] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hrs._proof_1]
+            [Kernel] [7.829019] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hrs._proof_1]
+info: src/Lemmas/Q4SparseG0B0Data.lean:16:0: [Elab.command] [0.951174] ✅️ theorem hn : count d rs.length = deletedRanks 0 := by decide +kernel
+  [Elab.definition.value] [0.949753] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hn
+    [Elab.step] [0.949641] ✅️ decide +kernel
+      [Elab.step] [0.949613] ✅️ decide +kernel
+        [Elab.step] [0.949595] ✅️ decide +kernel
+          [addDecl] [0.949228] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hn._proof_1]
+            [Kernel] [0.949146] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hn._proof_1]
+info: src/Lemmas/Q4SparseG0B0Data.lean:17:0: [Elab.command] [7.584867] ✅️ theorem front : (z.take 512).all q = true := by decide +kernel
+  [Elab.definition.value] [7.583545] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.front
+    [Elab.step] [7.583432] ✅️ decide +kernel
+      [Elab.step] [7.583411] ✅️ decide +kernel
+        [Elab.step] [7.583390] ✅️ decide +kernel
+          [addDecl] [7.583035] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.front._proof_1]
+            [Kernel] [7.582947] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.front._proof_1]
+info: src/Lemmas/Q4SparseG0B0Data.lean:18:0: [Elab.command] [6.170651] ✅️ theorem heavy : ((z.drop 1167).take 1).all q = true := by decide +kernel
+  [Elab.definition.value] [6.169256] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.heavy
+    [Elab.step] [6.169129] ✅️ decide +kernel
+      [Elab.step] [6.169108] ✅️ decide +kernel
+        [Elab.step] [6.169089] ✅️ decide +kernel
+          [addDecl] [6.168778] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.heavy._proof_1]
+            [Kernel] [6.168701] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.heavy._proof_1]
+ℹ [9178/9436] Replayed Lemmas.Q4SparseChunker
+info: src/Lemmas/Q4SparseChunker.lean:22:0: 'E6Sp4InstantonComplex.Q4Replay.Lane.MG0.testRows' depends on axioms: [propext]
+ℹ [9216/9436] Replayed Lemmas.Q4Deleted12
+info: src/Lemmas/Q4Deleted12.lean:12:0: [Elab.command] [51.169389] ✅️ private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 12) := by decide +kernel
+  [Elab.definition.value] [51.167588] ✅️ _private.Lemmas.Q4Deleted12.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [51.167455] ✅️ decide +kernel
+      [Elab.step] [51.167431] ✅️ decide +kernel
+        [Elab.step] [51.167410] ✅️ decide +kernel
+          [addDecl] [51.166772] ✅️ adding declarations [_private.Lemmas.Q4Deleted12.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [51.166655] ✅️ typechecking declarations [_private.Lemmas.Q4Deleted12.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+info: src/Lemmas/Q4Deleted12.lean:11:0: [Elab.command] [51.169684] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 12) := by decide +kernel
+ℹ [9218/9436] Replayed Lemmas.Q4DeletedLane14A
+info: src/Lemmas/Q4DeletedLane14A.lean:10:0: [Elab.command] [2.201140] ✅️ theorem h0 : (z.take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [2.200085] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B14.h0
+    [Elab.step] [2.199971] ✅️ decide +kernel
+      [Elab.step] [2.199952] ✅️ decide +kernel
+        [Elab.step] [2.199932] ✅️ decide +kernel
+          [addDecl] [2.199431] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B14.h0._proof_1]
+            [Kernel] [2.199316] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B14.h0._proof_1]
+info: src/Lemmas/Q4DeletedLane14A.lean:9:0: [Elab.command] [2.201280] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h0 : (z.take 256).all q = true := by decide +kernel
+info: src/Lemmas/Q4DeletedLane14A.lean:13:0: [Elab.command] [5.542699] ✅️ theorem h1 : ((z.drop 256).take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [5.541499] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B14.h1
+    [Elab.step] [5.541399] ✅️ decide +kernel
+      [Elab.step] [5.541383] ✅️ decide +kernel
+        [Elab.step] [5.541364] ✅️ decide +kernel
+          [addDecl] [5.541076] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B14.h1._proof_1]
+            [Kernel] [5.540985] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B14.h1._proof_1]
+info: src/Lemmas/Q4DeletedLane14A.lean:12:0: [Elab.command] [5.542886] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h1 : ((z.drop 256).take 256).all q = true := by decide +kernel
+ℹ [9244/9436] Replayed Lemmas.Q4Deleted24
+info: src/Lemmas/Q4Deleted24.lean:12:0: [Elab.command] [221.911808] ✅️ private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 24) := by decide +kernel
+  [Elab.definition.value] [221.909792] ✅️ _private.Lemmas.Q4Deleted24.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [221.909645] ✅️ decide +kernel
+      [Elab.step] [221.909621] ✅️ decide +kernel
+        [Elab.step] [221.909591] ✅️ decide +kernel
+          [addDecl] [221.908980] ✅️ adding declarations [_private.Lemmas.Q4Deleted24.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [221.908835] ✅️ typechecking declarations [_private.Lemmas.Q4Deleted24.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+info: src/Lemmas/Q4Deleted24.lean:11:0: [Elab.command] [221.912061] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 24) := by decide +kernel
+ℹ [9245/9436] Replayed Lemmas.Q4Deleted26
+info: src/Lemmas/Q4Deleted26.lean:12:0: [Elab.command] [277.462473] ✅️ private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 26) := by decide +kernel
+  [Elab.definition.value] [277.460964] ✅️ _private.Lemmas.Q4Deleted26.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [277.460849] ✅️ decide +kernel
+      [Elab.step] [277.460828] ✅️ decide +kernel
+        [Elab.step] [277.460809] ✅️ decide +kernel
+          [addDecl] [277.460275] ✅️ adding declarations [_private.Lemmas.Q4Deleted26.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [277.460159] ✅️ typechecking declarations [_private.Lemmas.Q4Deleted26.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+info: src/Lemmas/Q4Deleted26.lean:11:0: [Elab.command] [277.462715] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 26) := by decide +kernel
+ℹ [9246/9436] Replayed Lemmas.Q4Deleted28
+info: src/Lemmas/Q4Deleted28.lean:12:0: [Elab.command] [34.964318] ✅️ private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 28) := by decide +kernel
+  [Elab.definition.value] [34.962673] ✅️ _private.Lemmas.Q4Deleted28.0.E6Sp4InstantonComplex.Q4Replay.hr
+    [Elab.step] [34.962555] ✅️ decide +kernel
+      [Elab.step] [34.962532] ✅️ decide +kernel
+        [Elab.step] [34.962510] ✅️ decide +kernel
+          [addDecl] [34.962028] ✅️ adding declarations [_private.Lemmas.Q4Deleted28.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+            [Kernel] [34.961882] ✅️ typechecking declarations [_private.Lemmas.Q4Deleted28.0.E6Sp4InstantonComplex.Q4Replay.hr._proof_1]
+info: src/Lemmas/Q4Deleted28.lean:11:0: [Elab.command] [34.964573] ✅️ set_option trace.profiler.threshold 200 in
+    private theorem hr : ThreeEC.rank? 1024 rs = some (deletedRanks 28) := by decide +kernel
+ℹ [9247/9436] Replayed Lemmas.Q4Deleted30Rows
+info: src/Lemmas/Q4Deleted30Rows.lean:9:0: [Elab.command] [0.322773] ✅️ theorem hxs : bucket 30 = xs := by decide +kernel
+  [Elab.definition.value] [0.321644] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.hxs
+    [Elab.step] [0.321508] ✅️ decide +kernel
+      [Elab.step] [0.321487] ✅️ decide +kernel
+        [Elab.step] [0.321463] ✅️ decide +kernel
+          [addDecl] [0.320026] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hxs._proof_1]
+            [Kernel] [0.319915] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hxs._proof_1]
+info: src/Lemmas/Q4Deleted30Rows.lean:11:0: [Elab.command] [6.911213] ✅️ theorem hrs : xs.map (q4FastPackedRow true) = rs := by decide +kernel
+  [Elab.definition.value] [6.909107] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.hrs
+    [Elab.step] [6.908995] ✅️ decide +kernel
+      [Elab.step] [6.908976] ✅️ decide +kernel
+        [Elab.step] [6.908954] ✅️ decide +kernel
+          [addDecl] [6.907583] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hrs._proof_1]
+            [Kernel] [6.907460] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hrs._proof_1]
+ℹ [9248/9436] Replayed Lemmas.Q4Deleted30Data
+info: src/Lemmas/Q4Deleted30Data.lean:9:0: [Elab.command] [0.769706] ✅️ theorem hn : count d rs.length = deletedRanks 30 := by decide +kernel
+  [Elab.definition.value] [0.768119] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.hn
+    [Elab.step] [0.767979] ✅️ decide +kernel
+      [Elab.step] [0.767957] ✅️ decide +kernel
+        [Elab.step] [0.767936] ✅️ decide +kernel
+          [addDecl] [0.767504] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hn._proof_1]
+            [Kernel] [0.767398] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.hn._proof_1]
+ℹ [9249/9436] Replayed Lemmas.Q4Deleted30Prefix
+info: src/Lemmas/Q4Deleted30Prefix.lean:14:0: [Elab.command] [2.238731] ✅️ theorem h0 : (z.take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [2.237734] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.h0
+    [Elab.step] [2.237613] ✅️ decide +kernel
+      [Elab.step] [2.237593] ✅️ decide +kernel
+        [Elab.step] [2.237573] ✅️ decide +kernel
+          [addDecl] [2.237120] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.h0._proof_1]
+            [Kernel] [2.237007] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.h0._proof_1]
+info: src/Lemmas/Q4Deleted30Prefix.lean:16:0: [Elab.command] [7.100466] ✅️ theorem h1 : (a.take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [7.099286] ✅️ E6Sp4InstantonComplex.Q4Replay.G3Thirty.h1
+    [Elab.step] [7.099175] ✅️ decide +kernel
+      [Elab.step] [7.099155] ✅️ decide +kernel
+        [Elab.step] [7.099133] ✅️ decide +kernel
+          [addDecl] [7.098786] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.h1._proof_1]
+            [Kernel] [7.098674] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.G3Thirty.h1._proof_1]
+ℹ [9253/9436] Replayed Lemmas.Q4DeletedLane32Data
+info: src/Lemmas/Q4DeletedLane32Data.lean:13:0: [Elab.command] [6.036073] ✅️ theorem hrs : xs.map (q4FastPackedRow true) = rs := by decide +kernel
+  [Elab.definition.value] [6.034051] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.hrs
+    [Elab.step] [6.033945] ✅️ decide +kernel
+      [Elab.step] [6.033929] ✅️ decide +kernel
+        [Elab.step] [6.033911] ✅️ decide +kernel
+          [addDecl] [6.032793] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.hrs._proof_1]
+            [Kernel] [6.032685] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.hrs._proof_1]
+info: src/Lemmas/Q4DeletedLane32Data.lean:12:0: [Elab.command] [6.036287] ✅️ set_option trace.profiler.threshold 200 in
+    theorem hrs : xs.map (q4FastPackedRow true) = rs := by decide +kernel
+info: src/Lemmas/Q4DeletedLane32Data.lean:16:0: [Elab.command] [0.716217] ✅️ theorem hn : count d rs.length = deletedRanks 32 := by decide +kernel
+  [Elab.definition.value] [0.714889] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.hn
+    [Elab.step] [0.714778] ✅️ decide +kernel
+      [Elab.step] [0.714756] ✅️ decide +kernel
+        [Elab.step] [0.714738] ✅️ decide +kernel
+          [addDecl] [0.714399] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.hn._proof_1]
+            [Kernel] [0.714297] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.hn._proof_1]
+info: src/Lemmas/Q4DeletedLane32Data.lean:15:0: [Elab.command] [0.716402] ✅️ set_option trace.profiler.threshold 200 in
+    theorem hn : count d rs.length = deletedRanks 32 := by decide +kernel
+ℹ [9254/9436] Replayed Lemmas.Q4DeletedLane32A
+info: src/Lemmas/Q4DeletedLane32A.lean:10:0: [Elab.command] [2.528592] ✅️ theorem h0 : (z.take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [2.527400] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.h0
+    [Elab.step] [2.527285] ✅️ decide +kernel
+      [Elab.step] [2.527266] ✅️ decide +kernel
+        [Elab.step] [2.527246] ✅️ decide +kernel
+          [addDecl] [2.526774] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h0._proof_1]
+            [Kernel] [2.526669] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h0._proof_1]
+info: src/Lemmas/Q4DeletedLane32A.lean:9:0: [Elab.command] [2.528773] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h0 : (z.take 256).all q = true := by decide +kernel
+info: src/Lemmas/Q4DeletedLane32A.lean:13:0: [Elab.command] [3.455244] ✅️ theorem h1 : ((z.drop 256).take 256).all q = true := by decide +kernel
+  [Elab.definition.value] [3.454057] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.h1
+    [Elab.step] [3.453955] ✅️ decide +kernel
+      [Elab.step] [3.453937] ✅️ decide +kernel
+        [Elab.step] [3.453920] ✅️ decide +kernel
+          [addDecl] [3.453609] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h1._proof_1]
+            [Kernel] [3.453519] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h1._proof_1]
+info: src/Lemmas/Q4DeletedLane32A.lean:12:0: [Elab.command] [3.455392] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h1 : ((z.drop 256).take 256).all q = true := by decide +kernel
+ℹ [9256/9436] Replayed Lemmas.Q4DeletedLane32C
+info: src/Lemmas/Q4DeletedLane32C.lean:9:0: [Elab.command] [4.151990] ✅️ theorem h4 : (yy.take 96).all q = true := by decide +kernel
+  [Elab.definition.value] [4.150854] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.h4
+    [Elab.step] [4.150732] ✅️ decide +kernel
+      [Elab.step] [4.150711] ✅️ decide +kernel
+        [Elab.step] [4.150693] ✅️ decide +kernel
+          [addDecl] [4.150223] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h4._proof_1]
+            [Kernel] [4.150106] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h4._proof_1]
+info: src/Lemmas/Q4DeletedLane32C.lean:8:0: [Elab.command] [4.152160] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h4 : (yy.take 96).all q = true := by decide +kernel
+info: src/Lemmas/Q4DeletedLane32C.lean:12:0: [Elab.command] [14.801354] ✅️ theorem h5 : ((yy.drop 96).take 96).all q = true := by decide +kernel
+  [Elab.definition.value] [14.800048] ✅️ E6Sp4InstantonComplex.Q4Replay.Lane.B32.h5
+    [Elab.step] [14.799901] ✅️ decide +kernel
+      [Elab.step] [14.799879] ✅️ decide +kernel
+        [Elab.step] [14.799855] ✅️ decide +kernel
+          [addDecl] [14.799530] ✅️ adding declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h5._proof_1]
+            [Kernel] [14.799401] ✅️ typechecking declarations [E6Sp4InstantonComplex.Q4Replay.Lane.B32.h5._proof_1]
+info: src/Lemmas/Q4DeletedLane32C.lean:11:0: [Elab.command] [14.801542] ✅️ set_option trace.profiler.threshold 200 in
+    theorem h5 : ((yy.drop 96).take 96).all q = true := by decide +kernel
+ℹ [9330/9436] Replayed Lemmas.Q4Full460Pair
+info: src/Lemmas/Q4Full460Pair.lean:3:0: E6Sp4InstantonComplex.Q4Replay.full448q0 : q4FastFineWindow false 448 4 = 186
+ℹ [9332/9436] Replayed Lemmas.Q4PackedHalves
+info: src/Lemmas/Q4PackedHalves.lean:7:0: E6Sp4InstantonComplex.Q4Replay.packed_halves (a l m s t : ℕ) (h : q4FastFineWindow false a l = s)
+  (h' : q4FastFineWindow false (a + l) m = t) : q4FastFineWindow false a (l + m) = s + t
+ℹ [9338/9436] Replayed Lemmas.Q4KernelQuarter192
+info: src/Lemmas/Q4KernelQuarter192.lean:7:0: 'E6Sp4InstantonComplex.Q4Replay.quarter192' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9350/9436] Replayed Lemmas.Q4KernelFullBucket0
+info: src/Lemmas/Q4KernelFullBucket0.lean:7:0: 'E6Sp4InstantonComplex.Q4Replay.fullBucket0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9377/9436] Replayed Lemmas.Q4R9MQ128
+info: src/Lemmas/Q4R9MQ128.lean:7:0: 'E6Sp4InstantonComplex.Q4Replay.r9MQ128' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9380/9436] Replayed Lemmas.Q4R9MQ152
+info: src/Lemmas/Q4R9MQ152.lean:7:0: E6Sp4InstantonComplex.Q4Replay.r9MQ152 : q4FastFineWindow false 152 4 = 327
+Build completed successfully (9436 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E6Sp4InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper288Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ300_b1_hx._proof_1: lean4lean took 1065
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t4c20._proof_1: lean4lean took 3368
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t4c18._proof_1: lean4lean took 2603
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailD.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.t0c4._proof_1: lean4lean took 2487
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m4cc6._proof_1: lean4lean took 1562
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowB5.0.E6Sp4InstantonComplex.Q4Replay.r9LowB5_hn._proof_1: lean4lean took 57874
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowB5.0.E6Sp4InstantonComplex.Q4Replay.r9LowB5_hx._proof_1: lean4lean took 1109
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowB5.0.E6Sp4InstantonComplex.Q4Replay.r9LowB5_hr._proof_1: lean4lean took 2007
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowB4.0.E6Sp4InstantonComplex.Q4Replay.r9LowB4_hr._proof_1: lean4lean took 1999
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowB4.0.E6Sp4InstantonComplex.Q4Replay.r9LowB4_hn._proof_1: lean4lean took 65519
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullBucket0.0.E6Sp4InstantonComplex.Q4Replay.fullBucket0_hx._proof_1: lean4lean took 1119
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullBucket0.0.E6Sp4InstantonComplex.Q4Replay.fullBucket0_hn._proof_1: lean4lean took 173797
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullBucket0.0.E6Sp4InstantonComplex.Q4Replay.fullBucket0_hr._proof_1: lean4lean took 4460
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ0.0.E6Sp4InstantonComplex.Q4Replay.r9LowB1_hx._proof_1: lean4lean took 1032
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ0.0.E6Sp4InstantonComplex.Q4Replay.r9LowB1_hn._proof_1: lean4lean took 24122
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ0.0.E6Sp4InstantonComplex.Q4Replay.r9LowB1_hr._proof_1: lean4lean took 1639
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.q4Fast_cube_ok._proof_2: lean4lean took 1094
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.q4Fast_cube_ok._proof_28: lean4lean took 1099
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.q4Fast_cube_ok._proof_35: lean4lean took 1175
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.q4Fast_cube_ok._proof_17: lean4lean took 1079
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ8.0.E6Sp4InstantonComplex.Q4Replay.r9Quarter8_b0_hn._proof_1: lean4lean took 3167
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ8.0.E6Sp4InstantonComplex.Q4Replay.r9Quarter8_b2_hn._proof_1: lean4lean took 3588
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ8.0.E6Sp4InstantonComplex.Q4Replay.r9Quarter8_b1_hr._proof_1: lean4lean took 1307
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ8.0.E6Sp4InstantonComplex.Q4Replay.r9Quarter8_b1_hn._proof_1: lean4lean took 22209
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted16Lower4.0.E6Sp4InstantonComplex.Q4Replay.Lane.B16.hB._proof_1: lean4lean took 7242
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted18Data.0.E6Sp4InstantonComplex.Q4Replay.Lane.B18.h0._proof_1: lean4lean took 3512
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted18Data.0.E6Sp4InstantonComplex.Q4Replay.Lane.B18.h1._proof_1: lean4lean took 5693
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairB.0.E6Sp4InstantonComplex.Q4Replay.fullWindow240_q1_b3_hx._proof_1: lean4lean took 1077
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFront416.0.E6Sp4InstantonComplex.Q4Replay.quarter416_b1_hx._proof_1: lean4lean took 1381
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairB.0.E6Sp4InstantonComplex.Q4Replay.fullWindow240_q2_b1_hx._proof_1: lean4lean took 1069
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairB.0.E6Sp4InstantonComplex.Q4Replay.fullWindow240_q2_b1_hn._proof_1: lean4lean took 1798
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ36.0.E6Sp4InstantonComplex.Q4Replay.r9Quarter36_b0_hr._proof_1: lean4lean took 2081
+[anonymous]:thmDecl _private.Lemmas.Q4FullWindow384.0.E6Sp4InstantonComplex.Q4Replay.fullWindow384_p0._proof_1: lean4lean took 7481
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ360.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ360_b3_hx._proof_1: lean4lean took 1404
+[anonymous]:thmDecl _private.Lemmas.Q4EndA404.0.E6Sp4InstantonComplex.Q4Replay.endQ404_b2_hn._proof_1: lean4lean took 5565
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m2a_p1._proof_1: lean4lean took 1958
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass11._proof_1: lean4lean took 1294
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Head.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ320_b1_hx._proof_1: lean4lean took 1323
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass23._proof_1: lean4lean took 1708
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ64.0.E6Sp4InstantonComplex.Q4Replay.r9Quarter64_b2_hn._proof_1: lean4lean took 5513
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B40.upperCert_p12._proof_1: lean4lean took 1329
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted16Lower5.0.E6Sp4InstantonComplex.Q4Replay.Lane.B16.hB._proof_1: lean4lean took 8858
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted16Lower5.0.E6Sp4InstantonComplex.Q4Replay.Lane.B16.hA._proof_1: lean4lean took 3327
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B54.m1b_p2._proof_1: lean4lean took 6684
+[anonymous]:thmDecl _private.Lemmas.Q4EndA464.0.E6Sp4InstantonComplex.Q4Replay.endQ464_b0_hx._proof_1: lean4lean took 1479
+[anonymous]:thmDecl _private.Lemmas.Q4KernelQuarter424.0.E6Sp4InstantonComplex.Q4Replay.quarter424_b3_hn._proof_1: lean4lean took 5310
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass33._proof_1: lean4lean took 2006
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailA.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.s1._proof_1: lean4lean took 1117
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFront416.0.E6Sp4InstantonComplex.Q4Replay.quarter416_b0_hx._proof_1: lean4lean took 1325
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFront416.0.E6Sp4InstantonComplex.Q4Replay.quarter416_b3_hx._proof_1: lean4lean took 1351
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFront416.0.E6Sp4InstantonComplex.Q4Replay.quarter416_b2_hx._proof_1: lean4lean took 1361
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.hrs._proof_1: lean4lean took 7928
+[anonymous]:thmDecl _private.Lemmas.Q4SparseG0B2Data.0.E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.hA._proof_1: lean4lean took 4026
+[anonymous]:thmDecl _private.Lemmas.Q4SparseG0B2Data.0.E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.hB._proof_1: lean4lean took 4835
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.k1._proof_1: lean4lean took 3830
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.k2._proof_1: lean4lean took 2982
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.s0._proof_1: lean4lean took 2899
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.s2._proof_1: lean4lean took 5318
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.s1._proof_1: lean4lean took 2725
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.lastOK_p5._proof_1: lean4lean took 1838
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.lastOK_p7._proof_1: lean4lean took 4300
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.lastOK_p1._proof_1: lean4lean took 1333
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.lastOK_p3._proof_1: lean4lean took 3127
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.lastOK_p6._proof_1: lean4lean took 2112
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.lastOK_p2._proof_1: lean4lean took 3838
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.lastOK_p0._proof_1: lean4lean took 1795
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.lastOK_p8._proof_1: lean4lean took 1416
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.k0._proof_1: lean4lean took 2626
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B2.hn._proof_1: lean4lean took 1054
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted32.0.E6Sp4InstantonComplex.Q4Replay.h7._proof_1: lean4lean took 10949
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted32.0.E6Sp4InstantonComplex.Q4Replay.h6._proof_1: lean4lean took 15823
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted32.0.E6Sp4InstantonComplex.Q4Replay.h9._proof_1: lean4lean took 7557
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted32.0.E6Sp4InstantonComplex.Q4Replay.h8._proof_1: lean4lean took 21366
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B32.h5._proof_1: lean4lean took 22024
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B32.h4._proof_1: lean4lean took 6917
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B32.h3._proof_1: lean4lean took 11885
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B32.h2._proof_1: lean4lean took 5422
+[anonymous]:thmDecl _private.Lemmas.Q4EndA404.0.E6Sp4InstantonComplex.Q4Replay.endQ404_b0_hx._proof_1: lean4lean took 1398
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B46.upperCert_p5._proof_1: lean4lean took 1469
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass38._proof_1: lean4lean took 1627
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.a0_p3._proof_1: lean4lean took 2268
+[anonymous]:thmDecl _private.Lemmas.TrLitB.0.E6Sp4InstantonComplex.h6._proof_1: lean4lean took 6009
+[anonymous]:thmDecl _private.Lemmas.TrLitA.0.E6Sp4InstantonComplex.chk3._proof_5: lean4lean took 3111
+[anonymous]:thmDecl _private.Lemmas.Q4R9M208A.0.E6Sp4InstantonComplex.Q4Replay.r9MQ212_b1_hr._proof_1: lean4lean took 1009
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f2_last._proof_1: lean4lean took 2601
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t5c7._proof_1: lean4lean took 1459
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t5c9._proof_1: lean4lean took 3703
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t5c14._proof_1: lean4lean took 4645
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t5c13._proof_1: lean4lean took 3477
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t5c12._proof_1: lean4lean took 1751
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t5c10._proof_1: lean4lean took 5334
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t5c6._proof_1: lean4lean took 1503
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t5c5._proof_1: lean4lean took 6047
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.nearA_p0._proof_1: lean4lean took 2667
+[anonymous]:thmDecl E6Sp4InstantonComplex.trLitG._proof_3: lean4lean took 29909
+[anonymous]:thmDecl _private.Lemmas.Q4EndA476.0.E6Sp4InstantonComplex.Q4Replay.endQ476_b1_hn._proof_1: lean4lean took 6020
+[anonymous]:thmDecl _private.Lemmas.Q4R9M256A.0.E6Sp4InstantonComplex.Q4Replay.r9MQ260_b0_hx._proof_1: lean4lean took 1087
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairA.0.E6Sp4InstantonComplex.Q4Replay.fullWindow272_q2_b2_hx._proof_1: lean4lean took 1149
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.nearA_p5._proof_1: lean4lean took 5063
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper288Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ300_b3_hx._proof_1: lean4lean took 1231
+[anonymous]:thmDecl _private.Lemmas.Q4EndA508.0.E6Sp4InstantonComplex.Q4Replay.endQ508_b0_hr._proof_1: lean4lean took 2033
+[anonymous]:thmDecl _private.Lemmas.Q4EndA508.0.E6Sp4InstantonComplex.Q4Replay.endQ508_b0_hx._proof_1: lean4lean took 1376
+[anonymous]:thmDecl _private.Lemmas.Q4EndA508.0.E6Sp4InstantonComplex.Q4Replay.endQ508_b0_hn._proof_1: lean4lean took 74078
+[anonymous]:thmDecl _private.Lemmas.Q4FineBuckets.0.E6Sp4InstantonComplex.Q4Fine.arr_correct._proof_1: lean4lean took 84717
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B42.hrs._proof_1: lean4lean took 9146
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass23._proof_1: lean4lean took 3944
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B40.prefix40_p4._proof_1: lean4lean took 1039
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.lastOK_p0._proof_1: lean4lean took 1671
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ44.0.E6Sp4InstantonComplex.Q4Replay.r9LowB46_hn._proof_1: lean4lean took 5498
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.endA_last._proof_1: lean4lean took 1112
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t2c8._proof_1: lean4lean took 3080
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.R9B62.f2_p0._proof_1: lean4lean took 1962
+[anonymous]:thmDecl _private.Lemmas.Q4R9M176A.0.E6Sp4InstantonComplex.Q4Replay.r9MQ180_b0_hn._proof_1: lean4lean took 1899
+[anonymous]:thmDecl _private.Lemmas.Q4R9M256.0.E6Sp4InstantonComplex.Q4Replay.r9MQ268_b2_hx._proof_1: lean4lean took 1139
+[anonymous]:thmDecl _private.Lemmas.Q4EndA508.0.E6Sp4InstantonComplex.Q4Replay.endQ508_b3_hr._proof_1: lean4lean took 1239
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m2c1._proof_1: lean4lean took 2874
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m2c4._proof_1: lean4lean took 2501
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m2c5._proof_1: lean4lean took 3559
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m2c7._proof_1: lean4lean took 1025
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m2c14._proof_1: lean4lean took 1980
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m2c0._proof_1: lean4lean took 1568
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted30.0.E6Sp4InstantonComplex.Q4Replay.k7._proof_1: lean4lean took 2737
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.endD_last._proof_1: lean4lean took 5871
+[anonymous]:thmDecl _private.Lemmas.Q4G5Tail42.0.E6Sp4InstantonComplex.Q4Replay.Lane.B42.h0._proof_1: lean4lean took 1888
+[anonymous]:thmDecl _private.Lemmas.Q4KernelQuarter424.0.E6Sp4InstantonComplex.Q4Replay.quarter424_b2_hn._proof_1: lean4lean took 8287
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted18Near.0.E6Sp4InstantonComplex.Q4Replay.Lane.B18.hB._proof_1: lean4lean took 18583
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10Mid.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m0c7._proof_1: lean4lean took 1428
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10Mid.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m0c8._proof_1: lean4lean took 1610
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10Mid.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m0c9._proof_1: lean4lean took 1605
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10Mid.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m0c10._proof_1: lean4lean took 1032
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass3._proof_1: lean4lean took 1352
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ368.0.E6Sp4InstantonComplex.Q4Replay.r9UpperB368_hn._proof_1: lean4lean took 5514
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ368.0.E6Sp4InstantonComplex.Q4Replay.r9UpperB368_hx._proof_1: lean4lean took 1324
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ368.0.E6Sp4InstantonComplex.Q4Replay.r9UpperB371_hx._proof_1: lean4lean took 1152
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperB369.0.E6Sp4InstantonComplex.Q4Replay.r9UpperB369_hn._proof_1: lean4lean took 47644
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperB369.0.E6Sp4InstantonComplex.Q4Replay.r9UpperB369_hx._proof_1: lean4lean took 1894
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperB369.0.E6Sp4InstantonComplex.Q4Replay.r9UpperB369_hr._proof_1: lean4lean took 2024
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ368.0.E6Sp4InstantonComplex.Q4Replay.r9UpperB370_hn._proof_1: lean4lean took 5772
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ368.0.E6Sp4InstantonComplex.Q4Replay.r9UpperB370_hx._proof_1: lean4lean took 1233
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.r9UpperQ380._proof_1: lean4lean took 7447
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.r9UpperQ376._proof_1: lean4lean took 16486
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.r9UpperQ372._proof_1: lean4lean took 30189
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairB.0.E6Sp4InstantonComplex.Q4Replay.fullWindow240_q2_b3_hn._proof_1: lean4lean took 1627
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f1_p0._proof_1: lean4lean took 1670
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f1_p2._proof_1: lean4lean took 1229
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f1_last._proof_1: lean4lean took 1903
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f1_p3._proof_1: lean4lean took 1226
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f0_last._proof_1: lean4lean took 1475
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f0_p5._proof_1: lean4lean took 2295
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f0_p3._proof_1: lean4lean took 1037
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f0_p6._proof_1: lean4lean took 1877
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f0_p4._proof_1: lean4lean took 1175
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f2_p4._proof_1: lean4lean took 3073
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f2_p5._proof_1: lean4lean took 3192
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.f2_p2._proof_1: lean4lean took 1697
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m3b_p1._proof_1: lean4lean took 9038
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m3b_last._proof_1: lean4lean took 3307
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m3b_p2._proof_1: lean4lean took 8027
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m3b_p0._proof_1: lean4lean took 3725
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.lastOK_last._proof_1: lean4lean took 1012
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.lastOK_p2._proof_1: lean4lean took 1170
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.lastOK_p1._proof_1: lean4lean took 4322
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m1_p7._proof_1: lean4lean took 2932
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m1_p5._proof_1: lean4lean took 1951
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m1_p0._proof_1: lean4lean took 4004
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m1_p8._proof_1: lean4lean took 2700
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m1_p2._proof_1: lean4lean took 3639
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m1_p4._proof_1: lean4lean took 1432
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m1_p1._proof_1: lean4lean took 6359
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m1_last._proof_1: lean4lean took 6179
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m3a_p2._proof_1: lean4lean took 2201
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m3a_last._proof_1: lean4lean took 1551
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m4a_p0._proof_1: lean4lean took 3777
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m4a_p1._proof_1: lean4lean took 1039
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m2a_p0._proof_1: lean4lean took 2730
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m2a_last._proof_1: lean4lean took 4326
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m2a_p2._proof_1: lean4lean took 3214
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m0_p3._proof_1: lean4lean took 4822
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m0_p4._proof_1: lean4lean took 2318
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m0_p2._proof_1: lean4lean took 2394
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m2b_p2._proof_1: lean4lean took 1533
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m2b_p0._proof_1: lean4lean took 1270
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.m2b_p1._proof_1: lean4lean took 1032
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t2c12._proof_1: lean4lean took 2890
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t2c13._proof_1: lean4lean took 1195
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t2c17._proof_1: lean4lean took 1077
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t2c10._proof_1: lean4lean took 1539
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass19._proof_1: lean4lean took 1923
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ292.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ292_b1_hn._proof_1: lean4lean took 1980
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ292.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ292_b1_hx._proof_1: lean4lean took 1271
+[anonymous]:thmDecl _private.Lemmas.Q4EndA472.0.E6Sp4InstantonComplex.Q4Replay.endQ472_b0_hn._proof_1: lean4lean took 60295
+[anonymous]:thmDecl _private.Lemmas.Q4DeletedLane14D.0.E6Sp4InstantonComplex.Q4Replay.Lane.B14.tD1c12._proof_1: lean4lean took 5619
+[anonymous]:thmDecl _private.Lemmas.Q4G5Tail46.0.E6Sp4InstantonComplex.Q4Replay.Lane.B46.h2._proof_1: lean4lean took 6284
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairA.0.E6Sp4InstantonComplex.Q4Replay.fullWindow272_q1_b2_hn._proof_1: lean4lean took 1184
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m4ac7._proof_1: lean4lean took 3454
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m4ac4._proof_1: lean4lean took 1303
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ360.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ360_b0_hn._proof_1: lean4lean took 47034
+[anonymous]:thmDecl _private.Lemmas.Q4EndA432.0.E6Sp4InstantonComplex.Q4Replay.endQ436_b2_hn._proof_1: lean4lean took 1489
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass9._proof_1: lean4lean took 1410
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass5._proof_1: lean4lean took 1301
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass22._proof_1: lean4lean took 1699
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass19._proof_1: lean4lean took 1665
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass29._proof_1: lean4lean took 1675
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass12._proof_1: lean4lean took 1319
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass0._proof_1: lean4lean took 1340
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass2._proof_1: lean4lean took 1288
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass18._proof_1: lean4lean took 1615
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass27._proof_1: lean4lean took 1681
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass7._proof_1: lean4lean took 1368
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass10._proof_1: lean4lean took 1296
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass36._proof_1: lean4lean took 1649
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass4._proof_1: lean4lean took 1283
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass8._proof_1: lean4lean took 1284
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass30._proof_1: lean4lean took 1419
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass25._proof_1: lean4lean took 1448
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass31._proof_1: lean4lean took 1520
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass15._proof_1: lean4lean took 1296
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass41._proof_1: lean4lean took 2297
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass17._proof_1: lean4lean took 1736
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass6._proof_1: lean4lean took 1388
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass34._proof_1: lean4lean took 1720
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass20._proof_1: lean4lean took 1821
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass24._proof_1: lean4lean took 1715
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass13._proof_1: lean4lean took 1472
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass16._proof_1: lean4lean took 1751
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass28._proof_1: lean4lean took 1645
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass21._proof_1: lean4lean took 1724
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass14._proof_1: lean4lean took 1322
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass35._proof_1: lean4lean took 1880
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass33._proof_1: lean4lean took 1739
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass39._proof_1: lean4lean took 1631
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass32._proof_1: lean4lean took 1696
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass37._proof_1: lean4lean took 1587
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass1._proof_1: lean4lean took 1212
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass26._proof_1: lean4lean took 1458
+[anonymous]:thmDecl E6Sp4InstantonComplex.trRowPass40._proof_1: lean4lean took 2110
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass21._proof_1: lean4lean took 2008
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass41._proof_1: lean4lean took 5381
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass14._proof_1: lean4lean took 1063
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass11._proof_1: lean4lean took 1023
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass6._proof_1: lean4lean took 1044
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass24._proof_1: lean4lean took 2009
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass32._proof_1: lean4lean took 1952
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass13._proof_1: lean4lean took 1029
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass16._proof_1: lean4lean took 2026
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass26._proof_1: lean4lean took 1913
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass27._proof_1: lean4lean took 1784
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass36._proof_1: lean4lean took 1721
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass23._proof_1: lean4lean took 1972
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass34._proof_1: lean4lean took 2063
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass31._proof_1: lean4lean took 2048
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass9._proof_1: lean4lean took 1033
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass1._proof_1: lean4lean took 1033
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass8._proof_1: lean4lean took 1040
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass10._proof_1: lean4lean took 1143
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass37._proof_1: lean4lean took 2030
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass35._proof_1: lean4lean took 2139
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass39._proof_1: lean4lean took 2039
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass28._proof_1: lean4lean took 2055
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass20._proof_1: lean4lean took 2029
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass40._proof_1: lean4lean took 4817
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass38._proof_1: lean4lean took 1738
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass15._proof_1: lean4lean took 1022
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass17._proof_1: lean4lean took 2063
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass18._proof_1: lean4lean took 2024
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass5._proof_1: lean4lean took 1118
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass25._proof_1: lean4lean took 1996
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass30._proof_1: lean4lean took 1886
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass22._proof_1: lean4lean took 2025
+[anonymous]:thmDecl E6Sp4InstantonComplex.mgPass29._proof_1: lean4lean took 2093
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass31._proof_1: lean4lean took 4069
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass29._proof_1: lean4lean took 4290
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass30._proof_1: lean4lean took 2834
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass28._proof_1: lean4lean took 3839
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass27._proof_1: lean4lean took 3797
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass17._proof_1: lean4lean took 3897
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass12._proof_1: lean4lean took 3925
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass16._proof_1: lean4lean took 3871
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass14._proof_1: lean4lean took 4134
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass9._proof_1: lean4lean took 4210
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass11._proof_1: lean4lean took 4075
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass13._proof_1: lean4lean took 3804
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass10._proof_1: lean4lean took 3546
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass15._proof_1: lean4lean took 2637
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass3._proof_1: lean4lean took 3983
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass1._proof_1: lean4lean took 3902
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass6._proof_1: lean4lean took 3950
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairZero._proof_1_1: lean4lean took 2655
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass4._proof_1: lean4lean took 4023
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass8._proof_1: lean4lean took 2685
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass7._proof_1: lean4lean took 3851
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass2._proof_1: lean4lean took 3523
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass5._proof_1: lean4lean took 3603
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass25._proof_1: lean4lean took 3953
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass24._proof_1: lean4lean took 3800
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass26._proof_1: lean4lean took 2661
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass21._proof_1: lean4lean took 2702
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass18._proof_1: lean4lean took 3802
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass20._proof_1: lean4lean took 3944
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass22._proof_1: lean4lean took 3869
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass19._proof_1: lean4lean took 3575
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass34._proof_1: lean4lean took 3952
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass35._proof_1: lean4lean took 2686
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass33._proof_1: lean4lean took 2700
+[anonymous]:thmDecl E6Sp4InstantonComplex.ThreeRow.pairPass32._proof_1: lean4lean took 3825
+[anonymous]:thmDecl _private.Lemmas.ThreeFull.0.E6Sp4InstantonComplex.ThreeRow.h3._proof_1: lean4lean took 8838
+[anonymous]:thmDecl _private.Lemmas.ThreeFull.0.E6Sp4InstantonComplex.ThreeRow.h5._proof_1: lean4lean took 8533
+[anonymous]:thmDecl _private.Lemmas.ThreeFull.0.E6Sp4InstantonComplex.ThreeRow.h6._proof_1: lean4lean took 10054
+[anonymous]:thmDecl _private.Lemmas.ThreeFull.0.E6Sp4InstantonComplex.ThreeRow.h0._proof_1: lean4lean took 9588
+[anonymous]:thmDecl _private.Lemmas.ThreeFull.0.E6Sp4InstantonComplex.ThreeRow.h7._proof_1: lean4lean took 8876
+[anonymous]:thmDecl _private.Lemmas.ThreeFull.0.E6Sp4InstantonComplex.ThreeRow.h4._proof_1: lean4lean took 9205
+[anonymous]:thmDecl _private.Lemmas.ThreeFull.0.E6Sp4InstantonComplex.ThreeRow.h1._proof_1: lean4lean took 9014
+[anonymous]:thmDecl _private.Lemmas.ThreeFull.0.E6Sp4InstantonComplex.ThreeRow.h2._proof_1: lean4lean took 9582
+[anonymous]:thmDecl _private.Lemmas.ThreeDel.0.E6Sp4InstantonComplex.ThreeRow.h0._proof_1: lean4lean took 8710
+[anonymous]:thmDecl _private.Lemmas.ThreeDel.0.E6Sp4InstantonComplex.ThreeRow.h6._proof_1: lean4lean took 10098
+[anonymous]:thmDecl _private.Lemmas.ThreeDel.0.E6Sp4InstantonComplex.ThreeRow.h7._proof_1: lean4lean took 8772
+[anonymous]:thmDecl _private.Lemmas.ThreeDel.0.E6Sp4InstantonComplex.ThreeRow.h5._proof_1: lean4lean took 8051
+[anonymous]:thmDecl _private.Lemmas.ThreeDel.0.E6Sp4InstantonComplex.ThreeRow.h3._proof_1: lean4lean took 8105
+[anonymous]:thmDecl _private.Lemmas.ThreeDel.0.E6Sp4InstantonComplex.ThreeRow.h2._proof_1: lean4lean took 9692
+[anonymous]:thmDecl _private.Lemmas.ThreeDel.0.E6Sp4InstantonComplex.ThreeRow.h1._proof_1: lean4lean took 8913
+[anonymous]:thmDecl _private.Lemmas.ThreeDel.0.E6Sp4InstantonComplex.ThreeRow.h4._proof_1: lean4lean took 8305
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m1c1._proof_1: lean4lean took 1314
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m1c3._proof_1: lean4lean took 3055
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m1c2._proof_1: lean4lean took 1259
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ332_b1_hx._proof_1: lean4lean took 1383
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ332_b1_hn._proof_1: lean4lean took 4965
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B4.tailOK_p10._proof_1: lean4lean took 1684
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t3c27._proof_1: lean4lean took 1894
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted18.0.E6Sp4InstantonComplex.Q4Replay.h4._proof_1: lean4lean took 5586
+[anonymous]:thmDecl _private.Lemmas.Q4R9MQ208.0.E6Sp4InstantonComplex.Q4Replay.r9MQ208_b0_hx._proof_1: lean4lean took 1019
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.endC_p0._proof_1: lean4lean took 1539
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairB.0.E6Sp4InstantonComplex.Q4Replay.fullWindow224_q2_b1_hn._proof_1: lean4lean took 7378
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairA.0.E6Sp4InstantonComplex.Q4Replay.fullWindow272_q3_b0_hx._proof_1: lean4lean took 1339
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairA.0.E6Sp4InstantonComplex.Q4Replay.fullWindow272_q0_b3_hn._proof_1: lean4lean took 1068
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairA.0.E6Sp4InstantonComplex.Q4Replay.fullWindow272_q0_b3_hx._proof_1: lean4lean took 1206
+[anonymous]:thmDecl _private.Lemmas.Q4KernelQuarter424.0.E6Sp4InstantonComplex.Q4Replay.quarter424_b2_hx._proof_1: lean4lean took 1462
+[anonymous]:thmDecl _private.Lemmas.Q4R9MQ216.0.E6Sp4InstantonComplex.Q4Replay.r9MQ216_b0_hn._proof_1: lean4lean took 3508
+[anonymous]:thmDecl _private.Lemmas.Q4R9MQ216.0.E6Sp4InstantonComplex.Q4Replay.r9MQ216_b0_hx._proof_1: lean4lean took 1139
+[anonymous]:thmDecl _private.Lemmas.TrLitA.0.E6Sp4InstantonComplex.chk3._proof_6: lean4lean took 1177
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Head.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ324_b0_hr._proof_1: lean4lean took 2105
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8MidB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.m1c2._proof_1: lean4lean took 1960
+[anonymous]:thmDecl _private.Lemmas.Q4KernelFullPairB.0.E6Sp4InstantonComplex.Q4Replay.fullWindow224_q2_b1_hx._proof_1: lean4lean took 1088
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted20Front.0.E6Sp4InstantonComplex.Q4Replay.Lane.B20.h1._proof_1: lean4lean took 4257
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B18.hrs._proof_1: lean4lean took 8738
+[anonymous]:thmDecl _private.Lemmas.Q4DeletedLane14C.0.E6Sp4InstantonComplex.Q4Replay.Lane.B14.tCc10._proof_1: lean4lean took 2101
+[anonymous]:thmDecl E6Sp4InstantonComplex.trLit12._proof_5: lean4lean took 5255
+[anonymous]:thmDecl E6Sp4InstantonComplex.trLit12._proof_4: lean4lean took 9366
+[anonymous]:thmDecl E6Sp4InstantonComplex.trLit12._proof_3: lean4lean took 9625
+[anonymous]:thmDecl E6Sp4InstantonComplex.trLit12._proof_1: lean4lean took 8442
+[anonymous]:thmDecl E6Sp4InstantonComplex.trLit12._proof_6: lean4lean took 1874
+[anonymous]:thmDecl E6Sp4InstantonComplex.trLit12._proof_2: lean4lean took 8107
+[anonymous]:thmDecl _private.Lemmas.Q4EndA472.0.E6Sp4InstantonComplex.Q4Replay.endQ472_b0_hx._proof_1: lean4lean took 1514
+[anonymous]:thmDecl _private.Lemmas.TrCols.0.E6Sp4InstantonComplex.covers._proof_1_1: lean4lean took 4803
+[anonymous]:thmDecl _private.Lemmas.Q4EndA508.0.E6Sp4InstantonComplex.Q4Replay.endQ508_b3_hx._proof_1: lean4lean took 1304
+[anonymous]:thmDecl _private.Lemmas.Q4EndA508.0.E6Sp4InstantonComplex.Q4Replay.endQ508_b3_hn._proof_1: lean4lean took 20908
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ328_b0_hx._proof_1: lean4lean took 1399
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ328_b0_hn._proof_1: lean4lean took 9985
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ328_b0_hr._proof_1: lean4lean took 1378
+[anonymous]:thmDecl _private.Lemmas.Q4G5Tail40.0.E6Sp4InstantonComplex.Q4Replay.Lane.B40.h3._proof_1: lean4lean took 2618
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t3c17._proof_1: lean4lean took 1328
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t3c23._proof_1: lean4lean took 2586
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t3c31._proof_1: lean4lean took 5485
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted8TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B8.t3c8._proof_1: lean4lean took 1544
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.R9B60.f3_p2._proof_1: lean4lean took 1022
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.R9B60.f3_p5._proof_1: lean4lean took 3816
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.R9B62.f5_p2._proof_1: lean4lean took 1334
+[anonymous]:thmDecl _private.Lemmas.Q4R9UpperQ360.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ360_b0_hr._proof_1: lean4lean took 2040
+[anonymous]:thmDecl _private.Lemmas.TrLitB.0.E6Sp4InstantonComplex.h6._proof_3: lean4lean took 6177
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ328_b1_hx._proof_1: lean4lean took 1538
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ328_b1_hr._proof_1: lean4lean took 1332
+[anonymous]:thmDecl _private.Lemmas.Q4R9Upper320Tail.0.E6Sp4InstantonComplex.Q4Replay.r9UpperQ328_b1_hn._proof_1: lean4lean took 9541
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted16Lower2.0.E6Sp4InstantonComplex.Q4Replay.Lane.B16.hB0._proof_1: lean4lean took 1465
+[anonymous]:thmDecl E6Sp4InstantonComplex.trLitG._proof_2: lean4lean took 31106
+[anonymous]:thmDecl _private.Lemmas.Q4EndA400.0.E6Sp4InstantonComplex.Q4Replay.endQ400_b2_hx._proof_1: lean4lean took 1786
+[anonymous]:thmDecl _private.Lemmas.Q4DeletedLane14C.0.E6Sp4InstantonComplex.Q4Replay.Lane.B14.tCc4._proof_1: lean4lean took 2117
+[anonymous]:thmDecl _private.Lemmas.Q4G5Tail42.0.E6Sp4InstantonComplex.Q4Replay.Lane.B42.h3._proof_1: lean4lean took 3843
+[anonymous]:thmDecl _private.Lemmas.Q4FastFullWindow16.0.E6Sp4InstantonComplex.Q4Replay.h16._proof_1: lean4lean took 37495
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B42.prefixCert_p18._proof_1: lean4lean took 2201
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted16Lower2.0.E6Sp4InstantonComplex.Q4Replay.Lane.B16.hA0._proof_1: lean4lean took 5532
+[anonymous]:thmDecl _private.Lemmas.Q4R9M128.0.E6Sp4InstantonComplex.Q4Replay.r9MQ140_b1_hn._proof_1: lean4lean took 1041
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B0.hn._proof_1: lean4lean took 1623
+[anonymous]:thmDecl _private.Lemmas.Q4EndA496.0.E6Sp4InstantonComplex.Q4Replay.endQ496_b0_hx._proof_1: lean4lean took 1385
+[anonymous]:thmDecl _private.Lemmas.Q4R9MQ256.0.E6Sp4InstantonComplex.Q4Replay.r9MQ256_b3_hx._proof_1: lean4lean took 1149
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B48.hn._proof_1: lean4lean took 1412
+[anonymous]:thmDecl _private.Lemmas.Q4EndA496.0.E6Sp4InstantonComplex.Q4Replay.endQ500_b1_hx._proof_1: lean4lean took 1470
+[anonymous]:thmDecl _private.Lemmas.Q4EndA496.0.E6Sp4InstantonComplex.Q4Replay.endQ500_b0_hx._proof_1: lean4lean took 1370
+[anonymous]:thmDecl _private.Lemmas.Q4EndA496.0.E6Sp4InstantonComplex.Q4Replay.endQ500_b3_hx._proof_1: lean4lean took 1441
+[anonymous]:thmDecl _private.Lemmas.Q4EndA496.0.E6Sp4InstantonComplex.Q4Replay.endQ500_b3_hn._proof_1: lean4lean took 22958
+[anonymous]:thmDecl _private.Lemmas.Q4EndA496.0.E6Sp4InstantonComplex.Q4Replay.endQ500_b3_hr._proof_1: lean4lean took 1586
+[anonymous]:thmDecl _private.Lemmas.Q4EndA496.0.E6Sp4InstantonComplex.Q4Replay.endQ500_b2_hn._proof_1: lean4lean took 3277
+[anonymous]:thmDecl _private.Lemmas.Q4EndA496.0.E6Sp4InstantonComplex.Q4Replay.endQ500_b2_hx._proof_1: lean4lean took 1417
+[anonymous]:thmDecl _private.Lemmas.TrLitB.0.E6Sp4InstantonComplex.h4._proof_4: lean4lean took 4907
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B6.tailOK_p17._proof_1: lean4lean took 2197
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.MG0.B4.hrs._proof_1: lean4lean took 7056
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B8.hrs._proof_1: lean4lean took 11297
+[anonymous]:thmDecl _private.Lemmas.Q4EndA408.0.E6Sp4InstantonComplex.Q4Replay.endQ412_b2_hn._proof_1: lean4lean took 6012
+[anonymous]:thmDecl _private.Lemmas.Q4EndA440.0.E6Sp4InstantonComplex.Q4Replay.endQ444_b2_hn._proof_1: lean4lean took 5585
+[anonymous]:thmDecl _private.Lemmas.Q4EndA440.0.E6Sp4InstantonComplex.Q4Replay.endQ444_b2_hx._proof_1: lean4lean took 1491
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.f1_p1._proof_1: lean4lean took 1078
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.f1_p2._proof_1: lean4lean took 1094
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.m2_last._proof_1: lean4lean took 1063
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.m2_p0._proof_1: lean4lean took 1428
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.m2_p2._proof_1: lean4lean took 1430
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.m0_p7._proof_1: lean4lean took 1648
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.m0_p8._proof_1: lean4lean took 1484
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.f0._proof_1: lean4lean took 9581
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.m1a_last._proof_1: lean4lean took 3053
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.m1a_p0._proof_1: lean4lean took 1928
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.f2_last._proof_1: lean4lean took 1604
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.f2_p2._proof_1: lean4lean took 1325
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.m1b_last._proof_1: lean4lean took 1009
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.m1b_p0._proof_1: lean4lean took 1032
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.lastOK_p3._proof_1: lean4lean took 1948
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.lastOK_p0._proof_1: lean4lean took 2415
+[anonymous]:thmDecl E6Sp4InstantonComplex.Q4Replay.Lane.B50.lastOK_last._proof_1: lean4lean took 2145
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowQ44.0.E6Sp4InstantonComplex.Q4Replay.r9LowB44_hn._proof_1: lean4lean took 5379
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowB45.0.E6Sp4InstantonComplex.Q4Replay.r9LowB45_hr._proof_1: lean4lean took 2035
+[anonymous]:thmDecl _private.Lemmas.Q4R9LowB45.0.E6Sp4InstantonComplex.Q4Replay.r9LowB45_hn._proof_1: lean4lean took 72157
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m4cc4._proof_1: lean4lean took 1061
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m4cc3._proof_1: lean4lean took 1379
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m4cc2._proof_1: lean4lean took 2203
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m4bc0._proof_1: lean4lean took 2493
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailC.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m4bc6._proof_1: lean4lean took 1139
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailD.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.t0c7._proof_1: lean4lean took 2764
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailD.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.t0c2._proof_1: lean4lean took 3300
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailE.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.t1c1._proof_1: lean4lean took 3252
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailE.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.t1c2._proof_1: lean4lean took 4773
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailE.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.t1c6._proof_1: lean4lean took 3920
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailE.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.t1c5._proof_1: lean4lean took 2653
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailB.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.m4ac2._proof_1: lean4lean took 1836
+[anonymous]:thmDecl _private.Lemmas.Q4Deleted10TailA.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.s0._proof_1: lean4lean took 3519
+uncaught exception: at _private.Lemmas.Q4Deleted10.0.E6Sp4InstantonComplex.Q4Replay.Lane.B10.allv: (kernel) deterministic timeout
+lean4lean kernel rejected the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution

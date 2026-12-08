@@ -1,0 +1,242 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Built Challenge (6.3s)
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:214:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8E7Sp1InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9366] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9366] Replayed Lemmas.Model
+warning: src/Lemmas/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9060/9366] Replayed Lemmas.CubicSectorSum
+warning: src/Lemmas/CubicSectorSum.lean:16:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CubicSectorSum.lean:16:104: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CubicSectorSum.lean:15:42: Unused tactic linter: `contradiction` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CubicSectorSum.lean:16:20: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CubicSectorSum.lean:16:104: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9076/9366] Replayed Lemmas.ExteriorPull
+warning: src/Lemmas/ExteriorPull.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ExteriorPull.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9089/9366] Replayed Lemmas.AxisPull
+warning: src/Lemmas/AxisPull.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/AxisPull.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9093/9366] Replayed Lemmas.AxisCertificate
+info: src/Lemmas/AxisCertificate.lean:35:0: [Elab.command] [9.154480] ✅️ example : ∀ i j : Fin 112, AxTest 6 120 i j := by decide +kernel
+  [Elab.definition.value] [9.153364] ✅️ E8E7Sp1InstantonComplex._example
+    [Elab.step] [9.153255] ✅️ decide +kernel
+      [Elab.step] [9.153238] ✅️ decide +kernel
+        [Elab.step] [9.153221] ✅️ decide +kernel
+          [addDecl] [9.152679] ✅️ adding declarations [E8E7Sp1InstantonComplex._example._proof_1]
+            [Kernel] [9.152563] ✅️ typechecking declarations [E8E7Sp1InstantonComplex._example._proof_1]
+info: src/Lemmas/AxisCertificate.lean:34:0: [Elab.command] [9.154683] ✅️ set_option trace.profiler.threshold 1 in
+    example : ∀ i j : Fin 112, AxTest 6 120 i j := by decide +kernel
+⚠ [9099/9366] Replayed Lemmas.CubNumGroup
+warning: src/Lemmas/CubNumGroup.lean:16:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CubNumGroup.lean:16:106: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CubNumGroup.lean:15:42: Unused tactic linter: `contradiction` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CubNumGroup.lean:16:20: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CubNumGroup.lean:16:106: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CubNumGroup.lean:21:85: This simp argument is unused:
+  cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [(spec₁ a ha).1, ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9101/9366] Replayed Lemmas.CubNumEa
+info: src/Lemmas/CubNumEa.lean:7:0: E8E7Sp1InstantonComplex.CubNum.ePartA : seg true false 0 16 = 478
+ℹ [9103/9366] Replayed Lemmas.CubNumE32
+info: src/Lemmas/CubNumE32.lean:7:0: E8E7Sp1InstantonComplex.CubNum.e32 : seg true false 32 32 = 926
+ℹ [9104/9366] Replayed Lemmas.CubNumE64
+info: src/Lemmas/CubNumE64.lean:7:0: E8E7Sp1InstantonComplex.CubNum.e64 : seg true false 64 32 = 926
+⚠ [9148/9366] Replayed Lemmas.QuartSymCoeff
+warning: src/Lemmas/QuartSymCoeff.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/QuartSymCoeff.lean:15:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/QuartSymCoeff.lean:15:45: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/QuartSymCoeff.lean:16:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/QuartSymCoeff.lean:16:62: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9149/9366] Replayed Lemmas.QuartSymWeight
+warning: src/Lemmas/QuartSymWeight.lean: imports `Mathlib.Data.Nat.Digits.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9154/9366] Replayed Lemmas.QuartSymChart
+warning: src/Lemmas/QuartSymChart.lean:15:33: This simp argument is unused:
+  vz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [row4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9163/9366] Replayed Lemmas.QuartWeightsCells
+warning: src/Lemmas/QuartWeightsCells.lean:13:137: This simp argument is unused:
+  len_flat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [orders, ways]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9184/9366] Replayed Lemmas.QuadChartIndex
+warning: src/Lemmas/QuadChartIndex.lean:48:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [9232/9366] Replayed Lemmas.QuartFullNextDual
+warning: src/Lemmas/QuartFullNextDual.lean:76:16: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [bag, h, vec, val]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+ℹ [9233/9366] Replayed Lemmas.QuartDelHiData
+info: src/Lemmas/QuartDelHiData.lean:8:0: [(11283294728592, 326), (11283294732684, 320), (11349797583310, 326), (11349801777486, 320), (11349935995210, 292),
+  (11420733681936, 320), (11420733682060, 938), (11420733686028, 292), (13411386079694, 195), (13411520297294, 194)]
+info: src/Lemmas/QuartDelHiData.lean:9:0: [(13415815264586, 188), (13478023016976, 195), (13478023020944, 195), (13478023152012, 194), (13482317984144, 620),
+  (13482317988112, 194), (13482317988236, 614), (13482318119180, 188), (13548820707794, 195), (13548820711886, 195)]
+info: src/Lemmas/QuartDelHiData.lean:10:0: [(13548820838738, 195), (13548820838862, 620), (13548820842830, 194), (13548825033038, 614), (13548825037130, 188),
+  (13548959250638, 188), (13548959250762, 586), (13553254217930, 160), (13619756937488, 614), (13619756937612, 1785)]
+info: src/Lemmas/QuartDelHiData.lean:11:0: [(13619756941580, 586), (13619757072648, 160), (15681341239696, 327), (15681341243788, 327), (15747844094414, 327),
+  (15747848288590, 327), (15747982506314, 326), (15818780193040, 327), (15818780193164, 972), (15818780197132, 326)]
+⚠ [9248/9366] Replayed Lemmas.QuartDepCompressed
+warning: src/Lemmas/QuartDepCompressed.lean:14:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/QuartDepCompressed.lean:14:47: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [9282/9366] Replayed Lemmas.QuartZeroFullSyz
+info: src/Lemmas/QuartZeroFullSyz.lean:29:0: (204, 7168, some 196)
+info: src/Lemmas/QuartZeroFullSyz.lean:30:0: true
+ℹ [9284/9366] Replayed Lemmas.QuartZeroFullMinorData
+info: src/Lemmas/QuartZeroFullMinorData.lean:39:0: 1820
+info: src/Lemmas/QuartZeroFullMinorData.lean:40:0: true
+ℹ [9285/9366] Replayed Lemmas.QuartZeroFullTrie
+info: src/Lemmas/QuartZeroFullTrie.lean:34:0: true
+ℹ [9286/9366] Replayed Lemmas.QuartZeroFullIdPack
+info: src/Lemmas/QuartZeroFullIdPack.lean:16:0: true
+info: src/Lemmas/QuartZeroFullIdPack.lean:19:0: [Elab.command] [3.650815] ✅️ example : (List.range' 1830 32).all idsOK = true := by decide +kernel
+  [Elab.definition.value] [3.649563] ✅️ E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroFull.Pack._example
+    [Elab.step] [3.649411] ✅️ decide +kernel
+      [Elab.step] [3.649388] ✅️ decide +kernel
+        [Elab.step] [3.649364] ✅️ decide +kernel
+          [addDecl] [3.648936] ✅️ adding declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroFull.Pack._example._proof_1]
+            [Kernel] [3.648806] ✅️ typechecking declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroFull.Pack._example._proof_1]
+info: src/Lemmas/QuartZeroFullIdPack.lean:18:0: [Elab.command] [3.651012] ✅️ set_option trace.profiler.threshold 1 in
+    example : (List.range' 1830 32).all idsOK = true := by decide +kernel
+ℹ [9288/9366] Replayed Lemmas.QuartZeroFullNullBase
+info: src/Lemmas/QuartZeroFullNullBase.lean:18:0: [Elab.command] [1.913541] ✅️ example : (List.range' 128 2).all checkN = true := by decide +kernel
+  [Elab.definition.value] [1.912411] ✅️ E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroFull.Pack._example
+    [Elab.step] [1.912306] ✅️ decide +kernel
+      [Elab.step] [1.912286] ✅️ decide +kernel
+        [Elab.step] [1.912266] ✅️ decide +kernel
+          [addDecl] [1.911825] ✅️ adding declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroFull.Pack._example._proof_1]
+            [Kernel] [1.911701] ✅️ typechecking declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroFull.Pack._example._proof_1]
+info: src/Lemmas/QuartZeroFullNullBase.lean:17:0: [Elab.command] [1.913745] ✅️ set_option trace.profiler.threshold 1 in
+    example : (List.range' 128 2).all checkN = true := by decide +kernel
+ℹ [9289/9366] Replayed Lemmas.QuartZeroFullSyzMod
+info: src/Lemmas/QuartZeroFullSyzMod.lean:11:0: (196, true)
+info: src/Lemmas/QuartZeroFullSyzMod.lean:14:0: [Elab.command] [4.674901] ✅️ example : (List.range 16).all stest = true := by decide +kernel
+  [Elab.definition.value] [4.673589] ✅️ E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroFull._example
+    [Elab.step] [4.673475] ✅️ decide +kernel
+      [Elab.step] [4.673454] ✅️ decide +kernel
+        [Elab.step] [4.673433] ✅️ decide +kernel
+          [addDecl] [4.673032] ✅️ adding declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroFull._example._proof_1]
+            [Kernel] [4.672923] ✅️ typechecking declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroFull._example._proof_1]
+info: src/Lemmas/QuartZeroFullSyzMod.lean:13:0: [Elab.command] [4.675105] ✅️ set_option trace.profiler.threshold 1 in
+    example : (List.range 16).all stest = true := by decide +kernel
+ℹ [9324/9366] Replayed Lemmas.QuartDelHiTable
+info: src/Lemmas/QuartDelHiTable.lean:24:0: 498
+info: src/Lemmas/QuartDelHiTable.lean:25:0: 26
+⚠ [9325/9366] Replayed Lemmas.QuartDelHiLoss
+warning: src/Lemmas/QuartDelHiLoss.lean:10:49: This simp argument is unused:
+  ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cutMap, LinearMap.pi_apply, LinearMap.proj_apply, LinearMap.zero_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuartDelHiLoss.lean:10:59: This simp argument is unused:
+  LinearMap.proj_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cutMap, LinearMap.pi_apply, ite_apply, LinearMap.zero_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuartDelHiLoss.lean:10:80: This simp argument is unused:
+  LinearMap.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cutMap, LinearMap.pi_apply, ite_apply, LinearMap.proj_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/QuartDelHiLoss.lean:15:104: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [cutR, vec, val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9331/9366] Replayed Lemmas.QuartDelLossMinor
+info: src/Lemmas/QuartDelLossMinor.lean:26:0: [35, 35, 35]
+ℹ [9333/9366] Replayed Lemmas.QuartDelTable340
+info: src/Lemmas/QuartDelTable340.lean:30:0: 514
+info: src/Lemmas/QuartDelTable340.lean:31:0: [(11420733682060, 938), (13482317984144, 620), (13482317988236, 614), (13548820838862, 620), (13548825033038, 614),
+  (13548959250762, 586), (13619756937488, 614), (13619756937612, 1785), (13619756941580, 586), (15818780193164, 972)]
+ℹ [9345/9366] Replayed Lemmas.QuartTernaryStrict
+info: src/Lemmas/QuartTernaryStrict.lean:28:0: [Elab.command] [0.093200] ✅️ example : S 0 = true := by decide +kernel
+  [Elab.definition.value] [0.092077] ✅️ E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroDeleted._example
+    [Elab.step] [0.091861] ✅️ decide +kernel
+      [Elab.step] [0.091834] ✅️ decide +kernel
+        [Elab.step] [0.091799] ✅️ decide +kernel
+          [addDecl] [0.091248] ✅️ adding declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroDeleted._example._proof_1]
+            [Kernel] [0.091064] ✅️ typechecking declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroDeleted._example._proof_1]
+info: src/Lemmas/QuartTernaryStrict.lean:27:0: [Elab.command] [0.093423] ✅️ set_option trace.profiler.threshold 1 in
+    example : S 0 = true := by decide +kernel
+ℹ [9346/9366] Replayed Lemmas.QuartZeroDeletedA
+info: src/Lemmas/QuartZeroDeletedA.lean:11:0: [Elab.command] [14.952155] ✅️ theorem first : band 0 128 = true := by decide +kernel
+  [Elab.definition.value] [14.951001] ✅️ E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroDeleted.first
+    [Elab.step] [14.950893] ✅️ decide +kernel
+      [Elab.step] [14.950875] ✅️ decide +kernel
+        [Elab.step] [14.950855] ✅️ decide +kernel
+          [addDecl] [14.950556] ✅️ adding declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroDeleted.first._proof_1]
+            [Kernel] [14.950438] ✅️ typechecking declarations [E8E7Sp1InstantonComplex.Replay.QuartNum.ZeroDeleted.first._proof_1]
+info: src/Lemmas/QuartZeroDeletedA.lean:10:0: [Elab.command] [14.952363] ✅️ set_option trace.profiler.threshold 1 in
+    theorem first : band 0 128 = true := by decide +kernel
+Build completed successfully (9366 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8E7Sp1InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

@@ -1,0 +1,4 @@
+import Lemmas.TraceFiniteCertificate
+namespace E6InstantonComplex
+theorem frozenTraceCubic : TraceCubicIdentity := traceCubic_of_axes traceAxesCertificate
+end E6InstantonComplex

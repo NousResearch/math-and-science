@@ -1,0 +1,16 @@
+import Lemmas.Q4DeletedLane
+namespace E6Sp4InstantonComplex.Q4Replay.Lane.B34
+set_option maxHeartbeats 80000000
+set_option maxRecDepth 100000
+set_option Elab.async false
+def xs : List Q4Raw := eval% bucket 34
+def rs : List ThreeEC.Row := eval% xs.map (q4FastPackedRow true)
+def d : Data := eval% mkData rs
+def q := chk d
+def z := rs.zipIdx
+theorem hxs : bucket 34 = xs := by decide +kernel
+theorem hrs : xs.map (q4FastPackedRow true) = rs := by decide +kernel
+theorem hn : count d rs.length = deletedRanks 34 := by decide +kernel
+theorem h0 : (z.take 256).all q = true := by decide +kernel
+theorem h1 : ((z.drop 256).take 256).all q = true := by decide +kernel
+end E6Sp4InstantonComplex.Q4Replay.Lane.B34

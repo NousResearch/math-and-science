@@ -1,0 +1,114 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:226:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, F4Sp3Sp1InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9289] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9289] Replayed Lemmas.Literal
+warning: src/Lemmas/Literal.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9052/9289] Replayed Lemmas.SplitEchelon
+warning: src/Lemmas/SplitEchelon.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9069/9289] Replayed Lemmas.AltCF
+warning: src/Lemmas/AltCF.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/AltCF.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9083/9289] Replayed Lemmas.RelQuarticWitness
+info: src/Lemmas/RelQuarticWitness.lean:56:0: (8036, 1093, [6820, 596, 596, 24])
+ℹ [9087/9289] Replayed Lemmas.FourSyzygyTable
+info: src/Lemmas/FourSyzygyTable.lean:54:0: (1036, some 240)
+⚠ [9143/9289] Replayed Lemmas.RelativeQuartic
+warning: src/Lemmas/RelativeQuartic.lean:29:54: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9148/9289] Replayed Lemmas.SplitSparseDual
+warning: src/Lemmas/SplitSparseDual.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9149/9289] Replayed Lemmas.SplitIndependent
+info: src/Lemmas/SplitIndependent.lean:12:0: 'F4Sp3Sp1InstantonComplex.split_two_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9167/9289] Replayed Lemmas.DeleteTripleCodes
+warning: src/Lemmas/DeleteTripleCodes.lean:19:32: This simp argument is unused:
+  key3_eq (hb := by omega) (hc := by omega) (hy := by omega) (hz := hz)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [atom, kp hz, kp (hyz.trans hz)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9182/9289] Replayed Lemmas.Grading
+warning: src/Lemmas/Grading.lean:24:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/Grading.lean:24:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9184/9289] Replayed Lemmas.Sp3Peel
+warning: src/Lemmas/Sp3Peel.lean:40:168: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9185/9289] Replayed Lemmas.SplitSp3WedgeIndependent
+warning: src/Lemmas/SplitSp3WedgeIndependent.lean:23:88: This simp argument is unused:
+  spG
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitEntry, spLo, g.isLt, j.isLt, not_le.mpr j.isLt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/SplitSp3WedgeIndependent.lean:23:92: This simp argument is unused:
+  spLo
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitEntry, spG, g.isLt, j.isLt, not_le.mpr j.isLt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/SplitSp3WedgeIndependent.lean:23:104: This simp argument is unused:
+  j.isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitEntry, spG, spLo, g.isLt, not_le.mpr j.isLt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/SplitSp3WedgeIndependent.lean:26:88: This simp argument is unused:
+  spG
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitEntry, spHi, g.isLt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/SplitSp3WedgeIndependent.lean:26:92: This simp argument is unused:
+  spHi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitEntry, spG, g.isLt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9228/9289] Replayed Lemmas.DelFourRows
+warning: src/Lemmas/DelFourRows.lean:19:115: Unused tactic linter: `contradiction` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [9253/9289] Replayed Lemmas.DelFour0CoreC1b
+info: src/Lemmas/DelFour0CoreC1b.lean:7:0: F4Sp3Sp1InstantonComplex.DelFour.d0CoreC1b : Witness (Submodule.map (erase 0) C4a) 527 530 165
+✔ [9276/9289] Built Lemmas.DeleteCertD (84s)
+✔ [9277/9289] Built Lemmas.RestrictedThreeLower (3.9s)
+✔ [9278/9289] Built Lemmas.RestrictedThree (3.7s)
+✔ [9279/9289] Built Lemmas.FourFullFromDeletion (4.0s)
+✔ [9280/9289] Built Lemmas.SplitFourCert (3.9s)
+✔ [9281/9289] Built Lemmas.SplitAllFour (4.2s)
+✔ [9282/9289] Built Lemmas.SplitFull (3.0s)
+✔ [9283/9289] Built Lemmas.LowestWeight (5.2s)
+✔ [9284/9289] Built Lemmas.SplitRankOne (4.5s)
+✔ [9285/9289] Built Lemmas.SplitRankTwo (3.0s)
+✔ [9286/9289] Built Lemmas.SymbolBounds (4.2s)
+✔ [9287/9289] Built Lemmas.Forward (4.5s)
+✔ [9288/9289] Built Main (4.0s)
+Build completed successfully (9289 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, F4Sp3Sp1InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

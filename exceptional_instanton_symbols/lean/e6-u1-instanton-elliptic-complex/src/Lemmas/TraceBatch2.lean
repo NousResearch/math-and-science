@@ -1,0 +1,6 @@
+import Lemmas.TraceFastReplay
+namespace E6InstantonComplex.TraceGr
+set_option maxRecDepth 8000
+set_option maxHeartbeats 60000000
+theorem batch2 : ∀ i : Fin 8, packTest (xGrid (Fin.ofNat 64 (16+i.val))) = true := by intro i; fin_cases i <;> decide +kernel
+end E6InstantonComplex.TraceGr

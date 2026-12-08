@@ -1,0 +1,431 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:139:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Spin10InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9141] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9141] Replayed Lemmas.FrozenForms
+warning: src/Lemmas/FrozenForms.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9066/9141] Replayed Lemmas.DeletedRows
+warning: src/Lemmas/DeletedRows.lean:48:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9073/9141] Replayed Lemmas.DeletedAltEntry
+warning: src/Lemmas/DeletedAltEntry.lean:39:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/DeletedAltEntry.lean:41:64: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/DeletedAltEntry.lean:42:151: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/DeletedAltEntry.lean:43:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/DeletedAltEntry.lean:53:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/DeletedAltEntry.lean:53:29: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9083/9141] Replayed Lemmas.SparseRankOps
+warning: src/Lemmas/SparseRankOps.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/SparseRankOps.lean:24:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/SparseRankOps.lean:44:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/SparseRankOps.lean:44:59: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9084/9141] Replayed Lemmas.SparseRankCheck
+warning: src/Lemmas/SparseRankCheck.lean:19:0: automatically included section variable(s) unused in theorem `Spin10InstantonComplex.SparseRank.span_le_iff`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9085/9141] Replayed Lemmas.SparseRankKeys
+warning: src/Lemmas/SparseRankKeys.lean:5:0: automatically included section variable(s) unused in theorem `Spin10InstantonComplex.SparseRank.span_finite`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Lemmas/SparseRankKeys.lean:23:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9091/9141] Replayed Lemmas.WalshQuarticNumericGroups
+warning: src/Lemmas/WalshQuarticNumericGroups.lean:17:203: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/WalshQuarticNumericGroups.lean:23:141: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/WalshQuarticNumericGroups.lean:23:141: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [9129/9141] Replayed Lemmas.WalshQuarticNumericSorted
+info: src/Lemmas/WalshQuarticNumericSorted.lean:18:0: Spin10InstantonComplex.WQ.sorted91 : List.map rp ordSmall = ordSmallValues
+Build completed successfully (9141 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Spin10InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c19._proof_1: lean4lean took 12039
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e3._proof_1: lean4lean took 1183
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 1101
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 1465
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD46226_e6._proof_1: lean4lean took 1064
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e0._proof_1: lean4lean took 2871
+[anonymous]:thmDecl Spin10InstantonComplex.cGram_eval._proof_1_1: lean4lean took 36417
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e16._proof_1: lean4lean took 5752
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD46226_e10._proof_1: lean4lean took 1597
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e16._proof_1: lean4lean took 5634
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e16._proof_1: lean4lean took 1944
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD46226_e9._proof_1: lean4lean took 2461
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_start_eq._proof_1: lean4lean took 10354
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e6._proof_1: lean4lean took 1112
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c12._proof_1: lean4lean took 2355
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e4._proof_1: lean4lean took 5617
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e20._proof_1: lean4lean took 7463
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p35._proof_1: lean4lean took 8688
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e0._proof_1: lean4lean took 2430
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e11._proof_1: lean4lean took 5010
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e12._proof_1: lean4lean took 3583
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e7._proof_1: lean4lean took 2654
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e1._proof_1: lean4lean took 1682
+[anonymous]:thmDecl _private.Lemmas.WalshWeights.0.Spin10InstantonComplex.weightBase_support._proof_1_1: lean4lean took 1678
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c9._proof_1: lean4lean took 7730
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e14._proof_1: lean4lean took 7061
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.pt_ok._proof_1_1: lean4lean took 3934
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e7._proof_1: lean4lean took 8897
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e1._proof_1: lean4lean took 5143
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e10._proof_1: lean4lean took 13870
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e3._proof_1: lean4lean took 4981
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e0._proof_1: lean4lean took 5037
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e5._proof_1: lean4lean took 7498
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e8._proof_1: lean4lean took 11978
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_start_eq._proof_1: lean4lean took 10612
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e11._proof_1: lean4lean took 1364
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e9._proof_1: lean4lean took 11451
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e6._proof_1: lean4lean took 8838
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_deleted_e2._proof_1: lean4lean took 5828
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e21._proof_1: lean4lean took 11404
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e22._proof_1: lean4lean took 9734
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e15._proof_1: lean4lean took 5887
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e11._proof_1: lean4lean took 5124
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e18._proof_1: lean4lean took 7243
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e13._proof_1: lean4lean took 4453
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e12._proof_1: lean4lean took 4499
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e19._proof_1: lean4lean took 7384
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e9._proof_1: lean4lean took 3437
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e10._proof_1: lean4lean took 3485
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e14._proof_1: lean4lean took 4531
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e5._proof_1: lean4lean took 2715
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e23._proof_1: lean4lean took 5108
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e7._proof_1: lean4lean took 2699
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e3._proof_1: lean4lean took 2541
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e2._proof_1: lean4lean took 2670
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e1._proof_1: lean4lean took 3072
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e4._proof_1: lean4lean took 2661
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e8._proof_1: lean4lean took 2857
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e6._proof_1: lean4lean took 2963
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.center_full_e17._proof_1: lean4lean took 5873
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD57_e10._proof_1: lean4lean took 1255
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD57_e7._proof_1: lean4lean took 1297
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD57_start_eq._proof_1: lean4lean took 2794
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD57_e11._proof_1: lean4lean took 1459
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD57_e8._proof_1: lean4lean took 1332
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD57_e9._proof_1: lean4lean took 1025
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD57_e12._proof_1: lean4lean took 1210
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD57_e6._proof_1: lean4lean took 1091
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p46._proof_1: lean4lean took 5475
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p29._proof_1: lean4lean took 4777
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p39._proof_1: lean4lean took 8918
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p11._proof_1: lean4lean took 4975
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p38._proof_1: lean4lean took 9399
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p70._proof_1: lean4lean took 1330
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p36._proof_1: lean4lean took 8413
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p6._proof_1: lean4lean took 4497
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p32._proof_1: lean4lean took 5987
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p73._proof_1: lean4lean took 6618
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p72._proof_1: lean4lean took 7506
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p10._proof_1: lean4lean took 4640
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p65._proof_1: lean4lean took 5911
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p68._proof_1: lean4lean took 7520
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p51._proof_1: lean4lean took 1027
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.sorted91_p1._proof_1: lean4lean took 4123
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD66_start_eq._proof_1: lean4lean took 2817
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD66_e12._proof_1: lean4lean took 1240
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD66_e14._proof_1: lean4lean took 1191
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD66_e13._proof_1: lean4lean took 1229
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD66_e2._proof_1: lean4lean took 1333
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e3._proof_1: lean4lean took 1237
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e15._proof_1: lean4lean took 2158
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e11._proof_1: lean4lean took 4068
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e12._proof_1: lean4lean took 3634
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e8._proof_1: lean4lean took 2054
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e14._proof_1: lean4lean took 5598
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e9._proof_1: lean4lean took 3173
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e6._proof_1: lean4lean took 2849
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e0._proof_1: lean4lean took 2100
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_start_eq._proof_1: lean4lean took 3095
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e1._proof_1: lean4lean took 1347
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e7._proof_1: lean4lean took 2432
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e4._proof_1: lean4lean took 1300
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e5._proof_1: lean4lean took 1422
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e10._proof_1: lean4lean took 4488
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e13._proof_1: lean4lean took 3286
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF78993_e2._proof_1: lean4lean took 1231
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e2._proof_1: lean4lean took 1043
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e3._proof_1: lean4lean took 1141
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e6._proof_1: lean4lean took 1614
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e11._proof_1: lean4lean took 1858
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e5._proof_1: lean4lean took 1199
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e13._proof_1: lean4lean took 3238
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e14._proof_1: lean4lean took 3530
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e7._proof_1: lean4lean took 2410
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e9._proof_1: lean4lean took 1761
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e4._proof_1: lean4lean took 1234
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e15._proof_1: lean4lean took 1891
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_start_eq._proof_1: lean4lean took 3233
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e8._proof_1: lean4lean took 1799
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e1._proof_1: lean4lean took 1182
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD78993_e10._proof_1: lean4lean took 2299
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD46226_e12._proof_1: lean4lean took 3504
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD46226_e8._proof_1: lean4lean took 1483
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD46226_e13._proof_1: lean4lean took 1041
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD46226_e0._proof_1: lean4lean took 1412
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD46226_start_eq._proof_1: lean4lean took 3007
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD46226_e11._proof_1: lean4lean took 3292
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e6._proof_1: lean4lean took 1157
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e7._proof_1: lean4lean took 1301
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e9._proof_1: lean4lean took 3104
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e13._proof_1: lean4lean took 5176
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e12._proof_1: lean4lean took 6411
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e0._proof_1: lean4lean took 1530
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e8._proof_1: lean4lean took 1928
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e10._proof_1: lean4lean took 4700
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e11._proof_1: lean4lean took 4873
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_start_eq._proof_1: lean4lean took 3042
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF46226_e1._proof_1: lean4lean took 1030
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e0._proof_1: lean4lean took 2063
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e14._proof_1: lean4lean took 2863
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e2._proof_1: lean4lean took 1283
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e12._proof_1: lean4lean took 8290
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_start_eq._proof_1: lean4lean took 3280
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e4._proof_1: lean4lean took 1417
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e11._proof_1: lean4lean took 2300
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e15._proof_1: lean4lean took 4198
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e1._proof_1: lean4lean took 1408
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e13._proof_1: lean4lean took 4088
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e16._proof_1: lean4lean took 4052
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e3._proof_1: lean4lean took 1211
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e9._proof_1: lean4lean took 5774
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e5._proof_1: lean4lean took 1214
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e10._proof_1: lean4lean took 3786
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e6._proof_1: lean4lean took 1425
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e8._proof_1: lean4lean took 2294
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF79506_e7._proof_1: lean4lean took 2045
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e1._proof_1: lean4lean took 1025
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e13._proof_1: lean4lean took 3201
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e0._proof_1: lean4lean took 1682
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e9._proof_1: lean4lean took 1718
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e7._proof_1: lean4lean took 1120
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e6._proof_1: lean4lean took 1116
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e10._proof_1: lean4lean took 1472
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_start_eq._proof_1: lean4lean took 3018
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e12._proof_1: lean4lean took 4413
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e14._proof_1: lean4lean took 1286
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD107665_e8._proof_1: lean4lean took 1191
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e9._proof_1: lean4lean took 2828
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e8._proof_1: lean4lean took 3084
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e0._proof_1: lean4lean took 1539
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e10._proof_1: lean4lean took 2133
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e1._proof_1: lean4lean took 1056
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e7._proof_1: lean4lean took 2813
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e11._proof_1: lean4lean took 6206
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e14._proof_1: lean4lean took 1489
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e5._proof_1: lean4lean took 1030
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e13._proof_1: lean4lean took 2753
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_start_eq._proof_1: lean4lean took 3203
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e2._proof_1: lean4lean took 1025
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF107665_e12._proof_1: lean4lean took 5754
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e14._proof_1: lean4lean took 3943
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e16._proof_1: lean4lean took 1870
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e12._proof_1: lean4lean took 5699
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e5._proof_1: lean4lean took 1164
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e8._proof_1: lean4lean took 2004
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e2._proof_1: lean4lean took 1251
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e0._proof_1: lean4lean took 1823
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e9._proof_1: lean4lean took 5306
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e1._proof_1: lean4lean took 1334
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_start_eq._proof_1: lean4lean took 3271
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e4._proof_1: lean4lean took 1233
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e13._proof_1: lean4lean took 5434
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e7._proof_1: lean4lean took 1896
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e6._proof_1: lean4lean took 1223
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e11._proof_1: lean4lean took 3530
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e10._proof_1: lean4lean took 4432
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD79506_e15._proof_1: lean4lean took 2404
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e10._proof_1: lean4lean took 2330
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e8._proof_1: lean4lean took 2670
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_start_eq._proof_1: lean4lean took 3298
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e4._proof_1: lean4lean took 1071
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e7._proof_1: lean4lean took 2207
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e0._proof_1: lean4lean took 1764
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e13._proof_1: lean4lean took 3561
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e1._proof_1: lean4lean took 1064
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e12._proof_1: lean4lean took 6340
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e9._proof_1: lean4lean took 4328
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e14._proof_1: lean4lean took 1446
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e6._proof_1: lean4lean took 1801
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e11._proof_1: lean4lean took 5136
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF72_e5._proof_1: lean4lean took 1163
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e4._proof_1: lean4lean took 1385
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e8._proof_1: lean4lean took 3387
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e6._proof_1: lean4lean took 3276
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e11._proof_1: lean4lean took 5128
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e12._proof_1: lean4lean took 5732
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e5._proof_1: lean4lean took 1700
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_start_eq._proof_1: lean4lean took 3259
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e13._proof_1: lean4lean took 5108
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e1._proof_1: lean4lean took 1213
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e7._proof_1: lean4lean took 2130
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e10._proof_1: lean4lean took 6489
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e3._proof_1: lean4lean took 1319
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e0._proof_1: lean4lean took 1671
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e2._proof_1: lean4lean took 1404
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repD111762_e9._proof_1: lean4lean took 3227
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e5._proof_1: lean4lean took 2128
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_start_eq._proof_1: lean4lean took 3032
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e2._proof_1: lean4lean took 1516
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e10._proof_1: lean4lean took 7795
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e13._proof_1: lean4lean took 1386
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e4._proof_1: lean4lean took 1741
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e0._proof_1: lean4lean took 1778
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e12._proof_1: lean4lean took 4416
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e6._proof_1: lean4lean took 4365
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e3._proof_1: lean4lean took 1469
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e11._proof_1: lean4lean took 4081
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e9._proof_1: lean4lean took 4749
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF111762_e8._proof_1: lean4lean took 5998
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e11._proof_1: lean4lean took 2422
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e7._proof_1: lean4lean took 1422
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e10._proof_1: lean4lean took 2105
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e17._proof_1: lean4lean took 3087
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e2._proof_1: lean4lean took 2029
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e8._proof_1: lean4lean took 1605
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e13._proof_1: lean4lean took 6138
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_start_eq._proof_1: lean4lean took 3152
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e9._proof_1: lean4lean took 2159
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e5._proof_1: lean4lean took 1359
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e12._proof_1: lean4lean took 3718
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e0._proof_1: lean4lean took 1961
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e15._proof_1: lean4lean took 4353
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e6._proof_1: lean4lean took 1487
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e3._proof_1: lean4lean took 1776
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.repF81_e1._proof_1: lean4lean took 1845
+[anonymous]:thmDecl Spin10InstantonComplex.bitGamma_cert: lean4lean took 6945
+[anonymous]:thmDecl Spin10InstantonComplex.deletedThree_band1._proof_1_1: lean4lean took 113323
+[anonymous]:thmDecl _private.Lemmas.SplitTwoNumeric.0.Spin10InstantonComplex.grams._proof_1_1: lean4lean took 19571
+[anonymous]:thmDecl _private.Lemmas.SplitXorSupport.0.Spin10InstantonComplex.base_xor._proof_1_1: lean4lean took 15424
+[anonymous]:thmDecl Spin10InstantonComplex.deletedThree_band0._proof_1_1: lean4lean took 155647
+[anonymous]:thmDecl Spin10InstantonComplex.delMate_props: lean4lean took 3546
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s9._proof_1: lean4lean took 6793
+[anonymous]:thmDecl _private.Lemmas.DeletedTwo.0.Spin10InstantonComplex.delDual_cert: lean4lean took 6267
+[anonymous]:thmDecl Spin10InstantonComplex.cS_flip._proof_1_1: lean4lean took 3141
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.pairWeights_ok._proof_1_1: lean4lean took 5364
+[anonymous]:thmDecl _private.Lemmas.WalshGenerators.0.Spin10InstantonComplex.wround._proof_1_1: lean4lean took 11437
+[anonymous]:thmDecl _private.Lemmas.WalshGenerators.0.Spin10InstantonComplex.wsame._proof_1_1: lean4lean took 3435
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s10._proof_1: lean4lean took 11564
+[anonymous]:thmDecl _private.Lemmas.WalshSparseColumns.0.Spin10InstantonComplex.wSeed_ok._proof_1_1: lean4lean took 139901
+[anonymous]:thmDecl with_gaugeSeminormFamily: lean4lean took 1049
+[anonymous]:thmDecl Spin10InstantonComplex.cAbs_on._proof_1_1: lean4lean took 22824
+[anonymous]:thmDecl Spin10InstantonComplex.cS_mask._proof_1_1: lean4lean took 2050
+[anonymous]:thmDecl Spin10InstantonComplex.cS_sq._proof_1_1: lean4lean took 1534
+[anonymous]:thmDecl Spin10InstantonComplex.deletedThree_band2._proof_1_1: lean4lean took 130619
+[anonymous]:thmDecl Spin10InstantonComplex.delXor_invol: lean4lean took 1119
+[anonymous]:thmDecl Spin10InstantonComplex.delChar_prod: lean4lean took 1625
+[anonymous]:thmDecl Spin10InstantonComplex.delXor_profile: lean4lean took 2498
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s20._proof_1: lean4lean took 4077
+[anonymous]:thmDecl _private.Lemmas.QuarticOrbit.0.Spin10InstantonComplex.QOrbit.equiv_cert._proof_1_2: lean4lean took 4026
+[anonymous]:thmDecl _private.Lemmas.QuarticOrbit.0.Spin10InstantonComplex.QOrbit.equiv_cert._proof_1_5: lean4lean took 3530
+[anonymous]:thmDecl _private.Lemmas.QuarticOrbit.0.Spin10InstantonComplex.QOrbit.equiv_cert._proof_1_4: lean4lean took 3919
+[anonymous]:thmDecl _private.Lemmas.QuarticOrbit.0.Spin10InstantonComplex.QOrbit.equiv_cert._proof_1_6: lean4lean took 3460
+[anonymous]:thmDecl _private.Lemmas.QuarticOrbit.0.Spin10InstantonComplex.QOrbit.equiv_cert._proof_1_3: lean4lean took 3923
+[anonymous]:thmDecl _private.Lemmas.QuarticOrbit.0.Spin10InstantonComplex.QOrbit.equiv_cert._proof_1_1: lean4lean took 3914
+[anonymous]:thmDecl _private.Lemmas.QuarticOrbit.0.Spin10InstantonComplex.QOrbit.skew_cert._proof_1_1: lean4lean took 2412
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s12._proof_1: lean4lean took 2370
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c8._proof_1: lean4lean took 2331
+[anonymous]:thmDecl _private.Lemmas.SplitThreeNumeric.0.Spin10InstantonComplex.hcert._proof_1_1: lean4lean took 24342
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s8._proof_1: lean4lean took 2685
+[anonymous]:thmDecl _private.Lemmas.QuarticGroupSpec.0.Spin10InstantonComplex.WQ.cut_ok'._proof_1_1: lean4lean took 8975
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c18._proof_1: lean4lean took 15745
+[anonymous]:thmDecl _private.Lemmas.MixedTwo.0.Spin10InstantonComplex.MixedTwo.certificate._proof_1_1: lean4lean took 39066
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s11._proof_1: lean4lean took 7536
+[anonymous]:thmDecl _private.Lemmas.SplitThreeSpan.0.Spin10InstantonComplex.up._proof_1_1: lean4lean took 15659
+[anonymous]:thmDecl Spin10InstantonComplex.deletedThree_band3._proof_1_1: lean4lean took 127595
+[anonymous]:thmDecl Spin10InstantonComplex.deletedCubic_block._proof_1_1: lean4lean took 1132
+[anonymous]:thmDecl _private.Lemmas.WalshQuarticNumericAllKeys.0.Spin10InstantonComplex.WQ.byBands: lean4lean took 1476
+[anonymous]:thmDecl Spin10InstantonComplex.cGram_inv._proof_1_1: lean4lean took 19629
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c25._proof_1: lean4lean took 8523
+[anonymous]:thmDecl _private.Lemmas.QuarticCanonOrbit.0.Spin10InstantonComplex.WQ.cert._proof_1_3: lean4lean took 2622
+[anonymous]:thmDecl _private.Lemmas.QuarticCanonOrbit.0.Spin10InstantonComplex.WQ.cert._proof_1_5: lean4lean took 2718
+[anonymous]:thmDecl _private.Lemmas.QuarticCanonOrbit.0.Spin10InstantonComplex.WQ.cert._proof_1_4: lean4lean took 2563
+[anonymous]:thmDecl _private.Lemmas.QuarticCanonOrbit.0.Spin10InstantonComplex.WQ.cert._proof_1_1: lean4lean took 2332
+[anonymous]:thmDecl _private.Lemmas.QuarticCanonOrbit.0.Spin10InstantonComplex.WQ.cert._proof_1_2: lean4lean took 2503
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s26._proof_1: lean4lean took 13879
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s24._proof_1: lean4lean took 3213
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s25._proof_1: lean4lean took 8128
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s16._proof_1: lean4lean took 3798
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s17._proof_1: lean4lean took 24301
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s28._proof_1: lean4lean took 7810
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s27._proof_1: lean4lean took 18729
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s18._proof_1: lean4lean took 52637
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_s19._proof_1: lean4lean took 50826
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c11._proof_1: lean4lean took 29809
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c10._proof_1: lean4lean took 45433
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c26._proof_1: lean4lean took 55125
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c16._proof_1: lean4lean took 16492
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c24._proof_1: lean4lean took 12327
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c28._proof_1: lean4lean took 10879
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c20._proof_1: lean4lean took 15450
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c27._proof_1: lean4lean took 26957
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.bc_c17._proof_1: lean4lean took 28001
+[anonymous]:thmDecl Spin10InstantonComplex.WQ.numeric_all_keys: lean4lean took 1592
+[anonymous]:thmDecl _private.Lemmas.HilbertTwo.0.Spin10InstantonComplex.hcert._proof_1_1: lean4lean took 2891
+checked 65780 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 65783 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: declined: arena: expr constructor at capacity
+ [at theorem Spin10InstantonComplex.deletedThree_band0._proof_1_1, fold position 63100] (--verified) t=144.724s
+con-ron kernel rejected the solution
+Running Lean default kernel on solution
+error: con-ron exited with 2
+Lean default kernel accepts the solution

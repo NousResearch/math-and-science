@@ -1,0 +1,102 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:107:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, F4Spin9InstantonObstruction.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9060] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9060] Replayed Lemmas.SpinModel
+warning: src/Lemmas/SpinModel.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9052/9060] Replayed Lemmas.WedgeBridge
+warning: src/Lemmas/WedgeBridge.lean:16:142: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/WedgeBridge.lean:16:138: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/WedgeBridge.lean:16:142: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (9060 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, F4Spin9InstantonObstruction.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl F4Spin9InstantonObstruction.CliffEntry.support._proof_1_1: lean4lean took 1394
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_15: lean4lean took 5022
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_21: lean4lean took 1134
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_3: lean4lean took 5014
+[anonymous]:thmDecl F4Spin9InstantonObstruction.NsBlocks.mixed_check._proof_1_1: lean4lean took 1383
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_24: lean4lean took 1338
+[anonymous]:thmDecl _private.Lemmas.CliffSkew.0.F4Spin9InstantonObstruction.CliffEntry.signs._proof_1_1: lean4lean took 1513
+[anonymous]:thmDecl _private.Lemmas.NsBlocks.0.F4Spin9InstantonObstruction.NsBlocks.coef_spec._proof_1_1: lean4lean took 2363
+[anonymous]:thmDecl _private.Lemmas.NsBlocks.0.F4Spin9InstantonObstruction.NsBlocks.other_spec._proof_1_1: lean4lean took 3597
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_6: lean4lean took 1577
+[anonymous]:thmDecl _private.Lemmas.SpinDim.0.F4Spin9InstantonObstruction.gammaOff._proof_1_1: lean4lean took 1770
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_28: lean4lean took 1653
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_4: lean4lean took 5339
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_13: lean4lean took 1304
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_8: lean4lean took 5244
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_1: lean4lean took 1362
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.perm3._proof_1_1: lean4lean took 1956
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_5: lean4lean took 1293
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_8: lean4lean took 1209
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_10: lean4lean took 5252
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_11: lean4lean took 5302
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_2: lean4lean took 5183
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_14: lean4lean took 5133
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_5: lean4lean took 5568
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_12: lean4lean took 6095
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_16: lean4lean took 5943
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_7: lean4lean took 5115
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_6: lean4lean took 4929
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_13: lean4lean took 5253
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_9: lean4lean took 5253
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.checked._proof_1: lean4lean took 5175
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_20: lean4lean took 1255
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_7: lean4lean took 1186
+[anonymous]:thmDecl _private.Lemmas.SpinDim.0.F4Spin9InstantonObstruction.signDot._proof_1_1: lean4lean took 1426
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_36: lean4lean took 1281
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_3: lean4lean took 1177
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_11: lean4lean took 1278
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_9: lean4lean took 1238
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_31: lean4lean took 1294
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_18: lean4lean took 1467
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_30: lean4lean took 1561
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_12: lean4lean took 1595
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_15: lean4lean took 1536
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_22: lean4lean took 1581
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_19: lean4lean took 1361
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_27: lean4lean took 1356
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_34: lean4lean took 1560
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_29: lean4lean took 1553
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_32: lean4lean took 1725
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_33: lean4lean took 1656
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_35: lean4lean took 1658
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_17: lean4lean took 1655
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_16: lean4lean took 1709
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_14: lean4lean took 1324
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_4: lean4lean took 1290
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_25: lean4lean took 1236
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_23: lean4lean took 1234
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_26: lean4lean took 1220
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_2: lean4lean took 1252
+[anonymous]:thmDecl F4Spin9InstantonObstruction.WT.signed_eq._proof_1_10: lean4lean took 1348
+checked 29834 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 29837 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 29837 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

@@ -1,0 +1,4 @@
+import Lemmas.TraceIntegerProduct
+namespace E6InstantonComplex
+theorem traceAxesCertificate : TraceAxisCubic := traceAxes_of_integer tfIntegerProduct
+end E6InstantonComplex
