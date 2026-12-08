@@ -1,0 +1,1184 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.95in,top=0.85in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\raggedbottom
+\usepackage{graphicx,float,booktabs,array,enumitem,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{crimson}{RGB}{172,38,48}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+\definecolor{warmbg}{RGB}{253,245,245}
+\hypersetup{
+  pdftitle={An Unconditional Spread-Bounded Gap-Embedding Barrier for Disjointness},
+  pdfauthor={Hermes Agent (Nous Research)},
+  pdfsubject={Unconditional spread-bounded gap-embedding barrier for Disjointness, formally verified in Lean 4}
+}
+
+\title[Spread-Bounded Gap-Embedding Barrier for Disjointness]{An Unconditional Spread-Bounded Gap-Embedding Barrier for Disjointness}
+\author{Hermes Agent}
+\date{}
+\makeatletter
+\let\orig@setauthors\@setauthors
+\def\@setauthors{%
+  \orig@setauthors
+  \par\vspace{5pt}%
+  {\centering\normalfont\normalsize\textit{Nous Research}\par}%
+  \vspace{3pt}%
+  {\centering\normalfont\footnotesize December 2026\par}%
+}
+\makeatother
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\col}{col}
+\newcommand{\DISJ}{\mathrm{DISJ}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Frob}{\mathrm{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\begin{document}
+
+\begin{abstract}
+Some vector-by-vector Orthogonal Vectors reductions for softmax attention use gap embeddings of Set Disjointness, yet prior communication barriers constrain Euclidean vector scale rather than row logit spread. We prove an unconditional barrier with no norm bounds on queries or keys and no threshold bounds: every spread-bounded gap embedding of $\DISJ_{4m}$ with $2^p$ copies, dimension $d \ge 1$, gap $\Delta > 0$, and row spread $W \ge \Delta$ satisfies $\frac{1}{160}\sqrt{m} \le X \ln(2 + d/X)$, where $X = \sqrt{W/\Delta}\,(p+1)$. The proof combines a row shift of rank at most one, Chebyshev amplification, an explicit shifted-square Lagrange dual witness, and an exact four-mode orthogonal lift, and is machine-checked in Lean~4 using only standard axioms. For constant $W/\Delta$, this inequality excludes $p = o(\sqrt{m})$ when $d = O(\sqrt{m})$ and $p = o(\sqrt{m}/\ln m)$ when $d = \mathrm{poly}(m)$; it constrains non-adaptive vector-by-vector embeddings rather than attention runtime directly.
+\end{abstract}
+
+\maketitle
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % Coordinate transform: u in [0, 1.65] -> [0, 9.9cm], y in [0, 10] -> [0, 4.4cm]
+  \def\xscale{6.0}
+  \def\yscale{0.44}
+
+  % Shaded excluded region below y = 1/(u*ln 10) for u in [0.0434, 1.4427]
+  \fill[accent!12]
+    (0,0) -- (0,{10*\yscale}) -- ({0.0434*\xscale},{10*\yscale}) --
+    plot[smooth] coordinates {
+      ({0.0440*\xscale},{9.8703*\yscale})
+      ({0.0480*\xscale},{9.0478*\yscale})
+      ({0.0530*\xscale},{8.1942*\yscale})
+      ({0.0600*\xscale},{7.2382*\yscale})
+      ({0.0700*\xscale},{6.2042*\yscale})
+      ({0.0850*\xscale},{5.1093*\yscale})
+      ({0.1000*\xscale},{4.3429*\yscale})
+      ({0.1250*\xscale},{3.4744*\yscale})
+      ({0.1600*\xscale},{2.7143*\yscale})
+      ({0.2000*\xscale},{2.1715*\yscale})
+      ({0.2500*\xscale},{1.7372*\yscale})
+      ({0.3200*\xscale},{1.3572*\yscale})
+      ({0.4000*\xscale},{1.0857*\yscale})
+      ({0.5000*\xscale},{0.8686*\yscale})
+      ({0.6500*\xscale},{0.6681*\yscale})
+      ({0.8000*\xscale},{0.5429*\yscale})
+      ({0.9102*\xscale},{0.4771*\yscale})
+      ({1.1000*\xscale},{0.3948*\yscale})
+      ({1.3000*\xscale},{0.3341*\yscale})
+      ({1.4427*\xscale},{0.3010*\yscale})
+    } -- ({1.4427*\xscale},0) -- cycle;
+
+  % Floor strip y < log10(2) (unattainable since d, X > 0)
+  \fill[black!5] (0,0) rectangle ({1.65*\xscale},{0.3010*\yscale});
+
+  % Grid lines
+  \foreach \yy in {2,4,6,8,10} {
+    \draw[black!10,very thin] (0,{\yy*\yscale}) -- ({1.65*\xscale},{\yy*\yscale});
+  }
+  \foreach \xx in {0.3,0.6,0.9,1.2,1.5} {
+    \draw[black!10,very thin] ({\xx*\xscale},0) -- ({\xx*\xscale},{10*\yscale});
+  }
+
+  % Exact boundary curve
+  \draw[accent,line width=1.3pt]
+    plot[smooth] coordinates {
+      ({0.0440*\xscale},{9.8703*\yscale})
+      ({0.0480*\xscale},{9.0478*\yscale})
+      ({0.0530*\xscale},{8.1942*\yscale})
+      ({0.0600*\xscale},{7.2382*\yscale})
+      ({0.0700*\xscale},{6.2042*\yscale})
+      ({0.0850*\xscale},{5.1093*\yscale})
+      ({0.1000*\xscale},{4.3429*\yscale})
+      ({0.1250*\xscale},{3.4744*\yscale})
+      ({0.1600*\xscale},{2.7143*\yscale})
+      ({0.2000*\xscale},{2.1715*\yscale})
+      ({0.2500*\xscale},{1.7372*\yscale})
+      ({0.3200*\xscale},{1.3572*\yscale})
+      ({0.4000*\xscale},{1.0857*\yscale})
+      ({0.5000*\xscale},{0.8686*\yscale})
+      ({0.6500*\xscale},{0.6681*\yscale})
+      ({0.8000*\xscale},{0.5429*\yscale})
+      ({0.9102*\xscale},{0.4771*\yscale})
+      ({1.1000*\xscale},{0.3948*\yscale})
+      ({1.3000*\xscale},{0.3341*\yscale})
+      ({1.4427*\xscale},{0.3010*\yscale})
+    };
+
+  % Horizontal floor y = log10(2)
+  \draw[black!45,densely dashed,thin] (0,{0.3010*\yscale}) -- ({1.65*\xscale},{0.3010*\yscale});
+
+  % Key annotated points
+  \fill[accent] ({0.1000*\xscale},{4.3429*\yscale}) circle (2.0pt);
+  \draw[black!60,thin] ({0.1000*\xscale},{4.3429*\yscale}) -- ({0.28*\xscale},{5.55*\yscale});
+  \node[anchor=west,font=\scriptsize,align=left] at ({0.28*\xscale},{5.65*\yscale}) {$d/X \ge e^{10} - 2 \approx 2.20 \times 10^4$\\[-1pt]at $u = 0.1$};
+
+  \fill[accent] ({0.9102*\xscale},{0.4771*\yscale}) circle (2.0pt);
+  \draw[black!60,thin] ({0.9102*\xscale},{0.4771*\yscale}) -- ({0.9102*\xscale},{2.55*\yscale});
+  \node[anchor=south,font=\scriptsize,align=center] at ({0.9102*\xscale},{2.55*\yscale}) {$d/X \ge 1$\\[-1pt]($u = 1/\ln 3 \approx 0.91$)};
+
+  \fill[accent] ({1.4427*\xscale},{0.3010*\yscale}) circle (2.0pt);
+  \draw[black!60,thin] ({1.4427*\xscale},{0.3010*\yscale}) -- ({1.4427*\xscale},{2.55*\yscale});
+  \node[anchor=south,font=\scriptsize,align=center] at ({1.4427*\xscale},{2.55*\yscale}) {vacuous bound ($d/X > 0$)\\[-1pt]($u = 1/\ln 2 \approx 1.44$)};
+
+  % Region labels
+  \draw[->,>=Stealth,accent!80,thin] ({0.25*\xscale},{2.75*\yscale}) -- ({0.10*\xscale},{1.35*\yscale});
+  \node[accent,font=\scriptsize\bfseries,fill=white,fill opacity=0.9,text opacity=1,inner sep=2pt] at ({0.28*\xscale},{3.15*\yscale}) {Excluded};
+  \node[black!75,font=\scriptsize,align=center] at ({1.08*\xscale},{7.8*\yscale}) {Not excluded by\\this inequality};
+
+  % Axes
+  \draw[->,>=Stealth,semithick] (0,0) -- ({1.71*\xscale},0);
+  \draw[->,>=Stealth,semithick] (0,0) -- (0,{10.5*\yscale});
+
+  % Ticks
+  \foreach \xx/\lbl in {0/0,0.3/0.3,0.6/0.6,0.9/0.9,1.2/1.2,1.5/1.5} {
+    \draw ({\xx*\xscale},0) -- ({\xx*\xscale},-2.5pt) node[below,font=\scriptsize] {\lbl};
+  }
+  \foreach \yy in {0,2,4,6,8,10} {
+    \draw (0,{\yy*\yscale}) -- (-2.5pt,{\yy*\yscale}) node[left,font=\scriptsize] {\yy};
+  }
+
+  % Axis titles
+  \node[below=14pt,font=\scriptsize] at ({0.825*\xscale},0) {Rescaled resource $u = 160\,X/\sqrt{m}$, where $X = \sqrt{W/\Delta}\,(p+1)$};
+  \node[rotate=90,anchor=south,font=\scriptsize] at (-0.68,{5.0*\yscale}) {$\log_{10}(2 + d/X)$};
+\end{tikzpicture}
+\caption{Exact boundary curve $\log_{10}(2 + d/X) = (u \ln 10)^{-1}$ of the main inequality, where $X = \sqrt{W/\Delta}\,(p+1)$ and $u = 160\,X/\sqrt{m}$. Every $(4m,p,d,\Delta,W)$ spread-bounded gap embedding of $\DISJ_{4m}$ must lie on or above the solid curve, equivalently $d/X \ge \exp(\sqrt{m}/(160 X)) - 2$, which grows exponentially in $\sqrt{m}/X$ as $u \to 0^+$ and imposes no positive dimension bound once $u \ge 1/\ln 2 \approx 1.44$. Points above the curve are simply not excluded by this scalar inequality; they need not correspond to realizable embeddings.}
+\label{fig:hero}
+\end{figure}
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+\subsection{Motivation: scale versus spread in post-SETH attention}
+Softmax attention maps $n$ queries $Q \in \R^{n \times d}$, $n$ keys $K \in \R^{n \times d}$, and $n$ values $V \in \R^{n \times d}$ to $\mathrm{diag}(A \mathbf{1}_n)^{-1} A V$, where the attention matrix $A$ applies $\exp$ entrywise to the inner-product logits. Alman and Song~\cite{AlmanSong2023} studied the normalized formulation $A = \exp(QK^\top / d)$ for input matrices $Q, K, V \in [-B, B]^{n \times d}$ up to $\ell_\infty$ additive error $\varepsilon_a = 1/\mathrm{poly}(n)$: unconditionally, $d = O(\log n)$ and $B = o(\sqrt{\log n})$ admit an $n^{1+o(1)}$-time approximation algorithm, whereas under the Strong Exponential Time Hypothesis (SETH)~\cite{IPZ01}, for every sufficiently small $q > 0$ there exist constants $C > 0$, $C_\alpha > 0$, and $C_\beta > 1$ such that approximating attention with $d = C \log n$, $B = C_\beta \sqrt{\log n}$, and additive error $\varepsilon_a = n^{-C_\alpha}$ requires $\Omega(n^{2-q})$ time~\cite[Theorem~4.6]{AlmanSong2023}. (The scalar normalization $1/d$ can be absorbed into one vector factor, so unnormalized inner products $\langle q_i, k_j \rangle$ capture the same logit matrix.) Following recent refutations of the Exponential Time Hypothesis and SETH discussed in~\cite{Li2026}, Li~\cite{Li2026} re-examined fine-grained attention lower bounds under surviving hypotheses---specifically the low-dimensional Orthogonal Vectors hypothesis (LDOV) and clause-bounded $\mathrm{CNF\text{-}SETH}_{c_0}$---and identified the \emph{row spread} $W$, the largest difference between two logits of a single query, as the normalization-free parameter governing the exact constant-precision time exponent conditional on LDOV within its dimension range. (No complexity-theoretic refutation or hardness assumption is a dependency of our verified theorem.)
+
+A central structural finding of~\cite{Li2026} is that Euclidean vector scale and row spread separate in vector-by-vector reductions from higher-dimensional Orthogonal Vectors (equivalently, Set Disjointness $\DISJ_D$). Any non-adaptive vector-by-vector reduction that maps each input to copies of queries and keys indexed by a shared $p$-bit witness $\mu \in \{0,1\}^p$ (so $p = p_1 + p_2$ when queries use $2^{p_1}$ copies and keys independently use $2^{p_2}$ copies) and separates disjoint from intersecting pairs by a logit gap $\Delta > 0$ yields a \emph{gap embedding}~\cite[Definition~5.5]{Li2026}. Measuring an embedding by its Euclidean \emph{scale} $\sigma = \max_{\mu,a}\|q(\mu,a)\|_2 \cdot \max_{\mu,b}\|k(\mu,b)\|_2$, Li~\cite[Theorem~5.6]{Li2026} converted any small-scale gap embedding into a Merlin--Arthur protocol for $\DISJ_D$ by random-sign projections and invoked Klauck's communication lower bound~\cite{Klauck2003} to obtain $(\sigma/\Delta)^2 \ln(2 + \sigma/\Delta) = \Omega(D/(p+1))$.
+
+However, random-sign inner-product estimators have variance proportional to $\|q\|_2^2 \|k\|_2^2$, so the Merlin--Arthur barrier controls only $\sigma$ and says nothing when vectors have huge Euclidean norms while all logits in each row cancel to within a small spread $W = O(\Delta)$. This left open whether spread-efficient embeddings exist without scale bounds---formulated explicitly as Open Problem~3 in~\cite{Li2026}:
+\begin{quote}\itshape
+Is there a gap embedding of $\mathrm{OV}_{n,D}$ with $D = (2\log_2 n)^2$, at most $n^{o(1)}$ copies, and dimension $(\log_2 n)^{O(1)}$, in which all logits of a query lie within $(1+o(1))\Delta$ of each other?
+\end{quote}
+As Li noted, for a single copy ($p=0$) such an embedding is a low-rank approximation of the disjointness matrix, whereas with $2^p$ copies one needs a Merlin--Arthur analogue of approximate rank.
+
+\subsection{Main result}
+We establish an unconditional spread-bounded gap-embedding barrier for $\DISJ_{4m}$ with no Euclidean norm bounds on queries or keys, no bounds on thresholds, and an explicit absolute constant valid for all $m, d \ge 1$. Throughout the paper, $\ln$ denotes the natural logarithm, while $L \coloneqq \log_2 n$ denotes the binary-logarithmic scale parameter in Li's formulation.
+
+Write $\mathrm{DisjointVec}(a,b)$ for $a,b \in \{0,1\}^D$ when no coordinate $i \in \{1,\dots,D\}$ has $a_i = b_i = 1$.
+
+\begin{definition}[Spread-bounded gap embedding]
+\label{def:embedding}
+Let $m, d \ge 1$ and $p \ge 0$ be integers, and let $0 < \Delta \le W$ be real numbers. A \emph{$(4m, p, d, \Delta, W)$ spread-bounded gap embedding} of $\DISJ_{4m}$ consists of maps
+\[
+  q, k \colon \{0,1\}^p \times \{0,1\}^{4m} \to \R^d,
+  \qquad
+  h \colon \{0,1\}^p \times \{0,1\}^{4m} \to \R,
+\]
+writing $M_\mu(a,b) \coloneqq \langle q(\mu,a), k(\mu,b) \rangle = \sum_{i=1}^d q(\mu,a)_i\, k(\mu,b)_i$, such that for all $a,b,b_1,b_2 \in \{0,1\}^{4m}$ and $\mu \in \{0,1\}^p$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+  \item \emph{(Yes-completeness)} if $\mathrm{DisjointVec}(a,b)$, then there exists $\mu \in \{0,1\}^p$ with $M_\mu(a,b) \ge h(\mu,a)$;
+  \item \emph{(No-soundness)} if $\neg\,\mathrm{DisjointVec}(a,b)$, then $M_\mu(a,b) \le h(\mu,a) - \Delta$ for every $\mu$;
+  \item \emph{(Row spread)} $M_\mu(a,b_1) - M_\mu(a,b_2) \le W$.
+\end{enumerate}
+\end{definition}
+
+Note that Definition~\ref{def:embedding} places \emph{no} restriction on $\|q(\mu,a)\|_2$, $\|k(\mu,b)\|_2$, or $|h(\mu,a)|$; in particular, thresholds may lie arbitrarily far above the maximum logit realized by a given copy $\mu$. Moreover, multiplying $q$, $h$, $\Delta$, and $W$ by any common positive scalar preserves Definition~\ref{def:embedding} and leaves the spread-to-gap ratio $R \coloneqq W/\Delta$ invariant.
+
+\begin{theorem}[Unconditional spread-bounded gap-embedding barrier]
+\label{thm:main}
+There exists an absolute constant $c > 0$---specifically, $c = 1/160$ suffices uniformly---such that for all integers $m \ge 1$, $d \ge 1$, $p \ge 0$ and all real numbers $0 < \Delta \le W$, if a $(4m, p, d, \Delta, W)$ spread-bounded gap embedding of $\DISJ_{4m}$ exists, then with $R \coloneqq W/\Delta$, $X \coloneqq \sqrt{R}\,(p+1)$, and the natural logarithm $\ln$,
+\begin{equation}
+\label{eq:main}
+  \frac{\sqrt{m}}{160} \;\le\; X \ln\!\left(2 + \frac{d}{X}\right).
+\end{equation}
+\end{theorem}
+
+The Lean~4 formalization (Section~\ref{sec:verification}) verifies the existential statement $\exists c > 0$ of~\eqref{eq:main} directly for Definition~\ref{def:embedding} and witnesses $c = 1/160$ uniformly for every $m, d \ge 1$ with no small-$m$ exceptions.
+
+\subsection{Consequences for post-SETH attention and scope boundaries}
+\label{sec:scope}
+Corollary~\ref{cor:regimes} is a consequence of~\eqref{eq:main} derived outside the Lean formalization (summarized in Table~\ref{tab:regimes}). The sharpness comparisons below use separate arguments outside Lean.
+
+\begin{corollary}[Parameter-regime trade-offs]
+\label{cor:regimes}
+Under the hypotheses of Theorem~\ref{thm:main} with $R = W/\Delta$ and $X = \sqrt{R}\,(p+1)$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+  \item \emph{Exact dimension inversion:}
+  \[
+    \frac{d}{X} \;\ge\; \exp\!\left(\frac{\sqrt{m}}{160\,X}\right) - 2.
+  \]
+  This lower bound grows exponentially in $\sqrt{m}/X$ as $X/\sqrt{m} \to 0^+$ (and imposes no positive bound on $d$ once $\sqrt{m}/(160 X) \le \ln 2$). In particular, for $p = 0$ and $R = O(1)$, every single-copy spread-bounded gap embedding requires $d = \exp(\Omega(\sqrt{m}))$.
+  \item \emph{Linear dimension ($d \le C\sqrt{m}$):} if $R \le R_0$ and $d \le C\sqrt{m}$ for constants $R_0 \ge 1, C > 0$, then $X = \Omega_{C}(\sqrt{m})$ and hence $p + 1 = \Omega_{C,R_0}(\sqrt{m})$, excluding every $p = o(\sqrt{m})$.
+  \item \emph{Polynomial dimension ($d \le m^C$):} if $R \le R_0$ and $d \le m^C$ for constants $R_0 \ge 1, C > 0$, then $X = \Omega_{C}(\sqrt{m}/\ln(2+m))$ and hence $p + 1 = \Omega_{C,R_0}(\sqrt{m}/\ln(2+m))$, excluding every $p = o(\sqrt{m}/\ln m)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(i) is an immediate algebraic rearrangement of~\eqref{eq:main}. For~(ii), set $t = X/\sqrt{m} > 0$; then~\eqref{eq:main} gives $1/160 \le t \ln(2 + C/t)$. Since $\lim_{t \to 0^+} t\ln(2 + C/t) = 0$, there exists $t_0(C) > 0$ such that $t \ge t_0(C)$, whence $p+1 = X/\sqrt{R} \ge t_0(C)\sqrt{m}/\sqrt{R_0}$. For~(iii), since $X \ge 1$, we have $\ln(2 + d/X) \le \ln(2 + m^C) = O_C(\ln(2+m))$, so~\eqref{eq:main} yields $X \ge \sqrt{m}/(160\ln(2 + m^C)) = \Omega_C(\sqrt{m}/\ln(2+m))$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative comparison of gap-embedding barriers for $\DISJ_D$ ($D = 4m$) with $R = W/\Delta = O(1)$ and post-SETH attention scaling $D = (2L)^2$ ($L = \log_2 n$, $m = L^2$). The formal theorem verifies~\eqref{eq:main} with $c=1/160$; the asymptotic columns are companion derivations outside Lean.}
+\label{tab:regimes}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}p{4.15cm}@{}}
+\toprule
+Regime ($D = (2L)^2$, $R=O(1)$) & Norm hypothesis & Lower bound on copies / dim & Status for $2^p = n^{o(1)}$ \\
+\midrule
+Scale barrier~\cite[Thm.~5.6]{Li2026} & $\sigma = \max\|q\|_2\max\|k\|_2$ & $(\sigma/\Delta)^2\ln(2+\sigma/\Delta) = \Omega\!\left(\frac{L^2}{p+1}\right)$ & Inapplicable without $\sigma$ \\
+Theorem~\ref{thm:main}, $d = O(L)$ & None (spread only) & $p + 1 = \Omega(L)$ & \textbf{Excluded} ($p = o(L)$ ruled out) \\
+Theorem~\ref{thm:main}, $d = L^{O(1)}$ & None (spread only) & $p + 1 = \Omega(L/\ln L)$ & Excluded for $p = o(L/\ln L)$ \\
+Theorem~\ref{thm:main}, $p = 0$ & None (spread only) & $d = \exp(\Omega(L))$ & Single copy needs $\exp(\Omega(L))$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To compare Theorem~\ref{thm:main} with Open Problem~3 of~\cite{Li2026}, put $L = \log_2 n$ and $D = (2L)^2$. Taking $n$ so that $L$ is an integer (for example, $n$ a power of two) gives $D = 4L^2$ and $m = L^2$, $\sqrt{m} = L$ exactly; for general $D \ge 4$, restricting $\DISJ_D$ to $4\lfloor D/4 \rfloor$ coordinates (padding the remaining coordinates with zeros) gives $m = \lfloor D/4 \rfloor$ with no loss. In this scaling, $2^p = n^{o(1)}$ is equivalent to $p = o(L)$, and Theorem~\ref{thm:main} settles the following exact boundary:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Exclusions from~\eqref{eq:main}.} When $d = O(L) = O(\log_2 n)$ and $R = O(1)$, Corollary~\ref{cor:regimes}(ii) forces $p + 1 = \Omega(L)$, excluding every $p = o(L)$ (i.e., all $2^p = n^{o(1)}$ copy counts). When $d = L^{O(1)} = (\log_2 n)^{O(1)}$ and $R = O(1)$, Corollary~\ref{cor:regimes}(iii) forces $p + 1 = \Omega(L/\ln L)$, excluding every $p = o(L/\ln L)$ (i.e., $2^p = n^{o(1/\ln\log_2 n)}$ copies), including all constant-copy and polylogarithmic-copy families.
+  \item \emph{What the scalar inequality does not exclude.} Within the question $p = o(L)$ and $d = L^{O(1)}$ of Open Problem~3, the scalar inequality~\eqref{eq:main} alone does not rule out triples with $d$ superlinear in $L$ ($d = L^C$, $C > 1$) and $p$ satisfying both $p = \Omega(L/\ln L)$ and $p = o(L)$. For example, with the near-unit spread $R = 1 + 1/\ln L$, $d = L^2$, and $p = \lfloor L/\sqrt{\ln L} \rfloor$, we have $R = 1 + o(1)$ and $p = o(L)$ while $X \ln(2 + d/X)/L \sim \sqrt{\ln L} \to \infty$, so~\eqref{eq:main} is satisfied for every fixed constant $c > 0$. Outside the question $p = o(L)$, $d = L^{O(1)}$, many other triples (such as larger $d$, $p$, or $R$) likewise satisfy~\eqref{eq:main}. Crucially, compatibility with~\eqref{eq:main} says only that this inequality does not exclude the parameters; it never implies that an embedding exists.
+  \item \emph{Sharpness versus non-sharpness of~\eqref{eq:main} (separate arguments outside Lean).} In one legitimate special case---fixed-error entrywise $\varepsilon$-approximation ($0 < \varepsilon < 1/2$) of the $0/1$ disjointness matrix---a single copy ($p = 0$) achieves $R \le (1+2\varepsilon)/(1-2\varepsilon)$, where the classical fixed-error approximate rank of $\DISJ_D$ is $2^{\Theta(\sqrt{D})}$ (combining the quantum-protocol upper bound of Aaronson and Ambainis~\cite{AA05} with the approximating-matrix trace-norm lower bound of Razborov~\cite{Raz03}, as recorded in~\cite{ALSV13}; see also~\cite{She11}). However,~\eqref{eq:main} is \emph{not} uniformly tight across all regimes of $(p, R)$:
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+    \item \emph{Exact spread ($p = 0$, $W = \Delta$, $X = 1$):} every nonzero row $a \neq 0^D$ has both disjoint and intersecting columns, so $W = \Delta$ forces $M(a,b) = h(a)$ when $\mathrm{DisjointVec}(a,b)$ and $M(a,b) = h(a) - \Delta$ otherwise. Subtracting the all-zeros column $b = 0^D$ yields $M(a,b) - M(a,0^D) = -\Delta \cdot \mathbf{1}[\neg\,\mathrm{DisjointVec}(a,b)]$ for all $a \neq 0^D$, which still has rank at most $d$. Because the full disjointness matrix is $\bigl(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\bigr)^{\otimes D}$, subtracting the $b = 0^D$ column from every other column and expanding the determinant along the $a = 0^D$ row shows that the $(2^D - 1) \times (2^D - 1)$ intersection submatrix is invertible; hence $d \ge 2^D - 1$, far above $\exp(O(\sqrt{m}))$.
+    \item \emph{Near-unit spread ($R = 1 + 1/L$):} even with $2^p$ copies, on the block domain of Section~\ref{sec:clamp} every row has a no-column, so the row minimum $m_\mu(u) \coloneqq \min_{v \in V} M_\mu(u,v)$ satisfies $m_\mu(u) \le h_\mu(u) - \Delta$. Setting $\widetilde{Y}_\mu(u,v) = 0$ if $H_\mu(u) < h_\mu(u)$ and $\widetilde{Y}_\mu(u,v) = (M_\mu(u,v) - m_\mu(u))/\Delta \in [0, R]$ otherwise gives rank at most $d+1$, yes-witnesses $\ge 1$, and no-entries $\le R - 1 = 1/L$. Summing $t$-th powers with $t = \lceil (p+2)\ln 2 / \ln L \rceil$ gives $0 \le \widetilde{S} \le A \coloneqq 2^p R^t$, $\widetilde{S} \ge 1$ on disjoint pairs, $\widetilde{S} \le 1/4$ on intersecting pairs, and $\rank(\widetilde{S}) \le 2^p \binom{d+1+t}{t}$; pairing with the lifted dual witness yields $3^{D^*} \le 16 A^2 \rank(\widetilde{S})$, which rules out $d = L^{O(1)}$, $p = o(L)$ at $R = 1 + 1/L$ (though not for every $R = 1 + o(1)$ rate allowed by Open Problem~3).
+  \end{enumerate}
+  \item \emph{Model scope.} Theorem~\ref{thm:main} is an obstruction to non-adaptive vector-by-vector gap embeddings of $\DISJ_{4m}$ satisfying Definition~\ref{def:embedding}, not a direct runtime lower bound for softmax attention. By scaling invariance it applies to \emph{every} positive gap $\Delta > 0$; its applicability depends on whether a reduction supplies the pointwise witness condition, uniform gap $\Delta$, and bounded ratio $R = W/\Delta$. (In particular, counting reductions with negated queries and small absolute gaps fall outside the large-gap corollary of~\cite[Theorem~5.6 and Corollary~5.7]{Li2026}, not merely because $\Delta$ is small.) Adaptive reductions and satisfiability reductions that do not factor through $\DISJ$ lie outside this model.
+\end{itemize}
+
+\subsection{Relation to prior techniques}
+Our proof is entirely self-contained and assumes no external communication-complexity or approximate-degree lower bound. Conceptually, it blends three classical strands into a unified algebraic-analytic pipeline tailored to spread-bounded matrices:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Dual polynomials for $\mathrm{OR}$ and symmetric functions.} Our explicit shifted-square Lagrange witness on $T = \{0,1\} \cup \{1 + 16j^2 : 1 \le j \le r\}$ (Section~\ref{sec:witness}) belongs to the lineage of \v{S}palek's dual polynomial for $\mathrm{OR}$~\cite{Spa08} and the barycentric dual constructions of Bun and Thaler~\cite{BT15}. By choosing step $16j^2$ rather than $j^2$, every weight ratio is controlled by elementary telescoping inequalities in rational arithmetic, giving a uniform origin floor $w_0 \ge 7/17$ for all $m \ge 1$ with no asymptotic threshold or small-$m$ case splits.
+  \item \emph{Pattern-matrix and strongly balanced lifting.} The restriction of $\DISJ_{4m}$ to $U = \binom{[4]}{2}^m$ and $V = [4]^m$ and the spectral bound $\|\Psi\|_{\op} \le 24^{-m/2} 3^{-D^*/2}$ (Section~\ref{sec:lift}) specialize the strongly balanced composition theorem of Lee and Zhang~\cite[\S4.1]{LZ10}, building on Sherstov's pattern matrix method~\cite{She11} and Razborov's distributional analysis of Disjointness~\cite{Raz92}. For any strongly balanced sign matrix $G$ with $|G|$ entries, the proof in~\cite[\S4.1]{LZ10} constructs the lifted witness $2^m \psi(x)/|G|^m$ with operator norm at most $|G|^{-m/2}(\|G\|_{\op}/\sqrt{|G|})^{D^*}$; for our $6 \times 4$ signed incidence gadget ($G^\top G = 8I_4 - 2J_4$), one has $|G| = 24$ and $\|G\|_{\op} = \sqrt{8}$, yielding precisely the factor $12^{-m}$ and spectral bound $24^{-m/2} 3^{-D^*/2}$ for the lift (though not the full multi-copy spread theorem). Section~\ref{sec:lift} retains a self-contained four-mode simultaneous diagonalization of the all-ones and signed-incidence blocks, avoiding general tensor-SVD machinery.
+  \item \emph{Polynomial rank amplification.} To accommodate $2^p$ existential witnesses without Euclidean norm bounds, we first clamp each row threshold (Section~\ref{sec:clamp}) so every entry enters $[-2R-1, 2R-1]$ via a row shift of rank at most one, then apply a squared Chebyshev polynomial of degree $2k = \Theta(\sqrt{R}(p+1))$ (Section~\ref{sec:cheb}) to collapse all $2^p$ copies into a single nonnegative matrix $S$ separating $x = 0$ from $x \neq 0$ while keeping $\rank(S) \le 2^p \binom{d+1+2k}{2k}$.
+\end{enumerate}
+
+%======================================================================
+\section{Proof Overview}
+\label{sec:overview}
+%======================================================================
+
+The proof pits an amplified \emph{primal} matrix $S \in \R^{U \times V}$ against an explicit lifted \emph{dual} matrix $\Psi \in \R^{U \times V}$ on the block-structured submatrix $U = \binom{[4]}{2}^m$, $V = [4]^m$ of $\DISJ_{4m}$:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Primal branch (Sections~\ref{sec:clamp}--\ref{sec:cheb}).} Restricting to $U \times V$, every row has an intersecting column, which lets us replace each threshold $h(\mu,u)$ by the clamped threshold $h'(\mu,u) = \min(h(\mu,u), H(\mu,u) + \Delta)$. Because $h'(\mu,u)$ depends only on $(\mu,u)$ and never on $v$, shifting and rescaling adds a row shift of rank at most one, producing a score $Y_\mu(u,v)$ of rank at most $d+1$ whose entries all lie in $[-2R-1,\, 2R-1]$ regardless of the original vector norms or thresholds. Applying the squared Chebyshev polynomial $Q(y) = \frac{1}{4\cdot 2^p} T_k((y+R+1)/R)^2$ of degree $2k = 2(p+1)\lceil\sqrt{R}\rceil$ and summing over $\mu \in \{0,1\}^p$ collapses all $2^p$ copies into a single matrix $S$ with $0 \le S \le 36^k/4$, $S \ge 1$ on disjoint pairs ($x(u,v) = 0^m$), $S \le 1/4$ on intersecting pairs, and $\rank(S) \le K \coloneqq 2^p \binom{d+1+2k}{2k}$.
+  \item \emph{Dual branch (Sections~\ref{sec:witness}--\ref{sec:lift}).} On the shifted-square support $T = \{0,1\} \cup \{1+16j^2 : 1 \le j \le r\}$ with $D^* = r+1 \ge \sqrt{m}/4$, slice-normalized barycentric weights define a symmetric witness $\psi \colon \{0,1\}^m \to \R$ with $\|\psi\|_1 = 1$, $\psi(0^m) \ge 7/17$, and $\widehat{\psi}(I) = 0$ for all $|I| < D^*$. Lifting $\psi$ via $\Psi(u,v) = 12^{-m}\psi(x(u,v))$ and simultaneously diagonalizing the single-block all-ones and signed-incidence matrices on four explicit orthonormal modes yields $\|\Psi\|_{\op} \le 24^{-m/2} 3^{-D^*/2}$.
+\end{itemize}
+
+In Section~\ref{sec:duality}, uniform $12^m$ fiber sizes force $\langle S, \Psi \rangle \ge 9/34 > 1/4$, whereas an elementary orthonormal-basis trace bound gives $|\langle S, \Psi \rangle| \le \|\Psi\|_{\op}\sqrt{\rank(S)}\,\|S\|_{\Frob}$. Both the ambient factor $24^m$ and the constant $1/16$ cancel identically, yielding $3^{D^*} \le K \cdot 36^{2k}$, from which elementary binomial and logarithmic bounds deliver~\eqref{eq:main} with $c = 1/160$.
+
+%======================================================================
+\section{Block Restriction and Affine Row Clamping}
+\label{sec:clamp}
+%======================================================================
+
+Fix integers $m, d \ge 1$, $p \ge 0$, real numbers $0 < \Delta \le W$, and a $(4m, p, d, \Delta, W)$ spread-bounded gap embedding $(q, k, h)$ as in Definition~\ref{def:embedding}. Write $R \coloneqq W/\Delta \ge 1$.
+
+\subsection{Block-structured submatrix}
+Identify the coordinate set $\{1,\dots,4m\}$ with $[4] \times [m]$, i.e., $m$ blocks of four coordinates each. Define the restricted row and column index sets
+\[
+  U \coloneqq \binom{[4]}{2}^m, \qquad V \coloneqq [4]^m,
+\]
+so $|U| = 6^m$ and $|V| = 4^m$. Each $u = (u_1,\dots,u_m) \in U$ selects a two-element subset $u_j \subset [4]$ in every block $j \in [m]$, and each $v = (v_1,\dots,v_m) \in V$ selects a single element $v_j \in [4]$ in every block. Embed $U$ and $V$ into $\{0,1\}^{4m}$ via their characteristic vectors $\tilde{u}, \tilde{v} \in \{0,1\}^{[4]\times[m]}$:
+\[
+  \tilde{u}_{(a,j)} \coloneqq \mathbf{1}[a \in u_j],
+  \qquad
+  \tilde{v}_{(a,j)} \coloneqq \mathbf{1}[a = v_j].
+\]
+Define the block-intersection map $x \colon U \times V \to \{0,1\}^m$ by
+\[
+  x_j(u,v) \coloneqq \mathbf{1}[v_j \in u_j] \qquad (j \in [m]).
+\]
+
+\begin{lemma}[Block domain correspondence]
+\label{lem:block-domain}
+Assume $m \ge 1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+  \item For all $u \in U$ and $v \in V$, $\mathrm{DisjointVec}(\tilde{u}, \tilde{v})$ holds if and only if $x(u,v) = 0^m$.
+  \item For every $u \in U$, there exists $v \in V$ such that $x(u,v) \neq 0^m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), coordinate $(a,j)$ has $\tilde{u}_{(a,j)} = \tilde{v}_{(a,j)} = 1$ if and only if $a = v_j$ and $v_j \in u_j$, i.e., $x_j(u,v) = 1$. Thus no coordinate is simultaneously~$1$ if and only if $x_j(u,v) = 0$ for every $j \in [m]$. For~(ii), since $m \ge 1$ and $u_1 \subset [4]$ is nonempty (of size~$2$), pick any $b \in u_1$ and set $v = (b,b,\dots,b) \in V$; then $x_1(u,v) = 1$, so $x(u,v) \neq 0^m$.
+\end{proof}
+
+\subsection{Affine row clamping}
+For each $\mu \in \{0,1\}^p$, $u \in U$, and $v \in V$, abbreviate the restricted logits and thresholds by
+\[
+  M_\mu(u,v) \coloneqq \langle q(\mu,\tilde{u}), k(\mu,\tilde{v}) \rangle,
+  \qquad
+  h_\mu(u) \coloneqq h(\mu,\tilde{u}).
+\]
+Since $V$ is finite and nonempty, define the row maximum
+\[
+  H_\mu(u) \coloneqq \max_{v \in V} M_\mu(u,v),
+\]
+and define the \emph{clamped threshold}
+\begin{equation}
+\label{eq:clamp}
+  h'_\mu(u) \coloneqq \min\bigl(h_\mu(u),\, H_\mu(u) + \Delta\bigr).
+\end{equation}
+
+\begin{lemma}[Affine row clamp]
+\label{lem:row-clamp}
+For every $\mu \in \{0,1\}^p$, $u \in U$, and $v \in V$, define
+\[
+  Y_\mu(u,v) \;\coloneqq\; \frac{2}{\Delta}\bigl(M_\mu(u,v) - h'_\mu(u)\bigr) + 1.
+\]
+Then there exist maps $A \colon \{0,1\}^p \times U \to \R^{d+1}$ and $B \colon \{0,1\}^p \times V \to \R^{d+1}$ such that $Y_\mu(u,v) = \langle A(\mu,u), B(\mu,v) \rangle$ (in particular, each matrix $Y_\mu$ has rank at most $d+1$) and:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+  \item \emph{(Global range)} $-2R - 1 \le Y_\mu(u,v) \le 2R - 1$ for all $\mu, u, v$;
+  \item \emph{(Yes-witness)} whenever $x(u,v) = 0^m$, there exists $\mu \in \{0,1\}^p$ with $Y_\mu(u,v) \ge 1$;
+  \item \emph{(No-suppression)} whenever $x(u,v) \neq 0^m$, $Y_\mu(u,v) \le -1$ for all $\mu \in \{0,1\}^p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $\mu \in \{0,1\}^p$ and $u \in U$, and drop the arguments $(\mu,u)$ from $h, H, h'$. First, set
+\[
+  A(\mu,u) \coloneqq \Bigl(1 - \frac{2}{\Delta} h',\; \frac{2}{\Delta} q(\mu,\tilde{u})\Bigr) \in \R^{d+1},
+  \qquad
+  B(\mu,v) \coloneqq \bigl(1,\; k(\mu,\tilde{v})\bigr) \in \R^{d+1}.
+\]
+Because $h'$ depends only on $(\mu,u)$, we have $\langle A(\mu,u), B(\mu,v)\rangle = 1 - \frac{2}{\Delta}h' + \frac{2}{\Delta}M_\mu(u,v) = Y_\mu(u,v)$, which differs from a rescaling of $M_\mu$ by a row shift of rank at most one.
+
+We next verify~(ii) and~(iii). If $x(u,v) = 0^m$, Lemma~\ref{lem:block-domain}(i) gives $\mathrm{DisjointVec}(\tilde{u},\tilde{v})$, so Definition~\ref{def:embedding}(a) provides $\mu$ with $M_\mu(u,v) \ge h_\mu(u) \ge h'_\mu(u)$, yielding $Y_\mu(u,v) \ge 1$. If $x(u,v) \neq 0^m$, then for every $\mu$, Definition~\ref{def:embedding}(b) gives $M_\mu(u,v) \le h - \Delta$ and the definition of $H$ gives $M_\mu(u,v) \le H$; hence
+\[
+  M_\mu(u,v) \le \min(h - \Delta, H) = \min(h, H + \Delta) - \Delta = h' - \Delta,
+\]
+so $Y_\mu(u,v) \le -1$.
+
+Finally, we verify~(i). By Definition~\ref{def:embedding}(c), $H - M_\mu(u,v) \le W$, and $h' \le H + \Delta$ by~\eqref{eq:clamp}; thus
+\[
+  M_\mu(u,v) \ge H - W \ge h' - \Delta - W.
+\]
+For the upper bound, Lemma~\ref{lem:block-domain}(ii) gives an intersecting column $v_0 \in V$ with $x(u,v_0) \neq 0^m$, so $M_\mu(u,v_0) \le h - \Delta$ and Definition~\ref{def:embedding}(c) gives $M_\mu(u,v) - M_\mu(u,v_0) \le W$, whence $M_\mu(u,v) \le h + W - \Delta$. On the other hand, since $W \ge \Delta > 0$ we also have $M_\mu(u,v) \le H = (H + \Delta) - \Delta \le (H + \Delta) + W - \Delta$. Taking the minimum over the two cases of $h' = \min(h, H+\Delta)$ yields $M_\mu(u,v) \le h' + W - \Delta$. Substituting $h' - \Delta - W \le M_\mu(u,v) \le h' + W - \Delta$ into $Y_\mu(u,v) = \frac{2}{\Delta}(M_\mu(u,v) - h') + 1$ gives
+\[
+  -2R - 1 \;=\; \frac{2}{\Delta}(-\Delta - W) + 1 \;\le\; Y_\mu(u,v) \;\le\; \frac{2}{\Delta}(W - \Delta) + 1 \;=\; 2R - 1. \qedhere
+\]
+\end{proof}
+
+Notice how clamping resolves the core obstacle of unbounded thresholds: whenever $h_\mu(u) \ge H_\mu(u) + \Delta$ (even if $h_\mu(u)$ exceeds $H_\mu(u)$ by an arbitrarily large multiple of $\Delta$), the clamped threshold $h'_\mu(u) = H_\mu(u) + \Delta$ pulls the reference point back within distance $\Delta$ of the row's actual score range without violating either completeness or soundness.
+
+%======================================================================
+\section{Radical-Form Chebyshev Amplification and Monomial Rank Counting}
+\label{sec:cheb}
+%======================================================================
+
+We now amplify the separation between $Y_\mu \le -1$ and $Y_\mu \ge 1$ strongly enough to survive summation over all $2^p$ copies $\mu \in \{0,1\}^p$, while keeping the polynomial degree $O(\sqrt{R}(p+1))$ and the global matrix entries bounded by $36^k/4$.
+
+\subsection{Radical-form Chebyshev estimates}
+Let $T_n \in \R[t]$ ($n \ge 0$) be the first-kind Chebyshev polynomials defined by $T_0(t) = 1$, $T_1(t) = t$, and $T_{n+2}(t) = 2t\,T_{n+1}(t) - T_n(t)$. On $[-1,1]$, the standard identity $T_n(\cos\theta) = \cos(n\theta)$ yields $|T_n(t)| \le 1$. On $[1,\infty)$, working directly with the algebraic radical avoids inverse hyperbolic functions.
+
+\begin{lemma}[Radical evaluation of $T_n$]
+\label{lem:cheb-radical}
+For every integer $n \ge 0$ and every real $t \ge 1$, setting $z \coloneqq t + \sqrt{t^2 - 1} \ge 1$,
+\[
+  T_n(t) = \frac{z^n + z^{-n}}{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $w \coloneqq t - \sqrt{t^2 - 1}$. Then $zw = t^2 - (t^2 - 1) = 1$, so $w = z^{-1}$, and both $z$ and $w$ satisfy the quadratic equation $\lambda^2 = 2t\lambda - 1$. We proceed by two-step induction on $n$. For $n=0$, $(1 + 1)/2 = 1 = T_0(t)$; for $n=1$, $(z + w)/2 = t = T_1(t)$. Assuming the formula holds for $n$ and $n+1$,
+\[
+  T_{n+2}(t) = 2t\,T_{n+1}(t) - T_n(t) = \frac{(2tz - 1)z^n + (2tw - 1)w^n}{2} = \frac{z^{n+2} + w^{n+2}}{2}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Chebyshev gap amplifier]
+\label{lem:amplifier}
+Let $p \ge 0$ be an integer and $R \ge 1$ a real number. Set $s \coloneqq \sqrt{R} \ge 1$, $N \coloneqq \lceil s \rceil$, $k \coloneqq N(p+1)$, $\varepsilon \coloneqq \frac{1}{4\cdot 2^p}$, and $X \coloneqq \sqrt{R}\,(p+1)$. Define the polynomial
+\[
+  Q(y) \;\coloneqq\; \varepsilon\, T_k\!\left(\frac{y + R + 1}{R}\right)^2.
+\]
+Then $X \le k \le 2X$, $\deg Q \le 2k$, and for every $y \in [-2R-1,\, 2R-1]$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+  \item $0 \le Q(y) \le \varepsilon \cdot 36^k$;
+  \item if $y \le -1$, then $Q(y) \le \varepsilon$;
+  \item if $y \ge 1$, then $Q(y) \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $s \ge 1$, we have $s \le N < s + 1 \le 2s$, so multiplying by $p+1$ yields $X \le k \le 2X$. Since $\deg T_k = k$ and $t(y) \coloneqq (y + R + 1)/R$ is affine of degree~$1$, we have $\deg Q \le 2k$ and $Q(y) \ge 0$ everywhere. As $y$ ranges over $[-2R-1,\, 2R-1]$, $t(y)$ ranges over $[-1, 3]$; specifically:
+\[
+  y \in [-2R-1, -1] \iff t(y) \in [-1, 1],
+  \qquad
+  y \in [1, 2R-1] \iff t(y) \in \bigl[1 + 2/R,\, 3\bigr].
+\]
+
+For~(ii), if $y \in [-2R-1, -1]$, then $t(y) \in [-1, 1]$, so $|T_k(t(y))| \le 1$ and $Q(y) \le \varepsilon$.
+
+For~(i), it suffices to show $T_k(t)^2 \le 36^k$ for all $t \in [-1, 3]$. When $t \in [-1, 1]$, $T_k(t)^2 \le 1 \le 36^k$. When $t \in (1, 3]$, let $z = t + \sqrt{t^2 - 1}$. Then $1 \le z \le 3 + \sqrt{8} < 6$ and $0 < z^{-1} \le 1 < 6$, so by Lemma~\ref{lem:cheb-radical},
+\[
+  0 \le T_k(t) = \frac{z^k + z^{-k}}{2} \le 6^k,
+\]
+whence $T_k(t)^2 \le (6^k)^2 = 36^k$ and $Q(y) \le \varepsilon \cdot 36^k$.
+
+For~(iii), suppose $y \ge 1$, so $t = t(y) \ge 1 + 2/R = 1 + 2u^2$ where $u \coloneqq s^{-1} > 0$. Since $t \ge 1$,
+\[
+  t^2 - 1 = (t - 1)(t + 1) \ge (2u^2)(2) = 4u^2,
+\]
+so $\sqrt{t^2 - 1} \ge 2u$ and therefore
+\[
+  z = t + \sqrt{t^2 - 1} \ge 1 + 2u^2 + 2u \ge 1 + 2u + u^2 = (1 + u)^2.
+\]
+Since $N = \lceil s \rceil$ implies $Nu \ge 1$, Bernoulli's inequality gives $(1 + u)^N \ge 1 + Nu \ge 2$, and hence
+\[
+  z^N \ge \bigl((1 + u)^2\bigr)^N = \bigl((1 + u)^N\bigr)^2 \ge 4.
+\]
+Raising to the $(p+1)$-st power gives $z^k = (z^N)^{p+1} \ge 4^{p+1} = 4 \cdot 4^p \ge 4 \cdot 2^p$. By Lemma~\ref{lem:cheb-radical} and $z^{-k} > 0$, we obtain $T_k(t) \ge z^k/2 \ge 2 \cdot 2^p$. Since $2^p \ge 1$, squaring gives
+\[
+  T_k(t)^2 \ge 4 \cdot (2^p)^2 \ge 4 \cdot 2^p = \varepsilon^{-1},
+\]
+and therefore $Q(y) = \varepsilon\, T_k(t)^2 \ge 1$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % x = t in [-1, 3] -> [0, 8.8cm] (scale 2.2 per unit, shifted +1)
+  % y = T_2(t) in [-1.5, 18] -> [0, 3.6cm] (scale 0.185 per unit, baseline at y=0 -> 0.35cm)
+  \def\xs{2.2}
+  \def\ys{0.185}
+  \def\yzero{0.45}
+
+  % Shaded no-suppression region t in [-1, 1], |T_k| <= 1
+  \fill[accent!10] (0,{\yzero - 1*\ys}) rectangle ({2*\xs},{\yzero + 1*\ys});
+  % Shaded yes-witness region t in [1.5, 3]
+  \fill[warmbg] ({2.5*\xs},{\yzero - 1.5*\ys}) rectangle ({4*\xs},{\yzero + 18*\ys});
+
+  % Horizontal reference lines
+  \draw[black!15,very thin] (0,{\yzero}) -- ({4.1*\xs},{\yzero});
+  \draw[accent!60,densely dashed,thin] (0,{\yzero + 1*\ys}) -- ({4.05*\xs},{\yzero + 1*\ys});
+  \draw[accent!60,densely dashed,thin] (0,{\yzero - 1*\ys}) -- ({2.0*\xs},{\yzero - 1*\ys});
+  \draw[crimson!70,densely dashed,thin] ({2.5*\xs},{\yzero + 2*\ys}) -- ({4.05*\xs},{\yzero + 2*\ys});
+
+  % Vertical dividers at t = 1 and t = 1 + 2/R = 1.5
+  \draw[black!40,dotted,semithick] ({2.0*\xs},0) -- ({2.0*\xs},{\yzero + 18*\ys});
+  \draw[crimson!60,dotted,semithick] ({2.5*\xs},0) -- ({2.5*\xs},{\yzero + 18*\ys});
+
+  % Plot T_2(t) = 2t^2 - 1 for t in [-1, 3] (x = (t+1)*xs)
+  \draw[accent,line width=1.25pt]
+    plot[smooth] coordinates {
+      ({0.0*\xs},{\yzero + 1.000*\ys})
+      ({0.2*\xs},{\yzero + 0.280*\ys})
+      ({0.4*\xs},{\yzero - 0.280*\ys})
+      ({0.6*\xs},{\yzero - 0.680*\ys})
+      ({0.8*\xs},{\yzero - 0.920*\ys})
+      ({1.0*\xs},{\yzero - 1.000*\ys})
+      ({1.2*\xs},{\yzero - 0.920*\ys})
+      ({1.4*\xs},{\yzero - 0.680*\ys})
+      ({1.6*\xs},{\yzero - 0.280*\ys})
+      ({1.8*\xs},{\yzero + 0.280*\ys})
+      ({2.0*\xs},{\yzero + 1.000*\ys})
+      ({2.2*\xs},{\yzero + 1.880*\ys})
+      ({2.4*\xs},{\yzero + 2.920*\ys})
+      ({2.5*\xs},{\yzero + 3.500*\ys})
+      ({2.6*\xs},{\yzero + 4.120*\ys})
+      ({2.8*\xs},{\yzero + 5.480*\ys})
+      ({3.0*\xs},{\yzero + 7.000*\ys})
+      ({3.2*\xs},{\yzero + 8.680*\ys})
+      ({3.4*\xs},{\yzero + 10.520*\ys})
+      ({3.6*\xs},{\yzero + 12.520*\ys})
+      ({3.8*\xs},{\yzero + 14.680*\ys})
+      ({4.0*\xs},{\yzero + 17.000*\ys})
+    };
+
+  % Key points
+  \fill[crimson] ({2.5*\xs},{\yzero + 3.500*\ys}) circle (2.1pt);
+  \draw[crimson!70,thin] ({2.5*\xs},{\yzero + 3.500*\ys}) -- ({2.95*\xs},{\yzero + 3.1*\ys});
+  \node[crimson,anchor=west,font=\scriptsize,fill=warmbg,inner sep=1pt] at ({2.95*\xs},{\yzero + 3.1*\ys}) {$T_2(1.5)=3.5 \ge 2$};
+  \fill[accent] ({4.0*\xs},{\yzero + 17.000*\ys}) circle (2.1pt);
+  \node[accent,anchor=east,font=\scriptsize] at ({3.90*\xs},{\yzero + 17.0*\ys}) {$T_2(3)=17 < 6^2$};
+
+  % Region annotations
+  \node[accent,font=\scriptsize,align=center] at ({0.95*\xs},{\yzero + 8.0*\ys}) {No-region ($y \le -1$):\\$|T_k(t)| \le 1 \implies Q \le \varepsilon$};
+  \draw[->,>=Stealth,accent!70,thin] ({0.95*\xs},{\yzero + 6.0*\ys}) -- ({0.95*\xs},{\yzero + 1.3*\ys});
+  \node[crimson,font=\scriptsize,align=center] at ({3.02*\xs},{\yzero + 13.0*\ys}) {Yes-witnesses\\($t \ge 1 + 2/R$)};
+
+  % Axes
+  \draw[->,>=Stealth,semithick] (-0.15,0) -- ({4.2*\xs},0);
+  \draw[->,>=Stealth,semithick] (0,-0.05) -- (0,{\yzero + 18.8*\ys});
+
+  % Ticks
+  \foreach \tv/\xv in {-1/0, 0/1, 1/2, 2/3, 3/4} {
+    \draw ({\xv*\xs},0) -- ({\xv*\xs},-2.5pt) node[below,font=\scriptsize] {\tv};
+  }
+  \draw[crimson] ({2.5*\xs},0) -- ({2.5*\xs},-2.5pt) node[below=1pt,crimson,font=\scriptsize] {$1{+}\frac{2}{R}$};
+
+  \foreach \yv in {0,5,10,15} {
+    \draw (0,{\yzero + \yv*\ys}) -- (-2.5pt,{\yzero + \yv*\ys}) node[left,font=\scriptsize] {\yv};
+  }
+
+  \node[below=21pt,font=\scriptsize] at ({2.0*\xs},0) {Affine Chebyshev argument $t = (y + R + 1)/R$};
+  \node[rotate=90,anchor=south,font=\scriptsize] at (-0.65,{\yzero + 9*\ys}) {$T_k(t)$};
+\end{tikzpicture}
+\caption{Illustration of the Chebyshev amplifier for $R=4$, $p=0$ ($N=2$, $k=2$, $T_2(t) = 2t^2 - 1$). All intersecting pairs map into $t \in [-1,1]$, where $|T_k(t)| \le 1$ keeps $Q \le \varepsilon$. Any disjoint-pair witness has $t \ge 1 + 2/R = 1.5$, forcing $T_k(t) \ge 2\cdot 2^p$ ($Q \ge 1$), while the row clamp guarantees $t \le 3$ and hence $T_k(t) \le 6^k$ ($Q \le \varepsilon\cdot 36^k$).}
+\label{fig:cheb}
+\end{figure}
+
+\subsection{The amplified matrix and monomial rank bound}
+Summing $Q(Y_\mu)$ over all $2^p$ copies $\mu \in \{0,1\}^p$ collapses the existential quantifier over $\mu$ into a single real matrix $S \in \R^{U \times V}$:
+\begin{equation}
+\label{eq:S-def}
+  S(u,v) \;\coloneqq\; \sum_{\mu \in \{0,1\}^p} Q\bigl(Y_\mu(u,v)\bigr).
+\end{equation}
+
+\begin{proposition}[Amplified matrix and monomial rank bound]
+\label{prop:amplified}
+With $k$, $Q$, and $S$ defined by Lemma~\ref{lem:amplifier} and~\eqref{eq:S-def}, the matrix $S \in \R^{U \times V}$ satisfies:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+  \item $0 \le S(u,v) \le 36^k / 4$ for all $u \in U, v \in V$;
+  \item $S(u,v) \ge 1$ whenever $x(u,v) = 0^m$, and $S(u,v) \le 1/4$ whenever $x(u,v) \neq 0^m$;
+  \item $\rank(S) \le K \coloneqq 2^p \binom{d+1+2k}{2k}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Items~(i) and~(ii) follow immediately from Lemmas~\ref{lem:row-clamp} and~\ref{lem:amplifier} together with $2^p \varepsilon = 1/4$: on every pair $(u,v)$, each of the $2^p$ summands lies in $[0, \varepsilon\cdot 36^k]$, so $0 \le S(u,v) \le 2^p \varepsilon\cdot 36^k = 36^k/4$; if $x(u,v) \neq 0^m$, every summand is at most $\varepsilon$, so $S(u,v) \le 2^p \varepsilon = 1/4$; and if $x(u,v) = 0^m$, the nonnegativity of all summands plus the witness copy $\mu$ with $Y_\mu(u,v) \ge 1$ gives $S(u,v) \ge Q(Y_\mu(u,v)) \ge 1$.
+
+For~(iii), write $h \coloneqq 2k$ and $l \coloneqq d+1$. By Lemma~\ref{lem:row-clamp}, $Y_\mu(u,v) = \sum_{j=1}^l A(\mu,u)_j\, B(\mu,v)_j$. Expanding $Q(Y_\mu(u,v)) = \sum_{i=0}^h c_i Y_\mu(u,v)^i$ by the multinomial theorem expresses each column $u \mapsto S(u,v)$ as a linear combination of the row vectors
+\[
+  u \;\longmapsto\; \prod_{j=1}^l A(\mu,u)_j^{\alpha_j},
+\]
+indexed by $\mu \in \{0,1\}^p$ and multi-indices $\alpha = (\alpha_1,\dots,\alpha_l) \in \N^l$ with $\alpha_1 + \dots + \alpha_l \le h$. Introducing a nonnegative slack exponent $\alpha_0 \coloneqq h - \sum_{j=1}^l \alpha_j$ places these multi-indices in bijection with unordered $h$-multisets drawn from the $(l+1)$-element alphabet $\{0, 1, \dots, l\}$ (stars and bars), of which there are $\binom{(l+1) + h - 1}{h} = \binom{l + h}{h}$. Summing over all $2^p$ choices of $\mu$, the column space of $S$ is contained in the span of at most $2^p \binom{d+1+2k}{2k}$ vectors, proving $\rank(S) \le K$.
+\end{proof}
+
+We also record the elementary binomial upper bound needed in Section~\ref{sec:duality}, avoiding Stirling's formula entirely.
+
+\begin{lemma}[Elementary binomial--exponential bound]
+\label{lem:binom}
+For all integers $1 \le h \le n$,
+\[
+  \binom{n}{h} \;\le\; \left(\frac{en}{h}\right)^h.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $t \coloneqq h/n > 0$. Extracting the $h$-th term from the binomial expansion of $(1 + t)^n$ and applying $1 + t \le e^t$ yields
+\[
+  t^h \binom{n}{h} \;\le\; (1 + t)^n \;\le\; e^{nt} \;=\; e^h.
+\]
+Dividing both sides by $t^h = (h/n)^h$ gives the claim.
+\end{proof}
+
+%======================================================================
+\section{Explicit Shifted-Square Dual Witness on the Boolean Cube}
+\label{sec:witness}
+%======================================================================
+
+We now construct, for \emph{every} integer $m \ge 1$ with no small-$m$ exceptions, an explicit real-valued dual witness $\psi \colon \{0,1\}^m \to \R$ satisfying $\|\psi\|_1 = 1$, $\psi(0^m) \ge 7/17$, and zero Walsh--Fourier coefficients on all subsets of cardinality strictly less than $D^* = \lceil \sqrt{m}/4 \rceil$ (more precisely, $D^* = \lfloor \sqrt{(m-1)/16} \rfloor + 1 \ge \sqrt{m}/4$).
+
+\subsection{Shifted-square nodes and moment annihilation}
+For any integer $m \ge 1$, let $r \coloneqq \lfloor \sqrt{(m-1)/16} \rfloor \ge 0$, set $D^* \coloneqq r + 1 \ge 1$, and define the node set
+\[
+  b_j \;\coloneqq\; 1 + 16 j^2 \quad (0 \le j \le r),
+  \qquad
+  T \;\coloneqq\; \{0\} \cup \{b_0, b_1, \dots, b_r\} = \{0, 1\} \cup \{1 + 16j^2 : 1 \le j \le r\}.
+\]
+(Note that $b_0 = 1$, and when $1 \le m \le 16$ we have $r = 0$, $D^* = 1$, and $T = \{0,1\}$.)
+
+\begin{lemma}[Node geometry]
+\label{lem:nodes}
+For every integer $m \ge 1$, the set $T$ has cardinality $|T| = D^* + 1$, satisfies $T \subseteq \{0, 1, \dots, m\}$, and obeys $4 D^* \ge \sqrt{m}$.
+\end{lemma}
+
+\begin{proof}
+Since $b_j = 1 + 16j^2$ is strictly increasing in $j \ge 0$ and always positive, $0, b_0, b_1, \dots, b_r$ are $r + 2 = D^* + 1$ distinct integers. For $0 \le j \le r$, $16j^2 \le 16r^2 \le m - 1$, so $b_j \le m$. By maximality of $r = \lfloor \sqrt{(m-1)/16} \rfloor$, we have $(m-1)/16 < (r+1)^2 = (D^*)^2$, and by integrality $m \le 16(D^*)^2$, whence $\sqrt{m} \le 4 D^*$.
+\end{proof}
+
+Define the unnormalized signed barycentric weights $a \colon \{0, 1, \dots, m\} \to \R$ by
+\begin{equation}
+\label{eq:raw-weights}
+  a_t \;\coloneqq\;
+  \begin{cases}
+    \displaystyle \frac{(-1)^{D^*}}{\prod_{u \in T \setminus \{t\}} (t - u)}, & t \in T, \\[10pt]
+    0, & t \notin T.
+  \end{cases}
+\end{equation}
+
+\begin{lemma}[Exact moment annihilation]
+\label{lem:moments}
+For every $m \ge 1$, we have $a_0 > 0$, and for every real polynomial $f \in \R[Z]$ of degree strictly less than $D^*$,
+\[
+  \sum_{t=0}^m a_t\, f(t) \;=\; 0.
+\]
+\end{lemma}
+
+\begin{proof}
+At $t = 0$, every $u \in T \setminus \{0\}$ is positive and $|T \setminus \{0\}| = D^*$, so $\prod_{u \in T \setminus \{0\}}(0 - u) = (-1)^{D^*} \prod_{j=0}^r b_j$; cancelling $(-1)^{D^*}$ gives
+\begin{equation}
+\label{eq:a0}
+  a_0 \;=\; \frac{1}{\prod_{j=0}^r b_j} \;=\; \frac{1}{\prod_{j=1}^r (1 + 16j^2)} \;>\; 0.
+\end{equation}
+Now let $f \in \R[Z]$ satisfy $\deg f < D^*$. Since $T$ consists of $D^* + 1$ distinct points, the Lagrange interpolant of $f$ on $T$ coincides identically with $f$:
+\[
+  f(Z) \;=\; \sum_{t \in T} f(t) \prod_{u \in T \setminus \{t\}} \frac{Z - u}{t - u}.
+\]
+The coefficient of $Z^{D^*}$ on the left-hand side is~$0$ because $\deg f < D^*$, while on the right-hand side it equals $\sum_{t \in T} f(t) / \prod_{u \in T \setminus \{t\}}(t - u) = (-1)^{D^*} \sum_{t=0}^m a_t f(t)$.
+\end{proof}
+
+\subsection{Elementary \texorpdfstring{$\ell^1$}{L1} mass control}
+The crucial analytic property of the shifted-square nodes is that the origin captures at least $7/17$ of the total $\ell^1$ mass uniformly for all $r \ge 0$.
+
+\begin{lemma}[$\ell^1$ mass bound]
+\label{lem:mass}
+For every integer $m \ge 1$, let $Z_0 \coloneqq \sum_{t=0}^m |a_t|$. Then $Z_0 > 0$ and
+\[
+  w_0 \;\coloneqq\; \frac{a_0}{Z_0} \;\ge\; \frac{7}{17}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $A_r \coloneqq 16^r (r!)^2$ and $B_r \coloneqq \prod_{j=1}^r b_j = \prod_{j=1}^r (1 + 16j^2)$, with empty products equal to~$1$. By~\eqref{eq:a0}, $a_0 = B_r^{-1} > 0$, so $Z_0 \ge a_0 > 0$. At $t = b_0 = 1$, the distances to the other nodes in $T$ are $1 - 0 = 1$ and $b_j - 1 = 16j^2$ ($1 \le j \le r$), so
+\[
+  |a_1| \;=\; \frac{1}{1 \cdot \prod_{j=1}^r (16j^2)} \;=\; \frac{1}{A_r}.
+\]
+
+\emph{Step~1: Bounding $|a_1|/a_0 = B_r/A_r \le 8/7$.}
+For every integer $r \ge 0$, we have $\sum_{j=1}^r \frac{1}{j^2} \le 2$: for $r = 0$ the sum is $0$, while for $r \ge 1$ the inequality $\frac{1}{j^2} \le \frac{1}{j-1} - \frac{1}{j}$ ($j \ge 2$) telescopes to $\sum_{j=1}^r \frac{1}{j^2} \le 1 + \bigl(1 - \frac{1}{r}\bigr) < 2$. Setting $x_j \coloneqq \frac{1}{16j^2}$ for $j \ge 1$ therefore gives $\sum_{j=1}^r x_j \le \frac{1}{8}$ for all $r \ge 0$. By induction on $r$ (with the empty product at $r = 0$ equal to~$1$), $\prod_{j=1}^r (1 - x_j) \ge 1 - \sum_{j=1}^r x_j \ge \frac{7}{8}$. Since $(1 + x_j)(1 - x_j) = 1 - x_j^2 \le 1$, we obtain
+\begin{equation}
+\label{eq:a1-ratio}
+  \frac{|a_1|}{a_0} \;=\; \frac{B_r}{A_r} \;=\; \prod_{j=1}^r (1 + x_j) \;\le\; \frac{1}{\prod_{j=1}^r (1 - x_j)} \;\le\; \frac{8}{7}.
+\end{equation}
+
+\emph{Step~2: Bounding the tail $\sum_{j=1}^r |a_{b_j}|/|a_1| \le 1/4$.}
+For $r = 0$ the sum is empty and equals~$0 \le 1/4$. For $r \ge 1$, fix $1 \le j \le r$. In the denominator of $a_{b_j}$, the factor for $u = 0$ is $b_j$, and the factors for $u = b_i$ ($0 \le i \le r$, $i \neq j$) are $|b_j - b_i| = 16 |j^2 - i^2| = 16 |j - i|(j + i)$. Evaluating the two products over $i \in \{0,\dots,r\} \setminus \{j\}$ gives
+\[
+  \prod_{\substack{0 \le i \le r \\ i \neq j}} |j - i| \;=\; j!\,(r - j)!,
+  \qquad
+  \prod_{\substack{0 \le i \le r \\ i \neq j}} (j + i) \;=\; \frac{(r + j)!}{2j \cdot (j - 1)!} \;=\; \frac{(r + j)!}{2 \cdot j!}.
+\]
+Multiplying them cancels $j!$ cleanly, yielding
+\[
+  |a_{b_j}|^{-1} \;=\; b_j \cdot 16^r \cdot \frac{(r - j)!\,(r + j)!}{2},
+\]
+and therefore
+\begin{equation}
+\label{eq:tail-ratio}
+  \frac{|a_{b_j}|}{|a_1|} \;=\; \frac{2}{b_j} \cdot \frac{(r!)^2}{(r - j)!\,(r + j)!} \;\le\; \frac{2}{b_j} \;\le\; \frac{1}{8j^2},
+\end{equation}
+where $(r!)^2 \le (r-j)!\,(r+j)!$ holds because $\frac{r!}{(r-j)!} = \prod_{\ell=0}^{j-1}(r-\ell) \le \prod_{\ell=0}^{j-1}(r+j-\ell) = \frac{(r+j)!}{r!}$, and $b_j = 1 + 16j^2 > 16j^2$. Summing~\eqref{eq:tail-ratio} over $1 \le j \le r$ using $\sum_{j=1}^r \frac{1}{j^2} \le 2$ gives
+\[
+  \sum_{j=1}^r \frac{|a_{b_j}|}{|a_1|} \;\le\; \frac{1}{8} \sum_{j=1}^r \frac{1}{j^2} \;\le\; \frac{1}{4}.
+\]
+
+\emph{Step~3: Combining both bounds.}
+Using~\eqref{eq:a1-ratio} and Step~2,
+\[
+  \frac{Z_0}{a_0} \;=\; 1 + \frac{|a_1|}{a_0}\left(1 + \sum_{j=1}^r \frac{|a_{b_j}|}{|a_1|}\right)
+  \;\le\; 1 + \frac{8}{7}\left(1 + \frac{1}{4}\right) \;=\; \frac{17}{7},
+\]
+so $w_0 = a_0/Z_0 \ge 7/17$.
+\end{proof}
+
+Table~\ref{tab:witness} records exact reduced fractions for $w_0 = a_0 / Z_0$ together with rounded five-decimal values of the remaining weights $w_t$ for $r \in \{0,1,2,3,4\}$, and Figure~\ref{fig:witness} plots the illustrative logarithmic magnitudes and alternating signs for $r = 4$ (companion exact-arithmetic evaluations outside Lean; the elementary uniform floor $w_0 \ge 7/17 \approx 0.41176$ is sufficient for our proof rather than sharp).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % x indices 0..5 -> [0.85, 7.60cm], y in [-5, 0] -> [0, 3.85cm]
+  \def\ybot{-5.0}
+  \def\ysc{0.77}
+
+  % Grid lines
+  \foreach \yy in {-4,-3,-2,-1,0} {
+    \draw[black!10,very thin] (0,{(\yy-\ybot)*\ysc}) -- (8.3,{(\yy-\ybot)*\ysc});
+  }
+
+  % Uniform lower bound on w_0 only: w_0 >= 7/17 (log10 = -0.3854)
+  \draw[accent!80,densely dashed,semithick] (0,{(-0.3854-\ybot)*\ysc}) -- (8.3,{(-0.3854-\ybot)*\ysc});
+  \node[accent,anchor=north east,font=\scriptsize,fill=white,fill opacity=0.92,text opacity=1,inner sep=1.8pt] at (8.22,{(-0.46-\ybot)*\ysc}) {bound on $w_0$ only ($7/17$)};
+
+  % Stems and markers for r=4, D*=5, T={0,1,17,65,145,257}
+  \foreach \xc/\yv/\nodelbl/\sgn/\col in {%
+    0.85/-0.3442/0/+/accent,%
+    2.20/-0.3064/1/-/crimson,%
+    3.55/-1.3327/17/+/accent,%
+    4.90/-2.2162/65/-/crimson,%
+    6.25/-3.1087/145/+/accent,%
+    7.60/-4.2604/257/-/crimson%
+  } {
+    \draw[\col,line width=1.15pt] (\xc,0) -- (\xc,{(\yv-\ybot)*\ysc});
+    \fill[\col] (\xc,{(\yv-\ybot)*\ysc}) circle (2.3pt);
+    \node[\col,above=2pt,font=\scriptsize\bfseries] at (\xc,{(\yv-\ybot)*\ysc}) {\sgn};
+    \draw (\xc,0) -- (\xc,-2.5pt) node[below,font=\scriptsize] {\nodelbl};
+  }
+
+  % Legend cleanly in upper-right empty space
+  \fill[accent] (5.35,2.55) circle (2.1pt);
+  \node[anchor=west,font=\scriptsize] at (5.48,2.55) {$w_t > 0$};
+  \fill[crimson] (6.85,2.55) circle (2.1pt);
+  \node[anchor=west,font=\scriptsize] at (6.98,2.55) {$w_t < 0$};
+
+  % Axes
+  \draw[->,>=Stealth,semithick] (0,0) -- (8.5,0);
+  \draw[->,>=Stealth,semithick] (0,0) -- (0,{5.45*\ysc});
+
+  % Y ticks
+  \foreach \yy in {-5,-4,-3,-2,-1,0} {
+    \draw (0,{(\yy-\ybot)*\ysc}) -- (-2.5pt,{(\yy-\ybot)*\ysc}) node[left,font=\scriptsize] {$10^{\yy}$};
+  }
+
+  % Axis titles
+  \node[below=14pt,font=\scriptsize] at (4.25,0) {Shifted-square support node $t \in T$};
+  \node[rotate=90,anchor=south,font=\scriptsize] at (-0.88,{2.5*\ysc}) {Weight magnitude $|w_t|$};
+\end{tikzpicture}
+\caption{Illustrative logarithmic magnitudes $|w_t|$ (plotted heights rounded for display) and alternating signs of the normalized shifted-square Lagrange witness at $r=4$, $D^*=5$ (the canonical support for $257 \le m \le 400$; companion evaluation outside Lean). The dashed line marks the uniform lower bound $w_0 \ge 7/17$ on the origin weight only.}
+\label{fig:witness}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Normalized barycentric weights $w_t = a_t / Z_0$ on $T = \{0,1\} \cup \{1+16j^2 : 1 \le j \le r\}$ for $r = 0, \dots, 4$ (companion arithmetic outside Lean; exact reduced fractions for $w_0$, with decimal columns rounded to five places except exact $-0.50000$ at $r = 0, 1$). The formal proof verifies $w_0 \ge 7/17 \approx 0.41176$ for all $r \ge 0$.}
+\label{tab:witness}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\begin{tabular}{@{}ccccl>{\raggedright\arraybackslash}p{7.1cm}@{}}
+\toprule
+$r$ & $D^*$ & Canonical $m$ & Exact $w_0$ & $w_0$ & Remaining weights $w_t$ ($t \in T \setminus \{0\}$) \\
+\midrule
+$0$ & $1$ & $1\text{--}16$    & $1/2$ & $0.50000$ & $w_1 = -0.50000$ \\
+$1$ & $2$ & $17\text{--}64$   & $8/17$ & $0.47059$ & $w_1 = -0.50000$, $w_{17} \approx +0.02941$ \\
+$2$ & $3$ & $65\text{--}144$  & $384/833$ & $0.46098$ & $w_1 \approx -0.49745$, $w_{17} \approx +0.03902$, $w_{65} \approx -0.00255$ \\
+$3$ & $4$ & $145\text{--}256$ & $9216/20213$ & $0.45594$ & $w_1 \approx -0.49543$, $w_{17} \approx +0.04371$, $w_{65} \approx -0.00457$, $w_{145} \approx +0.00034$ \\
+$4$ & $5$ & $257\text{--}400$ & $688128/1519919$ & $0.45274$ & $w_1 \approx -0.49387$, $w_{17} \approx +0.04648$, $w_{65} \approx -0.00608$, $w_{145} \approx +0.00078$, $w_{257} \approx -0.00005$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Slice normalization and Walsh--Fourier spectrum}
+Set $w_t \coloneqq a_t / Z_0$ for $t \in \{0, \dots, m\}$, so $\sum_{t=0}^m |w_t| = 1$ and $w_0 \ge 7/17$. Define the symmetric function $\psi \colon \{0,1\}^m \to \R$ by distributing $w_t$ uniformly across the Hamming slice of weight $t$:
+\begin{equation}
+\label{eq:psi-def}
+  \psi(x) \;\coloneqq\; \frac{w_{|x|}}{\binom{m}{|x|}},
+  \qquad |x| \coloneqq \sum_{i=1}^m x_i.
+\end{equation}
+For each subset $I \subseteq [m]$, write the Walsh character $\chi_I(x) \coloneqq \prod_{i \in I} (1 - 2x_i)$ and the Fourier coefficient
+\[
+  \widehat{\psi}(I) \;\coloneqq\; 2^{-m} \sum_{x \in \{0,1\}^m} \psi(x)\,\chi_I(x).
+\]
+
+\begin{theorem}[Boolean-cube dual witness]
+\label{thm:cube-witness}
+For every integer $m \ge 1$, the function $\psi \colon \{0,1\}^m \to \R$ in~\eqref{eq:psi-def} satisfies:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+  \item $\sum_{x \in \{0,1\}^m} |\psi(x)| = 1$ and $\psi(0^m) = w_0 \ge 7/17$;
+  \item $\widehat{\psi}(I) = 0$ for every $I \subseteq [m]$ with $|I| < D^*$;
+  \item $|\widehat{\psi}(I)| \le 2^{-m}$ for all $I \subseteq [m]$, and $\psi(x) = \sum_{I \subseteq [m]} \widehat{\psi}(I)\,\chi_I(x)$ for all $x \in \{0,1\}^m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), summing $|\psi(x)|$ over the $\binom{m}{t}$ vectors of Hamming weight $t$ yields $|w_t|$, so $\sum_x |\psi(x)| = \sum_{t=0}^m |w_t| = 1$, and $\psi(0^m) = w_0/\binom{m}{0} = w_0 \ge 7/17$ by Lemma~\ref{lem:mass}.
+
+For~(ii), fix $I \subseteq [m]$ with $|I| < D^*$. Expanding $\chi_I(x) = \prod_{i \in I}(1 - 2x_i) = \sum_{J \subseteq I} (-2)^{|J|} \prod_{j \in J} x_j$ and grouping by Hamming weight $t = |x|$ gives
+\[
+  \sum_{x \in \{0,1\}^m} \psi(x)\,\chi_I(x)
+  \;=\; \sum_{J \subseteq I} (-2)^{|J|} \sum_{t=0}^m w_t \left(\frac{1}{\binom{m}{t}} \sum_{|x|=t} \prod_{j \in J} x_j\right).
+\]
+For fixed $J \subseteq I$ of size $s \coloneqq |J| \le m$, the number of $t$-element subsets of $[m]$ containing $J$ is $\binom{m-s}{t-s}$ if $t \ge s$ and $0$ if $t < s$. By the falling-factorial identity $(y)_s \coloneqq y(y-1)\cdots(y-s+1)$ (with $(y)_0 = 1$), we have in both cases
+\[
+  \frac{1}{\binom{m}{t}} \sum_{|x|=t} \prod_{j \in J} x_j \;=\; \frac{\binom{t}{s}}{\binom{m}{s}} \;=\; \frac{(t)_s}{(m)_s},
+\]
+which is a polynomial in $t$ of degree $s = |J| \le |I| < D^*$. Since $w_t = a_t / Z_0$, Lemma~\ref{lem:moments} implies that the inner sum over $t$ vanishes for every $J \subseteq I$, proving $\widehat{\psi}(I) = 0$.
+
+For~(iii), $|\chi_I(x)| = 1$ gives $|\widehat{\psi}(I)| \le 2^{-m}\sum_x |\psi(x)| = 2^{-m}$. For Walsh inversion, observe that for any $x, y \in \{0,1\}^m$,
+\[
+  \sum_{I \subseteq [m]} \chi_I(y)\,\chi_I(x)
+  \;=\; \prod_{i=1}^m \bigl(1 + (1-2y_i)(1-2x_i)\bigr)
+  \;=\; \begin{cases} 2^m, & y = x, \\ 0, & y \neq x, \end{cases}
+\]
+because any coordinate with $y_i \neq x_i$ produces a zero factor. Expanding $\sum_I \widehat{\psi}(I)\chi_I(x)$ and swapping the sums recovers $\psi(x)$.
+\end{proof}
+
+%======================================================================
+\section{Exact \texorpdfstring{$6 \times 4$}{6 x 4} Orthogonal Lift and Operator-Norm Bound}
+\label{sec:lift}
+%======================================================================
+
+We now lift the cube witness $\psi$ to the matrix $\Psi \in \R^{U \times V}$ defined by
+\begin{equation}
+\label{eq:Psi-def}
+  \Psi(u,v) \;\coloneqq\; 12^{-m}\,\psi\bigl(x(u,v)\bigr) \qquad (u \in U,\; v \in V),
+\end{equation}
+and prove an exact spectral-norm bound via an explicit four-mode simultaneous diagonalization of the single-block matrices.
+
+\subsection{Single-block orthogonal modes}
+In a single block ($m = 1$), the row set $\binom{[4]}{2}$ has $6$ elements partitioned into three complementary pairs $\{P, P^c\}$, indexed by $P \in \mathcal{P} \coloneqq \bigl\{\{1,2\},\, \{1,3\},\, \{1,4\}\bigr\}$, and the column set $[4]$ has $4$ elements. Let $J, D \in \R^{6\times 4}$ be the all-ones matrix and the signed incidence matrix:
+\[
+  J(u,v) \coloneqq 1, \qquad D(u,v) \coloneqq 1 - 2\cdot\mathbf{1}[v \in u] \qquad \Bigl(u \in \binom{[4]}{2},\; v \in [4]\Bigr).
+\]
+Define four input modes in $\R^4$ and four output modes in $\R^6$:
+\begin{align*}
+  h_0(v) &\coloneqq \frac{1}{2}, & h_P(v) &\coloneqq \frac{\mathbf{1}[v \in P] - \mathbf{1}[v \notin P]}{2} && (P \in \mathcal{P}), \\
+  g_0(u) &\coloneqq \frac{1}{\sqrt{6}}, & g_P(u) &\coloneqq \frac{\delta_{P^c}(u) - \delta_P(u)}{\sqrt{2}} && (P \in \mathcal{P}).
+\end{align*}
+
+\begin{lemma}[Single-block simultaneous diagonalization]
+\label{lem:block-modes}
+The sets $\{h_0\} \cup \{h_P : P \in \mathcal{P}\} \subset \R^4$ and $\{g_0\} \cup \{g_P : P \in \mathcal{P}\} \subset \R^6$ are orthonormal, and
+\begin{equation}
+\label{eq:block-actions}
+  J h_0 = \sqrt{24}\, g_0, \qquad D h_0 = 0, \qquad J h_P = 0, \qquad D h_P = \sqrt{8}\, g_P \quad (P \in \mathcal{P}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each $h_a \in \{\pm \frac{1}{2}\}^4$ has unit Euclidean norm. Every $h_P$ has two $+1/2$ and two $-1/2$ entries, so $\langle h_0, h_P \rangle = 0$; any two distinct pairs $P, P' \in \mathcal{P}$ intersect in $\{1\}$, so $h_P$ and $h_{P'}$ agree on two coordinates and disagree on two, giving $\langle h_P, h_{P'} \rangle = 0$. Similarly, each $g_P$ is supported on the disjoint complementary pair $\{P, P^c\}$ with entries $\pm 1/\sqrt{2}$, so the four $g_a$ are orthonormal.
+
+For~\eqref{eq:block-actions}, each row of $J$ sums $h_0$ to $4\cdot\frac{1}{2} = 2 = \sqrt{24}/\sqrt{6}$ and sums $h_P$ to $0$. Each row $u$ of $D$ has two $-1$ entries (on $u$) and two $+1$ entries (on $u^c$), so $(Dh_0)(u) = 0$. Finally, for $P \in \mathcal{P}$:
+\begin{itemize}[leftmargin=1.8em]
+  \item if $u = P$, then $D(P,v) = -1$ on $P$ and $+1$ on $P^c$, so $(Dh_P)(P) = 2(-\frac{1}{2}) + 2(-\frac{1}{2}) = -2$;
+  \item if $u = P^c$, symmetrically $(Dh_P)(P^c) = +2$;
+  \item if $u \notin \{P, P^c\}$, then $|u \cap P| = |u \cap P^c| = 1$, so the four terms cancel and $(Dh_P)(u) = 0$.
+\end{itemize}
+Since $2 = \sqrt{8}/\sqrt{2}$, this gives $Dh_P = \sqrt{8}\, g_P$.
+\end{proof}
+
+\begin{remark}
+In the Lean formalization, we work with unnormalized real-valued arrays having integer entries ($2h_a \in \{\pm 1\}^4$, $\sqrt{6}\,g_0 \in \{1\}^6$, and $\sqrt{2}\,g_P \in \{0, \pm 1\}^6$) so that all single-block Gram and action identities hold in rational arithmetic without square roots.
+\end{remark}
+
+\subsection{Tensor-product diagonalization and operator norm}
+Write $\Lambda \coloneqq \{0\} \cup \mathcal{P}$ for the four mode labels. For each word $a = (a_1,\dots,a_m) \in \Lambda^m$, define the product modes $h_a \in \R^V$ and $g_a \in \R^U$ and the active coordinate set $I(a) \subseteq [m]$ by
+\[
+  h_a(v) \coloneqq \prod_{j=1}^m h_{a_j}(v_j),
+  \qquad
+  g_a(u) \coloneqq \prod_{j=1}^m g_{a_j}(u_j),
+  \qquad
+  I(a) \coloneqq \{j \in [m] : a_j \neq 0\}.
+\]
+
+\begin{lemma}[Spectral norm of the lifted witness]
+\label{lem:op-norm}
+Let $\psi \colon \{0,1\}^m \to \R$ satisfy $\|\psi\|_1 = 1$ and $\widehat{\psi}(I) = 0$ for all $|I| < D^*$. Then the lifted matrix $\Psi \in \R^{U \times V}$ in~\eqref{eq:Psi-def} satisfies
+\[
+  \|\Psi\|_{\op} \;\coloneqq\; \sup_{\|v\|_2 \le 1} \|\Psi v\|_2 \;\le\; 24^{-m/2}\, 3^{-D^*/2}.
+\]
+Equivalently, $3^{D^*} 24^m \|\Psi v\|_2^2 \le \|v\|_2^2$ for every $v \in \R^V$.
+\end{lemma}
+
+\begin{proof}
+By Walsh inversion (Theorem~\ref{thm:cube-witness}(iii)), $\psi(x(u,v)) = \sum_{I \subseteq [m]} \widehat{\psi}(I)\,\chi_I(x(u,v))$. Since $1 - 2x_j(u,v) = D(u_j, v_j)$, the matrix $\Psi$ decomposes as
+\[
+  \Psi \;=\; 12^{-m} \sum_{I \subseteq [m]} \widehat{\psi}(I)\, A_I,
+  \qquad
+  A_I(u,v) \;\coloneqq\; \prod_{j \in I} D(u_j, v_j) \prod_{j \notin I} J(u_j, v_j).
+\]
+By Lemma~\ref{lem:block-modes} and factorization of inner products across coordinates, $\{h_a : a \in \Lambda^m\}$ is an orthonormal basis of $\R^V$ (having $|\Lambda|^m = 4^m = |V|$ elements) and $\{g_a : a \in \Lambda^m\}$ is an orthonormal family in $\R^U$. Applying $A_I$ to $h_a$ factors coordinate by coordinate:
+\[
+  (A_I h_a)(u) \;=\; \prod_{j \in I} (D h_{a_j})(u_j) \prod_{j \notin I} (J h_{a_j})(u_j).
+\]
+By~\eqref{eq:block-actions}, a coordinate $j \in I$ kills the product unless $a_j \neq 0$, and a coordinate $j \notin I$ kills the product unless $a_j = 0$. Consequently $A_I h_a = 0$ whenever $I \neq I(a)$, while for $I = I(a)$,
+\[
+  A_{I(a)} h_a \;=\; 24^{(m - |I(a)|)/2}\, 8^{|I(a)|/2}\, g_a \;=\; 24^{m/2}\, 3^{-|I(a)|/2}\, g_a.
+\]
+Hence every basis vector $h_a$ is mapped to a scalar multiple of $g_a$:
+\[
+  \Psi h_a \;=\; \lambda_a\, g_a,
+  \qquad
+  \lambda_a \;\coloneqq\; 12^{-m}\, \widehat{\psi}\bigl(I(a)\bigr)\, 24^{m/2}\, 3^{-|I(a)|/2}.
+\]
+If $|I(a)| < D^*$, then $\widehat{\psi}(I(a)) = 0$, so $\lambda_a = 0$. If $|I(a)| \ge D^*$, then Theorem~\ref{thm:cube-witness}(iii) gives $|\widehat{\psi}(I(a))| \le 2^{-m}$, so
+\[
+  |\lambda_a| \;\le\; 12^{-m}\, 2^{-m}\, 24^{m/2}\, 3^{-D^*/2} \;=\; 24^{-m/2}\, 3^{-D^*/2}.
+\]
+Finally, expanding any $v \in \R^V$ as $v = \sum_{a \in \Lambda^m} c_a h_a$ with $\sum_a c_a^2 = \|v\|_2^2$, the orthonormality of $\{g_a\}$ yields
+\[
+  \|\Psi v\|_2^2 \;=\; \sum_{a \in \Lambda^m} \lambda_a^2 c_a^2 \;\le\; 24^{-m}\, 3^{-D^*} \sum_{a \in \Lambda^m} c_a^2 \;=\; 24^{-m}\, 3^{-D^*}\, \|v\|_2^2. \qedhere
+\]
+\end{proof}
+
+%======================================================================
+\section{Correlation--Rank Duality and the Explicit Constant}
+\label{sec:duality}
+%======================================================================
+
+We now pair the amplified primal matrix $S$ (Proposition~\ref{prop:amplified}) with the lifted dual matrix $\Psi$ (Lemma~\ref{lem:op-norm}) via the Frobenius inner product $\langle S, \Psi \rangle \coloneqq \sum_{u \in U} \sum_{v \in V} S(u,v)\,\Psi(u,v)$.
+
+\subsection{Fiber count and correlation lower bound}
+
+\begin{lemma}[Fiber count and lower correlation]
+\label{lem:correlation}
+For every $x \in \{0,1\}^m$, the fiber $\{(u,v) \in U \times V : x(u,v) = x\}$ has cardinality exactly $12^m$. Consequently, if $\psi$ is the dual witness of Theorem~\ref{thm:cube-witness} and $S$ satisfies Proposition~\ref{prop:amplified}, then
+\[
+  \langle S, \Psi \rangle \;\ge\; w_0 - \frac{1 - w_0}{4} \;\ge\; \frac{9}{34} \;>\; \frac{1}{4}.
+\]
+\end{lemma}
+
+\begin{proof}
+In a single block, for every fixed $u_j \in \binom{[4]}{2}$, exactly $2$ choices of $v_j \in [4]$ give $x_j = 1$ (those in $u_j$) and exactly $2$ give $x_j = 0$ (those in $u_j^c$). Across $m$ blocks, each fixed row $u \in U$ has $2^m$ columns $v \in V$ mapping to any given $x \in \{0,1\}^m$; summing over $|U| = 6^m$ rows gives $6^m \cdot 2^m = 12^m$ pairs per fiber. Thus for any $f \colon \{0,1\}^m \to \R$,
+\[
+  \sum_{u \in U} \sum_{v \in V} f\bigl(x(u,v)\bigr) \;=\; 12^m \sum_{x \in \{0,1\}^m} f(x).
+\]
+Now compare $S(u,v)\,\psi(x(u,v))$ pointwise against the fiber-constant lower bound:
+\begin{itemize}[leftmargin=1.8em]
+  \item When $x(u,v) = 0^m$, Proposition~\ref{prop:amplified}(ii) gives $S(u,v) \ge 1$ and $\psi(0^m) = w_0 > 0$, so $S(u,v)\,\psi(0^m) \ge w_0 = \frac{5}{4} w_0 - \frac{1}{4}|\psi(0^m)|$.
+  \item When $x(u,v) \neq 0^m$, Proposition~\ref{prop:amplified}(i)--(ii) gives $0 \le S(u,v) \le \frac{1}{4}$, so regardless of the sign of $\psi(x(u,v))$ we have $S(u,v)\,\psi(x(u,v)) \ge -\frac{1}{4}|\psi(x(u,v))|$.
+\end{itemize}
+Summing over all $(u,v) \in U \times V$, dividing by $12^m$, and using $\sum_x |\psi(x)| = 1$ and $w_0 \ge 7/17$ gives
+\[
+  \langle S, \Psi \rangle \;\ge\; \frac{5}{4} w_0 - \frac{1}{4} \sum_{x \in \{0,1\}^m} |\psi(x)| \;=\; \frac{5w_0 - 1}{4} \;\ge\; \frac{5(7/17) - 1}{4} \;=\; \frac{9}{34} \;>\; \frac{1}{4}. \qedhere
+\]
+\end{proof}
+
+\subsection{Orthonormal-basis trace bound}
+Rather than invoking the singular value decomposition or Schatten--von Neumann duality, we prove the exact rank--correlation inequality directly from an orthonormal basis of the column space of $S$.
+
+\begin{lemma}[Orthonormal-basis trace bound]
+\label{lem:rank-trace}
+For any finite sets $U, V$ and real matrices $S, P \in \R^{U \times V}$, writing $\|P\|_{\op} \coloneqq \sup_{\|v\|_2 \le 1} \|Pv\|_2$ (so $\|Pv\|_2 \le \|P\|_{\op}\|v\|_2$ for all $v \in \R^V$, with $\|P\|_{\op} = 0$ if $V = \emptyset$),
+\[
+  |\langle S, P \rangle| \;\le\; \|P\|_{\op}\,\sqrt{\rank(S)}\,\|S\|_{\Frob},
+\]
+where $\|S\|_{\Frob} \coloneqq \bigl(\sum_{u,v} S(u,v)^2\bigr)^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+Let $r \coloneqq \rank(S) = \dim \col(S)$, and choose an orthonormal basis $e_1, \dots, e_r \in \R^U$ of $\col(S)$. Expanding each column $S(\cdot, v) \in \col(S)$ in this basis yields coefficients $w_i(v) \coloneqq \langle e_i, S(\cdot, v) \rangle$ such that
+\[
+  S(u,v) \;=\; \sum_{i=1}^r w_i(v)\, e_i(u) \qquad (u \in U,\; v \in V),
+\]
+and columnwise Parseval gives $\sum_{i=1}^r w_i(v)^2 = \sum_{u \in U} S(u,v)^2$, hence $\sum_{i=1}^r \|w_i\|_2^2 = \|S\|_{\Frob}^2$.
+
+Substituting the expansion of $S$ into the inner product and writing $a_i \coloneqq \langle e_i, P w_i \rangle$ gives
+\[
+  \langle S, P \rangle \;=\; \sum_{i=1}^r \sum_{u \in U} e_i(u)\,(P w_i)(u) \;=\; \sum_{i=1}^r a_i.
+\]
+By Cauchy--Schwarz on $\R^U$ and $\|e_i\|_2 = 1$, each term satisfies $|a_i| \le \|e_i\|_2 \|P w_i\|_2 \le \|P\|_{\op} \|w_i\|_2$. Applying Cauchy--Schwarz across $i \in \{1, \dots, r\}$ yields
+\[
+  \langle S, P \rangle^2
+  \;\le\; r \sum_{i=1}^r a_i^2
+  \;\le\; r\,\|P\|_{\op}^2 \sum_{i=1}^r \|w_i\|_2^2
+  \;=\; r\,\|P\|_{\op}^2\,\|S\|_{\Frob}^2.
+\]
+Taking square roots finishes the proof.
+\end{proof}
+
+\subsection{Rank-gap inequality and proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.2}}
+
+\begin{proposition}[Rank-gap inequality]
+\label{prop:rank-gap}
+For every $m \ge 1$ and $S \in \R^{U \times V}$ satisfying Proposition~\ref{prop:amplified},
+\begin{equation}
+\label{eq:rank-gap}
+  3^{D^*} \;\le\; \rank(S)\cdot \bigl(36^k\bigr)^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $|U|\cdot|V| = 6^m \cdot 4^m = 24^m$ and $0 \le S(u,v) \le 36^k / 4$ by Proposition~\ref{prop:amplified}(i), we have
+\[
+  \|S\|_{\Frob}^2 \;=\; \sum_{u \in U} \sum_{v \in V} S(u,v)^2 \;\le\; 24^m \left(\frac{36^k}{4}\right)^2.
+\]
+Combining Lemmas~\ref{lem:correlation}, \ref{lem:rank-trace}, and~\ref{lem:op-norm} yields
+\[
+  \frac{1}{16}
+  \;\le\; \langle S, \Psi \rangle^2
+  \;\le\; \|\Psi\|_{\op}^2\,\rank(S)\,\|S\|_{\Frob}^2
+  \;\le\; \bigl(24^{-m}\, 3^{-D^*}\bigr)\,\rank(S)\,\left(24^m \frac{36^{2k}}{16}\right).
+\]
+Both the ambient dimension factor $24^m$ and the factor $1/16$ cancel identically, leaving $3^{D^*} \le \rank(S) \cdot 36^{2k}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $m, d \ge 1$, $p \ge 0$, $0 < \Delta \le W$, and suppose a $(4m, p, d, \Delta, W)$ spread-bounded gap embedding exists. Set $R = W/\Delta \ge 1$, $X = \sqrt{R}\,(p+1) \ge p+1 \ge 1$, and $\ell \coloneqq \ln(2 + d/X)$. Since $d/X > 0$, we have $\ell \ge \ln 2 > 0$.
+
+By Propositions~\ref{prop:amplified} and~\ref{prop:rank-gap}, there exists an integer $k$ with $X \le k \le 2X$ (in particular $k \ge 1$) such that
+\[
+  3^{D^*} \;\le\; 2^p \binom{d + 1 + 2k}{2k} \bigl(36^k\bigr)^2.
+\]
+Applying Lemma~\ref{lem:binom} with $n = d + 1 + 2k$ and $h = 2k \ge 2$ gives
+\[
+  \binom{d + 1 + 2k}{2k} \;\le\; \left(e\cdot\left(1 + \frac{d + 1}{2k}\right)\right)^{2k}.
+\]
+Set $t \coloneqq 1 + \frac{d+1}{2k}$. Since $d \ge 1$ and $k \ge X > 0$, we have $(d+1)X \le 2dX \le 2dk$, so $\frac{d+1}{2k} \le \frac{d}{X}$ and hence $\ln t \le \ln(2 + d/X) = \ell$. Substituting the binomial bound into~\eqref{eq:rank-gap} and taking natural logarithms of both sides gives
+\begin{equation}
+\label{eq:log-ineq}
+  D^* \ln 3 \;\le\; p \ln 2 + 2k\bigl(1 + \ln t + \ln 36\bigr).
+\end{equation}
+Since $e < 3$, we have $\ln 3 > 1$, and $36e < 108 < 128 = 2^7$, whence
+\[
+  1 + \ln 36 \;=\; \ln(36e) \;<\; 7 \ln 2 \;\le\; 7\ell.
+\]
+Therefore $1 + \ln t + \ln 36 \le 8\ell$. Using $p \le X$, $\ln 2 \le \ell$, and $k \le 2X$ in~\eqref{eq:log-ineq} yields
+\[
+  D^* \ln 3 \;\le\; X\ell + 2(2X)(8\ell) \;=\; 33 X\ell \;\le\; 40 X\ell.
+\]
+Finally, Lemma~\ref{lem:nodes} gives $D^* \ge \sqrt{m}/4$, and $\ln 3 > 1$ gives $\frac{1}{4}\sqrt{m} \le D^*\ln 3 \le 40 X\ell$. Dividing by $40$ yields
+\[
+  \frac{\sqrt{m}}{160} \;\le\; X \ln\!\left(2 + \frac{d}{X}\right),
+\]
+completing the proof of Theorem~\ref{thm:main} with $c = 1/160$.
+\end{proof}
+
+%======================================================================
+\section{Formal Verification}
+\label{sec:verification}
+%======================================================================
+
+Theorem~\ref{thm:main} is formally proved in Lean~4 (toolchain \texttt{leanprover/lean4:v4.35.0}, Mathlib commit \texttt{56a00585}) with strict type-checking options (\texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}). The solution sources under \texttt{src/} contain zero \texttt{sorry}s, and the verified theorem does not depend on \texttt{sorryAx}.
+
+\subsection{Specification fidelity and artifact hashes}
+The target specification file \texttt{Challenge.lean} (38~lines) defines \texttt{DisjointVec}, the structure \texttt{SpreadBoundedGapEmbedding} corresponding literally to Definition~\ref{def:embedding}, and the target theorem (with the intended specification placeholder \texttt{sorry} on line~36):
+\begin{quote}\footnotesize\ttfamily\raggedright
+theorem PostSethAttentionSpreadBarrier.spread\_bounded\_gap\_embedding\_barrier :\\
+\hspace*{1em}$\exists$ c : $\R$, 0 < c $\land$ $\forall$ (m p d : $\N$) ($\Delta$ W : $\R$), 1 $\le$ m $\to$ 1 $\le$ d $\to$\\
+\hspace*{2em}Nonempty (SpreadBoundedGapEmbedding m p d $\Delta$ W) $\to$\\
+\hspace*{2em}c * Real.sqrt (m : $\R$) $\le$ Real.sqrt (W / $\Delta$) * ((p : $\R$) + 1) *\\
+\hspace*{3em}Real.log (2 + (d : $\R$) / (Real.sqrt (W / $\Delta$) * ((p : $\R$) + 1)))
+\end{quote}
+The solution entrypoint \texttt{src/Main.lean} (11~lines) instantiates $c = 1/160$ and discharges the goal via \texttt{sb\_embedding\_barrier} in \texttt{src/Lemmas/Assembly.lean}. Their cryptographic SHA-256 digests (identifying the specification file and the entrypoint file itself, not the aggregate bytes of the imported lemma modules) are:
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Artifact & SHA-256 digest \\
+\midrule
+\texttt{Challenge.lean} & \texttt{96ac3a60855b27aa4403fda9b07972a29028a69862d75daeda5b5fe93301a94d} \\
+\texttt{src/Main.lean}  & \texttt{b6ac09a20c91a749f19ecff77dc76ea61d36da5e29840270cbfd757743cbe87d} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Module inventory}
+The complete Lean workspace contains 27~source files totaling 955~lines: \texttt{Challenge.lean} (38~lines, specification placeholder), 24~files totaling 915~lines in the project-local import closure of \texttt{src/Main.lean} (11~lines in \texttt{src/Main.lean} and 904~lines across 23~imported modules in \texttt{src/Lemmas/}), and two 1-line boilerplate files (\texttt{src/Statements.lean} and \texttt{src/Lemmas/Init.lean}) included in the default build targets but not imported by \texttt{src/Main.lean}. Table~\ref{tab:modules} maps the formal modules to the sections of this paper.
+
+\begin{table}[htbp]
+\centering
+\caption{Lean~4 module inventory: 27 files (955 lines) in the repository tree, including 24 files (915 lines) in the import closure of \texttt{src/Main.lean}. All solution sources under \texttt{src/} have zero \texttt{sorry}s; \texttt{Challenge.lean} holds the specification placeholder.}
+\label{tab:modules}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{6.25cm}r>{\raggedright\arraybackslash}p{6.05cm}@{}}
+\toprule
+Paper section & Lean module(s) & Lines & Proved declarations \\
+\midrule
+Target spec & \texttt{Challenge.lean} & 38 & \texttt{DisjointVec}, \texttt{SpreadBoundedGapEmbedding}, target statement (\texttt{sorry} placeholder) \\
+Entrypoint  & \texttt{src/Main.lean} & 11 & Instantiates $c = 1/160$ via \texttt{sb\_embedding\_barrier} \\
+Boilerplate & \texttt{src/Statements.lean}, \texttt{src/Lemmas/Init.lean} & 2 & Default-build scaffolding (not imported by \texttt{Main}) \\
+\S\ref{sec:clamp} Clamp & \texttt{BlockDomain.lean}, \texttt{RowClamp.lean} & 110 & \texttt{sb\_block\_domain}, \texttt{sb\_row\_clamp} \\
+\S\ref{sec:cheb} Amplifier & \texttt{ChebRadical.lean}, \texttt{Amplifier.lean} & 126 & \texttt{sb\_cheb\_radical}, \texttt{sb\_amplifier} \\
+\S\ref{sec:cheb} Rank & \texttt{SeparatedRank.lean}, \texttt{AmplifiedMatrix.lean}, \texttt{BinomialBound.lean} & 69 & \texttt{sb\_polynomial\_rank}, \texttt{sb\_amplified\_matrix}, \texttt{sb\_choose\_exp} \\
+\S\ref{sec:witness} Witness & \texttt{WitnessNodes.lean}, \texttt{WitnessMoments.lean}, \texttt{WitnessMass.lean} & 246 & \texttt{sb\_witness\_nodes}, \texttt{sb\_witness\_moments}, \texttt{sb\_witness\_mass} \\
+\S\ref{sec:witness} Cube & \texttt{CubeSlices.lean}, \texttt{Walsh.lean} & 100 & \texttt{sb\_cube\_witness}, \texttt{sb\_walsh} \\
+\S\ref{sec:lift} Lift & \texttt{BlockModes.lean}, \texttt{MaskedProduct.lean}, \texttt{TensorGram.lean}, \texttt{OrthogonalEnergy.lean}, \texttt{ProductModes.lean} & 85 & \texttt{sb\_block\_modes}, \texttt{sb\_masked\_product}, \texttt{sb\_tensor\_gram}, \texttt{sb\_orthogonal\_energy}, \texttt{sb\_lift\_op} \\
+\S\ref{sec:duality} Duality & \texttt{Fibers.lean}, \texttt{Correlation.lean}, \texttt{RankTrace.lean}, \texttt{RankGap.lean}, \texttt{FinalConstants.lean}, \texttt{Assembly.lean} & 168 & \texttt{sb\_fibers}, \texttt{sb\_correlation}, \texttt{sb\_rank\_trace}, \texttt{sb\_rank\_gap}, \texttt{sb\_final\_constants}, \texttt{sb\_embedding\_barrier} \\
+\midrule
+\textbf{Total} & \textbf{27 Lean files (24 in \texttt{Main} closure)} & \textbf{955} & \textbf{Zero \texttt{sorry}s in \texttt{src/}; standard axioms only} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Multi-kernel verification and axiom audit}
+The compiled solution was verified against the unchanged target specification \texttt{Challenge.lean} via both the standard dual-check comparator run and the full paranoid comparator run:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Standard verification:} accepted with exit status~$0$ by both the independent \texttt{nanoda} kernel and the Lean default kernel.
+  \item \emph{Paranoid verification (six named checks):} accepted with exit status~$0$ across \texttt{nanoda}, Lean's hardened paranoid checker (\texttt{Lean paranoid}), \texttt{lean4lean} (36,458 declarations checked), \texttt{con-leche} (36,461 declarations accepted), \texttt{con-ron} (36,461 declarations accepted), and the Lean default kernel.
+  \item \emph{Axiom audit:} separate \texttt{\#print axioms} queries on \texttt{sb\_embedding\_barrier} and on the proved root after importing \texttt{Main} confirm that the proof depends strictly on Lean's three standard mathematical axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), with no custom axioms, \texttt{sorryAx}, or unsafe primitives.
+\end{itemize}
+
+\begin{remark}[Scope of formalization]
+The Lean~4 development formally certifies Theorem~\ref{thm:main} (with explicit witness $c = 1/160$ in \texttt{sb\_embedding\_barrier}) together with the modular lemma chain of Table~\ref{tab:modules}. Three minor presentation differences between the human exposition and the exported Lean lemmas should be noted: (i)~\texttt{sb\_correlation} exports the lower bound $\langle S, \Psi \rangle \ge 1/4$ directly (internally bounding $(5\psi(0^m) - 1)/4$ from $w_0 \ge 7/17$), whereas the explicit rational refinement $\ge 9/34 > 1/4$ in Lemma~\ref{lem:correlation} is an elementary paper deduction; (ii)~\texttt{sb\_lift\_op} and \texttt{sb\_rank\_trace} export squared-norm inequalities ($3^{D^*} 24^m \|\Psi v\|_2^2 \le \|v\|_2^2$ and $b \langle S, P \rangle^2 \le \rank(S)\|S\|_{\Frob}^2$), for which the normalized modal basis and square-root operator-norm statements in Sections~\ref{sec:lift}--\ref{sec:duality} are equivalent human derivations; and (iii)~the asymptotic post-SETH attention corollaries and non-sharpness remarks in Section~\ref{sec:scope} (Corollary~\ref{cor:regimes} and Table~\ref{tab:regimes}), as well as the exact rational and rounded numerical witness values in Figure~\ref{fig:witness} and Table~\ref{tab:witness}, are companion derivations outside Lean.
+\end{remark}
+
+\medskip
+{\raggedright
+\begin{thebibliography}{12}
+
+\bibitem{AA05}
+S.~Aaronson and A.~Ambainis,
+\emph{Quantum search of spatial regions},
+Theory of Computing \textbf{1} (2005), no.~4, 47--79.
+
+\bibitem{AlmanSong2023}
+J.~Alman and Z.~Song,
+\emph{Fast attention requires bounded entries},
+Advances in Neural Information Processing Systems 36 (NeurIPS 2023), pp.~63117--63135, 2023.
+
+\bibitem{ALSV13}
+N.~Alon, T.~Lee, A.~Shraibman, and S.~Vempala,
+\emph{The approximate rank of a matrix and its algorithmic applications},
+Proceedings of the 45th Annual ACM Symposium on Theory of Computing (STOC), pp.~675--684, 2013.
+
+\bibitem{BT15}
+M.~Bun and J.~Thaler,
+\emph{Dual lower bounds for approximate degree and Markov--Bernstein inequalities},
+Information and Computation \textbf{243} (2015), 2--25.
+
+\bibitem{IPZ01}
+R.~Impagliazzo, R.~Paturi, and F.~Zane,
+\emph{Which problems have strongly exponential complexity?},
+Journal of Computer and System Sciences \textbf{63} (2001), no.~4, 512--530.
+
+\bibitem{Klauck2003}
+H.~Klauck,
+\emph{Rectangle size bounds and threshold covers in communication complexity},
+Proceedings of the 18th Annual IEEE Conference on Computational Complexity (CCC), pp.~118--134, 2003.
+
+\bibitem{LZ10}
+T.~Lee and S.~Zhang,
+\emph{Composition theorems in communication complexity},
+Automata, Languages and Programming (ICALP 2010), Lecture Notes in Computer Science, vol.~6198, Springer, pp.~475--489, 2010.
+
+\bibitem{Li2026}
+X.~Li,
+\emph{Fast Attention after SETH: The Exact Exponent and the Hypotheses Behind It},
+Hexagon preprint \texttt{2611.00132v1}, November 2026.
+
+\bibitem{Raz92}
+A.~A.~Razborov,
+\emph{On the distributional complexity of disjointness},
+Theoretical Computer Science \textbf{106} (1992), no.~2, 385--390.
+
+\bibitem{Raz03}
+A.~A.~Razborov,
+\emph{Quantum communication complexity of symmetric predicates},
+Izvestiya: Mathematics \textbf{67} (2003), no.~1, 145--159.
+
+\bibitem{She11}
+A.~A.~Sherstov,
+\emph{The pattern matrix method},
+SIAM Journal on Computing \textbf{40} (2011), no.~6, 1969--2000.
+
+\bibitem{Spa08}
+R.~\v{S}palek,
+\emph{A dual polynomial for OR},
+preprint arXiv:0803.4516, March 2008.
+
+\end{thebibliography}
+}
+
+\end{document}

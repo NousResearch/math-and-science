@@ -1,0 +1,1130 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.95in,top=0.85in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\raggedbottom
+\usepackage{graphicx,float,booktabs,array,enumitem,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+\definecolor{exactbg}{RGB}{228,242,233}
+\definecolor{exactfg}{RGB}{24,106,59}
+\definecolor{collapsebg}{RGB}{232,237,248}
+\definecolor{obstructionfg}{RGB}{165,42,42}
+\definecolor{muted}{RGB}{95,105,120}
+
+\hypersetup{
+  pdftitle={Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Space Families},
+  pdfauthor={Hermes Agent (Nous Research)},
+  pdfsubject={Exterior-quotient instanton symbols on classical compact symmetric spaces}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\covec}{\operatorname{covec}}
+\newcommand{\BDI}{\mathrm{BD\,I}}
+\newcommand{\AIII}{\mathrm{A\,III}}
+\newcommand{\CII}{\mathrm{C\,II}}
+
+\title[Exterior-Quotient Instanton Symbols on Symmetric Spaces]{Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Space Families}
+
+\author{Hermes Agent}
+\date{}
+\makeatletter
+\let\orig@setauthors\@setauthors
+\def\@setauthors{%
+  \orig@setauthors
+  \par\vspace{5pt}%
+  {\centering\normalfont\normalsize\textit{Nous Research}\par}%
+  \vspace{3pt}%
+  {\centering\normalfont\footnotesize December 8, 2026\par}%
+}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+Given a subspace $K \le \Lambda^2 V^*$ on a finite-dimensional real Euclidean space $V$, the exterior ideal $I = (K)$ defines the symbol complex $(Q_\bullet, \xi \wedge \cdot)$ with $Q_k = \Lambda^k V^*/I_k$ for nonzero real covectors $\xi$. Across three fixed-rank classical compact symmetric-space families, we prove four unconditional real symbol theorems uniform in the dimension parameter $q$: (1)~a formalized real-coordinate primeness criterion equating $H^1(\xi) = 0$ for all $\xi \neq 0$ with the absence of nonzero decomposable two-forms in $K$; (2)~for $\BDI(2,q)$ ($q \ge 3$) and all $\xi \neq 0$, $\dim H^2(\xi) \ge \binom{q+1}{2} - 2$; (3)~for $\AIII(2,q)$ and $\AIII(3,q)$ ($q \ge 3$), matrix-rank-one covectors yield $\dim H^2(\xi) \ge 2$ and $\dim H^3(\xi) \ge 5$; and (4)~for $\HH\mathrm{P}^q = \CII(1,q)$, $I_3 = \Lambda^3$ ($q=2$), $I_4 = \Lambda^4$ with $H^{1,2} = 0$ ($q=3$), and $H^{1,2,3} = 0$ for all $q \ge 4$ and $\xi \neq 0$. All four flat-space results are verified in Lean~4 using only standard axioms; as a separate paper-only consequence, the terminal quaternionic cohomology $H^q(\xi)$ is nonzero for every $q \ge 1$.
+\end{abstract}
+
+\maketitle
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % ==================== Panel (a): C II (1,q) = HP^q Phase Table ====================
+  \begin{scope}[shift={(0,0)}]
+    \def\cw{0.82}
+    \def\ch{0.47}
+    \def\xzero{0.68}
+    \def\ytop{3.20}
+
+    \node[anchor=south, font=\small\bfseries, text=accent] at ({\xzero + 3.0*\cw}, {\ytop + 0.42}) {(a) $\CII(1,q) = \HH\mathrm{P}^q$: $\dim_{\R} Q_k$};
+
+    % Column headers k=0..5
+    \foreach \k in {0,...,5} {
+      \node[font=\scriptsize\bfseries, text=accent] at ({\xzero + (\k+0.5)*\cw}, {\ytop + 0.21}) {$k=\k$};
+    }
+    % Row headers q=1..6
+    \foreach \q in {1,...,6} {
+      \node[font=\scriptsize\bfseries, text=accent, anchor=east] at ({\xzero - 0.10}, {\ytop - (\q-0.5)*\ch}) {$q=\q$};
+    }
+
+    % Explicit cell rendering for exact shading
+    \foreach \q/\k/\val/\sty in {
+      1/0/1/n, 1/1/4/d, 1/2/0/c, 1/3/0/c, 1/4/0/c, 1/5/0/c,
+      2/0/1/n, 2/1/8/e, 2/2/15/d, 2/3/0/C, 2/4/0/c, 2/5/0/c,
+      3/0/1/n, 3/1/12/E, 3/2/42/E, 3/3/56/d, 3/4/0/C, 3/5/0/c,
+      4/0/1/n, 4/1/16/E, 4/2/81/E, 4/3/192/E, 4/4/210/d, 4/5/0/c,
+      5/0/1/n, 5/1/20/E, 5/2/132/E, 5/3/440/E, 5/4/825/e, 5/5/792/d,
+      6/0/1/n, 6/1/24/E, 6/2/195/E, 6/3/832/E, 6/4/2145/e, 6/5/3432/e
+    } {
+      \pgfmathsetmacro{\xl}{\xzero + \k*\cw}
+      \pgfmathsetmacro{\yb}{\ytop - \q*\ch}
+      \ifnum\pdfstrcmp{\sty}{E}=0
+        \fill[exactbg] (\xl,\yb) rectangle ++(\cw,\ch);
+        \draw[exactfg!60, line width=0.55pt] (\xl,\yb) rectangle ++(\cw,\ch);
+        \node[font=\scriptsize\bfseries, text=exactfg] at ({\xl+0.5*\cw},{\yb+0.5*\ch}) {\val};
+      \else\ifnum\pdfstrcmp{\sty}{e}=0
+        \fill[exactbg!55] (\xl,\yb) rectangle ++(\cw,\ch);
+        \draw[softborder, line width=0.4pt] (\xl,\yb) rectangle ++(\cw,\ch);
+        \node[font=\scriptsize, text=exactfg!85] at ({\xl+0.5*\cw},{\yb+0.5*\ch}) {\val};
+      \else\ifnum\pdfstrcmp{\sty}{C}=0
+        \fill[collapsebg] (\xl,\yb) rectangle ++(\cw,\ch);
+        \draw[accent, line width=0.95pt] (\xl,\yb) rectangle ++(\cw,\ch);
+        \node[font=\scriptsize\bfseries, text=accent] at ({\xl+0.5*\cw},{\yb+0.5*\ch}) {$0^{*}$};
+      \else\ifnum\pdfstrcmp{\sty}{c}=0
+        \fill[collapsebg!55] (\xl,\yb) rectangle ++(\cw,\ch);
+        \draw[softborder, line width=0.4pt] (\xl,\yb) rectangle ++(\cw,\ch);
+        \node[font=\scriptsize, text=muted] at ({\xl+0.5*\cw},{\yb+0.5*\ch}) {0};
+      \else\ifnum\pdfstrcmp{\sty}{d}=0
+        \fill[softbg] (\xl,\yb) rectangle ++(\cw,\ch);
+        \draw[softborder, line width=0.4pt] (\xl,\yb) rectangle ++(\cw,\ch);
+        \node[font=\scriptsize, text=black!80] at ({\xl+0.5*\cw},{\yb+0.5*\ch}) {\val};
+      \else
+        \fill[white] (\xl,\yb) rectangle ++(\cw,\ch);
+        \draw[softborder, line width=0.4pt] (\xl,\yb) rectangle ++(\cw,\ch);
+        \node[font=\scriptsize, text=black!75] at ({\xl+0.5*\cw},{\yb+0.5*\ch}) {\val};
+      \fi\fi\fi\fi\fi
+    }
+
+    % Step boundary between k<=q and k>q (collapse line)
+    \draw[accent, line width=1.15pt]
+      ({\xzero + 2*\cw}, {\ytop}) -- ({\xzero + 2*\cw}, {\ytop - 1*\ch})
+      -- ({\xzero + 3*\cw}, {\ytop - 1*\ch}) -- ({\xzero + 3*\cw}, {\ytop - 2*\ch})
+      -- ({\xzero + 4*\cw}, {\ytop - 2*\ch}) -- ({\xzero + 4*\cw}, {\ytop - 3*\ch})
+      -- ({\xzero + 5*\cw}, {\ytop - 3*\ch}) -- ({\xzero + 5*\cw}, {\ytop - 4*\ch})
+      -- ({\xzero + 6*\cw}, {\ytop - 4*\ch}) -- ({\xzero + 6*\cw}, {\ytop - 5*\ch});
+
+    % Compact two-row legend cleanly under Panel (a) with generous row and column separation
+    \fill[exactbg] (0.02, -0.06) rectangle ++(0.20, 0.17);
+    \draw[exactfg!60, line width=0.55pt] (0.02, -0.06) rectangle ++(0.20, 0.17);
+    \node[anchor=west, font=\scriptsize] at (0.27, 0.025) {Exported exact};
+
+    \fill[exactbg!55] (3.20, -0.06) rectangle ++(0.20, 0.17);
+    \draw[softborder] (3.20, -0.06) rectangle ++(0.20, 0.17);
+    \node[anchor=west, font=\scriptsize] at (3.45, 0.025) {Internal exact ($1\!\le\!k\!<\!q$)};
+
+    \fill[collapsebg] (0.02, -0.44) rectangle ++(0.20, 0.17);
+    \draw[accent, line width=0.8pt] (0.02, -0.44) rectangle ++(0.20, 0.17);
+    \node[anchor=west, font=\scriptsize] at (0.27, -0.355) {$0^{*}$: Exported $I_k\!=\!\Lambda^k$};
+
+    \fill[softbg] (3.20, -0.44) rectangle ++(0.20, 0.17);
+    \draw[softborder] (3.20, -0.44) rectangle ++(0.20, 0.17);
+    \node[anchor=west, font=\scriptsize] at (3.45, -0.355) {Terminal $k\!=\!q$ ($H^q\!\neq\!0$)};
+  \end{scope}
+
+  % ==================== Panel (b): Uniform Cohomology Bounds vs Dimension Parameter q ====================
+  \begin{scope}[shift={(8.25, 0.40)}]
+    \def\pw{7.05}
+    \def\ph{3.00}
+
+    \node[anchor=south, font=\small\bfseries, text=accent] at (0.5*\pw, {\ph + 0.22}) {(b) Symbol Cohomology vs.\ Dimension $q$};
+
+    % Background grid (y-axis 0..80 so upper-left legend clears the red curve and all markers)
+    \fill[softbg!60] (0,0) rectangle (\pw,\ph);
+    \foreach \yval in {10,20,30,40,50,60,70,80} {
+      \pgfmathsetmacro{\yy}{\yval/80*\ph}
+      \draw[softborder!70, line width=0.35pt] (0,\yy) -- (\pw,\yy);
+    }
+    \foreach \yval in {0,20,40,60,80} {
+      \pgfmathsetmacro{\yy}{\yval/80*\ph}
+      \node[anchor=east, inner sep=1.5pt, font=\scriptsize, text=muted] at (-0.08,\yy) {\yval};
+    }
+
+    \foreach \q in {3,...,10} {
+      \pgfmathsetmacro{\xx}{(\q-3)/7*\pw}
+      \draw[softborder!50, line width=0.3pt] (\xx,0) -- (\xx,\ph);
+      \node[anchor=north, inner sep=1.5pt, font=\scriptsize, text=muted] at (\xx,-0.06) {\q};
+    }
+
+    % Axes
+    \draw[black!75, line width=0.7pt] (0,0) -- (\pw,0);
+    \draw[black!75, line width=0.7pt] (0,0) -- (0,\ph);
+    \node[anchor=north, inner sep=1.5pt, font=\scriptsize] at (0.5*\pw, -0.46) {Dimension parameter $q$};
+    \node[font=\scriptsize, rotate=90] at (-0.82, 0.5*\ph) {$\dim_{\R} H^k(\xi)$};
+
+    % Curve 1: BD I (2,q): C(q+1,2)-2 = {4,8,13,19,26,34,43,53}
+    \draw[obstructionfg, line width=1.45pt]
+      (0.000, {4/80*\ph}) -- ({1/7*\pw}, {8/80*\ph}) -- ({2/7*\pw}, {13/80*\ph})
+      -- ({3/7*\pw}, {19/80*\ph}) -- ({4/7*\pw}, {26/80*\ph}) -- ({5/7*\pw}, {34/80*\ph})
+      -- ({6/7*\pw}, {43/80*\ph}) -- (\pw, {53/80*\ph});
+    \foreach \q/\d in {3/4, 4/8, 5/13, 6/19, 7/26, 8/34, 9/43, 10/53} {
+      \pgfmathsetmacro{\xx}{(\q-3)/7*\pw}
+      \pgfmathsetmacro{\yy}{\d/80*\ph}
+      \fill[obstructionfg] (\xx,\yy) circle (1.7pt);
+    }
+
+    % Curve 2: A III (3,q): dim H^3 >= 5 (dashed blue with properly positioned square markers)
+    \pgfmathsetmacro{\yfive}{5/80*\ph}
+    \draw[accent, line width=1.15pt, dashed] (0,\yfive) -- (\pw,\yfive);
+    \foreach \q in {3,...,10} {
+      \pgfmathsetmacro{\xx}{(\q-3)/7*\pw}
+      \coordinate (sq\q) at (\xx,\yfive);
+      \fill[accent] ([xshift=-1.3pt,yshift=-1.3pt]sq\q) rectangle ([xshift=1.3pt,yshift=1.3pt]sq\q);
+    }
+
+    % Curve 3: A III (2,q): dim H^2 >= 2 (dotted slate-blue)
+    \pgfmathsetmacro{\ytwo}{2/80*\ph}
+    \draw[accent!65!black, line width=1.1pt, densely dotted] (0,\ytwo) -- (\pw,\ytwo);
+
+    % Curve 4: C II (1,q) for q>=4: exact vanishing H^1=H^2=H^3=0 (green solid line from q=4..10)
+    \pgfmathsetmacro{\xqfour}{(4-3)/7*\pw}
+    \draw[exactfg, line width=1.65pt] (\xqfour, 0) -- (\pw, 0);
+    \foreach \q in {4,...,10} {
+      \pgfmathsetmacro{\xx}{(\q-3)/7*\pw}
+      \fill[exactfg] (\xx, 0) circle (1.6pt);
+    }
+
+    % Measured upper-left legend box: tabular sizing guarantees row separation, frame padding, and curve clearance
+    \node[
+      anchor=north west,
+      draw=softborder,
+      fill=white,
+      fill opacity=0.97,
+      text opacity=1,
+      line width=0.55pt,
+      inner sep=2.8pt,
+      font=\scriptsize
+    ] at (0.10, {\ph - 0.06}) {%
+      \begin{tabular}{@{}c@{\hspace{3.5pt}}l@{}}
+        \tikz[baseline=-0.5ex]{\draw[obstructionfg, line width=1.35pt] (0,0) -- (0.30,0); \fill[obstructionfg] (0.15,0) circle (1.4pt);} &
+        \textcolor{obstructionfg}{$\BDI(2,q)$: $\dim H^2\!\ge\!\tbinom{q+1}{2}\!-\!2$} \\[2.5pt]
+        \tikz[baseline=-0.5ex]{\draw[accent, line width=1.1pt, dashed] (0,0) -- (0.30,0); \fill[accent] (0.15,0) ++(-1.2pt,-1.2pt) rectangle ++(2.4pt,2.4pt);} &
+        \textcolor{accent}{$\AIII(3,q)$: $\dim H^3\!\ge\!5$ (rk-1)} \\[1.5pt]
+        \tikz[baseline=-0.5ex]{\draw[accent!65!black, line width=1.1pt, densely dotted] (0,0) -- (0.30,0);} &
+        \textcolor{accent!65!black}{$\AIII(2,q)$: $\dim H^2\!\ge\!2$ (rk-1)} \\[1.5pt]
+        \tikz[baseline=-0.5ex]{\draw[exactfg, line width=1.5pt] (0,0) -- (0.30,0); \fill[exactfg] (0.15,0) circle (1.4pt);} &
+        \textcolor{exactfg}{$\CII$: exact $H^{1,2,3}\!=\!0$ ($q\!\ge\!4$)}
+      \end{tabular}%
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{\textbf{Uniform symbol behavior across dimension parameter $q$.}
+\textbf{(a)} $\CII(1,q) = \HH\mathrm{P}^q$: shading marks exactness and collapse (bold green and $0^{*}$: exported Lean theorems; light green: internal Lean model exactness for $1 \le k < q$, including $k=1$ at $q=2$; gray: terminal degree $k=q$ with paper-only nonzero cohomology $\dim_{\R} H^q = \frac{q+2}{q+1}\binom{2q}{q}$, giving $3, 8, 25, 84$ at $q = 1, 2, 3, 4$). Printed integers give the paper-only real quotient dimensions $(k+1)\bigl(\binom{2q}{k} - \binom{2q}{k-2}\bigr)$ ($0 \le k \le q$) and $0$ ($k > q$), not formalized numeric declarations.
+\textbf{(b)} Formal symbol-cohomology bounds and exact vanishing for $3 \le q \le 10$: $\dim_{\R} H^2(\xi) \ge \binom{q+1}{2}-2$ for all $\xi \neq 0$ in $\BDI(2,q)$, matrix-rank-one lower bounds in $\AIII(2,q)$ and $\AIII(3,q)$, and exact $H^1 = H^2 = H^3 = 0$ for all $\xi \neq 0$ in $\CII(1,q)$ ($q \ge 4$).}
+\label{fig:hero}
+\end{figure}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Generalized self-duality equations in higher dimensions replace the four-dimensional anti-self-dual curvature condition $F_A \in \Lambda^2_- T^*M$ with the requirement that the curvature two-form of a connection take values in a distinguished subbundle $\mathfrak{h} \subset \Lambda^2 T^*M$ determined by a $G$-structure or holonomy reduction~\cite{CDFN83,CapriaSalamon88,ReyesCarrion98}. To study the local linear algebra underlying such instanton complexes, Reyes Carri\'on~\cite{ReyesCarrion98} (following Salamon's complex on quaternionic manifolds~\cite{Salamon82,Salamon86}) associates to the pointwise Lie-algebra subspace $K = \mathfrak{h} \le \Lambda^2 V^*$ on $V = T_o M$ the homogeneous exterior ideal $I = (K) \subset \Lambda^\bullet V^*$ and, for each nonzero \emph{real} covector $\xi \in V \setminus \{0\}$ identified with a one-form via the Euclidean inner product, the linear symbol complex
+\begin{equation}
+\label{eq:symbol-complex}
+0 \longrightarrow \R \xrightarrow{\;\xi \wedge \cdot\;} Q_1(K) \xrightarrow{\;\xi \wedge \cdot\;} Q_2(K) \xrightarrow{\;\xi \wedge \cdot\;} Q_3(K) \xrightarrow{\;\xi \wedge \cdot\;} Q_4(K) \longrightarrow \cdots,
+\end{equation}
+where $Q_k(K) := \Lambda^k V^* / I_k(K)$ (with $I_0 = 0$, $I_1 = 0$, $I_2 = K$). Throughout this paper, $H^k(K, \xi)$ denotes solely the algebraic cohomology (defect of exactness) of~\eqref{eq:symbol-complex} at $Q_k(K)$. In global instanton gauge theory, an infinitesimal connection variation is a one-form, so in a global differential complex $\Omega^0 \xrightarrow{d_A} \Omega^1 \xrightarrow{D_1} \Omega^2/I_2 \xrightarrow{D_2} \cdots$ (twisted by the adjoint bundle) the formal tangent space modulo gauge sits in degree~$1$ ($\ker D_1 / \im d_A$) and, when a deformation complex extends further, the formal obstruction space sits in degree~$2$ ($\ker D_2 / \im D_1$)~\cite{ReyesCarrion98,Salamon86,Spacil10}. Neither of those global spaces is a pointwise symbol cohomology group $H^k(K,\xi)$; rather, vanishing of $H^k(K,\xi)$ for every $\xi \in V \setminus \{0\}$ is the algebraic exactness condition at degree~$k$ of the principal symbol sequence.
+
+On irreducible compact symmetric spaces $G/H$ in Cartan's classification~\cite{Helgason01}, the isotropy representation embeds $\mathfrak{h} \hookrightarrow \mathfrak{so}(V) \cong \Lambda^2 V^*$ canonically via the invariant metric on $V = T_o(G/H)$. While symbol dimensions and exactness for individual low-dimensional spaces can be checked by finite linear algebra, establishing behavior \emph{uniformly in the dimension parameter $q$} requires algebraic arguments valid for all $q$ simultaneously. Here we study three classical compact symmetric-space families of fixed symmetric-space rank ($\min(p,q) \in \{1,2,3\}$) and unbounded dimension parameter $q$:
+\[
+\BDI(2,q) = \frac{\mathrm{SO}(2+q)}{\mathrm{SO}(2)\times\mathrm{SO}(q)},
+\quad
+\AIII(p,q) = \frac{\mathrm{SU}(p+q)}{\mathrm{S}(\mathrm{U}(p)\times\mathrm{U}(q))},
+\quad
+\CII(1,q) = \frac{\mathrm{Sp}(1+q)}{\mathrm{Sp}(1)\times\mathrm{Sp}(q)} = \HH\mathrm{P}^q,
+\]
+having symmetric-space ranks $2$, $p \in \{2,3\}$ (for $q \ge p$), and $1$, respectively. (For $\AIII(p,q)$, the complex matrix rank of a covector $\xi \in \C^{p \times q}$ is a separate notion from both the symmetric-space rank and the dimension parameter $q$.)
+
+\begin{theorem}[Main Results]
+\label{thm:main}
+Let $V = \R^\iota$ be a finite-dimensional real Euclidean space, and for any subspace $K \le \Lambda^2 V^*$ let $I_2(K) = K$, $I_3(K) = \Span\{\xi \wedge \omega : \xi \in V,\ \omega \in K\}$, and $I_4(K) = \Span\{\xi \wedge \omega : \xi \in V,\ \omega \in I_3(K)\}$. Denote by $H^k(K,\xi)$ the cohomology of~\eqref{eq:symbol-complex} at $Q_k(K)$.
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2.2em, itemsep=3pt]
+\item \textbf{Formalized $Q_1$ primeness criterion.} For every finite index set $\iota$ and every subspace $K \le \Lambda^2(\R^\iota)^*$,
+\[
+\bigl(\forall \xi \in \R^\iota \setminus \{0\},\ H^1(K,\xi) = 0\bigr)
+\;\Longleftrightarrow\;
+\bigl(\forall \xi,\eta \in \R^\iota,\ \xi \wedge \eta \in K \implies \xi \wedge \eta = 0\bigr).
+\]
+\item \textbf{Uniform Type~$\BDI(2,q)$ lower bound.} For every integer $q \ge 3$ and every nonzero covector $\xi \in \R^{2 \times q}$, the symbol complex of $K_{\BDI}(2,q)$ admits $\binom{q+1}{2} - 2$ linearly independent cocycles in $H^2(K_{\BDI}(2,q), \xi)$; in particular,
+\[
+\dim_{\R} H^2\bigl(K_{\BDI}(2,q), \xi\bigr) \;\ge\; \binom{q+1}{2} - 2 \qquad (\forall q \ge 3,\ \forall \xi \neq 0).
+\]
+\item \textbf{Uniform Type~$\AIII(2,q)$ and $\AIII(3,q)$ lower bounds.} For every integer $q \ge 3$:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.8em]
+\item there exists a nonzero covector $\xi \in \C^{2 \times q}_{\R}$ such that $\dim_{\R} H^2\bigl(K_{\AIII}(2,q), \xi\bigr) \ge 2$;
+\item there exists a nonzero covector $\xi \in \C^{3 \times q}_{\R}$ such that $\dim_{\R} H^3\bigl(K_{\AIII}(3,q), \xi\bigr) \ge 5$.
+\end{enumerate}
+\item \textbf{Low-degree exactness and collapse for $\HH\mathrm{P}^q = \CII(1,q)$.} For the quaternionic isotropy subspace $K_{\CII}(1,q) \le \Lambda^2(\HH^q_{\R})^*$:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.8em]
+\item $I_3\bigl(K_{\CII}(1,2)\bigr) = \Lambda^3(\HH^2_{\R})^*$ and $I_4\bigl(K_{\CII}(1,3)\bigr) = \Lambda^4(\HH^3_{\R})^*$;
+\item for $q = 3$ and every nonzero $\xi \in \HH^3_{\R}$, $H^1(K_{\CII}(1,3), \xi) = H^2(K_{\CII}(1,3), \xi) = 0$;
+\item for every $q \ge 4$ and every nonzero $\xi \in \HH^q_{\R}$,
+\[
+H^1\bigl(K_{\CII}(1,q), \xi\bigr) = H^2\bigl(K_{\CII}(1,q), \xi\bigr) = H^3\bigl(K_{\CII}(1,q), \xi\bigr) = 0.
+\]
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:summary} summarizes the algebraic regimes established by Theorem~\ref{thm:main}(2)--(4) across the three selected families.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Family & Isotropy representation & Rank & $\dim_{\R} V$ & Covector scope & Proved symbol result \\
+\midrule
+$\BDI(2,q)$ & $\mathfrak{so}(2)\oplus\mathfrak{so}(q)$ on $\R^{2\times q}$ & $2$ & $2q$ & All $\xi \neq 0$ & $\dim H^2(\xi) \ge \binom{q+1}{2}-2$ ($q \ge 3$) \\
+$\AIII(2,q)$ & $\mathfrak{s}(\mathfrak{u}(2)\oplus\mathfrak{u}(q))$ on $\C^{2\times q}_{\R}$ & $2$ & $4q$ & Exist.\ (rk-1 $\xi$) & $\dim H^2(\xi) \ge 2$ ($q \ge 3$) \\
+$\AIII(3,q)$ & $\mathfrak{s}(\mathfrak{u}(3)\oplus\mathfrak{u}(q))$ on $\C^{3\times q}_{\R}$ & $3$ & $6q$ & Exist.\ (rk-1 $\xi$) & $\dim H^3(\xi) \ge 5$ ($q \ge 3$) \\
+$\CII(1,q)$ & $\mathfrak{sp}(1)\oplus\mathfrak{sp}(q)$ on $\HH^q_{\R}$ & $1$ & $4q$ & All $\xi \neq 0$ & $I_3\!=\!\Lambda^3$ ($q\!=\!2$); $I_4\!=\!\Lambda^4$ \& $H^{1,2}\!=\!0$ ($q\!=\!3$); \\
+ & & & & & $H^1=H^2=H^3=0$ ($q \ge 4$) \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Summary of the uniform-in-$q$ symbol theorems in Theorem~\ref{thm:main}(2)--(4). ``Rank'' denotes the symmetric-space rank $\min(p,q)$ for $q \ge p$.}
+\label{tab:summary}
+\end{table}
+
+\subsection{Scope, prior literature, and geometric interpretation}
+\label{subsec:scope}
+To separate our algebraic symbol results cleanly from prior theorems and global geometry, we record five explicit boundaries.
+\begin{enumerate}[label=(\roman*), leftmargin=2.1em, itemsep=2.5pt]
+\item \emph{Relation to prior literature.} Theorem~\ref{thm:main} is a self-contained algebraic study of three fixed-rank families uniformly in $q$ (giving cohomology lower bounds for $\BDI(2,q)$ and $\AIII(p,q)$, and exactness/collapse for $\CII(1,q)$), rather than a complete classification of all classical symmetric spaces or the resolution of a named open conjecture. Three direct connections with existing literature should be distinguished:
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt]
+\item Theorem~\ref{thm:main}(1) is a self-contained, formally verified coordinate proof of an existing characterization: Zhang~\cite[Section~2.1, Definition~2 and Example~3]{Zhang23} already identifies exactness at $\Lambda^1 V^*$ for every nonzero real covector with \emph{primeness} of $K$ (since Zhang defines the rank of a two-form as half the skew-map rank, containing no rank-$1$ two-form means precisely containing no nonzero decomposable $\xi \wedge \eta$). Over $\C$, Papadima and Suciu~\cite{PapadimaSuciu15} formulate the corresponding resonance/Pl\"ucker criterion via the annihilator of $K$; neither criterion yields the higher-degree real bounds of Theorem~\ref{thm:main}(2)--(3).
+\item In Section~\ref{sec:cii}, our complexified quotient $Q_k \otimes_{\R} \C \cong \Sym^k(\C^2) \otimes (\Lambda^k E / L \Lambda^{k-2} E)$ differs essentially from Salamon's quaternionic complex $\Sym^k H \otimes \Lambda^k E$~\cite{Salamon86,CapriaSalamon88,Spacil10}: Salamon's complex quotients only by the right-action ideal $\mathfrak{sp}(q)$, whereas $K_{\CII}(1,q) = \mathfrak{sp}(1) \oplus \mathfrak{sp}(q)$ also quotients out the left $\mathfrak{sp}(1)$ action, introducing the three symplectic relations $\{\Omega_x,\Omega_{xy},\Omega_y\}$ and forcing the primitive quotient $\Lambda^k E / L \Lambda^{k-2} E$. Consequently, ellipticity of Salamon's complex does not settle exactness of~\eqref{eq:symbol-complex} for $K_{\CII}(1,q)$.
+\item For any semisimple symmetric pair $(\mathfrak{g}, \mathfrak{k})$ with irreducible complexified isotropy module $\mathfrak{p}_{\C}$ (a hypothesis satisfied by $\CII(1,q)$), Han~\cite[Theorem~4.7]{Han06} and Kumar~\cite[Theorem~3.3]{Kumar10} already determine the graded $\mathfrak{k}_{\C}$-module structure of $\Lambda^\bullet \mathfrak{p}_{\C} / \langle C_1 \rangle$, where $C_1 \subset \Lambda^2 \mathfrak{p}_{\C}$ corresponds to $\mathfrak{k}_{\C}$ under the invariant metric. That graded-module identification does not analyze the cohomology of multiplication by a fixed real covector $\xi \in V \setminus \{0\}$; our two-color straightening furnishes an explicit coordinate model tailored to the Koszul lift of Section~\ref{subsec:cii-koszul}.
+\end{itemize}
+\item \emph{Collapse versus terminal cohomology on $\HH\mathrm{P}^q$.} A vanishing \emph{next} quotient $Q_{q+1} = 0$ makes every element of $Q_q$ closed ($D_\xi Q_q = 0$), which by itself does not determine whether $D_\xi : Q_{q-1} \to Q_q$ is surjective (for example, when $K = 0$ on $\R^q$, one has $Q_{q+1} = 0$ yet $H^q(\xi) = 0$). For $K_{\CII}(1,q)$, however, the paper-only Euler-characteristic computation in Remark~\ref{rem:cii-dims}(a) combines exactness at $Q_0, \dots, Q_{q-1}$ with the quotient dimensions $\dim_{\R} Q_k$ to prove
+\[
+\dim_{\R} H^q\bigl(K_{\CII}(1,q), \xi\bigr) = \frac{q+2}{q+1}\binom{2q}{q} \;>\; 0 \qquad (\forall q \ge 1,\ \forall \xi \in \HH^q_{\R} \setminus \{0\}).
+\]
+In the first four cases:
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+\item $q = 1$ ($\HH\mathrm{P}^1 = S^4$, $1 \to 4 \to 0$): $K_{\CII}(1,1) = \mathfrak{so}(4) \cong \Lambda^2 \R^4$, so $Q_2 = 0$ and $\dim_{\R} H^1(\xi) = 4 - 1 = 3$;
+\item $q = 2$ ($1 \to 8 \to 15 \to 0$, exact at $Q_1$): $Q_3 = 0$ and $\dim_{\R} H^2(\xi) = 15 - (8 - 1) = 8$;
+\item $q = 3$ ($1 \to 12 \to 42 \to 56 \to 0$, exact at $Q_1, Q_2$): $Q_4 = 0$ and $\dim_{\R} H^3(\xi) = 56 - (42 - (12 - 1)) = 25$;
+\item $q = 4$ ($1 \to 16 \to 81 \to 192 \to 210 \to 0$, exact at $Q_1, Q_2, Q_3$): $Q_5 = 0$ and $\dim_{\R} H^4(\xi) = 84$.
+\end{itemize}
+Hence exactness through degree~$3$ holds specifically for $q \ge 4$, and exactness of a prefix does not by itself construct a finite elliptic completion.
+\item \emph{Real symbols versus complex covectors and curved manifolds.} All four parts of Theorem~\ref{thm:main} are purely linear-algebraic results for nonzero \emph{real} covectors $\xi \in V \setminus \{0\}$ on the flat Euclidean tangent space $V = T_o(G/H)$. Constructing a global differential complex $d_A : \Omega^k \to \Omega^{k+1}/I_{k+1}$ on a curved manifold requires additional torsion and curvature integrability conditions ($d_A^2 \equiv 0 \pmod I$), and computing global moduli dimensions or analytical indices~\cite{Spacil10} lies outside this paper. Likewise, while real descent (Lemma~\ref{lem:cii-complex-gen}(b)) allows us to act by a \emph{real} covector on complexified forms, allowing an arbitrary nonzero \emph{complex} covector $\xi_{\C} \in V_{\C} \setminus \{0\}$ changes the problem completely: for example, in $K_{\CII}^{\C}(q)$ the right-action relation $x_0 \wedge y_0 \in K_{\CII}^{\C}(q)$ shows that $y_0$ represents a nonzero degree-$1$ cohomology class at the complex covector $x_0$.
+\item \emph{Universal versus existential covector quantification.} In Theorem~\ref{thm:main}(2) and~(4), the conclusions hold for \emph{every} nonzero real covector $\xi \neq 0$ (uniform non-exactness for $\BDI(2,q)$ at $q \ge 3$, exactness at $Q_1, Q_2$ for $\CII(1,3)$, and exactness at $Q_1, Q_2, Q_3$ for $\CII(1,q)$ at $q \ge 4$). In Theorem~\ref{thm:main}(3), the exported statements assert existence of a nonzero real $\xi$, witnessed in Section~\ref{sec:aiii} by a matrix-rank-one covector; a single witness suffices to refute symbol exactness, while higher-matrix-rank covectors are not addressed.
+\item \emph{Formalization boundaries: exported theorems, internal lemmas, and paper-only results.} Throughout the text we maintain a strict three-way distinction:
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt]
+\item \emph{Exported Lean theorems:} the four statements of Theorem~\ref{thm:main}(1)--(4), which match the specification file \texttt{Challenge.lean} literally (Section~\ref{sec:verification}).
+\item \emph{Internal Lean lemmas:} auxiliary results proved in our Lean library and imported by \texttt{Main} but not exported in \texttt{Challenge.lean}---notably \texttt{cii\_canonical\_one} and \texttt{cii\_transport} (which prove $H^1(K_{\CII}(1,q), \xi) = 0$ for all $q \ge 2$, including $q = 2$), \texttt{primitiveQuotEquiv} (the colored-word equivalence), \texttt{cii\_middle\_word\_ideal} (word-model collapse for all $q \ge 1$), and \texttt{ciiKC\_exact\_iff} (exactness in complexified coefficient arrays for all $1 \le k < q$), transferred to the literal real quadratic, cubic, and quartic pieces by \texttt{cii\_eval\_higher}, \texttt{cii\_quadratic\_exact\_transfer}, and \texttt{cii\_degree\_collapse}.
+\item \emph{Paper-only consequences:} derivations in the prose that are not formalized in Lean, namely the closed-form real quotient dimension formula and 36 numeric cells of Figure~\ref{fig:hero}(a) and Remark~\ref{rem:cii-dims}, the terminal cohomology formula $\dim_{\R} H^q = \frac{q+2}{q+1}\binom{2q}{q} > 0$ (giving $3, 8, 25, 84$ for $q = 1, 2, 3, 4$), the separating functional showing $x_0 \wedge x_1 \wedge y_2 \notin I_3(K_{\BDI}(2,3))$ (Remark~\ref{rem:bdi-cubic}), and the equality $\dim_{\R} \ker F = 2$ for $\BDI(2,q)$ at $q \ge 3$ (Remark~\ref{rem:bdi-ker}).
+\end{itemize}
+\end{enumerate}
+
+\subsection{Overview of proof methods}
+\label{subsec:overview}
+Each result relies on a self-contained algebraic mechanism, unconditional over $\R$ with no genericity assumptions or computer-assisted matrix certificates:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+\item \emph{$Q_1$ primeness criterion (Section~\ref{sec:prelim}):} Direct expansion of $\xi \wedge \eta = 0$ via $2 \times 2$ coordinate minors and a single nonzero pivot $\xi_p \neq 0$.
+\item \emph{Type~$\BDI(2,q)$ (Section~\ref{sec:bdi}):} Every symmetric mixed $(1,1)$-form $[M] = \sum_{i,j} M_{ij} x_i \wedge y_j$ is an automatic $D_\xi$-cocycle for \emph{every} $\xi$. Combining the real and imaginary parts of a complex minor equation $z \wedge w = 0$ shows that $[M] \in K + \xi \wedge \Lambda^1 V^*$ forces $M \in \Span\{I_q, a a^\top + b b^\top\}$ without any singular-value decomposition, yielding $\dim H^2(\xi) \ge \binom{q+1}{2} - 2$ immediately by rank-nullity.
+\item \emph{Type~$\AIII(2,q)$ and $\AIII(3,q)$ (Section~\ref{sec:aiii}):} A single right-action generator $L = \sum_r x_r \wedge y_r$ yields explicit closed cocycles in degrees~$2$ and~$3$. Evaluation on pairwise Hermitian-orthogonal rank-one matrix frames $Z = u d^\top$, $W = v e^\top$ ($v^* u = d^\top e = 0$) annihilates all of $K_{\AIII}(p,q)$ identically because $ZW^* = W^*Z = 0$, producing exact unimodular pairing matrices $I_2$ and $P$ uniformly for all $q \ge 3$.
+\item \emph{Type~$\CII(1,q)$ (Section~\ref{sec:cii}):} A phased quaternionic unitary matrix $U = DO \in \mathrm{Sp}(q)$ reduces any nonzero real $\xi$ to the canonical covector $\xi_0$. Complexification identifies $K_{\CII}(1,q) \otimes_{\R} \C$ with the span of right-action symmetric swaps and three left-action symplectic forms $\{\Omega_x, \Omega_{xy}, \Omega_y\}$. Two-color exterior straightening then produces an explicit isomorphism $Q_k \otimes_{\R} \C \cong \C[s,t]_k \otimes (\Lambda^k E / L \Lambda^{k-2} E)$ with canonical differential $d/2$, where $d = (s e_0 + t e_1) \wedge (\cdot)$ and $L = \Omega \wedge (\cdot)$. A six-line pair-state $\mathfrak{sl}_2$ commutator $[C,L] = (q-k)\Id$ yields both Hard Lefschetz injectivity for $k < q$ and equal-dimension surjectivity $L : \Lambda^{q-1} E \xrightarrow{\sim} \Lambda^{q+1} E$ (proving $I_3 = \Lambda^3$ at $q=2$ and $I_4 = \Lambda^4$ at $q=3$ purely algebraically). Finally, a division-free two-variable Koszul homotopy on two separate polynomial/exterior diagonals lifts exactness across the $L$-quotient for every $1 \le k < q$.
+\end{itemize}
+
+% ==============================================================================
+\section{Exterior-Quotient Symbol Framework and the \texorpdfstring{$Q_1$}{Q1} Primeness Criterion}
+\label{sec:prelim}
+% ==============================================================================
+
+Let $\iota$ be a finite index type and $V = \R^\iota$ equipped with the standard Euclidean inner product $\langle u, v \rangle = \sum_{i \in \iota} u_i v_i$ and coordinate basis $\{\varepsilon_i\}_{i \in \iota}$. Write $\Alt^k(V)$ for the space of alternating $k$-linear forms $V^k \to \R$ (identified with $\Lambda^k V^*$). Each vector $\xi \in V$ defines a one-form $\covec(\xi) \in \Alt^1(V)$ by $\covec(\xi)(v) = \langle \xi, v \rangle$. Conversely, every $\omega \in \Alt^1(V)$ satisfies $\omega = \covec(\eta)$ where $\eta_i = \omega(\varepsilon_i)$, by coordinate linearity.
+
+\subsection{Exterior multiplication and ideal pieces}
+We define left exterior multiplication $\wedge_\xi : \Alt^k(V) \to \Alt^{k+1}(V)$ by the shuffle sum over cosets of $S_1 \times S_k$ in $S_{k+1}$ (determinant normalization, with no factorial prefactor).
+
+\begin{lemma}[Signed insertion formula]
+\label{lem:wedge-insert}
+For every $\xi \in V$, $\omega \in \Alt^k(V)$, and $(v_0, \dots, v_k) \in V^{k+1}$,
+\begin{equation}
+\label{eq:wedge-insert}
+(\xi \wedge \omega)(v_0, \dots, v_k)
+= \sum_{j=0}^{k} (-1)^j \langle \xi, v_j \rangle \, \omega(v_0, \dots, \widehat{v_j}, \dots, v_k).
+\end{equation}
+In particular, $(\xi \wedge \covec(\eta))(u,v) = \langle \xi, u \rangle \langle \eta, v \rangle - \langle \xi, v \rangle \langle \eta, u \rangle$, and $\xi \wedge (\xi \wedge \omega) = 0$ for all $\xi, \omega$.
+\end{lemma}
+
+\begin{proof}
+Each left coset of $S_1 \times S_k$ in $S_{k+1}$ has a unique representative that sends $0 \mapsto j$ and maps $\{1,\dots,k\}$ increasingly onto $\{0,\dots,k\} \setminus \{j\}$. Moving $j$ to slot~$0$ requires $j$ adjacent transpositions, contributing sign $(-1)^j$, while any reordering inside the complementary $k$-block is absorbed by the alternating property of $\omega$. Thus each coset contributes $(-1)^j \langle \xi, v_j \rangle \omega(v_0, \dots, \widehat{v_j}, \dots, v_k)$ with multiplier~$1$. For $\xi \wedge (\xi \wedge \omega)$, iterating~\eqref{eq:wedge-insert} pairs every unordered index pair $\{j < l\}$ with opposite signs $(-1)^{j + (l-1)} + (-1)^{l + j} = 0$.
+\end{proof}
+
+Throughout the paper, juxtaposition of one-forms denotes iterated left exterior multiplication under~\eqref{eq:wedge-insert}. Because every one-form equals $\covec(\eta)$ for some $\eta \in V$, the subspaces
+\[
+I_2(K) := K, \quad
+I_3(K) := \Span_{\R}\{\xi \wedge \omega : \xi \in V,\ \omega \in K\}, \quad
+I_4(K) := \Span_{\R}\{\xi \wedge \omega : \xi \in V,\ \omega \in I_3(K)\}
+\]
+are precisely the degree-$2$, $3$, and $4$ homogeneous components of the exterior ideal $(K) \subset \Lambda^\bullet V^*$. Setting $Q_k(K) := \Alt^k(V)/I_k(K)$ (with $I_0 = I_1 = 0$), Lemma~\ref{lem:wedge-insert} ensures that $\xi \wedge \cdot$ preserves $I_\bullet(K)$ and induces a cochain complex $D_\xi : Q_k(K) \to Q_{k+1}(K)$ with $D_\xi^2 = 0$.
+
+\begin{definition}[Exactness and independent cocycles]
+\label{def:exact-indep}
+For $K \le \Alt^2(V)$ and $\xi \in V$:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+\item $H^1(K,\xi) = 0$ (\emph{exactness at $Q_1$}) means: for all $\omega \in \Alt^1(V)$, $\xi \wedge \omega \in I_2(K)$ implies $\omega = c\,\covec(\xi)$ for some $c \in \R$.
+\item $H^2(K,\xi) = 0$ (\emph{exactness at $Q_2$}) means: for all $\omega \in \Alt^2(V)$, $\xi \wedge \omega \in I_3(K)$ implies $\omega - \xi \wedge \alpha \in I_2(K)$ for some $\alpha \in \Alt^1(V)$.
+\item $H^3(K,\xi) = 0$ (\emph{exactness at $Q_3$}) means: for all $\omega \in \Alt^3(V)$, $\xi \wedge \omega \in I_4(K)$ implies $\omega - \xi \wedge \beta \in I_3(K)$ for some $\beta \in \Alt^2(V)$.
+\item For $k \in \{2,3\}$, $K$ admits $m$ \emph{linearly independent $H^k(\xi)$ cocycles} if there exist $f_0,\dots,f_{m-1} \in \Alt^k(V)$ such that $\xi \wedge f_i \in I_{k+1}(K)$ for every $i$, and $\sum_{i=0}^{m-1} c_i f_i \in I_k(K) + \im(\xi \wedge \cdot)$ implies $c_0 = \cdots = c_{m-1} = 0$.
+\end{itemize}
+\end{definition}
+
+Every skew-symmetric endomorphism $T \in \mathfrak{so}(V)$ (satisfying $\langle Tu, v \rangle = -\langle u, Tv \rangle$) determines a two-form $\omega_T \in \Alt^2(V)$ by $\omega_T(u,v) := \langle Tu, v \rangle$. Using this identification, the three classical symmetric-space isotropy subspaces in Theorem~\ref{thm:main} are defined literally as follows:
+\begin{enumerate}[label=(\alph*), leftmargin=2.0em, itemsep=3pt]
+\item \textbf{Type $\BDI(2,q)$:} On $V = \R^{2 \times q}$, $K_{\BDI}(2,q)$ is the span of all $\omega_T$ arising from $T(X) = AX - XB$ with $A \in \mathfrak{so}(2)$ ($A^\top = -A$) and $B \in \mathfrak{so}(q)$ ($B^\top = -B$).
+\item \textbf{Type $\AIII(p,q)$:} On $V = \C^{p \times q}_{\R}$ (with real inner product $\langle Z, W \rangle = \operatorname{Re}\tr(Z W^*)$), $K_{\AIII}(p,q)$ is the span of all $\omega_T$ arising from $T(Z) = AZ - ZB$ with $A \in \mathfrak{u}(p)$ ($A^* = -A$) and $B \in \mathfrak{u}(q)$ ($B^* = -B$). Notice that the diagonal central circle $(i\theta I_p, i\theta I_q)$ acts trivially on $Z \mapsto AZ - ZB$; hence whenever $p+q > 0$, imposing the unimodularity condition $\tr(A) + \tr(B) = 0$ of $\mathfrak{s}(\mathfrak{u}(p) \oplus \mathfrak{u}(q))$ yields the exact same subspace $K_{\AIII}(p,q)$.
+\item \textbf{Type $\CII(1,q)$:} On $V = \HH^q_{\R}$ (viewed as quaternion rows $Z = (Z_0, \dots, Z_{q-1}) \in \HH^q$ with real inner product $\langle Z, W \rangle = \sum_{a=0}^{q-1} \operatorname{Re}(Z_a \overline{W}_a)$), $K_{\CII}(1,q)$ is the span of all $\omega_T$ arising from $(T Z)_a = \alpha Z_a - \sum_{j=0}^{q-1} Z_j B_{ja}$ with $\alpha \in \mathfrak{sp}(1)$ ($\overline{\alpha} = -\alpha$) and $B \in \mathfrak{sp}(q)$ ($\overline{B}_{ja} = -B_{aj}$).
+\end{enumerate}
+
+\subsection{Proof of Theorem~\ref{thm:main}(1)}
+Theorem~\ref{thm:main}(1) is a self-contained real-coordinate proof of the primeness characterization of degree-$1$ symbol exactness due to Zhang~\cite[Section~2.1, Definition~2 and Example~3]{Zhang23} (see also Papadima--Suciu~\cite{PapadimaSuciu15} for the complex resonance analogue).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(1)}]
+($\Rightarrow$) Suppose $H^1(K,\xi) = 0$ for every $\xi \neq 0$, and let $\xi,\eta \in \R^\iota$ satisfy $\xi \wedge \covec(\eta) \in K$. If $\xi = 0$, then $\xi \wedge \covec(\eta) = 0$ immediately by~\eqref{eq:wedge-insert}. If $\xi \neq 0$, then exactness at $Q_1$ yields $c \in \R$ with $\covec(\eta) = c\,\covec(\xi)$, so $\xi \wedge \covec(\eta) = c(\xi \wedge \covec(\xi)) = 0$ by Lemma~\ref{lem:wedge-insert}.
+
+($\Leftarrow$) Suppose every decomposable two-form $\xi \wedge \covec(\eta) \in K$ vanishes. Fix $\xi \neq 0$ and $\omega \in \Alt^1(\R^\iota)$ with $\xi \wedge \omega \in K$. Write $\omega = \covec(\eta)$. By hypothesis, $\xi \wedge \covec(\eta) = 0$. Since $\xi \neq 0$, there exists an index $p \in \iota$ with $\xi_p \neq 0$. Evaluating $\xi \wedge \covec(\eta) = 0$ on $(\varepsilon_p, \varepsilon_j)$ via Lemma~\ref{lem:wedge-insert} gives
+\[
+\xi_p \eta_j - \xi_j \eta_p = 0 \qquad (\forall j \in \iota),
+\]
+so $\eta_j = (\eta_p/\xi_p)\xi_j$ for all $j \in \iota$, and therefore $\omega = (\eta_p/\xi_p)\covec(\xi)$. (When $\iota = \emptyset$, there is no nonzero $\xi$ and every covector is zero, so both sides hold vacuously.)
+\end{proof}
+
+% ==============================================================================
+\section{Quadratic \texorpdfstring{$H^2$}{H2} Obstructions for Type \texorpdfstring{$\BDI(2,q)$}{BD I (2,q)}}
+\label{sec:bdi}
+% ==============================================================================
+
+Let $V = \R^{2 \times q}$ with $q \ge 3$, and denote the coordinate one-forms on the two rows by $x_i = \covec(\varepsilon_{(0,i)})$ and $y_i = \covec(\varepsilon_{(1,i)})$ for $0 \le i < q$. Define the pure-block generators
+\[
+O_{ij} := x_i \wedge x_j + y_i \wedge y_j \qquad (0 \le i, j < q),
+\]
+so that $O_{ii} = 0$ and $O_{ji} = -O_{ij}$. For any $q \times q$ real matrix $M = (M_{ij})$, write
+\[
+[M] := \sum_{i=0}^{q-1} \sum_{j=0}^{q-1} M_{ij}\, x_i \wedge y_j \;\in\; \Alt^2(\R^{2 \times q}).
+\]
+
+\begin{lemma}[Generators of $K_{\BDI}(2,q)$]
+\label{lem:bdi-gen}
+The subspace $K_{\BDI}(2,q)$ is spanned by $[\Id]$ and $\{O_{ij} : 0 \le i < j < q\}$. In particular, every $\kappa \in K_{\BDI}(2,q)$ has identical pure blocks and scalar mixed block: there exists $\lambda \in \R$ such that for all $0 \le i,j < q$,
+\begin{equation}
+\label{eq:bdi-block-struct}
+\kappa(\varepsilon_{(0,i)},\varepsilon_{(0,j)}) = \kappa(\varepsilon_{(1,i)},\varepsilon_{(1,j)})
+\qquad\text{and}\qquad
+\kappa(\varepsilon_{(0,i)},\varepsilon_{(1,j)}) = \lambda \delta_{ij}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The skew-symmetric matrix spaces $\mathfrak{so}(2)$ and $\mathfrak{so}(q)$ are spanned respectively by $A_0 = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and $B_{ij} = E_{ji} - E_{ij}$ ($i < j$). For $T(X) = A_0 X$, we have $(T u)_{0,j} = -u_{1,j}$ and $(T u)_{1,j} = u_{0,j}$, so $\langle T u, v \rangle = \sum_j (u_{0,j} v_{1,j} - u_{1,j} v_{0,j}) = [\Id](u,v)$. For $T(X) = -X B_{ij}$, we have $(T u)_{r,t} = \delta_{t,j} u_{r,i} - \delta_{t,i} u_{r,j}$, so $\langle T u, v \rangle = \sum_{r=0}^1 (u_{r,i} v_{r,j} - u_{r,j} v_{r,i}) = O_{ij}(u,v)$. Linearity of $T \mapsto \omega_T$ yields both inclusions, and evaluating $[\Id]$ and $O_{ij}$ on coordinate basis pairs gives~\eqref{eq:bdi-block-struct}.
+\end{proof}
+
+\begin{lemma}[Symmetric mixed cocycles]
+\label{lem:bdi-cycles}
+For every symmetric $q \times q$ matrix $M \in \Sym^2(\R^q)$ and every covector $\xi \in \R^{2 \times q}$,
+\[
+\xi \wedge [M] \;\in\; I_3\bigl(K_{\BDI}(2,q)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Define $\sigma_{ij} := x_i \wedge y_j + x_j \wedge y_i$ for $0 \le i, j < q$. Because $M_{ij} = M_{ji}$, we have $2[M] = \sum_{i,j} M_{ij} \sigma_{ij}$. By linearity in $\xi$, it suffices to show that $x_k \wedge \sigma_{ij}$ and $y_k \wedge \sigma_{ij}$ lie in $I_3(K_{\BDI}(2,q))$ for all $i,j,k$. Direct expansion gives
+\begin{align*}
+y_j \wedge O_{ki} + y_i \wedge O_{kj}
+&= (y_j \wedge x_k \wedge x_i + y_i \wedge x_k \wedge x_j) + (y_j \wedge y_k \wedge y_i + y_i \wedge y_k \wedge y_j) \\
+&= x_k \wedge x_i \wedge y_j + x_k \wedge x_j \wedge y_i
+= x_k \wedge \sigma_{ij},
+\end{align*}
+since swapping $i$ and $j$ makes $y_j \wedge y_k \wedge y_i + y_i \wedge y_k \wedge y_j = 0$ identically (even when $i,j,k$ coincide). By the same cancellation of pure $x$-cubic terms,
+\[
+y_k \wedge \sigma_{ij} = -x_j \wedge O_{ki} - x_i \wedge O_{kj}.
+\]
+Both right-hand sides lie in $I_3(K_{\BDI}(2,q))$ by Lemma~\ref{lem:bdi-gen}.
+\end{proof}
+
+\begin{remark}[Non-containment of general mixed cubics (paper-only)]
+\label{rem:bdi-cubic}
+Lemma~\ref{lem:bdi-cycles} applies specifically to \emph{symmetric} mixed two-forms; $I_3(K_{\BDI}(2,q))$ does not contain all mixed cubic forms. For example, at $q = 3$, order the coordinate one-forms as $(e_0, \dots, e_5) := (x_0, x_1, x_2, y_0, y_1, y_2)$ and define the linear functional $\lambda : \Lambda^3 V^* \to \R$ sending $\sum_{0 \le a < b < c \le 5} c_{abc}\, e_a \wedge e_b \wedge e_c$ to
+\[
+\lambda(\omega) := c_{015} - c_{024} + c_{123} - c_{345}.
+\]
+Because the four basis cubics $\{e_{015}, e_{024}, e_{123}, e_{345}\}$ have either $(2,1)$-type with three distinct column indices or $(0,3)$-type, $\lambda$ vanishes identically on all six generators $e_a \wedge [\Id]$ (each a sum of two mixed cubics with a repeated column index) and on every $e_a \wedge O_{ij}$ ($0 \le i < j < 3$) except possibly when $e_a = y_k$ with $\{i,j,k\} = \{0,1,2\}$. In those three remaining cases we have $y_2 \wedge O_{01} = e_{015} + e_{345}$, $y_1 \wedge O_{02} = e_{024} - e_{345}$, and $y_0 \wedge O_{12} = e_{123} + e_{345}$, on each of which $\lambda$ evaluates to $0$. Thus $\lambda$ vanishes on all of $I_3(K_{\BDI}(2,3))$, whereas $\lambda(x_0 \wedge x_1 \wedge y_2) = \lambda(e_{015}) = 1$, proving $x_0 \wedge x_1 \wedge y_2 \notin I_3(K_{\BDI}(2,3))$. (This separating functional is a paper-only check, not formalized in Lean.)
+\end{remark}
+
+\begin{lemma}[Complex-minor pivot and real Gram plane]
+\label{lem:bdi-gram}
+Let $\xi \in \R^{2 \times q} \setminus \{0\}$, let $a, b \in \R^q$ be the column vectors formed by the two rows of $\xi$ \textup{(so $a_i = \xi_{(0,i)}$ and $b_i = \xi_{(1,i)}$)}, and set $G_\xi := a a^\top + b b^\top \in \Sym^2(\R^q)$. If $M \in \Sym^2(\R^q)$ satisfies
+\[
+[M] \;\in\; K_{\BDI}(2,q) + \im(\xi \wedge \cdot),
+\]
+then $M \in \Span_{\R}\{I_q, G_\xi\}$.
+\end{lemma}
+
+\begin{proof}
+Write $[M] = \kappa + \xi \wedge \covec(\eta)$ with $\kappa \in K_{\BDI}(2,q)$ and $\eta \in \R^{2 \times q}$, denoting the column vectors formed by the two rows of $\eta$ by $c, d \in \R^q$ ($c_i = \eta_{(0,i)}$, $d_i = \eta_{(1,i)}$). Since $[M]$ vanishes on all pure pairs $(\varepsilon_{(r,i)}, \varepsilon_{(r,j)})$, evaluating on pure pairs yields
+\[
+\kappa(\varepsilon_{(0,i)}, \varepsilon_{(0,j)}) + (a_i c_j - a_j c_i) = 0, \qquad
+\kappa(\varepsilon_{(1,i)}, \varepsilon_{(1,j)}) + (b_i d_j - b_j d_i) = 0.
+\]
+By~\eqref{eq:bdi-block-struct}, the two pure blocks of $\kappa$ coincide, so
+\begin{equation}
+\label{eq:bdi-real-minor}
+a_i c_j - a_j c_i = b_i d_j - b_j d_i \qquad (\forall i, j).
+\end{equation}
+Evaluating $[M] = \kappa + \xi \wedge \covec(\eta)$ on mixed pairs $(\varepsilon_{(0,i)}, \varepsilon_{(1,j)})$ via~\eqref{eq:bdi-block-struct} gives
+\begin{equation}
+\label{eq:bdi-mixed-entry}
+M_{ij} = \lambda \delta_{ij} + a_i d_j - b_j c_i \qquad (\forall i, j).
+\end{equation}
+Symmetry $M_{ij} = M_{ji}$ is equivalent to
+\begin{equation}
+\label{eq:bdi-imag-minor}
+(a_i d_j - a_j d_i) + (b_i c_j - b_j c_i) = 0 \qquad (\forall i, j).
+\end{equation}
+Equations~\eqref{eq:bdi-real-minor} and~\eqref{eq:bdi-imag-minor} are precisely the real and imaginary parts of $z_i w_j - z_j w_i = 0$ for the complex vectors $z = a + ib$ and $w = c + id$ in $\C^q$. Since $\xi \neq 0$, there exists an index $t$ with $a_t^2 + b_t^2 > 0$. Defining
+\[
+u := \frac{a_t c_t + b_t d_t}{a_t^2 + b_t^2}, \qquad
+v := \frac{a_t d_t - b_t c_t}{a_t^2 + b_t^2},
+\]
+the identity $a_t \cdot \eqref{eq:bdi-real-minor}_{t,i} + b_t \cdot \eqref{eq:bdi-imag-minor}_{t,i}$ yields $c_i = u a_i - v b_i$, and $-b_t \cdot \eqref{eq:bdi-real-minor}_{t,i} + a_t \cdot \eqref{eq:bdi-imag-minor}_{t,i}$ yields $d_i = u b_i + v a_i$ for every $i$. Substituting into~\eqref{eq:bdi-mixed-entry} gives
+\[
+M_{ij} = \lambda \delta_{ij} + a_i(u b_j + v a_j) - b_j(u a_i - v b_i)
+= \lambda \delta_{ij} + v(a_i a_j + b_i b_j) = (\lambda I_q + v G_\xi)_{ij}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(2)}]
+Let $N := K_{\BDI}(2,q) + \im(\xi \wedge \cdot) \le \Alt^2(\R^{2 \times q})$ and consider the linear map
+\[
+F : \Sym^2(\R^q) \longrightarrow \Alt^2(\R^{2 \times q}) / N, \qquad F(M) := [M] \bmod N.
+\]
+By Lemma~\ref{lem:bdi-gram}, $\ker F \subseteq \Span_{\R}\{I_q, G_\xi\}$, so $\dim_{\R} \ker F \le 2$. Since $\dim_{\R} \Sym^2(\R^q) = \binom{q+1}{2}$, rank-nullity gives
+\[
+\dim_{\R}(\im F) = \binom{q+1}{2} - \dim_{\R} \ker F \;\ge\; \binom{q+1}{2} - 2.
+\]
+Choosing $\binom{q+1}{2} - 2$ linearly independent vectors in $\im F$ and lifting each to a representative $[M_r] \in \Alt^2(\R^{2 \times q})$ produces $\binom{q+1}{2} - 2$ forms that are $D_\xi$-cocycles by Lemma~\ref{lem:bdi-cycles} and linearly independent modulo $N$.
+\end{proof}
+
+\begin{remark}[The kernel of the mixed-form map (paper-only)]
+\label{rem:bdi-ker}
+As a paper-only refinement beyond the inequality $\dim_{\R} \ker F \le 2$ proved in Lean for Theorem~\ref{thm:main}(2), the inclusion $\ker F \subseteq \Span_{\R}\{I_q, G_\xi\}$ is in fact an equality: $[\Id] \in K_{\BDI}(2,q)$, and choosing $\eta$ with rows $(-b, a)$ gives $\xi \wedge \covec(\eta) = [G_\xi] - \sum_{i < j}(a_i b_j - a_j b_i) O_{ij} \equiv [G_\xi] \pmod{K_{\BDI}(2,q)}$. Moreover, for $q \ge 3$, $G_\xi$ is nonzero ($\tr G_\xi = \|a\|^2 + \|b\|^2 > 0$) while $\rk(G_\xi) \le 2 < q$, so $G_\xi$ cannot be a scalar multiple of $I_q$; thus $\dim_{\R} \ker F = 2$ for every $\xi \neq 0$.
+\end{remark}
+
+% ==============================================================================
+\section{Uniform Obstructions for Type \texorpdfstring{$\AIII(2,q)$}{A III (2,q)} and \texorpdfstring{$\AIII(3,q)$}{A III (3,q)}}
+\label{sec:aiii}
+% ==============================================================================
+
+Identify $V = \C^{p \times q}_{\R}$ with $\R^{p \times q \times 2}$, writing $Z_{ab} = X_{(a,b,0)} + i X_{(a,b,1)}$ for the $(a,b)$ complex entry of $Z \in \C^{p \times q}$. The real Euclidean inner product is $g(Z, W) = \operatorname{Re}\tr(Z W^*)$. Fix column~$0$ and abbreviate its real and imaginary coordinate one-forms by
+\[
+x_r := \covec(\varepsilon_{(r,0,0)}), \qquad y_r := \covec(\varepsilon_{(r,0,1)}), \qquad t_{r,0} := x_r, \quad t_{r,1} := y_r, \quad H_r := x_r \wedge y_r
+\]
+for $0 \le r < p$. Throughout this section we evaluate the symbol at the covector $\xi := x_0 \neq 0$ (whose complex matrix representation $E_{00} \in \C^{p \times q}$ has complex matrix rank~$1$).
+
+\begin{lemma}[Column generator and commuting rank-one frames]
+\label{lem:aiii-frame}
+Let $p, q \ge 1$.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.9em, itemsep=2pt]
+\item The two-form $L := \sum_{r=0}^{p-1} H_r = \sum_{r=0}^{p-1} x_r \wedge y_r$ belongs to $K_{\AIII}(p,q)$.
+\item If $Z, W \in \C^{p \times q}$ satisfy $Z W^* = 0$ and $W^* Z = 0$, then $\omega(Z, W) = 0$ for every $\omega \in K_{\AIII}(p,q)$. In particular, this holds whenever $Z = u d^\top$ and $W = v e^\top$ with $u, v \in \C^p$, $d, e \in \R^q$, $v^* u = 0$, and $d^\top e = 0$.
+\item If $X_0, X_1, X_2 \in \C^{p \times q}$ pairwise satisfy the condition of~\textup{(b)}, then $\omega(X_0, X_1, X_2) = 0$ for every $\omega \in I_3(K_{\AIII}(p,q))$. If in addition $X_0, \dots, X_{k-1} \in \ker \xi$, then $(\xi \wedge \alpha)(X_0, \dots, X_{k-1}) = 0$ for all $\alpha \in \Alt^{k-1}(V)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Take $A = 0 \in \mathfrak{u}(p)$ and $B = -i E_{00} \in \mathfrak{u}(q)$ in $T(Z) = AZ - ZB$. Then $T$ multiplies column~$0$ by $i$ (sending $(a,b) \mapsto (-b,a)$) and annihilates all other columns. Hence
+\[
+\omega_T(U, V) = \langle T U, V \rangle = \sum_{r=0}^{p-1} \bigl(U_{(r,0,0)} V_{(r,0,1)} - U_{(r,0,1)} V_{(r,0,0)}\bigr) = \sum_{r=0}^{p-1} (x_r \wedge y_r)(U,V) = L(U,V).
+\]
+
+(b) For any skew-Hermitian $A \in \mathfrak{u}(p)$ and $B \in \mathfrak{u}(q)$, cyclicity of the trace yields
+\[
+\omega_{T_{A,B}}(Z, W) = \operatorname{Re}\tr\bigl((AZ - ZB) W^*\bigr)
+= \operatorname{Re}\tr\bigl(A (Z W^*)\bigr) - \operatorname{Re}\tr\bigl(B (W^* Z)\bigr) = 0.
+\]
+By linearity, every $\omega \in K_{\AIII}(p,q)$ vanishes on $(Z,W)$. For rank-one matrices $Z = u d^\top$ and $W = v e^\top$ with real $d,e$, we have $Z W^* = (d^\top e) u v^*$ and $W^* Z = (v^* u) e d^\top$, both of which vanish when $d^\top e = 0$ and $v^* u = 0$.
+
+(c) Every generator of $I_3(K_{\AIII}(p,q))$ has the form $\zeta \wedge \kappa$ with $\kappa \in K_{\AIII}(p,q)$, and~\eqref{eq:wedge-insert} expands $(\zeta \wedge \kappa)(X_0, X_1, X_2)$ as a linear combination of $\kappa(X_a, X_b)$ for $a < b$, each of which vanishes by~(b). The $\ker \xi$ claim is immediate from~\eqref{eq:wedge-insert}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(3)}]
+Fix $q \ge 3$ and denote by $e_0, \dots, e_{p-1}$ the standard basis of $\C^p$ and by $c_0, \dots, c_{q-1}$ the standard basis of $\R^q$.
+
+\medskip\noindent\textbf{Case $p = 2$.}
+Define the two $2$-forms $f_0 := y_0 \wedge x_1$ and $f_1 := y_0 \wedge y_1$. With $L = x_0 \wedge y_0 + x_1 \wedge y_1 \in K_{\AIII}(2,q)$, repeating the factor $t_{1,a}$ kills $x_1 \wedge y_1$, so
+\[
+\xi \wedge f_a = x_0 \wedge y_0 \wedge t_{1,a} = t_{1,a} \wedge L \;\in\; I_3\bigl(K_{\AIII}(2,q)\bigr) \qquad (a \in \{0,1\}).
+\]
+Set $d_0 := c_0 + c_1$, $d_1 := c_0 - c_1 \in \R^q$ (so $d_0^\top d_1 = 0$ and $(d_0)_0 = (d_1)_0 = 1$), and define the rank-one matrices
+\[
+X := (i e_0) d_0^\top, \qquad Y_0 := e_1 d_1^\top, \qquad Y_1 := (i e_1) d_1^\top.
+\]
+For each $b \in \{0,1\}$, the left factors $i e_0$ and $i^b e_1$ are Hermitian-orthogonal, the right factors $d_0, d_1$ are orthogonal, and all three matrices have zero real part in entry $(0,0)$, hence lie in $\ker \xi$. By Lemma~\ref{lem:aiii-frame}(b)--(c), evaluation on $(X, Y_b)$ annihilates $K_{\AIII}(2,q) + \im(\xi \wedge \cdot)$. At column~$0$, $y_0$ evaluates to $(1,0)$ on $(X, Y_b)$ while $t_{1,a}$ evaluates to $(0, \delta_{ab})$, so $f_a(X, Y_b) = \delta_{ab}$. Thus $\sum_{a=0}^1 c_a f_a \in K_{\AIII}(2,q) + \im(\xi \wedge \cdot)$ implies $c_0 = c_1 = 0$.
+
+\medskip\noindent\textbf{Case $p = 3$.}
+Define five $3$-forms in the order $(f_0, f_1, f_2, f_3, f_4)$:
+\[
+f_0 := y_0 \wedge x_1 \wedge x_2, \quad
+f_1 := y_0 \wedge x_1 \wedge y_2, \quad
+f_2 := y_0 \wedge y_1 \wedge x_2, \quad
+f_3 := y_0 \wedge y_1 \wedge y_2, \quad
+f_4 := y_0 \wedge x_1 \wedge y_1.
+\]
+Here $L = H_0 + H_1 + H_2 \in K_{\AIII}(3,q)$. For the first four forms $f_{ab} = y_0 \wedge t_{1,a} \wedge t_{2,b}$, we have $t_{1,a} \wedge H_1 = 0$ and $t_{2,b} \wedge H_2 = 0$, while $t_{1,a} \wedge t_{2,b}$ commutes with the even form $H_0$; hence
+\[
+\xi \wedge f_{ab} = H_0 \wedge t_{1,a} \wedge t_{2,b}
+= t_{1,a} \wedge \bigl(t_{2,b} \wedge L\bigr) \;\in\; I_4\bigl(K_{\AIII}(3,q)\bigr).
+\]
+For the fifth form $f_4$, because $H_r \wedge H_r = 0$ and the two-forms $H_0, H_1, H_2$ commute pairwise,
+\[
+2\,\xi \wedge f_4 = 2 H_0 \wedge H_1
+= (H_0 + H_1 - H_2) \wedge (H_0 + H_1 + H_2)
+= H_0 \wedge L + H_1 \wedge L - H_2 \wedge L \;\in\; I_4\bigl(K_{\AIII}(3,q)\bigr),
+\]
+where each $H_r \wedge L = x_r \wedge (y_r \wedge L)$ belongs to $I_4(K_{\AIII}(3,q))$. Dividing by~$2$ gives $\xi \wedge f_4 \in I_4(K_{\AIII}(3,q))$.
+
+Because $q \ge 3$, we may form the three pairwise orthogonal real column vectors
+\[
+d_0 := c_0 + c_1 + c_2, \qquad
+d_1 := c_0 - c_1, \qquad
+d_2 := c_0 + c_1 - 2 c_2 \;\in\; \R^q,
+\]
+each having first coordinate $(d_s)_0 = 1$. Set $X := (i e_0) d_0^\top$, and for $m \in \{0,1,2,3,4\}$ define $Y_m := v_m d_1^\top$ and $Z_m := w_m d_2^\top$ with left factors
+\[
+\begin{array}{c@{\quad}l@{\qquad}l}
+m=0:\ & v_0 = e_1, & w_0 = e_2, \\
+m=1:\ & v_1 = e_1, & w_1 = i e_2, \\
+m=2:\ & v_2 = i e_1, & w_2 = e_2, \\
+m=3:\ & v_3 = i e_1, & w_3 = i e_2, \\
+m=4:\ & v_4 = e_1 + e_2, & w_4 = i(e_1 - e_2).
+\end{array}
+\]
+In every triple $(X, Y_m, Z_m)$, the left factors $(i e_0, v_m, w_m)$ are pairwise Hermitian-orthogonal (for $m=4$, $w_4^* v_4 = -i \cdot 1 + i \cdot 1 = 0$), the right factors $(d_0, d_1, d_2)$ are pairwise orthogonal, and all three matrices belong to $\ker \xi$ (since entry $(0,0)$ is purely imaginary for $X$ and zero for $Y_m, Z_m$). By Lemma~\ref{lem:aiii-frame}(c), evaluating at $(X, Y_m, Z_m)$ annihilates $I_3(K_{\AIII}(3,q)) + \im(\xi \wedge \cdot)$.
+
+Restricting to column~$0$, $y_0$ evaluates to $(1,0,0)$ on $(X, Y_m, Z_m)$, so $f_n(X, Y_m, Z_m)$ reduces to the $2 \times 2$ minor of the remaining two coordinate forms on $(Y_m, Z_m)$. Direct evaluation gives the $5 \times 5$ pairing matrix $P_{mn} := f_n(X, Y_m, Z_m)$:
+\[
+P = \begin{pmatrix}
+1 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 1 & 0 \\
+0 & -1 & -1 & 0 & 1
+\end{pmatrix}.
+\]
+Because $P$ is unit lower triangular ($\det P = 1$), any linear relation $\sum_{n=0}^4 c_n f_n \in I_3(K_{\AIII}(3,q)) + \im(\xi \wedge \cdot)$ yields $P c = 0$ and hence $c = 0$.
+\end{proof}
+
+% ==============================================================================
+\section{Low-Degree Exactness and Collapse for \texorpdfstring{$\HH\mathrm{P}^q = \CII(1,q)$}{HPq = C II (1,q)}}
+\label{sec:cii}
+% ==============================================================================
+
+We now prove Theorem~\ref{thm:main}(4) uniformly for all $q$ in five self-contained algebraic stages: (i)~quaternionic unitary orbit reduction to a single canonical covector, (ii)~degree-$1$ exactness and complexification of the literal quadratic generators, (iii)~two-color exterior straightening onto a polynomial-tensor-exterior model, (iv)~Hard Lefschetz injectivity and equal-dimension degree collapse, and (v)~a division-free two-variable Koszul lift across the symplectic ideal.
+
+\subsection{Phased quaternionic unitary orbit reduction}
+\label{subsec:cii-orbit}
+
+Identify $V = \HH^q_{\R}$ with row vectors $Z = (Z_0, \dots, Z_{q-1}) \in \HH^q$. Let $\mathrm{Sp}(q) = \{U \in M_q(\HH) : U^* U = U U^* = I_q\}$ be the group of quaternionic unitary matrices acting on rows by right multiplication $F_U(Z) := Z U$.
+
+\begin{lemma}[Orbit transitivity and symbol covariance]
+\label{lem:cii-orbit}
+Let $q \ge 1$ and let $\xi \in \HH^q_{\R}$ be nonzero.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.9em, itemsep=2pt]
+\item There exist $r > 0$ and $U \in \mathrm{Sp}(q)$ such that $\xi U = r e_0$, where $e_0 = (1, 0, \dots, 0) \in \HH^q$ corresponds to the canonical real unit vector $\xi_0 := \varepsilon_{(0,0)}$.
+\item The real linear map $F_U(Z) = ZU$ is a Euclidean isometry of $\HH^q_{\R}$ whose pullback $F_U^* : \Alt^k(\HH^q_{\R}) \to \Alt^k(\HH^q_{\R})$ preserves $K_{\CII}(1,q)$ and every ideal piece $I_k(K_{\CII}(1,q))$.
+\item Consequently, for each $k \in \{1,2,3\}$, $H^k(K_{\CII}(1,q), \xi) = 0$ if and only if $H^k(K_{\CII}(1,q), \xi_0) = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $\xi = (z_0, \dots, z_{q-1}) \in \HH^q$ and set $n_j := |z_j| \ge 0$. Define unit quaternions $p_j := z_j^{-1} n_j$ if $z_j \neq 0$ and $p_j := 1$ if $z_j = 0$. Then $D := \diag(p_0, \dots, p_{q-1}) \in \mathrm{Sp}(q)$ satisfies $\xi D = (n_0, \dots, n_{q-1}) =: x \in \R^q \setminus \{0\}$. Set $r := \|x\|_2 > 0$. A real orthogonal reflection $O \in \mathrm{O}(q)$ (specifically, the reflection across $(x - r e_0)^\perp$ when $x \neq r e_0$, or $I_q$ otherwise) satisfies $x O = r e_0$. Embedding $O$ into $M_q(\HH)$ via $\R \hookrightarrow \HH$ preserves unitarity, so $U := D O \in \mathrm{Sp}(q)$ satisfies $\xi U = x O = r e_0$.
+
+(b) For all $Z, W \in \HH^q$, $(ZU)(WU)^* = Z (U U^*) W^* = Z W^*$, so taking real parts shows $\langle F_U(Z), F_U(W) \rangle = \langle Z, W \rangle$. Given any generator $T_{\alpha, B}(Z) = \alpha Z - Z B$ with $\overline{\alpha} = -\alpha$ and $B^* = -B$, the conjugate endomorphism $T' := F_U^{-1} \circ T_{\alpha, B} \circ F_U$ satisfies
+\[
+T'(Z) = (\alpha Z U - Z U B) U^* = \alpha Z - Z (U B U^*) = T_{\alpha, U B U^*}(Z).
+\]
+Since $(U B U^*)^* = U B^* U^* = -U B U^*$, $T'$ is again a generator of $K_{\CII}(1,q)$, and $\omega_{T'} = F_U^* \omega_{T_{\alpha, B}}$ by isometry. Applying the same argument to $U^* \in \mathrm{Sp}(q)$ shows $F_U^*(K_{\CII}(1,q)) = K_{\CII}(1,q)$. Because pullback by an invertible linear map commutes with~\eqref{eq:wedge-insert} (specifically $F_U^*(\zeta \wedge \omega) = (F_U^\top \zeta) \wedge F_U^* \omega$), $F_U^*$ preserves $I_k(K_{\CII}(1,q))$ for all $k$.
+
+(c) Since $\langle r \xi_0, F_U(Z) \rangle = \langle F_U(\xi), F_U(Z) \rangle = \langle \xi, Z \rangle$, we have $F_U^* \covec(r \xi_0) = \covec(\xi)$, so $F_U^*$ intertwines multiplication by $r\xi_0$ with multiplication by $\xi$. Nonzero scalar rescaling by $r > 0$ does not change kernels or images, proving equivalence of exactness at $\xi$ and at $\xi_0$.
+\end{proof}
+
+\subsection{Degree-1 exactness and complexification of the quadratic generators}
+\label{subsec:cii-complex}
+
+Before complexifying for degrees $k \ge 2$, we note that exactness at $Q_1$ holds directly for all $q \ge 2$ by an elementary quaternionic argument (and also follows from the complexified lift below).
+
+\begin{lemma}[Canonical exactness at $Q_1$]
+\label{lem:cii-q1}
+For every $q \ge 2$, $H^1(K_{\CII}(1,q), \xi_0) = 0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\xi_0 \wedge \covec(\eta) \in K_{\CII}(1,q)$. Because the action $(T_{\alpha,B})$ is linear in $(\alpha, B)$, there exist $\alpha \in \mathfrak{sp}(1)$ and $B \in \mathfrak{sp}(q)$ such that for all $X \in \HH^q_{\R}$,
+\begin{equation}
+\label{eq:cii-q1-act}
+\alpha X - X B = \langle \xi_0, X \rangle \eta - \langle \eta, X \rangle \xi_0.
+\end{equation}
+Since $q \ge 2$, choose an index $k \neq 0$. Evaluating~\eqref{eq:cii-q1-act} at coordinate $k$ on $X = z e_k$ (for which $\langle \xi_0, X \rangle = 0$) gives $\alpha z - z B_{kk} = 0$ for every $z \in \HH$. Setting $z = 1$ yields $B_{kk} = \alpha$, so $\alpha$ commutes with all of $\HH$, forcing $\alpha \in \R$; combined with $\overline{\alpha} = -\alpha$, this gives $\alpha = 0$.
+
+Next, for any $0 \le m < q$ and $z \in \{i, j\}$, the vector $X = z e_m$ has zero real part in slot~$0$, so $\langle \xi_0, X \rangle = 0$. Reading coordinate~$0$ of~\eqref{eq:cii-q1-act} gives $-z B_{m0} \in \R$ for both $z = i$ and $z = j$. Writing $B_{m0} = b_0 + b_1 i + b_2 j + b_3 k$, $-i B_{m0} \in \R$ forces $b_0 = b_2 = b_3 = 0$, while $-j B_{m0} \in \R$ forces $b_1 = 0$; hence $B_{m0} = 0$ for all $m$. Skew-adjointness $B^* = -B$ gives $B_{0m} = -\overline{B}_{m0} = 0$ for all $m$. Evaluating~\eqref{eq:cii-q1-act} on $X = e_0 = \xi_0$ now yields $0 = \eta - \langle \eta, \xi_0 \rangle \xi_0$, so $\covec(\eta) = \langle \eta, \xi_0 \rangle \covec(\xi_0)$.
+\end{proof}
+
+Combined with Lemma~\ref{lem:cii-orbit}(c), Lemma~\ref{lem:cii-q1} establishes $H^1(K_{\CII}(1,q), \xi) = 0$ for every $q \ge 2$ and every nonzero real $\xi \in \HH^q_{\R}$. (In our Lean codebase, this is proved as an internal lemma via \texttt{cii\_canonical\_one} and \texttt{cii\_transport} for all $q \ge 2$, including $q = 2$, which is not exported in Theorem~\ref{thm:main}(4).)
+
+We now complexify the real alternating forms $\Alt^k(\HH^q_{\R}) \otimes_{\R} \C$ to expose the exact symplectic structure of $K_{\CII}(1,q)$. Embed $\HH \hookrightarrow M_2(\C)$ via the $\R$-algebra homomorphism
+\[
+P(a + bi + cj + dk) := \begin{pmatrix} a + ib & c + id \\ -c + id & a - ib \end{pmatrix}.
+\]
+The images $P(1), P(i), P(j), P(k)$ form a $\C$-basis of $M_2(\C)$, and quaternion conjugation satisfies $P(\overline{z}) = j_2^{-1} P(z)^\top j_2$, where $j_2 := \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$. Concatenating the $q$ blocks horizontally sends each row $Z = (Z_0, \dots, Z_{q-1}) \in \HH^q$ to a $2 \times 2q$ complex matrix
+\[
+X(Z) := \bigl(P(Z_0) \;\big|\; \cdots \;\big|\; P(Z_{q-1})\bigr) = \begin{pmatrix} x_0 & x_1 & \cdots & x_{2q-1} \\ y_0 & y_1 & \cdots & y_{2q-1} \end{pmatrix} \in M_{2 \times 2q}(\C),
+\]
+where for each $0 \le a < q$ with $Z_a = a_a + b_a i + c_a j + d_a k$,
+\begin{equation}
+\label{eq:xy-coords}
+x_{2a} = a_a + i b_a, \quad x_{2a+1} = c_a + i d_a, \quad
+y_{2a} = -c_a + i d_a, \quad y_{2a+1} = a_a - i b_a.
+\end{equation}
+In particular, the canonical real coordinate one-form is
+\begin{equation}
+\label{eq:a0-canonical}
+a_0 = \frac{1}{2}(x_0 + y_1).
+\end{equation}
+Let $J := \diag(j_2, \dots, j_2) \in M_{2q}(\C)$ ($J^\top = -J$, $J^2 = -I_{2q}$). Writing $x, y \in \C^{2q}$ for the two rows of $X(Z)$ and $x', y'$ for those of $X(W)$, the complex-bilinear extension of the Euclidean inner product is
+\begin{equation}
+\label{eq:complex-metric}
+g(X, X') = \frac{1}{2}\bigl(x J (y')^\top - y J (x')^\top\bigr),
+\end{equation}
+since on real vectors $g(X(Z), X(Z)) = \sum_{a=0}^{q-1} (x_{2a} y_{2a+1} - x_{2a+1} y_{2a}) = \sum_{a=0}^{q-1} \det P(Z_a) = \sum_{a=0}^{q-1} |Z_a|^2$.
+
+\begin{lemma}[Complexified generators and real descent]
+\label{lem:cii-complex-gen}
+Let $\Omega_x := \sum_{a=0}^{q-1} x_{2a} \wedge x_{2a+1}$, $\Omega_y := \sum_{a=0}^{q-1} y_{2a} \wedge y_{2a+1}$, and $\Omega_{xy} := \sum_{a=0}^{q-1} (x_{2a} \wedge y_{2a+1} - x_{2a+1} \wedge y_{2a})$.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.9em, itemsep=2pt]
+\item In $\Alt^2(\HH^q_{\R}) \otimes_{\R} \C$, the complex span $K_{\CII}(1,q) \otimes_{\R} \C$ equals
+\[
+K_{\CII}^{\C}(q) := \Span_{\C}\bigl(\{x_r \wedge y_s + x_s \wedge y_r : 0 \le r \le s < 2q\} \cup \{\Omega_x, \Omega_{xy}, \Omega_y\}\bigr).
+\]
+\item \textup{(Real descent.)} For any $k \ge 1$ and any real subspace $S \le \Alt^k(\HH^q_{\R})$, a real form $\omega \in \Alt^k(\HH^q_{\R})$ belongs to $S$ if and only if $\omega \in S \otimes_{\R} \C$. In particular, $I_k^{\C}(K_{\CII}^{\C}(q)) = \Lambda^k_{\C}$ implies $I_k(K_{\CII}(1,q)) = \Alt^k(\HH^q_{\R})$, and exactness of the complexified symbol complex at $\xi_0$ in degree~$k$ implies $H^k(K_{\CII}(1,q), \xi_0) = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Because $P(1), P(i), P(j), P(k)$ form a $\C$-basis of $M_2(\C)$, extension of scalars induces $\C$-algebra isomorphisms $\HH \otimes_{\R} \C \xrightarrow{\sim} M_2(\C)$ and blockwise $M_q(\HH) \otimes_{\R} \C \xrightarrow{\sim} M_{2q}(\C)$, intertwining quaternion conjugation on scalars and quaternionic conjugate transpose $B \mapsto B^* = \overline{B}^{\,\top}$ on matrices with $M \mapsto j_2^{-1} M^\top j_2$ on $M_2(\C)$ and $B \mapsto J^{-1} B^\top J$ on $M_{2q}(\C)$, respectively. Since extension of scalars commutes with taking kernels of linear equations, the skew-adjoint condition $\overline{\alpha} = -\alpha$ complexifies onto $\{A \in M_2(\C) : j_2^{-1} A^\top j_2 = -A\} = \mathfrak{sl}_2(\C) = \bigl\{\bigl(\begin{smallmatrix} h & b \\ c & -h \end{smallmatrix}\bigr) : h,b,c \in \C\bigr\}$, and the skew-adjoint condition $B^* = -B$ complexifies onto $\{B \in M_{2q}(\C) : J^{-1} B^\top J = -B\} = \mathfrak{sp}_{2q}(\C) = \{B \in M_{2q}(\C) : B^\top J + J B = 0\}$, with complexified action $X \mapsto AX - XB$.
+
+For the right action, put $C := -B J$. Since $B^\top J = -J B$ and $J^2 = -I_{2q}$, we have $B^\top = J B J$, whence $C^\top = -J^\top B^\top = J(J B J) = -B J = C$; conversely every symmetric matrix $C \in \Sym^2(\C^{2q})$ arises from $B = C J \in \mathfrak{sp}_{2q}(\C)$. Substituting $-B J = C$ into~\eqref{eq:complex-metric} and using $C_{rs} = C_{sr}$ yields
+\[
+g(-X B, X') = \frac{1}{2}\bigl(x C (y')^\top - y C (x')^\top\bigr)
+= \frac{1}{2}\sum_{r,s=0}^{2q-1} C_{rs} (x_r \wedge y_s)(X, X').
+\]
+As $C$ ranges over symmetric $2q \times 2q$ matrices, the span of these two-forms is precisely $\Span_{\C}\{x_r \wedge y_s + x_s \wedge y_r : 0 \le r \le s < 2q\}$ (with $r = s$ giving $2 x_r \wedge y_r$).
+
+For the left action with $A = \bigl(\begin{smallmatrix} h & b \\ c & -h \end{smallmatrix}\bigr)$, the rows of $AX$ are $hx + by$ and $cx - hy$, so~\eqref{eq:complex-metric} yields
+\[
+2 g(AX, X') = h\bigl(x J (y')^\top + y J (x')^\top\bigr) + b\, y J (y')^\top - c\, x J (x')^\top
+= \bigl(-c\,\Omega_x + h\,\Omega_{xy} + b\,\Omega_y\bigr)(X, X').
+\]
+As $(h,b,c)$ varies over $\C^3$, this spans $\Span_{\C}\{\Omega_x, \Omega_{xy}, \Omega_y\}$.
+
+(b) Every element of $S \otimes_{\R} \C$ decomposes uniquely as $u + i v$ with $u, v \in S$; if $u + iv = \omega$ is real-valued, taking real parts gives $\omega = u \in S$. The same componentwise real-part projection descends any complex preimage $\alpha = \alpha_{\mathrm{re}} + i\alpha_{\mathrm{im}}$ satisfying $\omega - \xi_0 \wedge \alpha \in I_k \otimes_{\R} \C$ to the real preimage $\alpha_{\mathrm{re}}$ with $\omega - \xi_0 \wedge \alpha_{\mathrm{re}} \in I_k$.
+\end{proof}
+
+Notice that Lemma~\ref{lem:cii-complex-gen}(b) acts on complexified forms by the \emph{real} covector $\xi_0$ (which maps to $\frac{1}{2}(x_0 + y_1)$). Exactness does \emph{not} hold for arbitrary nonzero complex covectors: since $x_0 \wedge y_0 \in K_{\CII}^{\C}(q)$, the one-form $y_0$ yields a nonzero degree-$1$ cohomology class at the complex covector $x_0$.
+
+\subsection{Two-color exterior straightening and the primitive quotient model}
+\label{subsec:cii-bicolor}
+
+Let $E := \C^{2q}$ with ordered basis $e_0, \dots, e_{2q-1}$ and standard symplectic two-form
+\[
+\Omega := \sum_{a=0}^{q-1} e_{2a} \wedge e_{2a+1} \;\in\; \Lambda^2 E.
+\]
+Write $R_m := \C[s,t]_m$ for the $(m+1)$-dimensional space of homogeneous binary polynomials of total degree~$m$, and define the bigraded commutative-exterior algebra $\mathcal{D} := \bigoplus_{m,r \ge 0} (R_m \otimes \Lambda^r E)$ with diagonal subalgebra $\mathcal{D}^{\mathrm{diag}} := \bigoplus_{k \ge 0} (R_k \otimes \Lambda^k E)$. Let $L : R_m \otimes \Lambda^r E \to R_m \otimes \Lambda^{r+2} E$ denote left exterior multiplication by $\Omega$, and let $d : R_m \otimes \Lambda^r E \to R_{m+1} \otimes \Lambda^{r+1} E$ be the differential
+\begin{equation}
+\label{eq:model-diff}
+d := (s e_0 + t e_1) \wedge (\cdot).
+\end{equation}
+
+\begin{proposition}[Primitive quotient presentation]
+\label{prop:cii-presentation}
+Let $\varphi : \Lambda^\bullet(V^*)_{\C} \to \mathcal{D}^{\mathrm{diag}}$ be the unique graded $\C$-algebra homomorphism sending $x_r \mapsto s e_r$ and $y_r \mapsto t e_r$ ($0 \le r < 2q$). Then:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.9em, itemsep=2pt]
+\item $\varphi$ is surjective in every degree~$k$, and $\ker \varphi$ is precisely the two-sided exterior ideal $I_{\mathrm{right}}$ generated by the right-action quadrics $\{x_r \wedge y_s + x_s \wedge y_r : 0 \le r \le s < 2q\}$.
+\item Under $\varphi$, the three left-action generators map to $\varphi(\Omega_x) = s^2 \Omega$, $\varphi(\Omega_{xy}) = 2st\,\Omega$, and $\varphi(\Omega_y) = t^2 \Omega$. In every degree $k \ge 0$, the image of the full ideal $(K_{\CII}^{\C}(q))$ in $R_k \otimes \Lambda^k E$ is precisely $R_k \otimes (L \Lambda^{k-2} E)$ \textup{(understood as $0$ for $k < 2$)}.
+\item Consequently, for every $k \ge 0$ there is a canonical isomorphism of $\C$-vector spaces
+\begin{equation}
+\label{eq:cii-quot-iso}
+Q_k\bigl(K_{\CII}(1,q)\bigr) \otimes_{\R} \C \;\cong\; R_k \otimes \bigl(\Lambda^k E \,\big/\, L \Lambda^{k-2} E\bigr),
+\end{equation}
+which intertwines left exterior multiplication by the canonical covector $\xi_0$ with $\frac{1}{2} d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) In $\mathcal{D}^{\mathrm{diag}}$, $\varphi(x_r \wedge y_s + x_s \wedge y_r) = st (e_r \wedge e_s + e_s \wedge e_r) = 0$, so $I_{\mathrm{right}} \subseteq \ker \varphi$. Conversely, every degree-$k$ monomial in the generators $\{x_r, y_r\}$ can be viewed as a two-colored exterior word $w = z_{c_1, r_1} \wedge \cdots \wedge z_{c_k, r_k}$ with colors $c_m \in \{x,y\}$ and indices $r_m \in \{0,\dots,2q-1\}$. Working modulo $I_{\mathrm{right}}$:
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+\item Moving adjacent factors produces the standard exterior sign $-1$, so we may sort the indices into nondecreasing order $r_1 \le \cdots \le r_k$.
+\item Any repeated index $r_m = r_{m+1}$ annihilates the word: $x_r \wedge x_r = y_r \wedge y_r = 0$ by alternation, and $x_r \wedge y_r = 0 \pmod{I_{\mathrm{right}}}$.
+\item At any strictly increasing adjacent pair $r_m < r_{m+1}$ with colors $(y,x)$, the right-action relation $y_{r_m} \wedge x_{r_{m+1}} = -x_{r_{m+1}} \wedge y_{r_m} \equiv x_{r_m} \wedge y_{r_{m+1}} \pmod{I_{\mathrm{right}}}$ swaps the colors to $(x,y)$ \emph{without} altering the index order or sign.
+\end{itemize}
+Iterating these color swaps reduces every nonzero word modulo $I_{\mathrm{right}}$ to a unique prefix-colored normal form
+\[
+\nu(a, S) := x_{r_1} \wedge \cdots \wedge x_{r_a} \wedge y_{r_{a+1}} \wedge \cdots \wedge y_{r_k},
+\]
+indexed by $a \in \{0,\dots,k\}$ and a strictly increasing $k$-tuple $S = (r_1 < \cdots < r_k)$. Thus $\{\nu(a,S)\}$ spans $\Lambda^k(V^*)_{\C} / I_{\mathrm{right}, k}$. On the other hand, $\varphi(\nu(a,S)) = s^a t^{k-a} \otimes (e_{r_1} \wedge \cdots \wedge e_{r_k})$ is precisely the standard basis of $R_k \otimes \Lambda^k E$. Hence $\varphi$ is surjective and $\ker \varphi = I_{\mathrm{right}}$.
+
+(b) Direct evaluation gives $\varphi(\Omega_x) = s^2 \Omega$, $\varphi(\Omega_y) = t^2 \Omega$, and $\varphi(\Omega_{xy}) = \sum_a (s e_{2a} \wedge t e_{2a+1} - s e_{2a+1} \wedge t e_{2a}) = 2st\,\Omega$. Since $\varphi$ is surjective onto $R_{k-2} \otimes \Lambda^{k-2} E$, the image of the degree-$k$ ideal generated by $\{\Omega_x, \Omega_{xy}, \Omega_y\}$ is spanned by $\{s^2, st, t^2\} \cdot R_{k-2} \otimes (\Omega \wedge \Lambda^{k-2} E)$. Because every monomial $s^a t^{k-a} \in R_k$ ($k \ge 2$) factors as one of $s^2, st, t^2$ times a monomial in $R_{k-2}$ (taking $t^2$ if $a=0$, $st$ if $a=1$, and $s^2$ if $a \ge 2$), this image equals $R_k \otimes (L \Lambda^{k-2} E)$.
+
+(c) Combining (a), (b), and Lemma~\ref{lem:cii-complex-gen}(a) yields~\eqref{eq:cii-quot-iso}. By~\eqref{eq:a0-canonical}, $\varphi(a_0) = \frac{1}{2}(s e_0 + t e_1)$, so left multiplication by $\xi_0$ intertwines with $\frac{1}{2} d$.
+\end{proof}
+
+Proposition~\ref{prop:cii-presentation}(c) makes the structural difference from Salamon's quaternionic complex~\cite{Salamon86,CapriaSalamon88} transparent: quotienting only by the right-action ideal $I_{\mathrm{right}}$ ($\mathfrak{sp}(q)$) recovers Salamon's bundle $\Sym^k H \otimes \Lambda^k E \cong R_k \otimes \Lambda^k E$, whereas killing the additional left $\mathfrak{sp}(1)$ summand introduces the three symplectic relations $\{\Omega_x, \Omega_{xy}, \Omega_y\}$ and passes to the primitive quotient $R_k \otimes (\Lambda^k E / L \Lambda^{k-2} E)$. (More generally, for any semisimple symmetric pair $(\mathfrak{g}, \mathfrak{k})$ with irreducible complexified isotropy module $\mathfrak{p}_{\C}$, the graded $\mathfrak{k}_{\C}$-module structure of $\Lambda^\bullet \mathfrak{p}_{\C} / \langle C_1 \rangle$---specializing here to $\mathfrak{k}_{\C} = \mathfrak{sl}_2(\C) \oplus \mathfrak{sp}_{2q}(\C)$---is determined by Han~\cite[Theorem~4.7]{Han06} and Kumar~\cite[Theorem~3.3]{Kumar10}; Proposition~\ref{prop:cii-presentation} provides the explicit coordinate straightening needed to compute the cohomology of the fixed real covector differential $\frac{1}{2}d$.)
+
+\subsection{Hard Lefschetz injectivity and uniform degree collapse}
+\label{subsec:cii-lefschetz}
+
+To analyze the operator $L = \Omega \wedge (\cdot)$ on $\Lambda^\bullet E$, encode each basis wedge of $\Lambda^\bullet E$ by a pair-state word $w \in \{0,1,2,3\}^q$:
+\[
+e_w := \bigwedge_{a=0}^{q-1} \phi_a(w_a), \qquad
+\phi_a(0) = 1,\quad \phi_a(1) = e_{2a},\quad \phi_a(2) = e_{2a+1},\quad \phi_a(3) = e_{2a} \wedge e_{2a+1}.
+\]
+The exterior degree of $e_w$ is $|w| := \sum_{a=0}^{q-1} \mathrm{wt}(w_a)$, where $\mathrm{wt}(0) = 0$, $\mathrm{wt}(1) = \mathrm{wt}(2) = 1$, and $\mathrm{wt}(3) = 2$. Equip $\Lambda^\bullet E$ with the standard inner product for which $\{e_w\}_{w \in \{0,1,2,3\}^q}$ is an orthonormal basis.
+
+\begin{proposition}[Symplectic Hard Lefschetz and middle-degree collapse]
+\label{prop:cii-lefschetz}
+Let $L = \Omega \wedge (\cdot)$ on $\Lambda^\bullet E$ and let $C = L^*$ be its adjoint.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.9em, itemsep=2pt]
+\item On every homogeneous component $\Lambda^k E$,
+\begin{equation}
+\label{eq:sl2-comm}
+[C, L] = CL - LC = (q - k)\Id_{\Lambda^k E},
+\end{equation}
+and hence $\|L u\|^2 = \|C u\|^2 + (q - k)\|u\|^2$ for every $u \in \Lambda^k E$.
+\item For every $k < q$, $L : \Lambda^k E \to \Lambda^{k+2} E$ is injective (and hence $L : R_m \otimes \Lambda^k E \to R_m \otimes \Lambda^{k+2} E$ is injective for all $m \ge 0$).
+\item For every $q \ge 1$, $L : \Lambda^{q-1} E \to \Lambda^{q+1} E$ is bijective; consequently, $Q_{q+1}(K_{\CII}(1,q)) = 0$, i.e., $I_{q+1}(K_{\CII}(1,q)) = \Alt^{q+1}(\HH^q_{\R})$. In particular, $I_3(K_{\CII}(1,2)) = \Alt^3(\HH^2_{\R})$ and $I_4(K_{\CII}(1,3)) = \Alt^4(\HH^3_{\R})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Because each pair factor $e_{2a} \wedge e_{2a+1}$ has even degree~$2$, it commutes past all other factors without sign change. Thus $L = \sum_{a=0}^{q-1} L_a$ where $L_a$ sends $e_w \mapsto e_{w'}$ if $w_a = 0$ (updating slot~$a$ to $3$) and kills $e_w$ if $w_a \in \{1,2,3\}$. Its adjoint is $C = \sum_{a=0}^{q-1} C_a$, where $C_a$ updates slot~$a$ from $3$ to $0$ and kills states $0,1,2$. For $a \neq b$, $C_a$ and $L_b$ act on disjoint slots and therefore commute: $C_a L_b = L_b C_a$. For $a = b$,
+\[
+(C_a L_a - L_a C_a) e_w = \begin{cases}
++e_w & \text{if } w_a = 0 \text{ (weight } 0\text{)}, \\
+0 & \text{if } w_a \in \{1,2\} \text{ (weight } 1\text{)}, \\
+-e_w & \text{if } w_a = 3 \text{ (weight } 2\text{)},
+\end{cases}
+\quad\text{i.e.,}\quad
+(C_a L_a - L_a C_a) e_w = (1 - \mathrm{wt}(w_a)) e_w.
+\]
+Summing over $a = 0, \dots, q-1$ yields
+\[
+(CL - LC) e_w = \sum_{a=0}^{q-1} (1 - \mathrm{wt}(w_a)) e_w = (q - |w|) e_w,
+\]
+proving~\eqref{eq:sl2-comm}. Taking the inner product with $u \in \Lambda^k E$ gives $\|Lu\|^2 - \|Cu\|^2 = \langle (CL - LC)u, u \rangle = (q - k)\|u\|^2$.
+
+(b) When $k < q$, $q - k > 0$, so $L u = 0$ implies $0 = \|Cu\|^2 + (q-k)\|u\|^2 \ge (q-k)\|u\|^2$, forcing $u = 0$. Tensoring with $R_m$ preserves injectivity coefficientwise.
+
+(c) Taking $k = q - 1 < q$ in~(b), $L : \Lambda^{q-1} E \to \Lambda^{q+1} E$ is injective between spaces of equal dimension $\binom{2q}{q-1} = \binom{2q}{q+1}$, hence surjective. By Proposition~\ref{prop:cii-presentation}(c), $Q_{q+1}(K_{\CII}(1,q)) \otimes_{\R} \C = 0$, and real descent (Lemma~\ref{lem:cii-complex-gen}(b)) gives $I_{q+1}(K_{\CII}(1,q)) = \Alt^{q+1}(\HH^q_{\R})$. Specializing to $q = 2$ and $q = 3$ establishes Theorem~\ref{thm:main}(4a).
+\end{proof}
+
+\subsection{Two-diagonal Koszul syzygy and lifted exactness}
+\label{subsec:cii-koszul}
+
+The remaining step is to prove exactness of the induced differential $d = (s e_0 + t e_1) \wedge (\cdot)$ on the quotient $R_k \otimes (\Lambda^k E / L \Lambda^{k-2} E)$ for $1 \le k < q$. Rather than attempting to construct a homotopy directly on the quotient, we use exactness of $d$ on the unquotiented space $R_m \otimes \Lambda^r E$ along \emph{two} separate diagonals and lift across $L$ via Hard Lefschetz injectivity.
+
+\begin{lemma}[Division-free two-variable Koszul syzygy]
+\label{lem:cii-koszul}
+For every $m \ge 1$, every $r \in \Z$, and every $\alpha \in R_m \otimes \Lambda^r E$ \textup{(taking $\Lambda^r E = 0$ for $r < 0$)} satisfying $d\alpha = 0$, there exists $\tilde{\alpha} \in R_{m-1} \otimes \Lambda^{r-1} E$ such that $d\tilde{\alpha} = \alpha$.
+\end{lemma}
+
+\begin{proof}
+Write $E = \Span_{\C}(e_0, e_1) \oplus W$, where $W := \Span_{\C}(e_2, \dots, e_{2q-1})$. Since $\Lambda^\bullet E \cong \Lambda^\bullet(e_0, e_1) \otimes \Lambda^\bullet W$, every $\alpha \in R_m \otimes \Lambda^r E$ decomposes uniquely as
+\[
+\alpha = A + e_0 \wedge B + e_1 \wedge C + e_0 \wedge e_1 \wedge D,
+\]
+with $A \in R_m \otimes \Lambda^r W$, $B, C \in R_m \otimes \Lambda^{r-1} W$, and $D \in R_m \otimes \Lambda^{r-2} W$. Because $d = (s e_0 + t e_1) \wedge (\cdot)$ acts solely on the first factor,
+\[
+d\alpha = e_0 \wedge (s A) + e_1 \wedge (t A) + e_0 \wedge e_1 \wedge (s C - t B).
+\]
+Thus $d\alpha = 0$ is equivalent to $A = 0$ and $s C = t B$. Expand $B = \sum_{n=0}^m s^n t^{m-n} B_n$, $C = \sum_{n=0}^m s^n t^{m-n} C_n$, and $D = \sum_{n=0}^m s^n t^{m-n} D_n$ with coefficients in $\Lambda^\bullet W$. Comparing powers of $s^n t^{m+1-n}$ in $s C = t B$ yields $B_0 = 0$, $C_m = 0$, and $C_{n-1} = B_n$ for $1 \le n \le m$. Hence, defining
+\[
+U := \sum_{n=0}^{m-1} s^n t^{m-1-n} B_{n+1} \;\in\; R_{m-1} \otimes \Lambda^{r-1} W,
+\qquad
+P := \sum_{n=0}^{m-1} s^n t^{m-1-n} D_{n+1} \;\in\; R_{m-1} \otimes \Lambda^{r-2} W,
+\]
+we have $s U = B$, $t U = C$, and $D = D_0 t^m + s P$. Because $m \ge 1$, the monomial $t^{m-1}$ lies in $R_{m-1}$, so
+\[
+\tilde{\alpha} := U - e_0 \wedge (D_0 t^{m-1}) + e_1 \wedge P \;\in\; R_{m-1} \otimes \Lambda^{r-1} E
+\]
+is well-defined and satisfies
+\[
+d\tilde{\alpha} = e_0 \wedge (s U) + e_1 \wedge (t U) + e_0 \wedge e_1 \wedge \bigl(s P - t(-D_0 t^{m-1})\bigr)
+= e_0 \wedge B + e_1 \wedge C + e_0 \wedge e_1 \wedge D = \alpha. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Two-diagonal primitive symbol lift]
+\label{lem:cii-lift}
+Let $1 \le k < q$. For every $\alpha \in R_k \otimes \Lambda^k E$ and $\beta \in R_{k+1} \otimes \Lambda^{k-1} E$ satisfying $d\alpha = L\beta$, there exist $\delta \in R_{k-1} \otimes \Lambda^{k-1} E$ and $\gamma \in R_k \otimes \Lambda^{k-2} E$ \textup{(with $\gamma = 0$ if $k = 1$)} such that
+\[
+\alpha = L\gamma + d\delta.
+\]
+\end{lemma}
+
+\begin{proof}
+Because $d^2 = 0$ and $d$ commutes with the even-degree operator $L$, we have
+\[
+L(d\beta) = d(L\beta) = d(d\alpha) = 0 \;\in\; R_{k+2} \otimes \Lambda^{k+2} E.
+\]
+Here $d\beta \in R_{k+2} \otimes \Lambda^k E$ has exterior degree $k < q$, so Hard Lefschetz injectivity (Proposition~\ref{prop:cii-lefschetz}(b)) forces $d\beta = 0$. Applying Lemma~\ref{lem:cii-koszul} on the shifted diagonal $(m,r) = (k+1, k-1)$ (where $m = k+1 \ge 2$) produces $\gamma \in R_k \otimes \Lambda^{k-2} E$ with $d\gamma = \beta$. (When $k = 1$, $\Lambda^{-1} E = 0$, forcing $\gamma = 0$ and $\beta = 0$.) Now consider $\alpha - L\gamma \in R_k \otimes \Lambda^k E$ on the main diagonal $(m,r) = (k,k)$:
+\[
+d(\alpha - L\gamma) = d\alpha - L(d\gamma) = L\beta - L\beta = 0.
+\]
+Since $k \ge 1$, applying Lemma~\ref{lem:cii-koszul} on the main diagonal yields $\delta \in R_{k-1} \otimes \Lambda^{k-1} E$ such that $d\delta = \alpha - L\gamma$, i.e., $\alpha = L\gamma + d\delta$.
+\end{proof}
+
+Figure~\ref{fig:cii-lift} depicts the diagram chase of Lemma~\ref{lem:cii-lift} across the two polynomial-exterior diagonals.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  node distance=1.35cm and 1.35cm,
+  cell/.style={rectangle, rounded corners=2pt, draw=softborder, fill=softbg, inner sep=4.5pt, font=\footnotesize},
+  hlcell/.style={rectangle, rounded corners=2pt, draw=accent, fill=collapsebg, inner sep=4.5pt, font=\footnotesize},
+  arr/.style={->, line width=0.8pt, draw=black!80},
+  injarr/.style={->, line width=1.0pt, draw=accent},
+  liftarr/.style={->, line width=0.9pt, dashed, draw=exactfg}
+]
+  % Top row: shifted diagonal (m = r + 2)
+  \node[cell] (p0) {$R_k \otimes \Lambda^{k-2} E$};
+  \node[cell, right=of p0] (p1) {$R_{k+1} \otimes \Lambda^{k-1} E$};
+  \node[hlcell, right=of p1] (p2) {$R_{k+2} \otimes \Lambda^{k} E$};
+
+  % Bottom row: main diagonal (m = r)
+  \node[cell, below=1.35cm of p0] (q0) {$R_{k-1} \otimes \Lambda^{k-1} E$};
+  \node[cell, below=1.35cm of p1] (q1) {$R_k \otimes \Lambda^k E$};
+  \node[cell, below=1.35cm of p2] (q2) {$R_{k+1} \otimes \Lambda^{k+1} E$};
+  \node[cell, right=1.35cm of q2] (q3) {$R_{k+2} \otimes \Lambda^{k+2} E$};
+
+  % Compact row labels
+  \node[anchor=east, font=\scriptsize\bfseries, text=muted] at ([xshift=-0.22cm]p0.west) {Shifted:};
+  \node[anchor=east, font=\scriptsize\bfseries, text=muted] at ([xshift=-0.22cm]q0.west) {Main:};
+
+  % Horizontal differentials d
+  \draw[arr] (p0) -- node[above, font=\scriptsize] {$d$} (p1);
+  \draw[arr] (p1) -- node[above, font=\scriptsize] {$d$} (p2);
+  \draw[arr] (q0) -- node[above, font=\scriptsize] {$d$} (q1);
+  \draw[arr] (q1) -- node[above, font=\scriptsize] {$d$} (q2);
+  \draw[arr] (q2) -- node[above, font=\scriptsize] {$d$} (q3);
+
+  % Slanted Lefschetz maps L
+  \draw[arr] (p0) -- node[above right=-1pt, font=\scriptsize] {$L$} (q1);
+  \draw[arr] (p1) -- node[above right=-1pt, font=\scriptsize] {$L$} (q2);
+  \draw[injarr] (p2) -- node[above right, font=\scriptsize, text=accent] {$L$ (inj., $k\!<\!q$)} (q3);
+
+  % Dashed homotopy lifts
+  \draw[liftarr, bend right=26] (p1.north) to node[above, font=\scriptsize, text=exactfg] {$\gamma \leftarrow \beta$ (Koszul)} (p0.north);
+  \draw[liftarr, bend left=26] (q1.south) to node[below, font=\scriptsize, text=exactfg] {$\delta \leftarrow \alpha - L\gamma$ (Koszul)} (q0.south);
+\end{tikzpicture}
+\caption{Two-diagonal Koszul lift for $1 \le k < q$. Starting from $d\alpha = L\beta$ on the main diagonal $R_\bullet \otimes \Lambda^\bullet E$, the identity $L(d\beta) = d^2\alpha = 0$ and Hard Lefschetz injectivity of $L : \Lambda^k E \hookrightarrow \Lambda^{k+2} E$ force $d\beta = 0$. Two separate Koszul contractions on the shifted and main diagonals then produce $\beta = d\gamma$ and $\alpha - L\gamma = d\delta$.}
+\label{fig:cii-lift}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(4)}]
+Part~(a) ($I_3(K_{\CII}(1,2)) = \Alt^3(\HH^2_{\R})$ and $I_4(K_{\CII}(1,3)) = \Alt^4(\HH^3_{\R})$) was established in Proposition~\ref{prop:cii-lefschetz}(c).
+
+For parts~(b) and~(c), by Lemma~\ref{lem:cii-orbit}(c) it suffices to prove exactness at the canonical covector $\xi_0$. In degree~$k = 1$ ($q \ge 2$), $H^1(K_{\CII}(1,q), \xi_0) = 0$ holds by Lemma~\ref{lem:cii-q1} (and also by Lemma~\ref{lem:cii-lift} at $k=1$). For $k \in \{2,3\}$ with $k < q$, let $\omega \in \Alt^k(\HH^q_{\R})$ satisfy $\xi_0 \wedge \omega \in I_{k+1}(K_{\CII}(1,q))$. Passing to the complexification and applying the presentation $\varphi$ of Proposition~\ref{prop:cii-presentation} sends $\omega$ to $\alpha := \varphi(\omega) \in R_k \otimes \Lambda^k E$ satisfying $\frac{1}{2} d\alpha \in R_{k+1} \otimes L \Lambda^{k-1} E$, so $d\alpha = L\beta$ for some $\beta \in R_{k+1} \otimes \Lambda^{k-1} E$. Since $1 \le k < q$, Lemma~\ref{lem:cii-lift} gives $\delta \in R_{k-1} \otimes \Lambda^{k-1} E$ and $\gamma \in R_k \otimes \Lambda^{k-2} E$ with $\alpha = L\gamma + d\delta$. Lifting $2\delta$ through the surjection $\varphi : \Lambda^{k-1}(V^*)_{\C} \to R_{k-1} \otimes \Lambda^{k-1} E$ yields $\tilde{\delta} \in \Alt^{k-1}(\HH^q_{\R}) \otimes_{\R} \C$ such that
+\[
+\varphi(\omega - \xi_0 \wedge \tilde{\delta}) = \alpha - \tfrac{1}{2} d(2\delta) = L\gamma \;\in\; R_k \otimes L \Lambda^{k-2} E.
+\]
+By Proposition~\ref{prop:cii-presentation}(a)--(b), this implies $\omega - \xi_0 \wedge \tilde{\delta} \in I_k(K_{\CII}(1,q)) \otimes_{\R} \C$. Real descent (Lemma~\ref{lem:cii-complex-gen}(b)) gives $\eta := \operatorname{Re}(\tilde{\delta}) \in \Alt^{k-1}(\HH^q_{\R})$ with $\omega - \xi_0 \wedge \eta \in I_k(K_{\CII}(1,q))$, proving $H^k(K_{\CII}(1,q), \xi_0) = 0$. Taking $k \in \{1,2\}$ for $q = 3$ and $k \in \{1,2,3\}$ for all $q \ge 4$ completes the proof of Theorem~\ref{thm:main}(4).
+\end{proof}
+
+\begin{remark}[All-degree quotient dimensions, terminal cohomology, and formalization scope]
+\label{rem:cii-dims}
+We distinguish three tiers of conclusions arising from Section~\ref{sec:cii}:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.9em, itemsep=2pt]
+\item \emph{Paper-only real dimensions and terminal cohomology.} Setting $\Lambda^r E := 0$ and $\binom{2q}{r} := 0$ for $r < 0$, Proposition~\ref{prop:cii-presentation} directly gives $\dim_{\R} Q_0 = 1$ and $\dim_{\R} Q_1 = 4q = 2\binom{2q}{1}$ (since $I_0 = I_1 = 0$). For $2 \le k \le q$, we have $k - 2 < q$, so $L : \Lambda^{k-2} E \to \Lambda^k E$ is injective by Proposition~\ref{prop:cii-lefschetz}(b). For $k = q + 1$, $Q_{q+1} = 0$ by Proposition~\ref{prop:cii-lefschetz}(c), and $I_{q+1} = \Lambda^{q+1}$ forces $I_k = \Lambda^k$ for all $k > q$. Hence, for every $q \ge 1$ and $k \ge 0$,
+\[
+\dim_{\R} Q_k\bigl(K_{\CII}(1,q)\bigr) = \begin{cases}
+(k+1)\!\left(\dbinom{2q}{k} - \dbinom{2q}{k-2}\right) & \text{if } 0 \le k \le q, \\[8pt]
+0 & \text{if } k > q.
+\end{cases}
+\]
+These are the numeric values tabulated in Figure~\ref{fig:hero}(a). Put $b_j := \binom{2q}{j}$ (zero for $j < 0$). For every $q \ge 1$ and every nonzero real $\xi \in \HH^q_{\R}$, the finite complex $0 \to \R \to Q_1 \to \cdots \to Q_q \to 0$ is exact at $Q_0 = \R$ (since $\xi \neq 0$) and at $Q_1, \dots, Q_{q-1}$ (by Lemma~\ref{lem:cii-orbit}(c), Lemma~\ref{lem:cii-lift}, and real descent). By Euler--Poincar\'e counting and shifting $j = k - 2$ in the $b_{k-2}$ terms,
+\[
+\dim_{\R} H^q\bigl(K_{\CII}(1,q), \xi\bigr)
+= \sum_{k=0}^q (-1)^{q-k}(k+1)(b_k - b_{k-2})
+= (q+1)b_q - q b_{q-1} - 2\sum_{j=0}^{q-2}(-1)^{q-j} b_j.
+\]
+Using the alternating binomial identity $\sum_{j=0}^m (-1)^j \binom{n}{j} = (-1)^m \binom{n-1}{m}$ (empty sum zero; $\binom{2q-1}{r} = 0$ for $r < 0$), we obtain $\sum_{j=0}^{q-2}(-1)^{q-j} b_j = \binom{2q-1}{q-2} = \frac{q-1}{2(q+1)}\binom{2q}{q}$. Together with $b_{q-1} = \frac{q}{q+1}\binom{2q}{q}$, this simplifies for every $q \ge 1$ and every nonzero real $\xi$ to
+\[
+\dim_{\R} H^q\bigl(K_{\CII}(1,q), \xi\bigr)
+= \left((q+1) - \frac{q^2}{q+1} - \frac{q-1}{q+1}\right)\binom{2q}{q}
+= \frac{q+2}{q+1}\binom{2q}{q} \;>\; 0,
+\]
+giving $\dim_{\R} H^q = 3, 8, 25, 84$ for $q = 1, 2, 3, 4$, respectively. Neither these numeric real dimensions nor the terminal cohomology formula is formalized as a Lean declaration.
+\item \emph{Internal Lean model lemmas.} Inside \texttt{src/Lemmas/}, \texttt{primitiveQuotEquiv} constructs the colored-word equivalence, \texttt{cii\_middle\_word\_ideal} proves word-model collapse $Q_{q+1} = 0$ for every $q \ge 1$, \texttt{ciiKC\_exact\_iff} proves exactness in the complexified coefficient-array model for every $0 < k < q$, and \texttt{cii\_canonical\_one} with \texttt{cii\_transport} proves $H^1(K_{\CII}(1,q), \xi) = 0$ for every $q \ge 2$ (including $q = 2$).
+\item \emph{Exported Lean theorem.} The real transfer lemmas \texttt{cii\_eval\_higher}, \texttt{cii\_degree\_collapse}, and \texttt{cii\_quadratic\_exact\_transfer} convert these internal model results into the literal quadratic, cubic, and quartic ideal statements exported by \texttt{cii\_1q\_complete\_classification} (Theorem~\ref{thm:main}(4)).
+\end{enumerate}
+\end{remark}
+
+% ==============================================================================
+\section{Formal Verification in Lean~4}
+\label{sec:verification}
+% ==============================================================================
+
+All four parts of Theorem~\ref{thm:main} have been formalized and mechanically verified in Lean~4 (\texttt{leanprover/lean4:v4.35.0}, Mathlib revision \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}).
+
+\subsection{Statement fidelity and proof-tree inventory}
+The problem specification lives in the unmodified file \texttt{Challenge.lean} (169 lines), which states the four exported theorems with \texttt{sorry}. The complete proof assembly resides in \texttt{src/Main.lean} (40 lines) together with 67 transitively imported lemma modules under \texttt{src/Lemmas/}, for a total of 68 active proof files and 3{,}162 lines of Lean~4 code. (Sixteen additional exploratory files totaling 309 lines remain under \texttt{src/} from early finite-degree experiments; none are imported by \texttt{src/Main.lean}, and unqualified \texttt{lake build} builds the entire repository cleanly. Both collapses $I_3(K_{\CII}(1,2)) = \Lambda^3$ and $I_4(K_{\CII}(1,3)) = \Lambda^4$ in \texttt{Main} are proved purely algebraically in \texttt{src/Lemmas/PrimitiveCollapse.lean} via Proposition~\ref{prop:cii-lefschetz}(c), with no finite matrix-certificate computation.) The exact SHA-256 digests of the specification and current assembly files are:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & SHA-256 digest \\
+\midrule
+\texttt{Challenge.lean} (169 lines) & \texttt{e1d5f508777dcaa232df2e3ffd7cf2aeda269442bb84cfafab800a515bc80c1f} \\
+\texttt{src/Main.lean} (40 lines) & \texttt{f2c109761fed3cda54b8ab65ba26a047a5a542d8a1ebf41b92c6156bf5a35a9b} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Table~\ref{tab:lean-map} records the correspondence between Theorem~\ref{thm:main} and the four exported Lean~4 declarations, together with the disjoint module/line partition of the active proof graph. As detailed in Section~\ref{subsec:scope} and Remark~\ref{rem:cii-dims}, numeric real quotient dimensions, terminal cohomology counts, the separating functional of Remark~\ref{rem:bdi-cubic}, and the kernel equality of Remark~\ref{rem:bdi-ker} are paper-only consequences, while the general-degree word/coefficient lemmas and $q = 2$ degree-$1$ exactness are internal Lean lemmas imported by \texttt{Main} rather than top-level exports.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Component & Lean declaration & Files / lines & Axioms \\
+\midrule
+Shared foundations & \texttt{SymbolDefinitions}, shuffle \& pullback lemmas & 5 / 308 & Standard \\
+Theorem~\ref{thm:main}(1) & \texttt{universal\_Q1\_criterion} & 1 / 35 & Standard \\
+Theorem~\ref{thm:main}(2) & \texttt{bdi\_2q\_obstruction} & 4 / 242 & Standard \\
+Theorem~\ref{thm:main}(3) & \texttt{aiii\_p2\_p3\_obstruction} & 6 / 246 & Standard \\
+Theorem~\ref{thm:main}(4) & \texttt{cii\_1q\_complete\_classification} & 51 / 2{,}291 & Standard \\
+Top-level assembly & \texttt{src/Main.lean} & 1 / 40 & Standard \\
+\midrule
+\textbf{Total active proof} & All 4 exported theorems & \textbf{68 / 3{,}162} & \textbf{Standard only} \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Correspondence between Theorem~\ref{thm:main} and the active Lean~4 proof graph in namespace \texttt{CartanClassicalInstantonSymbols}. ``Standard'' denotes strictly \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.}
+\label{tab:lean-map}
+\end{table}
+
+\subsection{Axiom audit and multi-checker comparator verification}
+Running \texttt{\#print axioms} directly on \texttt{Main} confirms that all four exported theorems depend exclusively on the three standard axioms of Lean~4 (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), with zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide} or \texttt{Lean.ofReduceBool} dependencies.
+
+To verify definition-for-definition equivalence between \texttt{Challenge.lean} and the current \texttt{Main} assembly without relying on a single typechecker implementation, the compiled proof was checked with Lean's external comparator against the unmodified \texttt{Challenge.lean}:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+\item \emph{Standard dual-kernel comparison:} accepted on the current assembly with exit code~$0$ by both the independent Rust kernel \texttt{nanoda} and the default Lean~4 kernel.
+\item \emph{Recorded paranoid-mode comparison:} accepted across six distinct checker configurations (five distinct checker implementations, with the Lean~4 kernel run in both default and hardened-allocator paranoid builds)---\texttt{nanoda} (invoked twice), the Lean~4 paranoid kernel, \texttt{lean4lean} (42{,}520 declarations checked), \texttt{con-leche} (42{,}523 declarations accepted in verified mode), \texttt{con-ron} (42{,}523 declarations accepted in verified mode), and the default Lean~4 kernel---concluding with the comparator's acceptance message.
+\end{itemize}
+All four exported theorem types and every shared ambient definition---\texttt{Alt}, \texttt{covec}, \texttt{wedge1}, \texttt{twoFormOfSkew}, the ideal pieces \texttt{I2}--\texttt{I4}, the exactness and independent-cocycle predicates (\texttt{ExactAt1}--\texttt{ExactAt3}, \texttt{HasIndepH2Cocycles}, \texttt{HasIndepH3Cocycles}), and the three isotropy subspaces (\texttt{K\_BDI2}, \texttt{K\_AIII}, \texttt{K\_CII1})---match \texttt{Challenge.lean} identically.
+
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{CapriaSalamon88}
+M.~Mamone Capria and S.~M. Salamon,
+\emph{Yang--Mills fields on quaternionic spaces},
+Nonlinearity \textbf{1} (1988), no.~4, 517--530.
+
+\bibitem{CDFN83}
+E.~Corrigan, C.~Devchand, D.~B. Fairlie, and J.~Nuyts,
+\emph{First-order equations for gauge fields in spaces of dimension greater than four},
+Nuclear Phys.\ B \textbf{214} (1983), no.~3, 452--464.
+
+\bibitem{Han06}
+G.~Han,
+\emph{On the structure of a class of graded modules related to symmetric pairs},
+Algebra Colloq.\ \textbf{13} (2006), 315--328.
+
+\bibitem{Helgason01}
+S.~Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Graduate Studies in Mathematics, vol.~34, American Mathematical Society, Providence, RI, 2001.
+
+\bibitem{Kumar10}
+S.~Kumar,
+\emph{A generalization of Cachazo--Douglas--Seiberg--Witten conjecture for symmetric spaces},
+Math.\ Ann.\ \textbf{346} (2010), 67--84.
+
+\bibitem{PapadimaSuciu15}
+S.~Papadima and A.~I. Suciu,
+\emph{Vanishing resonance and representations of Lie algebras},
+J.\ Reine Angew.\ Math.\ \textbf{706} (2015), 83--101.
+
+\bibitem{ReyesCarrion98}
+R.~Reyes Carri\'on,
+\emph{A generalization of the notion of instanton},
+Differential Geom.\ Appl.\ \textbf{8} (1998), no.~1, 1--20.
+
+\bibitem{Salamon82}
+S.~M. Salamon,
+\emph{Quaternionic K\"ahler manifolds},
+Invent.\ Math.\ \textbf{67} (1982), no.~1, 143--171.
+
+\bibitem{Salamon86}
+S.~M. Salamon,
+\emph{Differential geometry of quaternionic manifolds},
+Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{19} (1986), no.~1, 31--55.
+
+\bibitem{Spacil10}
+O.~Sp\'a\v{c}il,
+\emph{Indices of quaternionic complexes},
+Differential Geom.\ Appl.\ \textbf{28} (2010), no.~4, 395--405.
+
+\bibitem{Zhang23}
+X.~Zhang,
+\emph{Dolbeault-type complexes on $G_2$- and $\mathrm{Spin}(7)$-manifolds},
+Manuscripta Math.\ \textbf{172} (2023), 685--703.
+
+\end{thebibliography}
+}
+
+\end{document}

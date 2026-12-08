@@ -1,0 +1,84 @@
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:147:8: declaration uses `sorry`
+warning: src/../Challenge.lean:152:8: declaration uses `sorry`
+warning: src/../Challenge.lean:156:8: declaration uses `sorry`
+warning: src/../Challenge.lean:161:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CartanClassicalInstantonSymbols.universal_Q1_criterion, CartanClassicalInstantonSymbols.bdi_2q_obstruction, CartanClassicalInstantonSymbols.aiii_p2_p3_obstruction, CartanClassicalInstantonSymbols.cii_1q_complete_classification, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9116] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9116] Replayed Lemmas.SymbolDefinitions
+warning: src/Lemmas/SymbolDefinitions.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9116] Replayed Lemmas.PairShuffle
+warning: src/Lemmas/PairShuffle.lean:17:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [l, r] at he
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9054/9116] Replayed Lemmas.BDIMinor
+warning: src/Lemmas/BDIMinor.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9055/9116] Replayed Lemmas.BDIGramIntersection
+warning: src/Lemmas/BDIGramIntersection.lean:67:34: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9063/9116] Replayed Lemmas.QuaternionRowNormalize
+warning: src/Lemmas/QuaternionRowNormalize.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/QuaternionRowNormalize.lean:67:32: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9069/9116] Replayed Lemmas.BicolorColorCount
+warning: src/Lemmas/BicolorColorCount.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9094/9116] Replayed Lemmas.LefschetzPairOperators
+warning: src/Lemmas/LefschetzPairOperators.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9100/9116] Replayed Lemmas.PrimitiveSymbolLift
+warning: src/Lemmas/PrimitiveSymbolLift.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9106/9116] Replayed Lemmas.CIICoefficientEquiv
+warning: src/Lemmas/CIICoefficientEquiv.lean:26:53: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9107/9116] Replayed Lemmas.BicolorSignedInsertion
+warning: src/Lemmas/BicolorSignedInsertion.lean: imports `Mathlib.GroupTheory.Perm.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9109/9116] Replayed Lemmas.CIICoefficientInsert
+warning: src/Lemmas/CIICoefficientInsert.lean:15:129: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CIICoefficientInsert.lean:15:129: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9111/9116] Replayed Lemmas.CIICoefficientLefschetz
+warning: src/Lemmas/CIICoefficientLefschetz.lean: imports `Mathlib.GroupTheory.Perm.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (9116 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CartanClassicalInstantonSymbols.universal_Q1_criterion, CartanClassicalInstantonSymbols.bdi_2q_obstruction, CartanClassicalInstantonSymbols.aiii_p2_p3_obstruction, CartanClassicalInstantonSymbols.cii_1q_complete_classification, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 42520 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 42523 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 42523 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

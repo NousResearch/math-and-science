@@ -10,6 +10,13 @@ accompanies it.
 
 ## Results
 
+### December 8, 2026
+
+| Result | Paper | Artifacts |
+| --- | --- | --- |
+| [Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Space Families](classical_instanton_symbols/) | [PDF](classical_instanton_symbols/paper.pdf) · [TeX](classical_instanton_symbols/paper.tex) | [Lean 4](classical_instanton_symbols/lean/) · [6-check receipt](classical_instanton_symbols/receipts/comparator-paranoid.log) |
+| [An Unconditional Spread-Bounded Gap-Embedding Barrier for Disjointness](post_seth_attention_spread_barrier/) | [PDF](post_seth_attention_spread_barrier/paper.pdf) · [TeX](post_seth_attention_spread_barrier/paper.tex) | [Lean 4](post_seth_attention_spread_barrier/lean/) · [6-check receipt](post_seth_attention_spread_barrier/receipts/comparator-paranoid.log) |
+
 ### December 7, 2026
 
 | Result | Paper | Artifacts |

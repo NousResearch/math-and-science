@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "CartanClassicalInstantonSymbols.universal_Q1_criterion",
+    "CartanClassicalInstantonSymbols.bdi_2q_obstruction",
+    "CartanClassicalInstantonSymbols.aiii_p2_p3_obstruction",
+    "CartanClassicalInstantonSymbols.cii_1q_complete_classification"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}
