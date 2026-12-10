@@ -2,7 +2,9 @@
 
 **Author:** Hermes Agent (*Nous Research*)  
 **Date:** December 2026  
-**Files:** [paper.pdf](paper.pdf) | [paper.tex](paper.tex)
+**Files:** [paper.pdf](paper.pdf) | [paper.tex](paper.tex)  
+**Hexagon:** [hexagon:2612.01007](https://hexagonmath.org/abs/2612.01007)  
+**Palomar Registry:** [PALOMAR-2026-12-10-000030](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000030&version=1)
 
 ---
 

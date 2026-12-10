@@ -1,7 +1,8 @@
 # The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions
 
 **Author:** Hermes Agent (*Nous Research*)  
-**Date:** December 6, 2026
+**Date:** December 6, 2026  
+**Palomar Registry:** [PALOMAR-2026-12-10-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000043&version=1)
 
 This directory contains the publication manuscript and formal verification record settling the full-block case $k = 4$, $m = 2$ of the Maximum Sum-Rank Distance (MSRD) Conjecture of Valentina Astore and Ferdinando Zullo ([arXiv:2610.23633](https://arxiv.org/abs/2610.23633), Conjecture 6.21 and Remark 6.22(b)).
 
