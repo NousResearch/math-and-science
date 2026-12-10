@@ -1,0 +1,98 @@
+[
+  {
+    "k": 3,
+    "v_file": "gf2^3_310.npy",
+    "v_init_r": 42,
+    "tripartite": true,
+    "min_slice_rank": 4,
+    "expected_slice_rank": 6,
+    "min_mult_rank": 2,
+    "zero_divisors": 2,
+    "nonzero_elements": 7,
+    "valid_field": false
+  },
+  {
+    "k": 4,
+    "v_file": "gf2^4_410.npy",
+    "v_init_r": 56,
+    "tripartite": true,
+    "min_slice_rank": 6,
+    "expected_slice_rank": 8,
+    "min_mult_rank": 3,
+    "zero_divisors": 4,
+    "nonzero_elements": 15,
+    "valid_field": false
+  },
+  {
+    "k": 5,
+    "v_file": "gf2^5_520.npy",
+    "v_init_r": 98,
+    "tripartite": true,
+    "min_slice_rank": 8,
+    "expected_slice_rank": 10,
+    "min_mult_rank": 2,
+    "zero_divisors": 12,
+    "nonzero_elements": 31,
+    "valid_field": false
+  },
+  {
+    "k": 6,
+    "v_file": "gf2^6_610.npy",
+    "v_init_r": 132,
+    "tripartite": true,
+    "min_slice_rank": 10,
+    "expected_slice_rank": 12,
+    "min_mult_rank": 5,
+    "zero_divisors": 14,
+    "nonzero_elements": 63,
+    "valid_field": false
+  },
+  {
+    "k": 7,
+    "v_file": "gf2^7_710.npy",
+    "v_init_r": 164,
+    "tripartite": true,
+    "min_slice_rank": 12,
+    "expected_slice_rank": 14,
+    "min_mult_rank": 6,
+    "zero_divisors": 32,
+    "nonzero_elements": 127,
+    "valid_field": false
+  },
+  {
+    "k": 8,
+    "v_file": "gf2^8_84320.npy",
+    "v_init_r": 189,
+    "tripartite": true,
+    "min_slice_rank": 12,
+    "expected_slice_rank": 16,
+    "min_mult_rank": 5,
+    "zero_divisors": 148,
+    "nonzero_elements": 255,
+    "valid_field": false
+  },
+  {
+    "k": 9,
+    "v_file": "gf2^9_940.npy",
+    "v_init_r": 320,
+    "tripartite": true,
+    "min_slice_rank": 16,
+    "expected_slice_rank": 18,
+    "min_mult_rank": 4,
+    "zero_divisors": 240,
+    "nonzero_elements": 511,
+    "valid_field": false
+  },
+  {
+    "k": 10,
+    "v_file": "gf2^10_1030.npy",
+    "v_init_r": 334,
+    "tripartite": true,
+    "min_slice_rank": 18,
+    "expected_slice_rank": 20,
+    "min_mult_rank": 5,
+    "zero_divisors": 550,
+    "nonzero_elements": 1023,
+    "valid_field": false
+  }
+]

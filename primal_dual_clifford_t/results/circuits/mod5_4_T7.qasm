@@ -1,0 +1,40 @@
+OPENQASM 2.0;
+include "qelib1.inc";
+// Benchmark: mod5_4 (Feynman commit d2c382a2, sha256=40bb75955526922f...)
+// Model: strict_unitary_0anc (n_logical=5, n_ancillas=0)
+// Verified T-count: 7 (CNOT=13, CliffordFix=11)
+qreg q[5];
+x q[4];
+h q[4];
+t q[4];
+cx q[0],q[2];
+t q[2];
+cx q[1],q[3];
+t q[3];
+cx q[2],q[3];
+t q[3];
+cx q[4],q[2];
+t q[2];
+cx q[3],q[2];
+t q[2];
+cx q[3],q[4];
+t q[4];
+cx q[4],q[2];
+cx q[3],q[4];
+cx q[2],q[3];
+cx q[1],q[3];
+cx q[0],q[2];
+z q[0];
+z q[1];
+z q[2];
+z q[3];
+z q[4];
+cz q[0],q[1];
+cz q[0],q[3];
+cz q[0],q[4];
+cz q[1],q[2];
+cz q[1],q[4];
+cz q[2],q[3];
+h q[4];
+cx q[1],q[4];
+cx q[0],q[4];

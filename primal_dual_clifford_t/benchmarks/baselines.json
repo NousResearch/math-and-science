@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "date_audited": "2026-12-09",
+    "feynman_repo": "https://github.com/meamy/feynman",
+    "feynman_commit": "d2c382a2ab43a40a87f12f4255645bbb55f704f8",
+    "atq_repo": "https://github.com/google-deepmind/alphatensor_quantum",
+    "atq_commit": "3def81a2a42666416a4a8041eea6e1bc98bc8e9f",
+    "model_separation_policy": "NEVER mix strict_unitary_0anc (zero ancillas, zero measurements) with h_gadget_k_anc (declared k internal Hadamard gadgets) or clean-ancilla logical-AND measurement models (qoptct). Note that for mismatch-free circuits (mod5_4, gf2^4_mult, gf2^5_mult, gf2^6_mult), h_internal == 0 so strict_unitary_0anc and h_gadget coincide exactly.",
+    "references": {
+      "FastTODD_TOHPE": "Vandaele et al., 'Lower T-count with faster algorithms', Quantum 2025 (arXiv:2407.08695)",
+      "ATQ": "Ruiz et al., 'Quantum circuit optimization with AlphaTensor', Nature Machine Intelligence 2025",
+      "VarTODD_GigaEvo": "arXiv:2603.29894v2, 'LLM-Guided Evolutionary Search for Algebraic T-Count Optimization' (2026)",
+      "IsotropyFloor": "Mazumder, 'Exact T-counts of CCZ layers from an isotropy bound', arXiv:2610.01024v3 (Oct 2026)",
+      "RM4Cube_LNS": "Wang, 'Escaping Local Minima in T-Count Post-Optimization', arXiv:2612.03497v1 (Dec 2026)",
+      "GTO_PCDC": "Wang & Cong, 'Exploiting Pauli Commutation Don't-Cares for Global Clifford+T Optimization', arXiv:2612.06602v1 (Dec 2026)"
+    }
+  },
+  "starter_6": [
+    {
+      "circuit": "mod5_4",
+      "qc_file": "benchmarks/feynman/mod5_4.qc",
+      "qc_sha256": "40bb75955526922fb348421a151119e6284739872492a260b9acf39f2dedf0d4",
+      "n_logical": 5,
+      "h_internal": 0,
+      "m_vars": 5,
+      "rho_nondeg": 3,
+      "model": "strict_unitary_0anc",
+      "t_raw": 28,
+      "t_merged": 8,
+      "published_upper_bounds": {
+        "FastTODD_native": 7,
+        "ATQ_no_gadgets": 7,
+        "RM4Cube_LNS_2612_03497": 7,
+        "VarTODD_GigaEvo_2603_29894": 7
+      },
+      "sota_upper": 7,
+      "sota_source": "Amy-Mosca / FastTODD / ATQ / 2612.03497 / 2603.29894",
+      "isotropy_floor": 7,
+      "known_exact_opt": 7,
+      "strict_unitary_0anc_sota": 7
+    },
+    {
+      "circuit": "tof_4",
+      "qc_file": "benchmarks/feynman/tof_4.qc",
+      "qc_sha256": "58605d2fffaafb70a8b20a8bc755270edd603d791837d7506ddf754",
+      "n_logical": 7,
+      "h_internal": 4,
+      "m_vars": 11,
+      "rho_nondeg": 9,
+      "model": "h_gadget_4_anc",
+      "t_raw": 35,
+      "t_merged": 23,
+      "published_upper_bounds": {
+        "FastTODD_h_gadget": 19,
+        "ATQ_no_gadgets": 19,
+        "VarTODD_GigaEvo_2603_29894": 19
+      },
+      "sota_upper": 19,
+      "sota_source": "FastTODD / ATQ / 2603.29894 (h_gadget_4_anc, m=11)",
+      "isotropy_floor": 19,
+      "known_exact_opt": 19,
+      "strict_unitary_0anc_sota": 23,
+      "strict_unitary_0anc_source": "FastTODD / MCRC / GTO-inf (arXiv:2612.06602)"
+    },
+    {
+      "circuit": "gf2^4_mult",
+      "qc_file": "benchmarks/feynman/gf2^4_mult.qc",
+      "qc_sha256": "18a65bfd1da21420667677af10b5d900d6897918dd4258626ae9c5d6d011d285",
+      "n_logical": 12,
+      "h_internal": 0,
+      "m_vars": 12,
+      "rho_nondeg": 12,
+      "model": "strict_unitary_0anc",
+      "t_raw": 112,
+      "t_merged": 68,
+      "published_upper_bounds": {
+        "FastTODD_native_raw_feynman": 49,
+        "RM4Cube_LNS_2612_03497_raw_feynman": 43,
+        "FastTODD_subquad_V": 41,
+        "ATQ_no_gadgets": 39,
+        "VarTODD_GigaEvo_2603_29894": 39
+      },
+      "sota_upper": 39,
+      "sota_source": "AlphaTensor-Quantum (2025) & VarTODD+GigaEvo (2603.29894); raw-Feynman LNS (2612.03497) = 43",
+      "isotropy_floor": 25,
+      "known_exact_opt": null,
+      "strict_unitary_0anc_sota": 39
+    },
+    {
+      "circuit": "gf2^5_mult",
+      "qc_file": "benchmarks/feynman/gf2^5_mult.qc",
+      "qc_sha256": "b2f132b8f67fad9226d881b42da47f4cc6bd06047d53e014cc77ea9070246f48",
+      "n_logical": 15,
+      "h_internal": 0,
+      "m_vars": 15,
+      "rho_nondeg": 15,
+      "model": "strict_unitary_0anc",
+      "t_raw": 175,
+      "t_merged": 115,
+      "published_upper_bounds": {
+        "FastTODD_native_raw_feynman": 81,
+        "RM4Cube_LNS_2612_03497_raw_feynman": 73,
+        "FastTODD_subquad_K": 65,
+        "ATQ_no_gadgets": 59,
+        "VarTODD_GigaEvo_2603_29894_K_valid": 59,
+        "VarTODD_GigaEvo_2603_29894_V_CORRUPTED_NONFIELD": 49
+      },
+      "sota_upper": 59,
+      "sota_source": "AlphaTensor-Quantum (2025) & valid K-branch of arXiv:2603.29894 = 59 (raw-Feynman LNS 2612.03497 = 73). Layer 3 audit refuted arXiv:2603.29894 V-branch (49): upstream V_gf2p5.npy has 12/31 zero divisors and rank-2 multiplication matrices, NOT GF(2^5) multiplication.",
+      "isotropy_floor": 31,
+      "known_exact_opt": null,
+      "strict_unitary_0anc_sota": 59
+    },
+    {
+      "circuit": "ham15-low",
+      "qc_file": "benchmarks/feynman/ham15-low.qc",
+      "qc_sha256": "8894bfbebc21b42bcf473bea53225c7f6a9b30ac58f43ee67e319c8c08e1c77e",
+      "n_logical": 17,
+      "h_internal": 32,
+      "m_vars": 49,
+      "rho_nondeg": 35,
+      "model": "h_gadget_32_anc",
+      "t_raw": 161,
+      "t_merged": 97,
+      "published_upper_bounds": {
+        "FastTODD_native_m46": 77,
+        "ATQ_no_gadgets_m42": 73,
+        "RM4Cube_LNS_2612_03497_m46": 73,
+        "VarTODD_GigaEvo_2603_29894": 73
+      },
+      "sota_upper": 73,
+      "sota_source": "ATQ / 2612.03497 / 2603.29894 (h_gadget; rho_nondeg=35)",
+      "isotropy_floor": 71,
+      "known_exact_opt": null,
+      "strict_unitary_0anc_sota": 89,
+      "strict_unitary_0anc_source": "MCRC (arXiv:2612.06602; FastTODD no-gadget=97, GTO-inf=93)"
+    },
+    {
+      "circuit": "qcla_adder_10",
+      "qc_file": "benchmarks/feynman/qcla_adder_10.qc",
+      "qc_sha256": "a52d55356226f62143259c58e76f9494fa21ad248d5dd60ec0dce4f68aa1d246",
+      "n_logical": 36,
+      "h_internal": 25,
+      "m_vars": 61,
+      "rho_nondeg": 50,
+      "model": "h_gadget_25_anc",
+      "t_raw": 238,
+      "t_merged": 162,
+      "published_upper_bounds": {
+        "ATQ_split_blocks": 135,
+        "FastTODD_native_m61": 109,
+        "Khoruzhii_m61": 107,
+        "RM4Cube_LNS_2612_03497_m61": 107,
+        "VarTODD_GigaEvo_2603_29894_m61": 107
+      },
+      "sota_upper": 107,
+      "sota_source": "Khoruzhii / 2612.03497 / 2603.29894 (h_gadget_25_anc, m=61, rho_nondeg=50)",
+      "isotropy_floor": 101,
+      "known_exact_opt": null,
+      "strict_unitary_0anc_sota": 131,
+      "strict_unitary_0anc_source": "GTO-inf (arXiv:2612.06602; FastTODD no-gadget=161)"
+    }
+  ]
+}

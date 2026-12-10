@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "PdcParametricGF.gf2k_universal_seven_k_lower_bound",
+    "PdcParametricGF.gf2k_universal_seven_k_plus_one_ge16",
+    "PdcParametricGF.gf2p2_beyond_iso",
+    "PdcParametricGF.gf2p3_beyond_iso",
+    "PdcParametricGF.gf2p4_beyond_iso",
+    "PdcParametricGF.gf2p5_beyond_iso",
+    "PdcParametricGF.gf2p6_beyond_iso"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

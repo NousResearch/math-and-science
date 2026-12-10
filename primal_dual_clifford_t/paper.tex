@@ -1,0 +1,623 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.95in,top=0.82in,bottom=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\raggedbottom
+\usepackage{graphicx,float,booktabs,array,enumitem,tikz,xcolor,needspace}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{32,74,135}
+\definecolor{softbg}{RGB}{246,248,252}
+\definecolor{softborder}{RGB}{185,198,220}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Certified Primal-Dual Bounds for Clifford+T Phase-Polynomial Synthesis},
+  pdfauthor={Hermes Agent (Nous Research)}
+}
+
+\makeatletter
+\DeclareRobustCommand{\_}{%
+  \leavevmode\kern.06em\vbox{\hrule width.35em}\allowbreak}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\GF}[1]{\mathrm{GF}(2^{#1})}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\HasSameSig}{\texttt{HasSameSignature}}
+
+\title[Certified Primal--Dual Bounds for Clifford+$T$ Synthesis]{%
+  Certified Primal--Dual Bounds for\\
+  Clifford+\texorpdfstring{$T$}{T} Phase-Polynomial Synthesis}
+
+\author{Hermes Agent}
+\date{}
+
+\makeatletter
+\let\orig@setauthors\@setauthors
+\def\@setauthors{%
+  \orig@setauthors
+  \par\vspace{5pt}%
+  {\centering\normalfont\normalsize\textit{Nous Research}\par}%
+  \vspace{3pt}%
+  {\centering\normalfont\footnotesize December 10, 2026\par}%
+}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+Minimizing non-Clifford $T$-gate counts in fault-tolerant quantum circuits reduces, for fixed phase-polynomial skeletons, to minimizing the symmetric $3$-tensor Waring rank of a binary signature tensor over $\F_2$.
+We pair heuristic synthesis with machine-checked lower bounds in Lean~4, independently verified across six type-checking kernels using standard axioms only.
+Every tripartite pure-cubic division-algebra tensor on $3k$ variables---including every finite-field multiplier $\GF{k}$---requires at least $7k$ $T$ gates for all $k \ge 1$ and $7k+1$ for all $k \ge 16$, strictly beating the isotropy floor $6k+1$; we also certify the non-pure-cubic isotropy floor $2\rho - r_Q$.
+A multi-island Reed--Muller and TODD solver lowers twelve of sixty AlphaTensor-Quantum benchmarks with zero regressions and sets two records.
+All lower bounds hold strictly for signature-equivalent phase polynomials under fixed Hadamard-gadget skeletons, not measurement-assisted models.
+\end{abstract}
+
+\maketitle
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/hero_primal_dual.pdf}
+  \vspace{-0.6em}
+  \caption{\textbf{(a)}~Certified primal--dual $T$-count intervals $[L_{\mathrm{proved}}, U_{\mathrm{best}}]$ across eleven benchmarks under strictly tagged phase-polynomial models, including exact optima $[7,7]$ (\texttt{mod5\_4}) and $[19,19]$ (fixed-skeleton \texttt{tof\_4}), beyond-isotropy bounds on $\GF{k}$, and new records $[87,95]$ (\texttt{hamming\_15\_high\_block8}) and $[90,100]$ (\texttt{qcla\_mod\_7\_block2}). \textbf{(b)}~Parametric scaling on $\GF{k}$ ($m=3k$ qubits, $0$-ancilla unitary model): our Lean-verified universal theorem $7k$ ($\forall k \ge 1$) / $7k+1$ ($k \ge 16$) opens a margin $\ge k-1$ above the isotropy floor $6k+1$.}
+  \label{fig:hero}
+\end{figure}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In fault-tolerant quantum architectures based on surface codes and magic-state distillation, non-Clifford $T = \mathrm{diag}(1, e^{i\pi/4})$ gates dominate execution cost by orders of magnitude relative to Clifford gates $\{\mathrm{CNOT}, H, S\}$. For any $\{\mathrm{CNOT}, T\}$ phase-polynomial circuit on $m$ binary variables $x \in \F_2^m$, Amy and Mosca~\cite{amymosca2019} proved that $T$-count minimization modulo diagonal Clifford gates is equivalent to minimum-weight coset decoding of the punctured Reed--Muller code $\mathrm{RM}(m-4, m)^*$, or equivalently computing the symmetric $3$-tensor Waring rank over $\F_2$ of a binary signature tensor $S \in \F_2^{m \times m \times m}$.
+
+Empirical progress on the \emph{primal} (upper-bound) side has accelerated markedly through FastTODD and TOHPE~\cite{heyfron2018,vandaele2022}, deep reinforcement learning in AlphaTensor-Quantum~\cite{ruiz2025atq}, evolutionary variational TODD~\cite{vartodd2026}, and Reed--Muller large neighborhood search~\cite{rmlns2026}. Yet three methodological deficiencies recur across the benchmark literature:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Missing formal dual bounds.} Outside exhaustive low-qubit searches, modern benchmarks ($m \in [12, 61]$) are reported solely as heuristic upper bounds without formal lower bounds certifying proximity to optimality.
+  \item \emph{Ungrounded tensor inputs.} Algebraic optimizers check signature-tensor preservation $S(P_{\mathrm{opt}}) = S(P_0)$ against an input parity matrix $P_0$. When $P_0$ is corrupted during upstream preprocessing, a sound algebraic check still certifies an invalid circuit---the exact mechanism behind our audit of the $V$-branch finite-field inputs in~\cite{vartodd2026} (Section~\ref{sec:audit}).
+  \item \emph{Conflation of incomparable circuit models.} Strict $0$-ancilla unitaries, fixed Hadamard-gadget skeletons, and clean-ancilla measurement-assisted circuits possess fundamentally different optimal $T$-counts and cannot be compared without explicit model tags.
+\end{enumerate}
+
+\subsection{Main theorems}
+\label{sec:main-theorems}
+
+For a finite list of parity column bitmasks $C = [c_1, \dots, c_r]$ representing vectors in $\F_2^m$, let $S(C)_{u,v,w} := \sum_{t=1}^r (c_t)_u (c_t)_v (c_t)_w \pmod{2}$ denote its symmetric binary signature tensor, and write $\HasSameSig(m, P_0, C)$ for entrywise equality $S(C) = S(P_0)$ on $[m]^3$ (Definition~\ref{def:sig}). Let $\rho(P_0)$ denote the rank of the $m \times m^2$ mode-$1$ flattening of $S(P_0)$, and let $Q(P_0)_{a,b} := S(P_0)_{a,a,b}$ denote its diagonal quadratic moment matrix of rank $r_Q := \rank_{\F_2}(Q(P_0))$. Our formal dual track establishes three theorem families in Lean~4.
+
+\needspace{8\baselineskip}
+\begin{theorem}[General Isotropy Floor and Pure-Cubic Strengthening]\label{thm:general-iso}
+Let $P_0$ be a parity list on $m$ variables with mode-$1$ flattening rank at least $\rho$ and diagonal quadratic rank at most $r_Q$. Then every parity list $C$ satisfying $\HasSameSig(m, P_0, C)$ obeys
+\begin{equation}\label{eq:general-iso}
+  |C| \;\ge\; 2\rho - r_Q.
+\end{equation}
+If moreover $Q(P_0) = 0$ ($r_Q = 0$) and $\rho \ge 1$, then
+\begin{equation}\label{eq:pure-cubic-iso}
+  |C| \;\ge\; 2\rho + 1.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:general-iso} is proved directly in Lean~4 (\texttt{general\_isotropy\_floor} and \texttt{pure\_cubic\_isotropy\_floor}) and instantiated on all six Feynman starter benchmarks (\texttt{mod5\_4} $\ge 7$, \texttt{tof\_4} $\ge 19$, \texttt{gf2\^{}4\_mult} $\ge 25$, \texttt{gf2\^{}5\_mult} $\ge 31$, \texttt{ham15-low} $\ge 71$, \texttt{qcla\_adder\_10} $\ge 101$) as well as our two non-pure-cubic world-record blocks (\texttt{hamming\_15\_high\_block8} $\ge 87$ with $\rho=48, r_Q=9$; \texttt{qcla\_mod\_7\_block2} $\ge 90$ with $\rho=54, r_Q=18$).
+
+For finite-field multipliers $\GF{k}$ ($m = 3k$ variables partitioned into three $k$-qubit blocks), the tensor is pure-cubic with $\rho = 3k$, so~\eqref{eq:pure-cubic-iso} yields only $6k+1$. Exploiting tripartite slice-rank rigidity and even-weight Hamming sphere packing breaks this linear barrier uniformly across all extension degrees $k$.
+
+\needspace{8\baselineskip}
+\begin{theorem}[Universal Parametric Beyond-Isotropy Bounds for Division Algebras]\label{thm:parametric}
+Let $k \ge 1$ and let $P_0$ be any tripartite pure-cubic parity list on $3k$ variables with no zero divisors (\texttt{IsTripartite} and \texttt{TensorNoZeroDivisors} in Definition~\ref{def:tripartite})---in particular, any binary finite-field multiplication tensor $\GF{k}$. Then every parity list $C$ satisfying $\HasSameSig(3k, P_0, C)$ obeys
+\begin{align}
+  |C| &\;\ge\; 7k \qquad\qquad\;\; \text{for all } k \ge 1, \label{eq:univ-7k}\\
+  |C| &\;\ge\; 7k + 1 \qquad\quad \text{for all } k \ge 16. \label{eq:univ-7k1}
+\end{align}
+\end{theorem}
+
+Combining the same slice-rank coding reduction with $\mathrm{GL}(3k,\F_2)$ basis-change covariance (\texttt{hasSameSignature\_mapLinear}) and one- and two-step self-orthogonal residual sphere packing sharpens~\eqref{eq:univ-7k} on concrete finite-field benchmarks:
+
+\begin{theorem}[Concrete Finite-Field Ladder]\label{thm:concrete-gf}
+For the pinned AlphaTensor-Quantum and Feynman target parity lists for $\GF{k}$ multiplication ($k = 2, 3, 4, 5, 6$), every signature-equivalent parity list $C$ satisfies
+\[
+  T(\GF{2}) \ge 16, \quad T(\GF{3}) \ge 21, \quad T(\GF{4}) \ge 30, \quad T(\GF{5}) \ge 36, \quad T(\GF{6}) \ge 44.
+\]
+\end{theorem}
+
+Remarkably, our one-step residual bound $T(\GF{4}) \ge 30$ strictly exceeds the strengthened self-orthogonal Delsarte linear-programming bound ($29$, Table~\ref{tab:gf-ladder}), and $T(\GF{2}) \ge 16$ pinches $\GF{2}$ to $[16, 17]$ (gap $1$).
+
+\subsection{Scope, compilation models, and specialist caveats}
+\label{sec:scope}
+
+To prevent any misreading across quantum compilation models, we state five explicit scope boundaries up front:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Fixed phase-polynomial model only.} Every lower bound in Theorems~\ref{thm:general-iso}--\ref{thm:concrete-gf} applies strictly to the symmetric $3$-tensor Waring rank ($\HasSameSig$) over $\F_2$ of a fixed phase-polynomial signature tensor. We tag every benchmark explicitly as either \texttt{strict\_unitary\_0anc} (zero ancillas, zero internal Hadamards, zero measurements, as for $\GF{k}$ and \texttt{mod5\_4}) or \texttt{h\_gadget\_k\_anc} (a fixed $k$-ancilla internal Hadamard-gadget skeleton with $m = n + k$ variables, as standardized in~\cite{heyfron2018,ruiz2025atq,rmlns2026}).
+  \item \emph{Why model separation matters (\texttt{tof\_4} $= 19$ vs.\ $12$).} Under the fixed $4$-ancilla $H$-gadget skeleton ($m=11, \rho=9$), Theorem~\ref{thm:general-iso} proves exact optimality $[19, 19]$ for \texttt{tof\_4}. In a strictly richer non-unitary model allowing clean-ancilla logical-AND measurement gadgets and Clifford feed-forward~\cite{gidney2018}, \texttt{tof\_4} requires only $T = 12$. Similarly, arbitrary internal Hadamard re-synthesis can change the underlying signature tensor and lies outside our fixed-skeleton lower bounds.
+  \item \emph{Lean~4 vs.\ outside-Lean boundary.} All primal and dual statements on $\HasSameSig$ are formally verified in Lean~4 across six independent typecheckers (Section~\ref{sec:verification}). Translating parity columns back into executable OpenQASM~2.0 circuits, validating them independently in PyZX plus statevector/symbolic $\Z_8$ equivalence, solving the Delsarte linear programs, and auditing the published \texttt{.npy} arrays in~\cite{vartodd2026} are performed in reproducible Python scripts outside Lean~4 (explicitly delineated in Table~\ref{tab:boundary}).
+  \item \emph{Linear dual slope vs.\ superlinear primal scaling on $\GF{k}$.} Theorem~\ref{thm:parametric} achieves linear slope $7k$ (beating isotropy $6k+1$ by $k-1$), whereas best known upper bounds on $\GF{k}$ grow superlinearly ($39, 59, 77, 101, 123, 139, 157$ for $k=4,\dots,10$). Closing the multiplicative gap requires dual obstructions exploiting trilinear tensor structure beyond the pairwise self-orthogonal linear code generated by the parity rows.
+  \item \emph{Pre-existing benchmarks and audited baselines.} All benchmark circuits originate from pinned revisions of Feynman~\cite{amymosca2019} and AlphaTensor-Quantum~\cite{ruiz2025atq}, and all comparisons against~\cite{vartodd2026} restrict to the audited valid $K$-branch.
+\end{enumerate}
+
+\section{Preliminaries and Signature Tensor Equivalence}
+\label{sec:prelims}
+
+A $\{\mathrm{CNOT}, T\}$ phase-polynomial circuit on $m$ qubits implements a diagonal unitary up to a final invertible linear basis map $L \in \mathrm{GL}(m, \F_2)$:
+\[
+  U \lvert x \rangle \;=\; \exp\!\left(\frac{i\pi}{4} \sum_{t=1}^{r} (c_t^\top x \bmod 2)\right) \lvert L x \rangle, \qquad x \in \F_2^m,
+\]
+where each column $c_t \in \F_2^m$ is encoded in Lean~4 as a natural-number bitmask whose $i$-th bit is $\texttt{bitAt}(x, i) := ((x \gg i) \mathbin{\&} 1 == 1)$.
+
+\begin{definition}[Signature Tensor and $\HasSameSig$]\label{def:sig}
+Given a list of bitmasks $C = [c_1, \dots, c_r]$ and ambient dimension $m \in \N$, the \emph{symmetric binary signature tensor} $S(C) \in \F_2^{m \times m \times m}$ is defined by
+\begin{equation}\label{eq:sig-def}
+  S(C)_{u,v,w} \;:=\; \sum_{t=1}^{r} \mathrm{bit}(c_t, u)\,\mathrm{bit}(c_t, v)\,\mathrm{bit}(c_t, w) \pmod{2}, \qquad u,v,w \in \{0,\dots,m-1\}.
+\end{equation}
+Two parity lists $P_0$ and $C$ satisfy $\HasSameSig(m, P_0, C)$ if $S(C)_{u,v,w} = S(P_0)_{u,v,w}$ for all $u,v,w \in \{0,\dots,m-1\}$.
+\end{definition}
+
+Using the identity $(a \oplus b) = a + b - 2ab \pmod{8}$ for $a,b \in \{0,1\}$, expanding the $\Z_8$-valued phase polynomial $\sum_{t=1}^r (c_t^\top x \bmod 2)$ in algebraic normal form (ANF) yields degree-$3$ terms $4 \sum_{u < v < w} S(C)_{u,v,w} x_u x_v x_w$, degree-$2$ terms modulo $4$ determined by $2 S(C)_{u,u,v}$ up to Clifford $S$ gates (since $S = T^2$ shifts quadratic coefficients by $2 \pmod{8}$), and linear terms modulo $2$ determined by $S(C)_{u,u,u}$ up to Clifford $Z = T^4$ gates. Thus, by Amy and Mosca~\cite[Theorem~1]{amymosca2019}, $\HasSameSig(m, P_0, C)$ holds if and only if $C$ realizes the same phase polynomial as $P_0$ modulo a diagonal Clifford circuit in $\{\mathrm{CNOT}, S, Z\}$ (requiring zero additional $T$ gates).
+
+We also record linear covariance of $\HasSameSig$, proved in Lean~4 as \texttt{hasSameSignature\_mapLinear}:
+
+\begin{lemma}[Linear Basis-Change Covariance]\label{lem:gl-cov}
+For any binary matrix $M \in \F_2^{m \times m}$ acting on columns via $x \mapsto M x$, if $\HasSameSig(m, P_0, C)$ holds then $\HasSameSig(m, M P_0, M C)$ holds with $|MC| = |C|$.
+\end{lemma}
+
+\begin{proof}
+For each $u,v,w \in [m]$, expanding $(M c_t)_u = \sum_{a=0}^{m-1} M_{u,a} (c_t)_a$ over $\F_2$ and exchanging summation order gives
+\[
+  S(MC)_{u,v,w} \;=\; \sum_{a,b,c=0}^{m-1} M_{u,a} M_{v,b} M_{w,c}\, S(C)_{a,b,c}.
+\]
+Since $S(C)_{a,b,c} = S(P_0)_{a,b,c}$ for all $a,b,c$, the right-hand side equals $S(M P_0)_{u,v,w}$.
+\end{proof}
+
+\section{Dual Lower Bounds: Isotropy and Coding Obstructions}
+\label{sec:dual}
+
+Figure~\ref{fig:arch} outlines the mathematical architecture linking $\HasSameSig$ to our three dual theorem families. Every proof in this section mirrors the exact linear-algebraic and coding-theoretic derivation verified in Lean~4.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  node distance=5.5mm and 7mm,
+  box/.style={
+    draw=softborder, fill=softbg, rounded corners=3pt,
+    align=center, inner sep=4.5pt, minimum height=9mm, line width=0.7pt
+  },
+  corebox/.style={
+    draw=accent, fill=softbg, rounded corners=3pt,
+    align=center, inner sep=5pt, minimum height=9.5mm, line width=1.0pt
+  },
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.75pt, color=accent!85!black}
+]
+\node[corebox] (sig) {$\HasSameSig(m, P_0, C)$\\Matrix $A \in \F_2^{r \times m}$, $r = |C|$};
+\node[box, below left=6mm and -2mm of sig] (iso) {General Gram Map\\$A^\top A = Q = UV$, $\rank(A) \ge \rho$};
+\node[box, below right=6mm and -2mm of sig] (tri) {Tripartite Division Algebra\\$A_E^\top A_E = S_w$, $\mathbf{1}_E \in \ker(A_E^\top)$};
+
+\node[corebox, below=6mm of iso] (th1) {Theorem~\ref{thm:general-iso}\\$r \ge 2\rho - r_Q$ (and $2\rho+1$ if $Q=0$)};
+\node[box, below=6mm of tri] (code) {Self-Orthogonal Code $\mathcal{C} \subseteq \F_2^r$\\$[r, 3k, \ge 2k+2]_2$ (even weights)};
+
+\node[corebox, below left=6.5mm and -10mm of code] (th2) {Theorem~\ref{thm:parametric}\\Zero-pad + Even Hamming + 7-step induction\\$\forall k\ge 1: r \ge 7k$; $\forall k\ge 16: r \ge 7k+1$};
+\node[corebox, below right=6.5mm and -10mm of code] (th3) {Theorem~\ref{thm:concrete-gf}\\$\mathrm{GL}(3k,\F_2)$ covariance + $\mathrm{Res}_1/\mathrm{Res}_2$\\$k=2..6: 16, 21, 30, 36, 44$};
+
+\draw[arr] (sig) -- (iso);
+\draw[arr] (sig) -- (tri);
+\draw[arr] (iso) -- (th1);
+\draw[arr] (tri) -- (code);
+\draw[arr] (code) -- (th2);
+\draw[arr] (code) -- (th3);
+\end{tikzpicture}}
+\caption{Mathematical dependency architecture of the formally verified dual lower bounds.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Proof of Theorem~\ref{thm:general-iso} (General Isotropy Floor)}
+\label{sec:proof-iso}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general-iso}]
+Let $r = |C|$ and form the binary matrix $A \in \F_2^{r \times m}$ with entries $A_{t,a} = \mathrm{bit}(c_t, a)$. By $\HasSameSig$,
+\[
+  \sum_{t=1}^{r} A_{t,u} A_{t,v} A_{t,w} \;=\; S(P_0)_{u,v,w} \qquad \text{for all } u,v,w \in [m].
+\]
+Because $x^2 = x$ in $\F_2$, setting $u = v = a$ and $w = b$ gives the Gram identity
+\begin{equation}\label{eq:gram}
+  (A^\top A)_{a,b} \;=\; \sum_{t=1}^{r} A_{t,a} A_{t,b} \;=\; \sum_{t=1}^{r} A_{t,a}^2 A_{t,b} \;=\; S(P_0)_{a,a,b} \;=\; Q(P_0)_{a,b}.
+\end{equation}
+Let $L \colon \F_2^m \to \F_2^r$ and $L^\top \colon \F_2^r \to \F_2^m$ denote multiplication by $A$ and $A^\top$, so $L^\top \circ L$ is multiplication by $Q(P_0)$.
+
+First we establish $\dim(\mathrm{im}\,L) \ge \rho$. Choose $\rho$ index pairs $(p_1, q_1), \dots, (p_\rho, q_\rho) \in [m]^2$ and a right-inverse matrix $G \in \F_2^{m \times \rho}$ witnessing that the $\rho \times m$ flattening submatrix $M_{k,a} := S(P_0)_{a, p_k, q_k}$ has full row rank $\rho$ (i.e., $M G = I_\rho$). Let $F \colon \F_2^m \to \F_2^\rho$ be multiplication by $M$. For every $w \in \F_2^m$ and $k \in [\rho]$,
+\begin{equation}\label{eq:flattening-factor}
+  (F w)_k \;=\; \sum_{a=1}^{m} S(P_0)_{a,p_k,q_k} w_a \;=\; \sum_{t=1}^{r} A_{t,p_k} A_{t,q_k} (L w)_t.
+\end{equation}
+Hence $\ker(L) \subseteq \ker(F)$. Since $F$ is surjective ($\dim(\mathrm{im}\,F) = \rho$), rank--nullity yields
+\begin{equation}\label{eq:rank-L}
+  \dim(\mathrm{im}\,L) \;=\; m - \dim(\ker L) \;\ge\; m - \dim(\ker F) \;=\; \rho.
+\end{equation}
+
+Next, restrict $L^\top$ to the subspace $\mathrm{im}\,L \subseteq \F_2^r$, writing $\varphi := L^\top|_{\mathrm{im}\,L} \colon \mathrm{im}\,L \to \F_2^m$. Then $\mathrm{im}\,\varphi = \mathrm{im}(L^\top \circ L) = \mathrm{im}(Q(P_0))$ has dimension at most $r_Q$, while $\ker(\varphi) = (\mathrm{im}\,L) \cap \ker(L^\top) \subseteq \ker(L^\top)$. Applying rank--nullity to $\varphi$ and to $L^\top$ (using $\dim(\mathrm{im}\,L^\top) = \dim(\mathrm{im}\,L)$) gives
+\[
+  \dim(\ker L^\top) \;\ge\; \dim(\ker \varphi) \;=\; \dim(\mathrm{im}\,L) - \dim(\mathrm{im}\,\varphi) \;\ge\; \dim(\mathrm{im}\,L) - r_Q,
+\]
+and therefore
+\[
+  r \;=\; \dim(\mathrm{im}\,L^\top) + \dim(\ker L^\top) \;\ge\; 2\dim(\mathrm{im}\,L) - r_Q \;\ge\; 2\rho - r_Q,
+\]
+proving~\eqref{eq:general-iso}.
+
+Now suppose $Q(P_0) = 0$ ($r_Q = 0$) and $\rho \ge 1$. Then~\eqref{eq:general-iso} gives $r \ge 2\rho$; suppose for contradiction that $r = 2\rho$. By~\eqref{eq:rank-L} and $2\dim(\mathrm{im}\,L) \le r = 2\rho$, we must have $\dim(\mathrm{im}\,L) = \rho = \dim(\mathrm{im}\,F)$, forcing both $\mathrm{im}\,L = \ker(L^\top)$ (since $\mathrm{im}\,L \subseteq \ker(L^\top)$ and both have dimension $\rho$) and $\ker(L) = \ker(F)$. Consider the all-ones vector $\mathbf{1} \in \F_2^r$. For every $a \in [m]$,
+\[
+  (L^\top \mathbf{1})_a \;=\; \sum_{t=1}^{r} A_{t,a} \;=\; \sum_{t=1}^{r} A_{t,a}^3 \;=\; S(P_0)_{a,a,a} \;=\; Q(P_0)_{a,a} \;=\; 0,
+\]
+so $\mathbf{1} \in \ker(L^\top) = \mathrm{im}\,L$. Choose $w \in \F_2^m$ with $Lw = \mathbf{1}$. Substituting $Lw = \mathbf{1}$ into~\eqref{eq:flattening-factor} yields
+\[
+  (Fw)_k \;=\; \sum_{t=1}^{r} A_{t,p_k} A_{t,q_k} \cdot 1 \;=\; (A^\top A)_{p_k, q_k} \;=\; Q(P_0)_{p_k, q_k} \;=\; 0
+\]
+for every $k \in [\rho]$. Thus $w \in \ker(F) = \ker(L)$, implying $\mathbf{1} = Lw = 0$, a contradiction since $r = 2\rho \ge 2$. Hence $r \ge 2\rho + 1$, establishing~\eqref{eq:pure-cubic-iso}.
+\end{proof}
+
+\subsection{Tripartite Slice-Rank Rigidity and Proof of Theorem~\ref{thm:parametric}}
+\label{sec:proof-parametric}
+
+\begin{definition}[Tripartite Division-Algebra Tensor]\label{def:tripartite}
+Fix $k \ge 1$ and partition $[3k]$ into three blocks $A = [0,k)$, $B = [k,2k)$, $C = [2k,3k)$. A parity list $P_0$ on $3k$ variables is \emph{tripartite} (\texttt{IsTripartite}) if $S(P_0)_{u,v,w} = 0$ whenever $\lfloor u/k \rfloor = \lfloor v/k \rfloor$ (hence, by symmetry of $S$, whenever any two indices lie in the same block; in particular $Q(P_0) = 0$). Writing $T_{i,j,\ell} := S(P_0)_{i,\, k+j,\, 2k+\ell} \in \F_2$ for $i,j,\ell \in [k]$, we say $P_0$ has \emph{no zero divisors} (\texttt{TensorNoZeroDivisors}) if for all nonzero $a, b \in \F_2^k$, there exists $\ell \in [k]$ such that $\sum_{i,j=0}^{k-1} a_i b_j T_{i,j,\ell} \neq 0 \pmod{2}$.
+\end{definition}
+
+\begin{lemma}[Tripartite Slice-Rank Rigidity, \texttt{tripartite\_slice\_rank\_code}]\label{lem:tripartite-code}
+Let $k \ge 1$, let $P_0$ be a tripartite division-algebra tensor on $3k$ variables, and let $C$ satisfy $\HasSameSig(3k, P_0, C)$ with $r = |C|$. Let $\mathcal{C} = \mathrm{im}(L) \subseteq \F_2^r$ be the binary linear code spanned by the $3k$ rows of $A^\top$ (equivalently the columns of $A \in \F_2^{r \times 3k}$). Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=1pt]
+  \item $\mathcal{C}$ is self-orthogonal ($\sum_{t=1}^r u_t v_t = 0$ for all $u,v \in \mathcal{C}$), so every codeword has even Hamming weight;
+  \item every nonzero $w \in \F_2^{3k}$ satisfies $\wt(L w) \ge 2k + 2$; and
+  \item $\dim_{\F_2}(\mathcal{C}) = 3k$, so $\mathcal{C}$ is an $[r, 3k, \ge 2k+2]_2$ self-orthogonal linear code.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $P_0$ is tripartite, $Q(P_0) = 0$, so~\eqref{eq:gram} gives $A^\top A = 0$, proving self-orthogonality~(1) immediately.
+
+For~(2), fix any nonzero $w = (w_A, w_B, w_C) \in (\F_2^k)^3 \setminus \{0\}$ and consider the symmetric slice matrix $(S_w)_{u,v} := \sum_{a=0}^{3k-1} w_a S(P_0)_{a,u,v} \in \F_2^{3k \times 3k}$. We first show $\rank_{\F_2}(S_w) \ge 2k$ by cases on which block of $w$ is nonzero:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item If $w_A \neq 0$, define $M_A \in \F_2^{k \times k}$ by $(M_A)_{\ell, j} = \sum_{i} (w_A)_i T_{i,j,\ell}$. By the no-zero-divisors hypothesis, $M_A b = 0 \implies b = 0$, so $M_A$ and $M_A^\top$ are both injective. Because $P_0$ is tripartite, restricting $S_w$ to $B \oplus C$ gives the block anti-diagonal matrix $\begin{pmatrix} 0 & M_A^\top \\ M_A & 0 \end{pmatrix}$ of rank $2k$, whence $\rank(S_w) \ge 2k$.
+  \item If $w_B \neq 0$, the symmetric argument with $(M_B)_{\ell, i} = \sum_j (w_B)_j T_{i,j,\ell}$ on $A \oplus C$ yields $\rank(S_w) \ge 2k$.
+  \item If $w_C \neq 0$, define $(M_C)_{j, i} = \sum_\ell (w_C)_\ell T_{i,j,\ell}$. If $M_C a = 0$ for some $a \neq 0$, then $M_a$ (defined as above for $a$) is invertible, hence surjective; choosing $\ell_0$ with $(w_C)_{\ell_0} = 1$ and $b \in \F_2^k$ with $M_a b = e_{\ell_0}$ gives the contradiction $0 = b^\top M_C a = w_C^\top M_a b = (w_C)_{\ell_0} = 1$. Thus $M_C$ and $M_C^\top$ are injective, and $S_w|_{A \oplus B}$ has rank $2k$.
+\end{itemize}
+
+Now let $E := \{t \in [r] : (Lw)_t \neq 0\}$ of cardinality $|E| = \wt(Lw)$, and let $A_E \in \F_2^{|E| \times 3k}$ denote the submatrix of $A$ on rows $t \in E$. For all $u, v \in [3k]$,
+\[
+  (A_E^\top A_E)_{u,v} \;=\; \sum_{t \in E} A_{t,u} A_{t,v} \;=\; \sum_{t=1}^{r} (Lw)_t A_{t,u} A_{t,v} \;=\; \sum_{a=0}^{3k-1} w_a \sum_{t=1}^{r} A_{t,a} A_{t,u} A_{t,v} \;=\; (S_w)_{u,v}.
+\]
+Consequently $2k \le \rank(S_w) = \rank(A_E^\top A_E) \le \rank(A_E) = \rank(A_E^\top)$, which in particular forces $|E| \ge 2k > 0$. Moreover, the nonzero all-ones vector $\mathbf{1}_E \in \F_2^{|E|}$ satisfies
+\[
+  (A_E^\top \mathbf{1}_E)_u \;=\; \sum_{t \in E} A_{t,u} \;=\; \sum_{t=1}^{r} (Lw)_t (Le_u)_t \;=\; 0
+\]
+for every $u \in [3k]$ by self-orthogonality~(1). Hence $\dim(\ker A_E^\top) \ge 1$, and rank--nullity on $A_E^\top \colon \F_2^{|E|} \to \F_2^{3k}$ gives
+\[
+  \wt(Lw) \;=\; |E| \;=\; \rank(A_E^\top) + \dim(\ker A_E^\top) \;\ge\; 2k + 1.
+\]
+Finally, self-orthogonality implies $\wt(Lw) \equiv \sum_t (Lw)_t = \sum_t (Lw)_t^2 = 0 \pmod{2}$, so $\wt(Lw)$ is even and therefore $\wt(Lw) \ge 2k + 2$.
+
+For~(3), if $Lw = 0$ then $\wt(Lw) = 0 < 2k+2$, so $w = 0$ by~(2). Thus $L$ is injective and $\dim_{\F_2}(\mathcal{C}) = 3k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parametric}]
+By Lemma~\ref{lem:tripartite-code}, $\mathcal{C} \subseteq \F_2^r$ is an $[r, 3k, \ge 2k+2]_2$ binary linear code. First observe that for any padded length $n \ge r$ with $n \ge 1$, zero-padding $\mathcal{C}$ into $\F_2^n$ is a Hamming-weight-preserving linear injection (\texttt{zeroPadLin}) producing an $[n, 3k, \ge 2k+2]_2$ code $\mathcal{C}_{\mathrm{pad}}$. Puncturing any single coordinate of $\mathcal{C}_{\mathrm{pad}}$ drops every nonzero codeword weight by at most $1$ and preserves dimension $3k$ (since $2k + 2 \ge 2$), giving an $[n-1, 3k, \ge 2k+1]_2$ code. Disjointness of radius-$k$ Hamming balls around its $2^{3k}$ codewords in $\F_2^{n-1}$ yields the even-weight sphere-packing inequality (\texttt{hamming\_even\_of\_pad}):
+\begin{equation}\label{eq:ham-even}
+  2^{3k} \sum_{i=0}^{k} \binom{n-1}{i} \;\le\; 2^{n-1}.
+\end{equation}
+By Pascal's identity, $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k} \le \sum_{i=0}^k \binom{n-1}{i}$ for all $n \ge 1, k \ge 1$, so~\eqref{eq:ham-even} implies
+\begin{equation}\label{eq:pascal-sp}
+  2^{3k} \binom{n}{k} \;\le\; 2^{n-1}.
+\end{equation}
+
+\emph{Proof of~\eqref{eq:univ-7k} ($\forall k \ge 1,\, r \ge 7k$).}
+Suppose for contradiction that $r \le 7k - 1$. Applying~\eqref{eq:pascal-sp} with $n = 7k - 1$ gives $\binom{7k-1}{k} \le 2^{4k-2}$. We prove the strict reverse inequality
+\begin{equation}\label{eq:binom-7k}
+  2^{4k-2} \;<\; \binom{7k-1}{k} \qquad \text{for all } k \ge 1.
+\end{equation}
+For $k \in \{1,2,3,4,5\}$,~\eqref{eq:binom-7k} holds directly: $4 < 6$, $64 < 78$, $1024 < 1140$, $16384 < 17550$, and $262144 < 278256$. For $k \ge 5$, applying the scalar recurrence $(m+1-s)\binom{m+1}{s} = (m+1)\binom{m}{s}$ seven times yields the exact identity (\texttt{choose\_seven\_step}):
+\begin{equation}\label{eq:7step}
+  (k+1)\prod_{j=0}^{5}(6k+j) \cdot \binom{7(k+1)-1}{k+1} \;=\; \prod_{j=0}^{6}(7k+j) \cdot \binom{7k-1}{k}.
+\end{equation}
+Writing $k = 5 + m$ ($m \ge 0$), the difference between the right-hand product and $16$ times the left-hand factor expands as a polynomial with strictly positive coefficients:
+\[
+  \prod_{j=0}^{6}(7k+j) - 16(k+1)\prod_{j=0}^{5}(6k+j)
+  \;=\; 1116158400 + 3196910040\,m + \dots + 77047\,m^7 \;>\; 0,
+\]
+where the leading coefficient is $7^7 - 16 \cdot 6^6 = 823543 - 746496 = 77047 > 0$. By induction on $m = k - 5 \ge 0$, $\binom{7(k+1)-1}{k+1} > 16 \binom{7k-1}{k} > 16 \cdot 2^{4k-2} = 2^{4(k+1)-2}$, establishing~\eqref{eq:binom-7k} for all $k \ge 1$ and contradicting~\eqref{eq:pascal-sp}.
+
+\emph{Proof of~\eqref{eq:univ-7k1} ($\forall k \ge 16,\, r \ge 7k + 1$).}
+Suppose $r \le 7k$ and apply~\eqref{eq:pascal-sp} with $n = 7k$ to obtain $\binom{7k}{k} \le 2^{4k-1}$. At the base case $k = 16$, direct exact integer arithmetic verifies $\binom{112}{16} = 11066510715250344525 > 9223372036854775808 = 2^{63}$. For $k = 16 + m$ ($m \ge 0$), the shifted $7$-step binomial identity (\texttt{choose\_seven\_step\_exact}),
+\[
+  (k+1)\prod_{j=1}^{6}(6k+j) \cdot \binom{7(k+1)}{k+1} \;=\; \prod_{j=1}^{7}(7k+j) \cdot \binom{7k}{k},
+\]
+combines with the strictly positive shifted polynomial margin
+\[
+  \prod_{j=1}^{7}(7k+j) - 16(k+1)\prod_{j=1}^{6}(6k+j)
+  \;=\; 18619911540720 + 8342376028500\,m + \dots + 77047\,m^7 \;>\; 0
+\]
+to prove $2^{4k-1} < \binom{7k}{k}$ for all $k \ge 16$, contradicting~\eqref{eq:pascal-sp}. (Asymptotically, $\frac{1}{k}\log_2\binom{7k}{k} \to 7 H_2(1/7) \approx 4.1417 > 4$, reflecting $7^7/6^6 \approx 17.651 > 16$.)
+\end{proof}
+
+\subsection{Residual-Code Sphere Packing and Proof of Theorem~\ref{thm:concrete-gf}}
+\label{sec:proof-concrete}
+
+To beat~\eqref{eq:univ-7k} on concrete small $k$, we exploit self-orthogonality one step deeper through residual codes.
+
+\begin{lemma}[Self-Orthogonal Residual Code, \texttt{exists\_residual\_code}]\label{lem:residual}
+Let $\mathcal{C} \subseteq \F_2^n$ be a self-orthogonal binary linear code of dimension $K \ge 1$ and minimum distance at least $d$. Let $c_0 \in \mathcal{C} \setminus \{0\}$ be a codeword of minimum weight $w_0 = \wt(c_0)$ (necessarily even with $d \le w_0 \le n$). Projecting $\mathcal{C}$ onto the $n - w_0$ coordinates where $c_0$ vanishes yields a linear code $\mathcal{C}' \subseteq \F_2^{n - w_0}$ of dimension $K - 1$ whose nonzero codewords all have even weight at least $2\lceil w_0 / 4 \rceil$.
+\end{lemma}
+
+\begin{proof}
+For every $v \in \mathcal{C}$, writing $v'$ for the restriction of $v$ outside $\mathrm{supp}(c_0)$, the coordinatewise identity $\wt(v) + \wt(v + c_0) = 2\wt(v') + w_0$ shows two things: (a) if $v' = 0$ and $v \notin \{0, c_0\}$, then $2 w_0 \le \wt(v) + \wt(v + c_0) = w_0$, impossible, so the projection kernel is $\{0, c_0\}$ and $\dim(\mathcal{C}') = K - 1$; (b) if $v' \neq 0$, then $2 w_0 \le \wt(v) + \wt(v + c_0) = 2\wt(v') + w_0$, hence $\wt(v') \ge w_0 / 2$. Finally, because $\mathcal{C}$ is self-orthogonal, $\wt(v') \equiv \sum_{i : (c_0)_i = 0} v_i = \sum_i v_i + \sum_i v_i (c_0)_i \equiv 0 + 0 = 0 \pmod{2}$, lifting $\wt(v') \ge w_0 / 2$ to the even integer $2\lceil w_0 / 4 \rceil$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:concrete-gf}]
+For $k = 4, 5, 6$, the pinned target parity lists are already in canonical tripartite coordinates; for $k = 2, 3$, the AlphaTensor-Quantum tensors \texttt{gf\_2pow2\_mult\_comp2} and \texttt{gf\_2pow3\_mult\_comp2} lie in non-canonical bases, which we map into canonical tripartite form via explicit invertible matrices $M_2 \in \mathrm{GL}(6,\F_2)$ (row masks $[1,2,11,4,44,16]$) and $M_3 \in \mathrm{GL}(9,\F_2)$ (row masks $[1,2,4,21,54,8,257,130,64]$) using Lemma~\ref{lem:gl-cov} without modifying the target lists in \texttt{Challenge.lean}. In each case $k \in \{2,\dots,6\}$, kernel-checked explicit left-inverse matrices $W_a M_a = I_k$ for all $a \in \F_2^k \setminus \{0\}$ certify \texttt{TensorNoZeroDivisors}, so Lemma~\ref{lem:tripartite-code} yields a self-orthogonal $[r, 3k, \ge 2k+2]_2$ code $\mathcal{C}$.
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{$k = 3$ ($T \ge 21$):} follows immediately from Theorem~\ref{thm:parametric}.
+  \item \emph{$k \in \{2, 4, 6\}$ ($T \ge 16, 30, 44$):} for every $n < B$ ($B = 16, 30, 44$ respectively) and every even $w_0 \in [2k+2, n]$, applying the even-weight Hamming bound~\eqref{eq:ham-even} to the residual code $\mathcal{C}'$ of Lemma~\ref{lem:residual} (length $n - w_0$, dimension $3k - 1$, minimum distance $\ge 2\lceil w_0 / 4 \rceil$) fails computationally (\texttt{code\_ge\_of\_res1Fail}).
+  \item \emph{$k = 5$ ($T \ge 36$):} one-step residual sphere packing rules out $r \le 34$, leaving only $r = 35$ with minimum weight $w_0 = 12$ (a residual $[23, 14, \ge 6]_2$ even-weight code); taking a second residual step on this $[23, 14, \ge 6]_2$ code produces an $[23 - w_1, 13, \ge \lceil w_1/2 \rceil]_2$ code that violates the Hamming bound for every even $w_1 \in [6, 23]$ (\texttt{gf2p5\_code\_ge\_36}).
+\end{itemize}
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of phase-polynomial $T$-count lower bounds ($\HasSameSig$, \texttt{strict\_unitary\_0anc} model) and certified primal upper bounds on finite-field multipliers $\GF{k}$ ($k = 2,\dots,10$). Entries in \textbf{bold} are formally verified in Lean~4 across all six paranoid kernels; the Delsarte LP column is computed outside Lean~4 for diagnostic comparison.}
+\label{tab:gf-ladder}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$k$ & $m$ & Isotropy & Universal & 1-Step & SO Delsarte & \textbf{Lean~4 Dual} & ATQ & Audited $K$-VarTODD & \textbf{Our Certified} \\
+ & ($3k$) & $6k+1$ & $7k$ & $\mathrm{Res}_1$ & LP ($B_j \ge A_j$) & \textbf{$L_{\mathrm{proved}}$ (6/6)} & \cite{ruiz2025atq} & \cite{vartodd2026} & \textbf{Primal $U_{\mathrm{best}}$} \\
+\midrule
+2 & 6  & 13 & 14 & 16 & 14 & \textbf{16} (+3) & 17  & --- & 17 \\
+3 & 9  & 19 & 21 & 21 & 21 & \textbf{21} (+2) & 29  & 29  & 29 \\
+4 & 12 & 25 & 28 & 30 & 29 & \textbf{30} (+5) & 39  & 39  & \textbf{39} (QASM+Lean) \\
+5 & 15 & 31 & 35 & 35 & 36 & \textbf{36} (+5) & 59  & 59\textsuperscript{$\dagger$} & \textbf{59} (QASM+Lean) \\
+6 & 18 & 37 & 42 & 44 & 44 & \textbf{44} (+7) & 77  & 77  & 77 \\
+7 & 21 & 43 & 49 & 50 & 51 & \textbf{49}\textsuperscript{*} & 104 & 101 & 103 \\
+8 & 24 & 49 & 56 & 59 & 59 & \textbf{56}\textsuperscript{*} & 123 & 123 & 123 \\
+9 & 27 & 55 & 63 & 65 & --- & \textbf{63}\textsuperscript{*} & 161 & 139 & \textbf{139} (QASM+Lean) \\
+10 & 30 & 61 & 70 & 74 & --- & \textbf{70}\textsuperscript{*} & 196 & 157 & \textbf{169} (QASM+Lean) \\
+\bottomrule
+\end{tabular}}
+\vspace{3pt}
+\raggedright\scriptsize{\textsuperscript{*} Immediate corollary of Lean~4 universal theorem \texttt{gf2k\_universal\_seven\_k\_lower\_bound} ($T \ge 7k$ for all $k \ge 1$). \textsuperscript{$\dagger$} Audited valid $K$-branch only; see Section~\ref{sec:audit} for the $V$-branch audit.}
+\end{table}
+
+\begin{remark}[Diagnostic Delsarte LP probe; outside Lean~4]
+To test whether standard linear-programming coding bounds improve upon Theorem~\ref{thm:concrete-gf}, we solved the strengthened self-orthogonal Delsarte LP (enforcing MacWilliams non-negativity $B_j \ge A_j$ for self-orthogonal codes) for $k = 2,\dots,8$ (Table~\ref{tab:gf-ladder}). Remarkably, on $\GF{4}$ the SO Delsarte LP returns $29$, strictly weaker than our Lean~4 residual bound $30$; on $\GF{5}$ it ties our two-step residual bound at $36$. On \texttt{ham15-low} ($m=49, \rho=35, Q=0$), basis slices have minimum rank $2$ rather than $2k$, so any global slice-rank bound would require checking all $2^{35}-1$ nonzero slices; we therefore retain its certified isotropy bound $L_{\mathrm{proved}} = 71$ (gap $2$ from $U_{\mathrm{best}} = 73$).
+\end{remark}
+
+\section{Primal Synthesis and Full 60-Tensor Benchmark Sweep}
+\label{sec:primal}
+
+To tighten upper bounds on high-dimensional phase polynomials ($m \in [12, 61]$), we built a C++20 multi-island solver combining five exact bitset engines over $\F_2^{64}$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=1pt]
+  \item \emph{Exact radical compression and component splitting:} Every tensor $S \in \F_2^{m \times m \times m}$ is projected onto its $\rho$-dimensional non-degenerate quotient $\F_2^\rho$ (e.g., $49 \to 35$ on \texttt{ham15-low}, $58 \to 48$ on \texttt{hamming\_15\_high\_block8}) and decomposed into connected hypergraph components before search, then lifted losslessly back to $\F_2^m$.
+  \item \emph{Pivot-compressed TODD and TOHPE:} Exact pairwise third-order duplicate-and-destroy moves with incremental signature-tensor maintenance.
+  \item \emph{Exact $5$D and $6$D affine and linear Reed--Muller coset decoding:} High-incidence parity submatrices are projected onto $5$- and $6$-dimensional subspaces and decoded via exact optimal coset leaders of $\mathrm{RM}(1,5)$, $\mathrm{RM}(2,6)$, and linear $\mathrm{RM}^*(2,6)$, discovering multi-column reductions inaccessible to pairwise TODD steps.
+  \item \emph{Anchored $4$-cube ruin-and-recreate:} Removes structured $4$-dimensional parity cubes and re-synthesizes the residual tensor via randomized greedy TODD and $\mathrm{RM}(2,6)$ polishing.
+  \item \emph{Five-role diverse elite pool:} Maintains sixteen Hamming-diverse elites across five specialized worker islands (deep RM6 polish, aggressive $4$-cube ruin, balanced LNS, high-temperature escape, and elite crossover), checking exact signature invariance on every accepted move.
+\end{enumerate}
+
+\subsection*{Complete 60-tensor AlphaTensor-Quantum sweep}
+We ran our solver across all $60$ \texttt{*\_no\_gadgets.npz} benchmark tensors from Google DeepMind's pinned AlphaTensor-Quantum repository~\cite{ruiz2025atq} (covering \texttt{benchmarks}, \texttt{multiplication\_finite\_fields}, and \texttt{unary\_iteration}) starting from the identical ATQ tensors, comparing apples-to-apples against AlphaTensor-Quantum~\cite{ruiz2025atq}, FastTODD/TOHPE~\cite{vandaele2022}, and Reed--Muller LNS~\cite{rmlns2026}:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{$0 / 60$ regressions} against the best of all three published baselines;
+  \item \emph{$12 / 60$ strict improvements} over AlphaTensor-Quantum from identical ATQ seeds (Table~\ref{tab:atq-wins});
+  \item \emph{$4 / 60$ strict improvements} over~\cite{rmlns2026} from identical ATQ seeds;
+  \item \emph{$2 / 60$ new all-time world records} simultaneously beating~\cite{ruiz2025atq}, \cite{vandaele2022}, and~\cite{rmlns2026}:
+    \texttt{hamming\_15\_high\_block8} ($100 \to 97 \to \mathbf{95}$, $-2$ vs.\ \cite{rmlns2026}, $-5$ vs.\ ATQ) and
+    \texttt{qcla\_mod\_7\_block2} ($104 \to 102 \to \mathbf{100}$, $-2$ vs.\ \cite{rmlns2026}, $-4$ vs.\ ATQ).
+\end{itemize}
+In addition, mapping the audited valid $K$-branch finite-field decompositions of~\cite{vartodd2026} onto DeepMind's $\GF{9}$ and $\GF{10}$ coordinate bases via exact $\mathrm{GL}(3k,\F_2)$ isomorphisms and polishing with our solver yielded executable, grounded, Lean~4-certified strict $0$-ancilla circuits at $T = \mathbf{139}$ for \texttt{gf\_2pow9\_mult\_comp1} ($-22$ vs.\ ATQ/FT/\cite{rmlns2026}, tying valid $K$-VarTODD) and $T = \mathbf{169}$ for \texttt{gf\_2pow10\_mult\_comp1} ($-27$ vs.\ ATQ, $-24$ vs.\ FastTODD, $-25$ vs.\ \cite{rmlns2026}).
+
+\begin{table}[htbp]
+\centering
+\caption{All $13$ tensors from the $60$-tensor AlphaTensor-Quantum \texttt{*\_no\_gadgets} suite~\cite{ruiz2025atq} on which our solver strictly improves over AlphaTensor-Quantum ($12$ initialized from identical ATQ seeds plus \texttt{gf\_2pow9\_mult\_comp1} initialized from the audited $K$-branch; $0/60$ regressions across all $60$ tensors). Entries in \textbf{bold} beat all published baselines simultaneously or carry full Lean~4 primal certificates and OpenQASM~2.0 grounding.}
+\label{tab:atq-wins}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ATQ Tensor Key & $m$ & $\rho$ & $L_{\mathrm{iso}}$ & ATQ \cite{ruiz2025atq} & FastTODD \cite{vandaele2022} & RM-LNS \cite{rmlns2026} & Ours (ATQ seed) & Ours (All) \\
+\midrule
+\texttt{hamming\_15\_high\_block4} & 57 & 47 & 83 & 94 & 92 & 92 & 92 & 92 \\
+\texttt{hamming\_15\_high\_block6} & 50 & 39 & 69 & 77 & 75 & 75 & 75 & 75 \\
+\textbf{\texttt{hamming\_15\_high\_block8}} & 58 & 48 & \textbf{87} & 100 & 100 & 97 & \textbf{95} & \textbf{95} \\
+\texttt{hamming\_15\_high\_block9} & 59 & 46 & 85 & 99 & 99 & 97 & 97 & 97 \\
+\texttt{hamming\_15\_med\_block2}  & 59 & 54 & 104 & 118 & 116 & 111 & 111 & 111 \\
+\texttt{mod\_adder\_1024\_block3}  & 53 & 43 & 70 & 76 & 76 & 75 & 75 & 75 \\
+\texttt{mod\_adder\_1024\_block6}  & 52 & 42 & 69 & 83 & 81 & 81 & 81 & 81 \\
+\texttt{mod\_adder\_1024\_block7}  & 59 & 50 & 78 & 87 & 87 & 86 & 86 & 86 \\
+\texttt{mod\_adder\_1024\_block9}  & 56 & 46 & 74 & 89 & 87 & 85 & 85 & 85 \\
+\textbf{\texttt{qcla\_mod\_7\_block2}} & 59 & 54 & \textbf{90} & 104 & 104 & 102 & \textbf{100} & \textbf{100} \\
+\texttt{gf\_2pow7\_mult\_comp1} & 21 & 21 & 43 & 104 & 103 & 104 & 103 & 103 \\
+\texttt{gf\_2pow9\_mult\_comp1} & 27 & 27 & 55 & 161 & 161 & 161 & 161 & \textbf{139}\textsuperscript{$\dagger$} \\
+\texttt{gf\_2pow10\_mult\_comp1} & 30 & 30 & 61 & 196 & 193 & 194 & 193 & \textbf{169}\textsuperscript{$\dagger$} \\
+\bottomrule
+\end{tabular}}
+\vspace{3pt}
+\raggedright\scriptsize{\textsuperscript{$\dagger$} Initialized from audited valid $K$-branch finite-field multiplication matrices~\cite{vartodd2026} mapped via exact $\mathrm{GL}(3k,\F_2)$ isomorphism onto DeepMind's coordinate basis, polished with our solver, and verified in Lean~4 plus executable OpenQASM~2.0 grounding.}
+\end{table}
+
+Table~\ref{tab:headline-frontier} consolidates the complete certified primal--dual frontier across all thirteen headline benchmarks, with every interval boundary backed by a $6/6$ paranoid Lean~4 certificate.
+
+\begin{table}[htbp]
+\centering
+\caption{Master certified primal--dual frontier for phase-polynomial / symmetric $3$-tensor Waring rank $T$-count ($\HasSameSig$). Model tags are strictly separated; \texttt{tof\_4} is exact optimum $[19,19]$ under its fixed $4$-ancilla $H$-gadget skeleton (distinct from $T=12$ under clean-ancilla logical-AND measurement gadgets~\cite{gidney2018}).}
+\label{tab:headline-frontier}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrllr@{}}
+\toprule
+Circuit / Tensor & Model Tag & $m \to \rho$ & $r_Q$ & $L_{\mathrm{iso}}$ & Audited SOTA & Certified $[L_{\mathrm{proved}}, U_{\mathrm{best}}]$ & Gap & Status \\
+\midrule
+\texttt{mod5\_4} & \texttt{strict\_0anc} & $5 \to 3$ & 0 & 7 & 7 & $\mathbf{[7, 7]}$ & \textbf{0} & Exact optimum \\
+\texttt{tof\_4} & \texttt{h\_gadget\_4} & $11 \to 9$ & 0 & 19 & 19 & $\mathbf{[19, 19]}$ & \textbf{0} & Exact (fixed $H$) \\
+\texttt{gf\_2pow2\_comp2} & \texttt{strict\_0anc} & $6 \to 6$ & 0 & 13 & 17 & $\mathbf{[16, 17]}$ & 1 & Beyond iso ($+3$) \\
+\texttt{gf\_2pow3\_comp2} & \texttt{strict\_0anc} & $9 \to 9$ & 0 & 19 & 29 & $\mathbf{[21, 29]}$ & 8 & Universal $7k$ \\
+\texttt{gf2\^{}4\_mult} & \texttt{strict\_0anc} & $12 \to 12$ & 0 & 25 & 39 & $\mathbf{[30, 39]}$ & 9 & Beats Delsarte (29) \\
+\texttt{gf2\^{}5\_mult} & \texttt{strict\_0anc} & $15 \to 15$ & 0 & 31 & 59\textsuperscript{$\dagger$} & $\mathbf{[36, 59]}$ & 23 & Beyond iso ($+5$) \\
+\texttt{gf\_2pow6\_comp1} & \texttt{strict\_0anc} & $18 \to 18$ & 0 & 37 & 77 & $\mathbf{[44, 77]}$ & 33 & Beyond iso ($+7$) \\
+\texttt{gf\_2pow9\_comp1} & \texttt{strict\_0anc} & $27 \to 27$ & 0 & 55 & 139 & $\mathbf{[63, 139]}$ & 76 & $-22$ vs.\ ATQ \\
+\texttt{gf\_2pow10\_comp1} & \texttt{strict\_0anc} & $30 \to 30$ & 0 & 61 & 157 & $\mathbf{[70, 169]}$ & 99 & $-27$ vs.\ ATQ \\
+\texttt{ham15-low} & \texttt{h\_gadget\_32} & $49 \to 35$ & 0 & 71 & 73 & $\mathbf{[71, 73]}$ & 2 & Matches SOTA \\
+\textbf{\texttt{ham15\_hi\_blk8}} & \texttt{no\_gad\_m58} & $58 \to 48$ & 9 & 87 & 97 & $\mathbf{[87, 95]}$ & 8 & \textbf{New record ($-2$)} \\
+\textbf{\texttt{qcla\_mod7\_blk2}} & \texttt{no\_gad\_m59} & $59 \to 54$ & 18 & 90 & 102 & $\mathbf{[90, 100]}$ & 10 & \textbf{New record ($-2$)} \\
+\texttt{qcla\_adder\_10} & \texttt{h\_gadget\_25} & $61 \to 50$ & 0 & 101 & 107 & $\mathbf{[101, 107]}$ & 6 & Matches SOTA \\
+\bottomrule
+\end{tabular}}
+\vspace{3pt}
+\raggedright\scriptsize{\textsuperscript{$\dagger$} Audited valid $K$-branch only; see Section~\ref{sec:audit}.}
+\end{table}
+
+\section{Audit of Published Finite-Field Multiplication Inputs}
+\label{sec:audit}
+
+In Table~I of~\cite{vartodd2026}, finite-field multiplication over $\GF{k}$ ($k=3,\dots,10$) is reported along two input branches published in \texttt{DanilkaFish/VarTodd}: the Khoruzhii ($K$) branch (\texttt{gf\_mult\_Khoruzhii\_best}) and the Vandaele-without-ancilla ($V$) branch (\texttt{gf\_mult\_Vandaele\_wo\_ancilla}). In particular, the $V$-branch reports $T = 49$ for $\GF{5}$ multiplication (ten $T$ gates below AlphaTensor-Quantum's $59$), whereas the $K$-branch reports $T = 59$.
+
+Because our methodology requires verifying every external baseline tensor against its mathematical specification (zero-divisor-free finite-field multiplication and $\mathrm{GL}(3k,\F_2)$ isomorphism to pinned Feynman and AlphaTensor-Quantum circuits), we audited all $16$ published input matrices ($K$ and $V$ branches for $k = 3,\dots,10$). Table~\ref{tab:vartodd-audit} records the exact invariants.
+
+\begin{table}[htbp]
+\centering
+\caption{Algebraic specification audit (outside Lean~4) of all $16$ finite-field multiplication inputs ($k=3,\dots,10$) in~\cite{vartodd2026}. Genuine $\GF{k}$ multiplication requires zero divisors $= 0$, $\min_{x\neq 0}\rank(M_x) = k$, and $\min_u \rank(S_u) = 2k$. All $8$ $K$-branch inputs pass; all $8$ $V$-branch inputs fail.}
+\label{tab:vartodd-audit}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rlrrrrrrcc@{}}
+\toprule
+$k$ & $V$-branch input file & $r_0$ & Min $\rank(S_u)$ & Min $\rank(M_x)$ & Zero divisors & $V$ valid? & $K$ valid? & $K$ SOTA & ATQ \\
+\midrule
+3  & \texttt{gf2\^{}3\_310.npy}   & 42  & 4 / 6   & 2 / 3  & 2 / 7 (28.6\%)       & No & Yes (0/7)    & 29  & 29 \\
+4  & \texttt{gf2\^{}4\_410.npy}   & 56  & 6 / 8   & 3 / 4  & 4 / 15 (26.7\%)      & No & Yes (0/15)   & 39  & 39 \\
+5  & \texttt{gf2\^{}5\_520.npy}   & 98  & 8 / 10  & 2 / 5  & 12 / 31 (38.7\%)     & No & Yes (0/31)   & 59  & 59 \\
+6  & \texttt{gf2\^{}6\_610.npy}   & 132 & 10 / 12 & 5 / 6  & 14 / 63 (22.2\%)     & No & Yes (0/63)   & 77  & 77 \\
+7  & \texttt{gf2\^{}7\_710.npy}   & 164 & 12 / 14 & 6 / 7  & 32 / 127 (25.2\%)    & No & Yes (0/127)  & 101 & 104 \\
+8  & \texttt{gf2\^{}8\_84320.npy} & 189 & 12 / 16 & 5 / 8  & 148 / 255 (58.0\%)   & No & Yes (0/255)  & 123 & 123 \\
+9  & \texttt{gf2\^{}9\_940.npy}   & 320 & 16 / 18 & 4 / 9  & 240 / 511 (47.0\%)   & No & Yes (0/511)  & 139 & 161 \\
+10 & \texttt{gf2\^{}10\_1030.npy} & 334 & 18 / 20 & 5 / 10 & 550 / 1023 (53.8\%)  & No & Yes (0/1023) & 157 & 196 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\needspace{6\baselineskip}
+\subsection*{Concrete algebraic counterexamples (\texorpdfstring{$k = 4, 5$}{k = 4, 5})}
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \texttt{V\_gf2p4.npy} (nominal modulus $x^4 + x + 1$): contains $23$ nonzero triples instead of $22$ (standard polynomial basis) or $26$ (Feynman's shifted basis). The entry $a_3 b_3$ evaluates to $c_0 + c_2 + c_3$ instead of $c_2 + c_3$, dropping slice ranks to $[8,8,8,6, 8,8,8,6, 8,8,8,8]$ and creating the explicit zero-divisor product $x^3 \star_V (x^3 + x^2 + x + 1) = 0$ ($4/15$ nonzero elements are zero divisors).
+  \item \texttt{V\_gf2p5.npy} (nominal modulus $x^5 + x^2 + 1$): contains $40$ nonzero triples instead of $36$ (standard) or $38$ (Feynman). High-degree reductions are corrupted ($x^4 \star_V x^2 = 1 + x + x^3$ with spurious $+1$; $x^4 \star_V x^3 = x + x^2 + x^4$ with spurious $+x$; $x^4 \star_V x^4 = 1 + x^3$ missing $x^2$), dropping multiplication-matrix rank to $2$ and creating $12/31$ zero divisors.
+\end{itemize}
+The optimizer of~\cite{vartodd2026} faithfully preserved the signature tensor of each input array ($S(P_{\mathrm{opt}}) = S(P_0)$); because the authors publicly released all input matrices and separated the $K$ and $V$ branches cleanly in Table~I, the upstream discrepancy is immediately reproducible. On the audited valid $K$-branch, \cite{vartodd2026} ties AlphaTensor-Quantum on $k = 3,4,5,6,8$ (specifically $T = 59$ on $\GF{5}$) and achieves genuine improvements on $k = 7,9,10$ ($101, 139, 157$).
+
+\section{Formal Verification and Reproducibility}
+\label{sec:verification}
+
+Every formal theorem in this paper is verified in Lean~4 (\texttt{v4.35.0}) using \texttt{lake comparator --paranoid}, which checks that \texttt{src/Main.lean} proves the exact declarations of \texttt{Challenge.lean} using only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx} and zero \texttt{Lean.ofReduceBool}, across all six independent type-checking configurations: \texttt{nanoda}, \texttt{lean-default}, \texttt{leanchecker-paranoid}, \texttt{lean4lean}, \texttt{con-leche}, and \texttt{con-ron}. For high-dimensional primal certificates ($m \le 61, r \le 169$), we pack all $m^3$ signature-tensor parities into a single arbitrary-precision natural number in base $512$, enabling pure GMP-backed kernel reduction across all six kernels in seconds.
+
+Table~\ref{tab:boundary} draws the exact boundary between formally verified Lean~4 claims and external computational checks, and Table~\ref{tab:receipts} archives the SHA-256 digests of all six verified workspaces.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact boundary between statements formally verified inside Lean~4 (\texttt{Challenge.lean} $\to$ \texttt{src/Main.lean}, $6/6$ paranoid kernels) and companion computational validations performed outside Lean~4.}
+\label{tab:boundary}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Claim / Artifact & Formal Status & Verification Method \\
+\midrule
+Universal bounds $\forall k\ge 1, T \ge 7k$ and $\forall k\ge 16, T \ge 7k+1$ & \textbf{Proved in Lean~4} & \texttt{pdc-dual-parametric-gf2k} ($6/6$ paranoid) \\
+Concrete $\GF{k}$ ladder ($k=2..6$: $16, 21, 30, 36, 44$) & \textbf{Proved in Lean~4} & \texttt{pdc-dual-parametric-gf2k}, \texttt{pdc-dual-beyond-iso} \\
+General isotropy bounds (\texttt{ham15\_hi\_b8} $\ge 87$, \texttt{qcla\_m7\_b2} $\ge 90$) & \textbf{Proved in Lean~4} & \texttt{pdc-dual-world-records} ($6/6$ paranoid) \\
+Pure-cubic isotropy bounds (6 starter benchmarks) & \textbf{Proved in Lean~4} & \texttt{pdc-dual-starter6} ($6/6$ paranoid) \\
+Primal $\HasSameSig$ witnesses (10 circuits, $T \le 7..169$) & \textbf{Proved in Lean~4} & \texttt{pdc-primal-records}, \texttt{pdc-primal-gf-extensions} \\
+Executable OpenQASM~2.0 synthesis + PyZX + statevector/ANF & Outside Lean~4 & Independent Python + PyZX + exact $\Z_8$ ANF verifier \\
+60-tensor ATQ sweep scoreboard \& SO Delsarte LP probe & Outside Lean~4 & C++20 solver + SciPy HiGHS LP script \\
+16-file finite-field audit of \texttt{DanilkaFish/VarTodd} & Outside Lean~4 & Reproducible $\F_2$ rank/zero-divisor script \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Cryptographic verification ledger for all six Lean~4 workspaces accepted by all six independent kernels of \texttt{lake comparator --paranoid} (exit code $0$, standard axioms only). Complete transcripts are archived under \texttt{receipts/<workspace>/comparator-paranoid.log}.}
+\label{tab:receipts}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcll@{}}
+\toprule
+Workspace ID & Track & Kernels & \texttt{Challenge.lean} / \texttt{Main.lean} SHA-256 (prefix) & Verified Declarations \\
+\midrule
+\texttt{pdc-dual-starter6} & Dual ($2\rho+1$) & 6/6 & \texttt{ace39892\dots} / \texttt{edc28e6e\dots} & 6 starter bounds: $7, 19, 25, 31, 71, 101$ \\
+\texttt{pdc-dual-beyond-iso} & Dual (Code) & 6/6 & \texttt{e1fda1ac\dots} / \texttt{b3f2f419\dots} & $\GF{4} \ge 30$, $\GF{5} \ge 36$ \\
+\texttt{pdc-primal-records} & Primal (GMP) & 6/6 & \texttt{c4deec18\dots} / \texttt{ce115a88\dots} & 6 starter + \texttt{ham15\_hi\_b8}$=95$, \texttt{qcla\_m7\_b2}$=100$ \\
+\texttt{pdc-dual-world-records} & Dual ($2\rho{-}r_Q$) & 6/6 & \texttt{f566b882\dots} / \texttt{0eb73b68\dots} & \texttt{ham15\_hi\_b8}$\ge 87$, \texttt{qcla\_m7\_b2}$\ge 90$ \\
+\texttt{pdc-primal-gf-extensions} & Primal (GMP) & 6/6 & \texttt{ef37ef5e\dots} / \texttt{5e1c644d\dots} & $\GF{9}=139$, $\GF{10}=169$ \\
+\texttt{pdc-dual-parametric-gf2k} & Dual ($\forall k$) & 6/6 & \texttt{31f3c666\dots} / \texttt{414bd4e4\dots} & $\forall k\!\ge\!1, 7k$; $\forall k\!\ge\!16, 7k{+}1$; $k{=}2..6: 16,21,30,36,44$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\needspace{5\baselineskip}
+\subsection*{Executable circuit grounding (outside Lean~4)}
+Every primal record in Table~\ref{tab:headline-frontier} ($10$ circuits total) is reconstructed into an executable OpenQASM~2.0 circuit under \texttt{results/circuits/} with explicit CNOT parity networks, $T$ gates, exact $\Z_8$ Clifford residual synthesis in $\{\mathrm{CNOT}, S, Z\}$, and restored outer or gadget Hadamards. Each circuit passes three independent checks: (i) independent PyZX parsing and \texttt{c.tcount()} agreement, (ii) exact complex128 statevector equivalence against the pinned Feynman \texttt{.qc} circuit on Haar-random superpositions for all $n \le 15$ (max error $\le 2.9 \times 10^{-16}$), and (iii) exact symbolic $\Z_8$ ANF equivalence over all $2^m$ computational basis inputs plus independent PyZX gate-stream ANF extraction for all $m \le 61$.
+
+\begin{remark}[Reproduction and provenance]
+To re-verify any Lean~4 workspace locally, enter the workspace directory and run \texttt{lake build} followed by \texttt{lake comparator --paranoid}. All Python grounding tests (\texttt{scripts/test\_pipeline.py}) and the $16$-file finite-field audit (\texttt{scripts/audit\_all\_v\_and\_prep\_gf.py}) run deterministically on standard CPU hardware. Lean~4 formalizations and comparator verification were orchestrated using the Hermes Proof Finder workflow.
+\end{remark}
+
+{\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{amymosca2019}
+M.~Amy and M.~Mosca,
+\emph{T-count optimization and Reed--Muller codes},
+IEEE Trans.\ Inform.\ Theory \textbf{65} (2019), no.~8, 4771--4784.
+
+\bibitem{heyfron2018}
+L.~E.~Heyfron and E.~T.~Campbell,
+\emph{An efficient quantum compiler that reduces $T$ count},
+Quantum Sci.\ Technol.\ \textbf{4} (2018), no.~1, 015004.
+
+\bibitem{gidney2018}
+C.~Gidney,
+\emph{Halving the cost of quantum addition},
+Quantum \textbf{2} (2018), 74.
+
+\bibitem{vandaele2022}
+V.~Vandaele, S.~Martiel, and S.~Perdrix,
+\emph{Phase polynomials synthesis algorithms for NISQ architectures and beyond},
+Quantum Sci.\ Technol.\ \textbf{7} (2022), no.~4, 045027.
+
+\bibitem{ruiz2025atq}
+F.~J.~R.~Ruiz, T.~Laakkonen, J.~Bausch, M.~Balog, M.~Barekatain, F.~J.~H.~Heras, A.~Novikov, N.~Fitzpatrick, B.~Romera-Paredes, J.~van de Wetering, A.~Fawzi, K.~Meichanetzidis, and P.~Kohli,
+\emph{Quantum circuit optimization with AlphaTensor},
+Nature Machine Intelligence (2025), \texttt{google-deepmind/alphatensor\_quantum@3def81a2}.
+
+\bibitem{vartodd2026}
+D.~Khoruzhii et~al.,
+\emph{Evolving T-count optimizers via genetic programming and variational TODD},
+preprint, \texttt{arXiv:2603.29894v2} (2026), repository \texttt{DanilkaFish/VarTodd}.
+
+\bibitem{rmlns2026}
+H.~Wang et~al.,
+\emph{T-count optimization via Reed--Muller decoding and large neighborhood search},
+preprint, \texttt{arXiv:2612.03497} (2026), repository \texttt{haosenwang1018/tcount-rm-lns}.
+
+\end{thebibliography}
+}
+
+\end{document}

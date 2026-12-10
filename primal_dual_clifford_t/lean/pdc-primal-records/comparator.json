@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "PdcPrimal.mod5_4_upper_bound",
+    "PdcPrimal.tof_4_upper_bound",
+    "PdcPrimal.gf2p4_mult_upper_bound",
+    "PdcPrimal.gf2p5_mult_upper_bound",
+    "PdcPrimal.ham15_low_upper_bound",
+    "PdcPrimal.qcla_adder_10_upper_bound",
+    "PdcPrimal.hamming_15_high_block8_upper_bound",
+    "PdcPrimal.qcla_mod_7_block2_upper_bound"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

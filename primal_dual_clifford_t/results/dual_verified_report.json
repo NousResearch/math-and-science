@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-09",
+  "projects": [
+    {
+      "project_id": "pdc-dual-starter6",
+      "title": "Pilot #3 Dual Track: Starter-6 Feynman T-Count Lower Bounds",
+      "method": "Pure-Cubic Isotropy Floor (2*rho + 1 via ZMod 2 rank-nullity + Matrix.rank_transpose + all-ones contradiction; zero basis change even when radical d > 0)",
+      "challenge_sha256": "ace398924104dc58f70a62adf4c05250a9a93f1d5d2e04a3c0d2988ab5e6a55c",
+      "solution_sha256": "edc28e6e45a1c65302160e656451ad56f43a1f1b8f4facdf24cc8db92e1f7882",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "verifications": {
+        "plain": {
+          "verification_id": 53,
+          "status": "accepted",
+          "exit_code": 0,
+          "kernels": ["nanoda", "lean-default"]
+        },
+        "paranoid": {
+          "verification_id": 54,
+          "status": "accepted",
+          "exit_code": 0,
+          "kernels": [
+            "nanoda",
+            "lean-default",
+            "leanchecker-paranoid",
+            "lean4lean",
+            "con-leche",
+            "con-ron"
+          ]
+        }
+      },
+      "modules": [
+        "src/Lemmas/Defs.lean",
+        "src/Lemmas/IsotropyFloor.lean",
+        "src/Lemmas/WitnessesSmall.lean",
+        "src/Lemmas/WitnessesHam.lean",
+        "src/Lemmas/WitnessesQcla.lean",
+        "src/Main.lean"
+      ],
+      "theorems": [
+        {"circuit": "mod5_4", "m": 5, "rho": 3, "bound": 7, "theorem_name": "mod5_4_lower_bound", "notes": "Closes exact optimality [7, 7]"},
+        {"circuit": "tof_4", "m": 11, "rho": 9, "bound": 19, "theorem_name": "tof_4_lower_bound", "notes": "Closes exact optimality [19, 19] (h_gadget_4_anc)"},
+        {"circuit": "gf2^4_mult", "m": 12, "rho": 12, "bound": 25, "theorem_name": "gf2p4_lower_bound", "notes": "Isotropy floor; tightened to 30 in pdc-dual-beyond-iso"},
+        {"circuit": "gf2^5_mult", "m": 15, "rho": 15, "bound": 31, "theorem_name": "gf2p5_lower_bound", "notes": "Isotropy floor; tightened to 36 in pdc-dual-beyond-iso"},
+        {"circuit": "ham15-low", "m": 49, "rho": 35, "bound": 71, "theorem_name": "ham15_low_lower_bound", "notes": "Pinches frontier to [71, 73] (gap 2)"},
+        {"circuit": "qcla_adder_10", "m": 61, "rho": 50, "bound": 101, "theorem_name": "qcla_adder_10_lower_bound", "notes": "Pinches frontier to [101, 107] (gap 6)"}
+      ]
+    },
+    {
+      "project_id": "pdc-dual-beyond-iso",
+      "title": "Pilot #3 Dual Track: Beyond-Isotropy Bounds (gf2^4_mult >= 30, gf2^5_mult >= 36)",
+      "method": "Tripartite Slice-Rank Minimum Distance (wt(L w) >= 2k + 2 for all nonzero w via finite-field no-zero-divisors slice invertibility) + 1-step / 2-step Self-Orthogonal Even-Weight Residual Code + Punctured Hamming Sphere-Packing Bound",
+      "challenge_sha256": "e1fda1ac4c135846b0ea2d99455e1ed8210499adbf60fc1063fa619314494488",
+      "solution_sha256": "b3f2f419c1979e35892a96c018eb86fb5143f5de4029b34f84cd0bd0483c9018",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "verifications": {
+        "plain": {
+          "verification_id": 56,
+          "status": "accepted",
+          "exit_code": 0,
+          "kernels": ["nanoda", "lean-default"]
+        },
+        "paranoid": {
+          "verification_id": 57,
+          "status": "accepted",
+          "exit_code": 0,
+          "kernels": [
+            "nanoda",
+            "lean-default",
+            "leanchecker-paranoid",
+            "lean4lean",
+            "con-leche",
+            "con-ron"
+          ]
+        }
+      },
+      "modules": [
+        "src/Lemmas/Defs.lean",
+        "src/Lemmas/BeyondIsotropy.lean",
+        "src/Lemmas/Witnesses.lean",
+        "src/Main.lean"
+      ],
+      "theorems": [
+        {"circuit": "gf2^4_mult", "m": 12, "rho": 12, "bound": 30, "theorem_name": "gf2p4_beyond_isotropy_lower_bound", "notes": "Beats isotropy floor 25 by +5 (and Delsarte LP 29 by +1); tightens frontier to [30, 39]"},
+        {"circuit": "gf2^5_mult", "m": 15, "rho": 15, "bound": 36, "theorem_name": "gf2p5_beyond_isotropy_lower_bound", "notes": "Beats isotropy floor 31 by +5; tightens frontier to [36, 49]"}
+      ]
+    }
+  ],
+  "friction_notes": [
+    "Nat.shiftRight (Nat.brecOn) and Nat.land/Nat.xor (Nat.bitwise) are non-primitive recursive definitions in Lean 4's kernel; bridging `bitAt x i = ((x / 2^i) % 2 == 1)` via `Nat.shiftRight_eq_div_pow` and `Nat.and_one_is_mod` replaces 60-step bitwise recursion with 4 GMP kernel primitives and keeps all 6 paranoid checkers (including lean4lean, con-leche, con-ron) under ~2s per lemma.",
+    "Pre-filtering parity lists by active bits (`cols.filter (bitPow x (2^a))`, avg len 2.8-5.8 on ham15-low and qcla_adder_10) plus row-banding `decide +kernel` checks into 10-row bands prevented WHNF fuel exhaustion in lean4lean/con-leche/con-ron.",
+    "Isolating frozen Challenge.lean definitions verbatim into `src/Lemmas/Defs.lean` with identical minimal imports (`import Mathlib.Data.Fin.Basic` only) yielded zero comparator constant-mismatch rejections on the first run for both projects.",
+    "For beyond-isotropy bounds on finite-field multiplication tensors (`gf2^k_mult`), combining tripartite no-zero-divisors slice invertibility (`wt(L w) >= 2k + 2`) with self-orthogonal even-weight residual codes and punctured Hamming sphere-packing immediately broke past the 2*rho + 1 isotropy barrier by +5 on both gf2^4_mult (25 -> 30) and gf2^5_mult (31 -> 36) without any SAT/LRAT overhead."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "mod5_4_lower_bound",
+    "tof_4_lower_bound",
+    "gf2p4_lower_bound",
+    "gf2p5_lower_bound",
+    "ham15_low_lower_bound",
+    "qcla_adder_10_lower_bound"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

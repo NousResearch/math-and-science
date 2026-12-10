@@ -10,6 +10,12 @@ accompanies it.
 
 ## Results
 
+### December 10, 2026
+
+| Result | Paper | Artifacts |
+| --- | --- | --- |
+| [Certified Primal&ndash;Dual Bounds for Clifford+<i>T</i> Phase-Polynomial Synthesis](primal_dual_clifford_t/) | [PDF](primal_dual_clifford_t/paper.pdf) · [TeX](primal_dual_clifford_t/paper.tex) | [Lean 4 (6 workspaces)](primal_dual_clifford_t/lean/) · [6-check receipts](primal_dual_clifford_t/receipts/) · [QASM circuits](primal_dual_clifford_t/results/circuits/) · [Baseline audit](primal_dual_clifford_t/benchmarks/vartodd_audit/AUDIT_REPORT.md) |
+
 ### December 8, 2026
 
 | Result | Paper | Artifacts |
