@@ -54,7 +54,9 @@ accompanies it.
 
 Where a result includes a formal proof or computational check, its frozen statement,
 manifests, and reproduction steps live inside that result's directory. See each
-subdirectory's `README.md` for details.
+subdirectory's `README.md` for details. Lean 4 formalizations were produced with
+[NousResearch/proof-finder](https://github.com/NousResearch/proof-finder), our open-source
+proof-discovery plugin for Hermes Agent.
 
 Formal Lean 4 proofs are submitted for independent mechanical verification and public
 indexing on the [Palomar Registry](https://palomar-registry.org/), and papers are
