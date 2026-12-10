@@ -1,3 +1,5 @@
+<img src="assets/hand1.jpg" alt="A hand reaching toward a burst of light" width="100%">
+
 # Nous Research — Math and Science
 
 Research papers, formal proofs, code, and supporting artifacts from Nous Research across
