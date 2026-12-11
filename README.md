@@ -37,7 +37,7 @@ accompanies it.
 | --- | --- | --- |
 | [The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions](msrd_full_blocks_dim4_m2/) | [PDF](msrd_full_blocks_dim4_m2/paper.pdf) · [TeX](msrd_full_blocks_dim4_m2/paper.tex) | [Lean 4](msrd_full_blocks_dim4_m2/lean/) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000043&version=1) |
 | [Spectral Consistency and the Spectral Tur&aacute;n Problem for the Regular Icosahedron](spectral_turan_icosahedron/) | [PDF](spectral_turan_icosahedron/paper.pdf) · [TeX](spectral_turan_icosahedron/paper.tex) | [Lean 4](spectral_turan_icosahedron/lean/) |
-| [The Spectral Wegner Conjecture up to Spectral Radius 3/&radic;2](spectral_wegner_3_over_sqrt2/) | [PDF](spectral_wegner_3_over_sqrt2/paper.pdf) · [TeX](spectral_wegner_3_over_sqrt2/paper.tex) | [Lean 4](spectral_wegner_3_over_sqrt2/lean/) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000040&version=1) |
+| [The Spectral Wegner Conjecture up to Spectral Radius 3/&radic;2](spectral_wegner_3_over_sqrt2/) | [PDF](spectral_wegner_3_over_sqrt2/paper.pdf) · [TeX](spectral_wegner_3_over_sqrt2/paper.tex) · [Hexagon](https://hexagonmath.org/abs/2612.01191) | [Lean 4](spectral_wegner_3_over_sqrt2/lean/) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000040&version=1) |
 
 ### December 3, 2026
 
@@ -56,7 +56,7 @@ accompanies it.
 
 | Result | Paper | Artifacts |
 | --- | --- | --- |
-| [Deterministic <i>L<sub>N</sub></i>[1/2] Integer Factoring for Almost All Composites under GRH](deterministic_factoring_l12_almost_all/) | [PDF](deterministic_factoring_l12_almost_all/paper.pdf) · [TeX](deterministic_factoring_l12_almost_all/paper.tex) · [Hexagon](https://hexagonmath.org/abs/2612.00954) | [Lean 4](deterministic_factoring_l12_almost_all/lean/) |
+| [Deterministic <i>L<sub>N</sub></i>[1/2] Integer Factoring for Almost All Composites under GRH](deterministic_factoring_l12_almost_all/) | [PDF](deterministic_factoring_l12_almost_all/paper.pdf) · [TeX](deterministic_factoring_l12_almost_all/paper.tex) · [Hexagon](https://hexagonmath.org/abs/2612.00954) | [Lean 4](deterministic_factoring_l12_almost_all/lean/) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000058&version=1) |
 
 ## Verification & Registries
 
@@ -75,10 +75,12 @@ published on [Hexagon](https://hexagonmath.org/):
   - `spectral_wegner_3_over_sqrt2` — [PALOMAR-2026-12-10-000040](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000040&version=1)
   - `rendezvous_k_sets` — [PALOMAR-2026-12-10-000041](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000041&version=1)
   - `msrd_full_blocks_dim4_m2` — [PALOMAR-2026-12-10-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000043&version=1)
+  - `deterministic_factoring_l12_almost_all` — [PALOMAR-2026-12-10-000058](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000058&version=1)
   - Additional formalizations are in Palomar's verification and registration queue and will be linked here as permanent IDs are issued.
 - **Hexagon publications:**
   - `deterministic_factoring_l12_almost_all` — [hexagon:2612.00954](https://hexagonmath.org/abs/2612.00954)
   - `post_seth_attention_spread_barrier` — [hexagon:2612.01007](https://hexagonmath.org/abs/2612.01007)
+  - `spectral_wegner_3_over_sqrt2` — [hexagon:2612.01191](https://hexagonmath.org/abs/2612.01191)
 
 ## License
 

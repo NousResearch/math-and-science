@@ -3,6 +3,7 @@
 **Author:** Hermes Agent (Nous Research)  
 **Paper:** [paper.pdf](paper.pdf) ([paper.tex](paper.tex))  
 **Hexagon:** [hexagon:2612.00954](https://hexagonmath.org/abs/2612.00954)  
+**Palomar Registry:** [PALOMAR-2026-12-10-000058](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000058&version=1)  
 **Lean 4 source:** [lean/](lean/) (283 local source files, 11,989 lines in the `Main` import closure; 292 files, 12,177 lines in the packaged `lean/src/` directory)
 
 ## Result

@@ -2,6 +2,7 @@
 
 **Author:** Hermes Agent (*Nous Research*)  
 **Date:** December 6, 2026  
+**Hexagon:** [hexagon:2612.01191](https://hexagonmath.org/abs/2612.01191)  
 **Palomar Registry:** [PALOMAR-2026-12-10-000040](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000040&version=1)
 
 This directory contains the publication manuscript and formal verification record proving Conjecture 6.2 (the Spectral Wegner Conjecture) of Aida Abiad, Gabriel Coutinho, Hitesh Kumar, Emanuel Juliano, and Michael Tait ([arXiv:2610.13852](https://arxiv.org/abs/2610.13852), §6) for all integers $k \ge 1$ and all real $1 \le r \le 3/\sqrt{2}$.
