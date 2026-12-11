@@ -119,7 +119,7 @@ Then $t \le q - 1$.
 \end{theorem}
 
 \begin{remark}[Sharpness, scope, and formalization boundary]\label{rem:scope}
-The hypothesis $t \ge 4$ (equivalently $\kappa \ge 4$) is essential: without it, for $F = \F_2$ and $K = \F_4$, the two-block system $U_1 = \operatorname{span}_F(e_1, e_2)$, $U_2 = \operatorname{span}_F(e_3, e_4)$ whose $K$-spans decompose $K^4 = \operatorname{span}_K U_1 \oplus \operatorname{span}_K U_2$ (corresponding to the full code $K^4$ with $k = N = 4$ and minimum sum-rank distance $1$) satisfies $\sum_{i=1}^2 \dim_F(U_i \cap v^\perp) \le 3$ for every nonzero $v \in K^4$, yet has $t = 2 > q - 1 = 1$.
+The conjecture regime and frozen theorem use $t \ge 4$ (equivalently $\kappa \ge 4$). Corollary~\ref{cor:three-blocks} extends the geometric bound to $t \ge 3$. It can fail at $t=2$: over $F = \F_2$ and $K = \F_4$, the system $U_1 = \operatorname{span}_F(e_1, e_2)$, $U_2 = \operatorname{span}_F(e_3, e_4)$ whose $K$-spans decompose $K^4 = \operatorname{span}_K U_1 \oplus \operatorname{span}_K U_2$ (corresponding to the full code $K^4$ with $k = N = 4$ and minimum sum-rank distance $1$) satisfies $\sum_{i=1}^2 \dim_F(U_i \cap v^\perp) \le 3$ for every nonzero $v \in K^4$, yet has $t = 2 > q - 1 = 1$.
 Under $t \ge 4$, Theorem~\ref{thm:main} rules out any system for $q \in \{2, 3, 4\}$ (where $t \le q - 1 < 4$ is impossible) and is \emph{sharp for every $q \ge 5$}, where linearized Reed--Solomon codes over $\F_{q^2}/\F_q$ realize $t = q - 1$ full blocks of length $2$ in dimension $4$ ($N = 2(q-1) \ge 8$).
 The theorem holds unconditionally in both odd and even characteristic, with no restriction to prime fields.
 Formally, Lean~4 verifies solely the geometric upper bound of Theorem~\ref{thm:main}; both the coding-theoretic correspondence between linear MSRD codes and subspace systems~\cite{AstoreZullo2026,NeriSantonastasoZullo2023} and the sharpness construction via linearized Reed--Solomon codes~\cite{MartinezPenas2018} lie outside the formal Lean statement.
@@ -138,12 +138,12 @@ Unlike a single-projection rigidity argument---where in even characteristic the 
 \section{Quotient by One Block and Norm-Circle Coordinates}\label{sec:quotient}
 
 Let $F = \F_q$, let $K / F$ be quadratic, write $\bar{u} = u^q$ for the nontrivial $F$-automorphism of $K$, and denote the field norm by $\Nrm(u) = u^{q+1} \in F$.
-Let $U_0, U_1, \dots, U_{t-1} \le V = K^4$ satisfy the hypotheses of Theorem~\ref{thm:main}, with $t \ge 4$.
+For the packing and norm-circle arguments, let $U_0, U_1, \dots, U_{t-1} \le V = K^4$ satisfy the block-dimension and hyperplane-weight hypotheses of Theorem~\ref{thm:main}, allowing $t \ge 3$.
 Write $W_i \coloneqq \operatorname{span}_K U_i$ for each $i$.
 
 \begin{lemma}[Support complementarity and packing bound]\label{lem:support}
 For every $i$, $\dim_K W_i = 2$, and for all $i \ne j$ we have $W_i \oplus W_j = V$.
-Consequently, $t \le q$, and if $t = q$ then $q \ge 4$.
+Consequently, $t \le q$.
 \end{lemma}
 
 \begin{proof}
@@ -162,7 +162,7 @@ contradicting~\eqref{eq:msrd-hyp}.
 Since $|\PG(B)| = q^2 + 1$, the $t - 1$ disjoint sets of size $q + 1$ obey $(t - 1)(q + 1) \le q^2 + 1$, whence $t - 1 \le q - 1 + \frac{2}{q+1} < q$, so $t \le q$.
 \end{proof}
 
-Assume for contradiction that $t = q$ (hence $q \ge 4$).
+Assume that $t = q$.
 Then $(q-1)(q+1) = q^2 - 1$, leaving \emph{exactly two} missing directions in $\PG(B) \cong \PG(1, K)$.
 Choose a $K$-basis of $B \cong K^2$ placing those two missing directions at $z = 0$ and $z = \infty$ in the affine chart $[(1, z)] \in \PG(1, K)$.
 
@@ -205,6 +205,7 @@ The polynomial comparison above gives a short, characteristic-uniform proof suit
 
 \section{Point Projections and the Global Hole-Pair Budget}\label{sec:budget}
 
+For the proof of Theorem~\ref{thm:main} we now restrict to $t=q\ge4$.
 Label the $q - 1$ remaining blocks by their norm radii $r \in F^*$.
 For each of the $q + 1$ marked points $p \in \PG(W)$, choose a nonzero $K$-linear functional $\lambda_p \colon W \to K$ with $\ker \lambda_p = p$.
 Quotienting $V = W \oplus B$ by the $K$-line $p$ produces a projective plane $\PG(V / p) \cong \PG(2, K)$ with homogeneous coordinates $[Z : Y : T]$ corresponding to $(w \bmod p, (T, Z)) \mapsto (\lambda_p(w), (T, Z))$.
@@ -511,8 +512,8 @@ Summing Proposition~\ref{prop:planar-lb} over all $q + 1$ marked projections $p 
 \end{itemize}
 This excludes every prime power $q \ge 8$.
 
-\emph{Case 2: $q = 7$ (more generally, any $q \equiv 3 \pmod 4$ with $q \ge 4$).}
-Write $q = 4m + 3$ (for $q = 7$, $m = 1$) and set $e \coloneqq (q + 1)(2m + 1) = (q^2 - 1)/2$, so that $u \mapsto u^e \in \{\pm 1\}$ is the quadratic character $\chi_K$ on $K^*$.
+\emph{Case 2: $q = 7$.}
+The row-product argument uses only the packing and norm-circle results and applies to any boundary case $t=q=4m+3$ with $m\ge0$. Write $q = 4m + 3$ and set $e \coloneqq (q + 1)(2m + 1) = (q^2 - 1)/2$, so that $u \mapsto u^e \in \{\pm 1\}$ is the quadratic character $\chi_K$ on $K^*$.
 Fix an $F$-basis $(u_i, v_i)$ of each $U_i$ ($i = 0, \dots, q-1$), and define the symmetric array $D_{ij} \in K^*$ by $D_{ij} \coloneqq \det(u_i, v_i, u_j, v_j)$ for $i \ne j$ (nonzero by Lemma~\ref{lem:support}) and $D_{ii} \coloneqq 1$.
 Because swapping two adjacent column pairs is an even permutation of four columns, $D_{ji} = D_{ij}$ for all $i, j$.
 
@@ -544,6 +545,13 @@ In this normalized frame, the third carrier $y = c z + d$ of norm radius $1$ mus
 \end{enumerate}
 Since every finite field of order $16$ or $25$ is isomorphic to the explicit quadratic models $E_{16} = \F_4[v]/(v^2 - v - \gamma)$ (with $\F_4 = \F_2[\gamma]/(\gamma^2 - \gamma - 1)$) and $E_{25} = \F_5[\sqrt{2}]$, an exhaustive finite check over all distinct anchor pairs $(r', s')$ in $F^* \setminus \{1\}$ and all $(c, d) \in K^2$ verifies that no carrier $(c, d)$ survives in either field (\texttt{SRSmallCert.cert16} and \texttt{SRSmallCert.cert25}, evaluated purely in the Lean kernel via \texttt{decide +kernel}).
 Thus $t = q$ is impossible for every prime power $q$, completing the proof that $t \le q - 1$.
+\end{proof}
+
+\begin{corollary}[Three full blocks]\label{cor:three-blocks}
+Under the block-dimension and hyperplane-weight hypotheses of Theorem~\ref{thm:main}, the same geometric bound $t\le q-1$ holds for $t\ge3$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} covers $t\ge4$. For $t=3$, the inequality is immediate when $q\ge4$, and Lemma~\ref{lem:support} excludes $q=2$. For $q=3$, apply Proposition~\ref{prop:norm-circles} in each quotient and the row-product argument of Case~2 with $m=0$. Each of the three row products has fourth power $-1$, while their product is a square in $\F_9^*$ by symmetry and hence has fourth power $+1$. This is a contradiction.
 \end{proof}
 
 \section{Formal Verification in Lean~4}\label{sec:lean}
