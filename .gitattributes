@@ -3,5 +3,9 @@
 *.json text eol=lf
 *.tex text eol=lf
 *.md text eol=lf
+*.py text eol=lf
+*.log text eol=lf
 lean-toolchain text eol=lf
 *.pdf binary
+*.npy binary
+*.npz binary

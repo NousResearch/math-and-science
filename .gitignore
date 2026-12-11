@@ -5,9 +5,11 @@ __pycache__/
 *.aux
 *.log
 !**/receipts/*.log
+!**/receipts/**/*.log
 *.out
 *.toc
 *.fls
 *.fdb_latexmk
 *.synctex.gz
 .DS_Store
+primal_dual_clifford_t/solver/inputs/
