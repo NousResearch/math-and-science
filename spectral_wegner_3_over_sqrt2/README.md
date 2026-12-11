@@ -79,3 +79,7 @@ From this directory:
 ```bash
 tectonic paper.tex
 ```
+
+### 4. Check the finite examples outside Lean
+
+From the result-directory root, run `python3 verify_finite_examples.py` with Python 3.8 or later. The script checks the 21-vertex graph in Figure 1, including both vertices on the tooth at site 8. A positive integer vector certifies the spectral bound and all 210 distinct vertex pairs satisfy the doubled-circle distance and coloring checks. It also checks the three square-root floors in Table 1 and the periodic Schur factor in Remark 1.2 using integer arithmetic. For the three exceptional circumference pairs in Section 5, it enumerates every admissible slot count in all four tiers. Nine of the twelve combinations exceed their palette budget by one.
