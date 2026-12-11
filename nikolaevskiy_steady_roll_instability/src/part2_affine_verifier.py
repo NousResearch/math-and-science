@@ -17,6 +17,10 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 
+if not __debug__:
+    raise RuntimeError("Part 2 and point witness verification require Python assertions. Run without -O or PYTHONOPTIMIZE.")
+
+
 def q_round_out(x: Fraction, max_den: int = 1 << 40) -> tuple[Fraction, Fraction]:
     if x.denominator <= max_den:
         return x, x

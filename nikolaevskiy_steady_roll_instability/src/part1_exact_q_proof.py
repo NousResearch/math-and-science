@@ -23,12 +23,14 @@ Proves over the ENTIRE continuum (q, delta) in [9/10, 11/10] x (0, 1/10]:
 
 from __future__ import annotations
 
-import json
+import argparse
 import math
 import time
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
+
+from replay_output import DEFAULT_OUTPUT_DIR, PART1_CERTIFICATE, write_json_atomically
 
 
 # ── Exact Rational Square-Root & Interval Arithmetic over Q ──────────────────
@@ -1259,7 +1261,9 @@ def adaptive_cover_2d(
     return True, certified
 
 
-def run_part1_exact_proof(delta_0: Fraction = Fraction(1, 10)):
+def run_part1_exact_proof(
+    delta_0: Fraction = Fraction(1, 10), *, output_dir: Path = DEFAULT_OUTPUT_DIR
+):
     t_start = time.monotonic()
     print(f"=== PART 1 EXACT-Q ZERO-GAP CONTINUUM PROOF: q in [9/10, 11/10], 0 < delta <= {delta_0} ===")
 
@@ -1362,8 +1366,6 @@ def run_part1_exact_proof(delta_0: Fraction = Fraction(1, 10)):
     print(f"\n=== PART 1 RESULT: ALL_OK={all_ok} | total_boxes={total_boxes} | elapsed={elapsed:.2f}s ===")
 
     if all_ok:
-        out_dir = Path(__file__).resolve().parent.parent / "data"
-        out_dir.mkdir(parents=True, exist_ok=True)
         cert = {
             "part": "part1_analytic_desingularization",
             "domain": {"q": ["9/10", "11/10"], "delta": ["0+", str(delta_0)], "nu": str(rb["nu"])},
@@ -1379,11 +1381,24 @@ def run_part1_exact_proof(delta_0: Fraction = Fraction(1, 10)):
             "elapsed_s": round(elapsed, 3),
             "verified": True,
         }
-        out_path = out_dir / "part1_certificate.json"
-        out_path.write_text(json.dumps(cert, indent=2), encoding="utf-8")
+        out_path = output_dir / PART1_CERTIFICATE
+        write_json_atomically(out_path, cert, indent=2)
         print(f"Saved certificate -> {out_path}")
     return all_ok, summary
 
 
+def main() -> int:
+    if not __debug__:
+        raise SystemExit("Part 1 requires Python assertions. Run without -O or PYTHONOPTIMIZE.")
+    parser = argparse.ArgumentParser(description="Verify the exact-Q Part 1 proof.")
+    parser.add_argument(
+        "--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR,
+        help=f"Write generated results here (default: {DEFAULT_OUTPUT_DIR}).",
+    )
+    args = parser.parse_args()
+    ok, _ = run_part1_exact_proof(output_dir=args.output_dir)
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
-    run_part1_exact_proof(Fraction(1, 10))
+    raise SystemExit(main())

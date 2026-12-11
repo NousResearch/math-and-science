@@ -12,7 +12,7 @@ every published upper bound (r0) is ceiled in exact Q and asserted >= the exact 
 
 from __future__ import annotations
 
-import json
+import argparse
 import math
 import sys
 from fractions import Fraction
@@ -28,6 +28,7 @@ from part2_affine_verifier import (
     verify_bloch_box_affine_q,
     verify_roll_box_affine_q,
 )
+from replay_output import DEFAULT_OUTPUT_DIR, write_json_atomically
 
 
 def fmt_floor(x: Fraction, digits: int = 6) -> str:
@@ -465,7 +466,7 @@ def certify_point(tag: str, group: str, q: Fraction, r: Fraction, sigma: Fractio
     return rec
 
 
-def main():
+def main(*, output_dir: Path = DEFAULT_OUTPUT_DIR):
     specs = [
         # 1. Re-entrant Period-Doubling Bubble Transect (12 points, sigma = q/2)
         ("pd_q1_r00032", "pd_transect", Fraction(1), Fraction(32, 10000), Fraction(1, 2), 14, 10),
@@ -515,9 +516,9 @@ def main():
             f"real={str(rec['is_real']):5s}, Re(Lam*) >= {rec['re_lambda_lb_floor6']} (bloch r0<={rec['bloch_r0_ceil2']}){extra}"
         )
 
-    out_all = ROOT / "data" / "point_witnesses_certificate.json"
-    out_all.write_text(json.dumps({"verified": True, "count": len(records), "points": records}, indent=2), encoding="utf-8")
-    # Also update pd_bubble_transect.json with the clean outward-rounded PD records
+    out_all = output_dir / "point_witnesses_certificate.json"
+    write_json_atomically(out_all, {"verified": True, "count": len(records), "points": records}, indent=2)
+    # Write the outward-rounded period-doubling records alongside the point results.
     pd_only = [r for r in records if r["group"] == "pd_transect"]
     pd_compat = [
         {
@@ -533,11 +534,17 @@ def main():
         }
         for r in pd_only
     ]
-    (ROOT / "data" / "pd_bubble_transect.json").write_text(
-        json.dumps({"verified": True, "points": pd_compat}, indent=2), encoding="utf-8"
+    write_json_atomically(
+        output_dir / "pd_bubble_transect.json", {"verified": True, "points": pd_compat}, indent=2,
     )
     print(f"\nSaved all 23 certified witnesses -> {out_all}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Verify the 23 exact-Q point witnesses.")
+    parser.add_argument(
+        "--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR,
+        help=f"Write generated results here (default: {DEFAULT_OUTPUT_DIR}).",
+    )
+    args = parser.parse_args()
+    main(output_dir=args.output_dir)
