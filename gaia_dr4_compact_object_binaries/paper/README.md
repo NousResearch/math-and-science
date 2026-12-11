@@ -16,7 +16,7 @@ Independent raw-epoch search, coupled Campbell-prior Bayesian MCMC refitting (tw
 
 All 9 primary targets are absent from `bh_two_body_orbit` and DR3 `nss_two_body_orbit`, have zero catalog matches in ATNF ($60''$), eRASS1 ($20''$, noting `110657` and `282032` lie outside the western-Galactic public eRASS1 footprint), and 2RXS ($30''$), and have zero other Gaia DR4 sources within $5''$:
 
-| Gaia DR4 `source_id` | Class | RA, Dec (J2017.5, deg) | $G$ | $P$ (d) | $e$ | $\varpi_{\rm zp}$ (mas) | $m_2$ ($M_\odot$) | $P_{>1.40}$ | Next $T_p$ (UTC) |
+| Gaia DR4 `source_id` | Class | RA, Dec (J2017.5, deg) | $G$ | $P$ (d) | $e$ | $\varpi_{\rm zp}$ (mas) | $m_2$ ($M_\odot$) | $P_{>1.40}$ | Median next $T_p$ (UTC) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`1106573382943852032`** | **Tier-1** G5V (ASB1, cond. $q_{95}(l\mid l\ge 0)=0.0364$) | 96.82545, +69.50062 | 12.97 | 101.64 | 0.705 | 2.975 ($184\sigma$) | $1.351^{+0.070}_{-0.071}$ | 24.8% | 2027-01-06 |
 | **`3529448096281322368`** | Tier-2 M1V ($b=+51^\circ$; $2.65''$ LS10 nbr) | 191.93145, -12.12491 | 18.11 | 676.7 | 0.377 | 1.228 ($9.5\sigma$) | $2.467^{+0.775}_{-0.516}$ | 99.7% ($P_{>2}=81.2\%$) | 2028-06-26 |
@@ -27,5 +27,7 @@ All 9 primary targets are absent from `bh_two_body_orbit` and DR3 `nss_two_body_
 | **`3715719801411960320`** | Tier-2 G5V ($28\sigma$ plx, $\mathrm{IPD}=0.154$) | 200.43509, +3.76885 | 15.62 | 1139.9 | 0.614 | 0.878 ($27.7\sigma$) | $1.600^{+0.189}_{-0.153}$ | 91.0% | 2029-12-27 |
 | **`5382685703794320768`** | Tier-2 G5V ($20\sigma$ plx, $K_1=32.7$ km/s) | 172.74030, -42.06858 | 16.16 | 313.8 | 0.545 | 0.710 ($20.4\sigma$) | $1.637^{+0.355}_{-0.236}$ | 84.0% | 2027-04-04 |
 | **`5400670862165771008`** | Tier-2 K1V ($17\sigma$ plx) | 166.82496, -36.11455 | 16.31 | 423.6 | 0.331 | 0.858 ($17.3\sigma$) | $1.605^{+0.328}_{-0.248}$ | 79.0% | 2027-10-18 |
+
+For `3715719801411960320`, the median of 2029-12-27 combines two observing windows. In 399 of 4,000 archived draws, the first passage after 2027-01-01 falls in early 2027 (conditional median January 11). The other 3,601 have a conditional median of January 1, 2030. [Draw-level calculation and intervals](../README.md)
 
 All 8 astrometry-only systems are candidates requiring spectroscopic follow-up ($K_{1,\rm pred} = 13.0\text{--}32.7\text{ km s}^{-1}$), and even on `1106573382943852032` a tight dark WD+WD or WD+cool-M inner binary ($P_{\rm in}\lesssim 1.7\text{ d}$) remains viable alongside a single ONe WD or low-mass NS.
