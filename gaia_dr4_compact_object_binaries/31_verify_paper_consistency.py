@@ -213,6 +213,96 @@ def check_production_node_projection(pipe29_mod, data_dir: Path, root_dir: Path)
     assert max_diff < 1e-12, f"Production conditional projection diverged from unfurled reference by {max_diff:.3e} mas!"
 
 
+def check_release_inventories(fig_dir, ti, summaries):
+    stems = ("fig0_page1_hero", "fig1_cmd_and_orbits", "fig2_flagship_joint_1106573382943852032",
+             "fig3_flagship_astrometry_four", "fig4_highsnr_and_impostors")
+    expected_files = {f"{stem}.{ext}" for stem in stems for ext in ("pdf", "png")}
+    manifest = json.loads((fig_dir / "figures_manifest.json").read_text(encoding="utf-8"))
+    if set(manifest) != expected_files:
+        raise AssertionError(f"Figure inventory mismatch: {sorted(set(manifest) ^ expected_files)}")
+    for name, meta in manifest.items():
+        data = (fig_dir / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != meta["sha256"]:
+            raise AssertionError(f"Figure SHA-256 mismatch on {name}")
+        if len(data) != meta["bytes"]:
+            raise AssertionError(f"Figure byte count mismatch on {name}")
+
+    expected_targets = {"3529448096281322368", "2820326936759269760", "3953192181044704896",
+                        "3985781052856829440", "3723361785181985280"}
+    if set(ti) != expected_targets:
+        raise AssertionError(f"TI target inventory mismatch: {sorted(set(ti) ^ expected_targets)}")
+    has_seeds = ["seeds" in run for run in ti.values()]
+    if any(has_seeds) and not all(has_seeds):
+        raise AssertionError("TI seed metadata missing for part of the benchmark")
+    for sid, run in ti.items():
+        if "seeds" in run:
+            offset = int(sid) % 997
+            expected = [{"draw": 20267000 + 31 * i + offset, "sampler": 20268000 + 37 * i + offset}
+                        for i in range(5)]
+            if run["seeds"] != expected:
+                raise AssertionError(f"TI seed identifier mismatch on {sid}")
+        med = summaries[sid]["m2_q"][1]
+        if run["prior_P_bounds"] != summaries[sid]["prior_P_bounds"] or run["m2_campbell_med"] != round(med, 4):
+            raise AssertionError(f"TI Campbell reference mismatch on {sid}")
+        masses = np.asarray(run["m2_flat_ti_5seeds"], dtype=float)
+        deltas = np.asarray(run["delta_ti_minus_campbell_5seeds"], dtype=float)
+        if masses.shape != (5,) or deltas.shape != (5,) or not np.all(np.isfinite([masses, deltas])):
+            raise AssertionError(f"TI five-run data mismatch on {sid}")
+        # TI medians and their differences from the unrounded Campbell median are
+        # independently rounded to four decimals. Their combined error is at most 1e-4.
+        if not np.allclose(masses - med, deltas, rtol=0, atol=0.000100000001):
+            raise AssertionError(f"TI per-run delta mismatch on {sid}")
+        if (run["delta_mean"] != round(float(np.mean(deltas)), 4)
+                or run["delta_sd"] != round(float(np.std(deltas, ddof=1)), 4)
+                or run["delta_range"] != [min(deltas), max(deltas)]):
+            raise AssertionError(f"TI aggregate mismatch on {sid}")
+
+    if not any(has_seeds):
+        # Only the published legacy data predates seed IDs; ignore JSON formatting.
+        serialized = json.dumps(ti, sort_keys=True, separators=(",", ":")).encode()
+        if hashlib.sha256(serialized).hexdigest() != "a708f014b9b22105fe51e4c3eb74145d7e22c392c6bf73cbfac238175cc23b15":
+            raise AssertionError("New TI benchmark outputs must record their seed identifiers")
+        print("Historical TI archive has no recorded seed IDs; verified five positional runs per target.")
+
+
+def check_draw_identities(sid, draws):
+    fields = ["P", "e", "inc_deg", "m1", "m2", "a0", "plx_zp", "A2_zp", "K1_pred"]
+    if sid in JOINT_SIDS:
+        fields.extend(("K1", "eps_zp", "l_zp"))
+    for name in fields:
+        if draws[name].shape != (4000,) or not np.all(np.isfinite(draws[name])):
+            raise AssertionError(f"Invalid draw shape or value on {sid}: {name}")
+
+    def compare(name, actual, expected):
+        # All checks here compare full-precision quantities from the same draw.
+        if not np.allclose(actual, expected, rtol=1e-9, atol=1e-12):
+            raise AssertionError(f"Draw identity mismatch on {sid}: {name}")
+
+    period, ecc = draws["P"], draws["e"]
+    sin_i = np.sin(np.deg2rad(draws["inc_deg"]))
+    plx, a0, m1, m2 = (draws[name] for name in ("plx_zp", "a0", "m1", "m2"))
+    if (np.any(period <= 0) or np.any((ecc < 0) | (ecc >= 1)) or np.any(plx <= 0)
+            or np.any(m1 <= 0) or np.any(m2 <= 0) or np.any(a0 <= 0)):
+        raise AssertionError(f"Invalid physical draw on {sid}")
+    f_astro = (a0 / plx)**3 / (period / 365.25)**2
+    compare("A2_zp", draws["A2_zp"], np.cbrt(f_astro))
+    # AU in km and day in seconds give the velocity in km/s.
+    velocity = 2 * np.pi * 149597870.7 / (period * 86400 * np.sqrt(1 - ecc**2))
+    if sid in JOINT_SIDS:
+        sin_i = np.maximum(0.05, sin_i)  # Production floor for the spectroscopic inversion.
+        k1 = draws["K1"]
+        f_mass = 1.0361e-7 * period * (k1 / sin_i)**3 * (1 - ecc**2)**1.5
+        compare("K1_pred", draws["K1_pred"], k1)
+        eps = a0 / np.maximum(1e-6, plx * k1 / (velocity * sin_i))
+        compare("eps_zp", draws["eps_zp"], eps)
+        q = m2 / m1
+        compare("l_zp", draws["l_zp"], q * (1 - eps) / np.maximum(0.05, 1 + q * eps))
+    else:
+        f_mass = f_astro
+        compare("K1_pred", draws["K1_pred"], velocity * (a0 / plx) * sin_i)
+    compare("m2 mass function", m2**3 / (m1 + m2)**2, f_mass)
+
+
 def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = ROOT):
     pipe29 = _load_module("pipe29_v", root_dir / "29_unified_verified_pipeline.py")
     pipe29.RAW_DIR = DATA / "raw_epochs"
@@ -236,6 +326,9 @@ def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = 
     peters_exact = ((5.0 / 256.0) * (const.c ** 5) * (const.au ** 4) / ((const.G * const.M_sun) ** 3)).to(u.Gyr).value
     assert abs(pipe29.PETERS_COEFF_GYR - peters_exact) / peters_exact < 1e-4, "Peters constant mismatch!"
     check_production_node_projection(pipe29, data_dir, root_dir)
+
+    if set(J) != set(ALL11) | {"4453059858143432960"}:
+        raise AssertionError("Posterior source inventory mismatch")
 
     # 2. Validate EVERY .npz draw archive, EVERY AL & RV mask (counts AND epoch identity!), ESA K35, IPD, Mamajek, MA, UTC
     unrounded_k35 = {}
@@ -273,6 +366,8 @@ def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = 
         assert max(abs(a - b) for a, b in zip(m2_q_d, r["m2_q"])) < 1e-6, f"NPZ m2_q != JSON on {sid}"
         assert abs(float(np.mean(m2_d > 1.40)) - r["P_gt_1p40"]) < 1e-4, f"NPZ P>1.40 != JSON on {sid}"
         assert abs(float(np.mean(m2_d > 2.00)) - r["P_gt_2p00"]) < 1e-4, f"NPZ P>2.00 != JSON on {sid}"
+
+        check_draw_identities(sid, npz)
 
         pq_d = [float(x) for x in np.percentile(npz["plx_zp"], [16.0, 50.0, 84.0])]
         assert max(abs(a - b) for a, b in zip(pq_d, r["plx_zp_q"])) < 1e-6, f"NPZ plx_zp_q != JSON on {sid}"
@@ -462,19 +557,7 @@ def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = 
         finally:
             mod30.PAPER_DIR = orig_paper_dir
 
-    # 5. Controlled 5-seed TI benchmark integrity
-    for sid_s, v in TI.items():
-        assert len(v["delta_ti_minus_campbell_5seeds"]) == 5, f"TI 5-seed missing on {sid_s}"
-        assert v["prior_P_bounds"] == J[sid_s]["prior_P_bounds"], f"TI period support mismatch on {sid_s}"
-
-    # 6. Exact SHA-256 verification of all 5 figure PDFs & PNGs against figures_manifest.json
-    fig_dir = paper_dir / "figures"
-    manifest = json.loads((fig_dir / "figures_manifest.json").read_text(encoding="utf-8"))
-    for fn, meta in manifest.items():
-        fp = fig_dir / fn
-        assert fp.exists(), f"Missing figure {fn}"
-        got = hashlib.sha256(fp.read_bytes()).hexdigest()
-        assert got == meta["sha256"], f"Figure SHA-256 mismatch on {fn}: {got} != {meta['sha256']}"
+    check_release_inventories(paper_dir / "figures", TI, J)
 
     # 7. Generic path-hygiene check (no hardcoded user-directory paths)
     abs_path_re = re.compile(r"([A-Za-z]:[/\\]Users[/\\]|/Users/[A-Za-z0-9_.-]+/|/home/[A-Za-z0-9_.-]+/)")
