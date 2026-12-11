@@ -31,6 +31,13 @@ faster than every inverse polynomial in the bit length $\ln X$. As an external c
 (outside `Challenge.lean`), the bound covers $1 - o(1)$ of balanced semiprimes $N = pq$
 (where a split is a complete factorization).
 
+A second external corollary gives complete prime factorizations, with abstention, in
+$L_N[1/2,O_B(1)]$ bit steps. For each fixed $B>0$ the number of abstentions in a
+dyadic block is $O_B(X/L_X[1/4,B])$. The proof handles small divisors by trial
+division and counts multiples of larger exceptional divisors. The manuscript also
+derives $|B(P)|\ll\sqrt P\exp(O(\sqrt{\log P\log\log P}))$ for its set of primes
+with sparse smooth Hasse windows. Both deductions are outside the frozen Lean result.
+
 ### Frozen Signature vs. One-Premise Consequence
 
 The frozen comparator theorem `AlmostAllDetFactorL12.main_theorem` in
