@@ -827,14 +827,14 @@ static bool load_parity_file(const std::string& path, int& m, std::vector<u64>& 
     std::ifstream in(path);
     if (!in) return false;
     int r = 0;
-    in >> m >> r;
+    if (!(in >> m >> r)) return false;
     if (m <= 0 || m > MAX_M || r < 0) return false;
     cols.clear();
     cols.reserve(r);
     std::string line;
     for (int i = 0; i < r; ++i) {
-        in >> line;
-        if (static_cast<int>(line.size()) != m) return false;
+        if (!(in >> line) || line.size() != static_cast<size_t>(m) ||
+            line.find_first_not_of("01") != std::string::npos) return false;
         u64 mask = 0;
         for (int b = 0; b < m; ++b) if (line[b] == '1') mask |= (1ULL << b);
         cols.push_back(mask);
@@ -851,7 +851,8 @@ static bool save_parity_file(const std::string& path, int m, const std::vector<u
         for (int b = 0; b < m; ++b) out << (((c >> b) & 1ULL) ? '1' : '0');
         out << "\n";
     }
-    return true;
+    out.close();
+    return static_cast<bool>(out);
 }
 
 int main(int argc, char** argv) {
@@ -905,12 +906,17 @@ int main(int argc, char** argv) {
     std::atomic<bool> stop_flag{false};
     std::atomic<u64> total_iters{0};
     std::atomic<int> max_rm6_capture{0};
+    bool checkpoint_failed = false; // Guarded by pool_mtx while workers are running.
+    constexpr int output_error = 5;
 
     auto t_start = std::chrono::steady_clock::now();
     std::cout << "[pdc_solver_v3] m=" << m << " init_best=" << global_best.size()
               << " seeds=" << seeds.size() << " threads=" << n_threads
               << " time=" << max_seconds << "s target=" << target_stop << std::endl;
-    save_parity_file(out_path, m, global_best);
+    if (!save_parity_file(out_path, m, global_best)) {
+        std::cerr << "Failed to save initial output: " << out_path << '\n';
+        return output_error;
+    }
 
     auto submit_candidate = [&](const std::vector<u64>& cand, int tid, const char* tag) {
         int r = static_cast<int>(cand.size());
@@ -924,14 +930,20 @@ int main(int argc, char** argv) {
                 return;
             }
             std::lock_guard<std::mutex> lk(pool_mtx);
+            if (checkpoint_failed) return;
             if (r < static_cast<int>(global_best.size())) {
+                if (!save_parity_file(out_path, m, cand)) {
+                    std::cerr << "Failed to save checkpoint: " << out_path << '\n';
+                    checkpoint_failed = true;
+                    stop_flag.store(true, std::memory_order_relaxed);
+                    return;
+                }
                 global_best = cand;
                 global_best_r.store(r, std::memory_order_relaxed);
                 elite_pool.clear();
                 elite_hashes.clear();
                 elite_pool.push_back(cand);
                 elite_hashes.insert(hash_cols(cand));
-                save_parity_file(out_path, m, global_best);
                 double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_start).count();
                 std::cout << "  [IMPROVED] t=" << std::fixed << std::setprecision(2) << elapsed
                           << "s T=" << r << " (thread " << tid << ", " << tag << ")" << std::endl;
@@ -1068,10 +1080,14 @@ int main(int argc, char** argv) {
     std::vector<std::thread> pool;
     for (int t = 0; t < n_threads; ++t) pool.emplace_back(worker, t);
     for (auto& th : pool) th.join();
+    if (checkpoint_failed) return output_error;
 
     SymTensor final_S; final_S.compute(m, global_best);
     if (!final_S.equals(target_S)) { std::cerr << "[ERROR] Final check FAILED!\n"; return 4; }
-    save_parity_file(out_path, m, global_best);
+    if (!save_parity_file(out_path, m, global_best)) {
+        std::cerr << "Failed to save final output: " << out_path << '\n';
+        return output_error;
+    }
     double total_sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_start).count();
     std::cout << "[DONE] m=" << m << " best_T=" << global_best.size()
               << " elite_pool=" << elite_pool.size()
