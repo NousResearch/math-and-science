@@ -5,11 +5,14 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 import tempfile
-import numpy as np
+
+if not __debug__:
+    raise SystemExit("test_pipeline.py requires assertions. Run without -O or PYTHONOPTIMIZE.")
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from atq_inputs import load_atq_parity
 from qc_parser import parse_qc_file
 from phase_poly import extract_phase_polynomial
 from verifier import reconstruct_circuit
@@ -35,13 +38,16 @@ with tempfile.TemporaryDirectory() as tmp:
             f"SV: {gverdict.statevector_check} | PyZX: {gverdict.pyzx_check}"
         )
         assert gverdict.passed, f"{name} Layer 3 grounding failed: {gverdict}"
+        if name == "tof_4":
+            assert "3 Haar states" in gverdict.statevector_check
+            assert "atol=1e-09" in gverdict.statevector_check
 
     print("\n=== Test 2: Reconstructing strict 0-ancilla circuits from ATQ decompositions (gf2^4_mult T=39, gf2^5_mult T=59) ===")
-    d_ff = np.load(ROOT / "benchmarks" / "atq" / "multiplication_finite_fields_no_gadgets.npz", allow_pickle=True)
+    atq_archive = ROOT / "benchmarks" / "atq" / "multiplication_finite_fields_no_gadgets.npz"
     for name, key in [("gf2^4_mult", "gf_2pow4_mult_comp1"), ("gf2^5_mult", "gf_2pow5_mult_comp1")]:
         qc_path = ROOT / "benchmarks" / "feynman" / f"{name}.qc"
         spec = extract_phase_polynomial(parse_qc_file(qc_path))
-        P_atq = d_ff[key][0].T.astype(np.uint8)
+        P_atq = load_atq_parity(atq_archive, key, spec.n_logical)
         opt_circ, vres = reconstruct_circuit(spec, P_atq)
         assert vres.valid, f"{name} ATQ Layer 2 failed: {vres.error}"
         qasm_path = tmp_dir / f"{name}_atq.qasm"
