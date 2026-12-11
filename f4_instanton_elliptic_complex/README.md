@@ -112,6 +112,22 @@ python3 supplementary_checks.py
 
 ### 4. Rebuild the Paper PDF
 
+Run from this directory. The manuscript build reads the bundled
+[`hero_f4_spectrum.pdf`](hero_f4_spectrum.pdf).
+
 ```bash
 tectonic paper.tex
 ```
+
+To regenerate the figure, run:
+
+```bash
+uv run --with 'matplotlib==3.11.2' python3 make_hero.py
+```
+
+[`make_hero.py`](make_hero.py) writes `hero_f4_spectrum.pdf` from the
+manuscript's constant and triality branches on unit traceless diagonal
+covectors. It computes the collision locations from the representatives in
+the spectrum section and needs no external data. This generator reconstructs
+the plotted spectrum from those formulas. The original plotting source is
+unavailable.
