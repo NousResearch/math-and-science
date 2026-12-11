@@ -83,7 +83,9 @@ All three bounds are formally verified end to end in Lean~4 using standard axiom
   \centering
   \includegraphics[width=\textwidth]{hero_rdv_bounds.pdf}
   \vspace{-0.5em}
-  \caption{\textbf{(a)}~Leading quadratic coefficient $c_k$ in $\rdv(k,n) \le c_k n^2$ for our Lean-verified Part~3 bound (solid navy; slope $0.2023$) versus Behague--Johnson (2022) (dashed grey; slope $0.250$), showing the strict improvement for $k=15,17$ and all $k\ge 19$ alongside our $k=5$ bounds. \textbf{(b)}~Direct comparison of leading $5$-set rendezvous coefficients against Behague--Johnson (2022) and the Su (2026) hybrid.}
+  \caption{Both panels compare leading $n^2$-coefficients of upper bounds at fixed $k$. The inequalities on the axes omit the lower-order terms.
+  \textbf{(a)}~Our Lean-verified Part~3 bound (solid navy, slope $0.2023$) has remainder $3k^2n + 3k^3$. The Behague--Johnson general bound (dashed grey, slope $0.250$) has remainder $O_k(n)$. Part~3 has the smaller leading coefficient for $k=15,17$ and all $k\ge 19$.
+  \textbf{(b)}~At $k=5$, the Behague--Johnson standalone bound has remainder $5n-2$ and our Part~2 bound has remainder $2n+6$. The Su hybrid and the Part~1 combination with Gonze--Jungers both have $O(n)$ remainders.}
   \label{fig:hero-rdv}
 \end{figure}
 
