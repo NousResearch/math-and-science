@@ -82,7 +82,7 @@
       ],
       "theorems": [
         {"circuit": "gf2^4_mult", "m": 12, "rho": 12, "bound": 30, "theorem_name": "gf2p4_beyond_isotropy_lower_bound", "notes": "Beats isotropy floor 25 by +5 (and Delsarte LP 29 by +1); tightens frontier to [30, 39]"},
-        {"circuit": "gf2^5_mult", "m": 15, "rho": 15, "bound": 36, "theorem_name": "gf2p5_beyond_isotropy_lower_bound", "notes": "Beats isotropy floor 31 by +5; tightens frontier to [36, 49]"}
+        {"circuit": "gf2^5_mult", "m": 15, "rho": 15, "bound": 36, "theorem_name": "gf2p5_beyond_isotropy_lower_bound", "notes": "Beats isotropy floor 31 by +5; tightens frontier to [36, 59] using the gf2p5_mult_T59.qasm witness in results/primal_verified_manifest.json"}
       ]
     }
   ],
