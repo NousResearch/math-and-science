@@ -20,7 +20,7 @@ Independent raw-epoch search, coupled Campbell-prior Bayesian MCMC refitting (tw
 
 All 9 primary targets are absent from `bh_two_body_orbit` and DR3 `nss_two_body_orbit`, have zero catalog matches in ATNF ($60''$), eRASS1 ($20''$, noting `110657` and `282032` lie outside the western-Galactic public eRASS1 footprint), and 2RXS ($30''$), and have zero other Gaia DR4 sources within $5''$:
 
-| Gaia DR4 `source_id` | Class | RA, Dec (J2017.5, deg) | $G$ | $P$ (d) | $e$ | $\varpi_{\rm zp}$ (mas) | $m_2$ ($M_\odot$) | $P_{>1.40}$ | Next $T_p$ (UTC) |
+| Gaia DR4 `source_id` | Class | RA, Dec (J2017.5, deg) | $G$ | $P$ (d) | $e$ | $\varpi_{\rm zp}$ (mas) | $m_2$ ($M_\odot$) | $P_{>1.40}$ | Median next $T_p$ (UTC) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`1106573382943852032`** | **Tier-1** G5V (ASB1, cond. $q_{95}(l\mid l\ge 0)=0.0364$) | 96.82545, +69.50062 | 12.97 | 101.64 | 0.705 | 2.975 ($184\sigma$) | $1.351^{+0.070}_{-0.071}$ | 24.8% | 2027-01-06 |
 | **`3529448096281322368`** | Tier-2 M1V ($b=+51^\circ$; $2.65''$ LS10 nbr) | 191.93145, -12.12491 | 18.11 | 676.7 | 0.377 | 1.228 ($9.5\sigma$) | $2.467^{+0.775}_{-0.516}$ | 99.7% ($P_{>2}=81.2\%$) | 2028-06-26 |
@@ -33,6 +33,26 @@ All 9 primary targets are absent from `bh_two_body_orbit` and DR3 `nss_two_body_
 | **`5400670862165771008`** | Tier-2 K1V ($17\sigma$ plx) | 166.82496, -36.11455 | 16.31 | 423.6 | 0.331 | 0.858 ($17.3\sigma$) | $1.605^{+0.328}_{-0.248}$ | 79.0% | 2027-10-18 |
 
 All 8 astrometry-only systems are candidates requiring spectroscopic follow-up ($K_{1,\rm pred} = 13.0\text{--}32.7\text{ km s}^{-1}$), and even on `1106573382943852032` a tight dark WD+WD or WD+cool-M inner binary ($P_{\rm in}\lesssim 1.7\text{ d}$) remains viable alongside a single ONe WD or low-mass NS.
+
+For `3715719801411960320`, the median conceals an earlier observing window. Of the 4,000 archived draws, 399 (10.0%) have their first post-cutoff passage in 2027. Their conditional median is January 11, with 16th–84th percentiles January 3–27. The remaining 3,601 draws have a conditional median of January 1, 2030, with 16th–84th percentiles November 25, 2029–February 1, 2030. The early group occurs in both ensembles (202 and 197 of 2,000). These dates summarize the released orbit fit in UTC.
+
+To recompute the two groups from the project directory:
+
+```python
+import numpy as np
+from astropy.time import Time
+
+epoch = 2455197.5  # zero point of the archived BJD(TCB) offsets
+cutoff = Time("2027-01-01T00:00:00", scale="utc").tcb.jd - epoch
+with np.load("data/posterior_draws/3715719801411960320.npz") as samples:
+    t0, period, ensemble = samples["T0"], samples["P"], samples["ensemble_id"]
+passage = t0 + period * np.ceil((cutoff - t0) / period)
+early = passage < Time("2028-01-01T00:00:00", scale="utc").tcb.jd - epoch
+for group in (early, ~early):
+    dates = Time(epoch + np.percentile(passage[group], [16, 50, 84]),
+                 format="jd", scale="tcb").utc.isot
+    print(np.bincount(ensemble[group]), dates)
+```
 
 ## Reproduction & Verification
 
