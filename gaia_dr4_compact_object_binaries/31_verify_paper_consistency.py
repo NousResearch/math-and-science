@@ -40,6 +40,10 @@ Verifies every explicitly listed invariant across the release archive:
 `--self-test` runs 24 isolated adversarial mutations against a clean baseline copy and
 requires every single one to raise an `AssertionError` matching its expected failure reason.
 """
+if not __debug__:
+    raise RuntimeError("Verification requires Python assertions. Remove -O/-OO and unset PYTHONOPTIMIZE.")
+
+
 import ast
 import hashlib
 import importlib.util

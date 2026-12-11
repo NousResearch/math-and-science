@@ -34,6 +34,10 @@ check of Lemma 3.1 as an alternative finite verification):
      Q[z]/(z^2 + 3)) and prod u_i = 0 (grade 24, Q[z]/(z^2 + 6)).
 """
 
+if not __debug__:
+    raise RuntimeError("Verification requires Python assertions. Remove -O/-OO and unset PYTHONOPTIMIZE.")
+
+
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations, permutations, product
