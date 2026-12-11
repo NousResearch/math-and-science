@@ -486,6 +486,12 @@ def extract_phase_polynomial(circuit: Circuit) -> PhasePolynomialSpec:
         if g.name == "X":
             (w,) = g.qubits
             wire_const[w] ^= 1
+        elif g.name == "Y":
+            (w,) = g.qubits
+            # Y = i X Z. Apply the Z phase to the current wire value before flipping it.
+            _add_phase_term(terms, global_phase, wire_mask[w], wire_const[w], 4)
+            global_phase[0] = (global_phase[0] + 2) % 8
+            wire_const[w] ^= 1
         elif g.name == "CNOT":
             c, t = g.qubits
             wire_mask[t] ^= wire_mask[c]

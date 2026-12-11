@@ -485,6 +485,12 @@ def apply_circuit_to_statevector(circuit: Circuit, state: np.ndarray) -> np.ndar
         elif name == "X":
             q = qs[0]
             psi = np.flip(psi, axis=q)
+        elif name == "Y":
+            q = qs[0]
+            axis = np.moveaxis(psi, q, 0)
+            a, b = axis[0].copy(), axis[1].copy()
+            axis[0] = -1j * b
+            axis[1] = 1j * a
         elif name == "Z":
             q = qs[0]
             idx = [slice(None)] * n
