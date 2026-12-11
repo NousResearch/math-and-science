@@ -16,12 +16,10 @@ from PIL import Image
 
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
-DRAWS_DIR = DATA_DIR / "posterior_draws"
 MASKS_DIR = DATA_DIR / "masks"
 CUT_DIR = DATA_DIR / "cutouts"
 PAPER_DIR = ROOT_DIR / "paper"
 FIG_DIR = PAPER_DIR / "figures"
-FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 spec = importlib.util.spec_from_file_location("pipe29", ROOT_DIR / "29_unified_verified_pipeline.py")
 pipe29 = importlib.util.module_from_spec(spec)
@@ -37,15 +35,6 @@ plt.rcParams.update({
     "ytick.direction": "in",
     "axes.linewidth": 0.9,
 })
-
-J = json.loads((DATA_DIR / "referee_hardened_campbell_mcmc.json").read_text(encoding="utf-8"))
-LEDGER = json.loads((DATA_DIR / "selection_ledger.json").read_text(encoding="utf-8"))
-IPD_MAP = json.loads((DATA_DIR / "ipd_all_source_astrometry.json").read_text(encoding="utf-8"))
-PM_M, PM_MG, PM_BR = pipe29.load_mamajek_v20220416()
-m1_json = json.loads((DATA_DIR / "finalists_metadata.json").read_text(encoding="utf-8"))
-m2_json = json.loads((DATA_DIR / "new6_highsnr_metadata.json").read_text(encoding="utf-8"))
-ALL_META = {**m1_json, **m2_json}
-DPAC_BH = json.loads((DATA_DIR / "dpac_bh_two_body_orbit.json").read_text(encoding="utf-8"))
 
 PRIMARY_SIDS = [
     "1106573382943852032",
@@ -91,6 +80,10 @@ MRK = {
 }
 
 
+def _read_json(data_dir: Path, filename: str):
+    return json.loads((data_dir / filename).read_text(encoding="utf-8"))
+
+
 def fmt_pm(q, dec=2):
     med, hi, lo = q[1], q[2] - q[1], q[1] - q[0]
     return f"${med:.{dec}f}^{{+{hi:.{dec}f}}}_{{-{lo:.{dec}f}}}$"
@@ -106,12 +99,15 @@ def fmt_ratio(x):
     return f"${x:.3f}\\times$"
 
 
-def eval_coupled_map_al(sid_s):
+def eval_coupled_map_al(sid_s, *, data_dir: Path | None = None):
+    data_dir = DATA_DIR if data_dir is None else data_dir
     sid = int(sid_s)
-    t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = pipe29.load_raw_astro_weighted(sid)
-    m_info = json.loads((MASKS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
+    t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = pipe29.load_raw_astro_weighted(
+        sid, raw_dir=data_dir / "raw_epochs"
+    )
+    m_info = _read_json(data_dir / "masks", f"{sid}.json")
     al_mask = np.array(m_info["al_mask"], dtype=bool)
-    npz = np.load(DRAWS_DIR / f"{sid}.npz")
+    npz = np.load(data_dir / "posterior_draws" / f"{sid}.npz")
     th = npz["map_th"]
     b5 = npz["b5_map"]
     P, sec, ses, lam0, lna0, ci, Om = th[:7]
@@ -137,13 +133,16 @@ def eval_coupled_map_al(sid_s):
     }
 
 
-def compute_exact_unrounded_dchi2_k35(sid_s: str) -> float:
+def compute_exact_unrounded_dchi2_k35(sid_s: str, *, data_dir: Path | None = None) -> float:
     """Recompute exact unrounded Delta_chi2_K35 = chi2(5p+3psi,5psi) - chi2(coupled MAP) on saved AL mask."""
-    al = eval_coupled_map_al(sid_s)
+    data_dir = DATA_DIR if data_dir is None else data_dir
+    al = eval_coupled_map_al(sid_s, data_dir=data_dir)
     ok = al["mask"]
     tc, wc, sc, psic = al["t"][ok], al["w_obs_orb"][ok] + (al["res"][ok] * 0.0), al["sig"][ok], al["psi"][ok]
     # Reconstruct exact raw w_c and pf_c from raw loader to avoid any rounding
-    t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = pipe29.load_raw_astro_weighted(int(sid_s))
+    t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = pipe29.load_raw_astro_weighted(
+        int(sid_s), raw_dir=data_dir / "raw_epochs"
+    )
     tc, wc, sc, psic, pfc = t_al[ok], w_al[ok], sig_al[ok], psi_rad[ok], pf_al[ok]
     dtc = (tc - pipe29.T_REF) / 365.25
     X5 = np.column_stack([np.sin(psic), np.cos(psic), dtc * np.sin(psic), dtc * np.cos(psic), pfc])
@@ -300,9 +299,14 @@ def render_tab1_tex(led: dict) -> str:
     ])
 
 
-def build_tables_tex(ledger_override=None):
+def build_tables_tex(ledger_override=None, *, data_dir: Path | None = None, paper_dir: Path | None = None):
+    data_dir = DATA_DIR if data_dir is None else data_dir
+    paper_dir = PAPER_DIR if paper_dir is None else paper_dir
+    J = _read_json(data_dir, "referee_hardened_campbell_mcmc.json")
+    IPD_MAP = _read_json(data_dir, "ipd_all_source_astrometry.json")
+    PM_M, PM_MG, _ = pipe29.load_mamajek_v20220416(data_dir=data_dir)
     # TABLE 1: ID-exact Selection-Flow Ledger DERIVED DYNAMICALLY from selection_ledger.json (R6 COMPLETE!)
-    led = ledger_override if ledger_override is not None else LEDGER
+    led = ledger_override if ledger_override is not None else _read_json(data_dir, "selection_ledger.json")
     t1 = render_tab1_tex(led)
 
     # TABLE 2: Orbital & Mass Posteriors (single-rounded plx_snr from exact draws!)
@@ -323,7 +327,7 @@ Gaia DR4 \texttt{source\_id} & Class & $G$ & $M_{G,0}$ & $m_1$ & $P$ & $e$ & $i$
             t2_lines.append(r"\midrule")
             t2_lines.append(r"\multicolumn{13}{l}{\textit{Borderline / separated systems (excluded from primary 9; shown for transparency)}} \\")
         r = J[sid_s]
-        npz_s = np.load(DRAWS_DIR / f"{sid_s}.npz")
+        npz_s = np.load(data_dir / "posterior_draws" / f"{sid_s}.npz")
         pq_exact = np.percentile(npz_s["plx_zp"], [16.0, 50.0, 84.0])
         plx_snr_exact = float(2.0 * pq_exact[1] / max(1e-9, pq_exact[2] - pq_exact[0]))
         p_dec = 2 if r["P_q"][1] < 200 else 1
@@ -367,7 +371,7 @@ Gaia DR4 \texttt{source\_id} & $N_{\rm AL}$ (clip) & $N_{\rm RV}$ (clip) & CCD $
         if sid_s not in IPD_MAP:
             raise KeyError(f"Missing keyed IPD entry for {sid_s}")
         ipd_val = float(IPD_MAP[sid_s]["ipd_gof_harmonic_amplitude"])
-        dchi2_k35 = compute_exact_unrounded_dchi2_k35(sid_s)
+        dchi2_k35 = compute_exact_unrounded_dchi2_k35(sid_s, data_dir=data_dir)
         n_rv_s = f"{r['n_rv_used']} ({r['n_rv_clipped']})" if r["n_rv_used"] > 0 else "---"
         t3_lines.append(
             f"\\texttt{{{sid_s}}} & {r['n_astro_used']} ({r['n_astro_clipped']}) & {n_rv_s} & "
@@ -459,12 +463,14 @@ Gaia DR4 \texttt{source\_id} & Class & RA (J2017.5) & Dec (J2017.5) & $G$ & $P$ 
         ("tab1_selection.tex", t1), ("tab2_orbits.tex", t2), ("tab3_diagnostics.tex", t3),
         ("tab4_impostor.tex", t4), ("tab5_followup.tex", t5),
     ]:
-        (PAPER_DIR / fn).write_text(content, encoding="utf-8")
-    (PAPER_DIR / "tables_auto.tex").write_text("\n".join([t1, t2, t3, t4, t5]), encoding="utf-8")
+        (paper_dir / fn).write_text(content, encoding="utf-8")
+    (paper_dir / "tables_auto.tex").write_text("\n".join([t1, t2, t3, t4, t5]), encoding="utf-8")
     print("Generated all 5 auto-tables (tab1_selection..tab5_followup) cleanly!")
 
 
 def make_fig0_hero():
+    J = _read_json(DATA_DIR, "referee_hardened_campbell_mcmc.json")
+    DPAC_BH = _read_json(DATA_DIR, "dpac_bh_two_body_orbit.json")
     fig = plt.figure(figsize=(11.6, 4.35))
     outer = gridspec.GridSpec(1, 2, width_ratios=[1.22, 1.0], wspace=0.14)
     ax_mp = fig.add_subplot(outer[0])
@@ -572,11 +578,17 @@ def make_fig0_hero():
 
 
 def make_fig1_cmd_and_orbits():
+    J = _read_json(DATA_DIR, "referee_hardened_campbell_mcmc.json")
+    ALL_META = {
+        **_read_json(DATA_DIR, "finalists_metadata.json"),
+        **_read_json(DATA_DIR, "new6_highsnr_metadata.json"),
+    }
+    _, PM_MG, PM_BR = pipe29.load_mamajek_v20220416(data_dir=DATA_DIR)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.35), gridspec_kw={"width_ratios": [1.05, 1.05]})
 
     # R1 FIX: Plot ACTUAL Mamajek v2022.04.16 (Bp-Rp, M_G) sequence directly from archived file!
-    mask_ms = (pipe29.PM_BPRP >= -0.3) & (pipe29.PM_BPRP <= 3.15) & (pipe29.PM_MG >= 2.5) & (pipe29.PM_MG <= 15.0)
-    ax1.plot(pipe29.PM_BPRP[mask_ms], pipe29.PM_MG[mask_ms], "-", color="#888888", lw=2.3, alpha=0.65, label="Mamajek v2022.04.16 MS locus")
+    mask_ms = (PM_BR >= -0.3) & (PM_BR <= 3.15) & (PM_MG >= 2.5) & (PM_MG <= 15.0)
+    ax1.plot(PM_BR[mask_ms], PM_MG[mask_ms], "-", color="#888888", lw=2.3, alpha=0.65, label="Mamajek v2022.04.16 MS locus")
     # Schematic WD cooling guide (explicitly labeled schematic!)
     wd_bprp = np.array([-0.30, 0.00, 0.30, 0.60, 0.90, 1.25])
     wd_mg   = np.array([10.30, 11.35, 12.30, 13.15, 14.00, 14.85])
@@ -656,6 +668,8 @@ def make_fig1_cmd_and_orbits():
 
 
 def make_fig2_flagship_joint():
+    J = _read_json(DATA_DIR, "referee_hardened_campbell_mcmc.json")
+    PM_M, PM_MG, _ = pipe29.load_mamajek_v20220416(data_dir=DATA_DIR)
     sid_s = "1106573382943852032"
     r = J[sid_s]
     al = eval_coupled_map_al(sid_s)
@@ -763,6 +777,7 @@ def make_fig2_flagship_joint():
 
 
 def make_fig3_flagship_astrometry():
+    J = _read_json(DATA_DIR, "referee_hardened_campbell_mcmc.json")
     fig, axes = plt.subplots(2, 2, figsize=(11.2, 6.2))
     panels = [
         ("3529448096281322368", "(a) 352944 (M1V, $b=+50.7^\\circ$)"),
@@ -800,6 +815,7 @@ def make_fig3_flagship_astrometry():
 
 
 def make_fig4_highsnr_and_impostors():
+    J = _read_json(DATA_DIR, "referee_hardened_campbell_mcmc.json")
     fig = plt.figure(figsize=(11.4, 5.2))
     gs = gridspec.GridSpec(2, 3, width_ratios=[1.0, 1.0, 1.38], wspace=0.28, hspace=0.38)
     fgk_panels = [
@@ -874,6 +890,7 @@ def write_figures_manifest():
 
 
 if __name__ == "__main__":
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     build_tables_tex()
     make_fig0_hero()
     make_fig1_cmd_and_orbits()
