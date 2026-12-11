@@ -71,7 +71,7 @@ Across all **60/60** tensors in `alphatensor_quantum@3def81a2` (`benchmarks`, `m
 - [paper.pdf](paper.pdf) / [paper.tex](paper.tex) — 12-page typeset manuscript with figures under [figures/](figures/).
 - [lean/](lean/) — All 6 standalone Lean 4 workspaces (`Challenge.lean`, `src/`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `comparator.json`).
 - [receipts/](receipts/) — Complete 6-kernel `lake comparator --paranoid` logs for all 6 Lean workspaces.
-- [results/circuits/](results/circuits/) — 10 executable OpenQASM 2.0 circuits (`.qasm` + `_parity.npy`), independently verified via PyZX parser + `c.tcount()` + exact `complex128` statevector / symbolic $\mathbb{Z}_8$ ANF equivalence.
+- [results/circuits/](results/circuits/) — 10 OpenQASM 2.0 artifacts (`.qasm` + `_parity.npy`), including three H-gadget diagonal cores. The published-circuit verifier checks the release inventory and hashes, parses wire and T counts with PyZX, matches parity multisets to the literal Lean witnesses, and checks exact modular phase data against the matching reference.
 - [results/full_sweep_60_scoreboard.json](results/full_sweep_60_scoreboard.json), [results/primal_verified_manifest.json](results/primal_verified_manifest.json), [results/dual_verified_report.json](results/dual_verified_report.json), [results/milestone0_summary.json](results/milestone0_summary.json) — Machine-readable verification ledgers.
 - [solver/pdc_solver_v3.cpp](solver/pdc_solver_v3.cpp) — C++20 multi-island primal solver.
 - [benchmarks/vartodd_audit/AUDIT_REPORT.md](benchmarks/vartodd_audit/AUDIT_REPORT.md) & [benchmarks/vartodd_audit/full_v_audit.json](benchmarks/vartodd_audit/full_v_audit.json) — Reproducible `arXiv:2603.29894` `V`- vs. `K`-branch audit ($k = 3..10$).
@@ -81,10 +81,10 @@ Across all **60/60** tensors in `alphatensor_quantum@3def81a2` (`benchmarks`, `m
 
 ```bash
 # 1. Verify any of the 6 Lean 4 workspaces with all six paranoid kernels
-cd lean/pdc-dual-parametric-gf2k
-lake exe cache get && lake build && lake comparator --paranoid
+(cd lean/pdc-dual-parametric-gf2k && lake exe cache get && lake build && lake comparator --paranoid)
 
-# 2. Verify all grounded QASM circuits + adversarial negative tests (requires numpy, pyzx)
+# 2. Verify the ten published QASM artifacts, then run reconstruction and negative tests (requires numpy, pyzx)
+python scripts/verify_published_circuits.py
 python scripts/test_pipeline.py
 
 # 3. Reproduce the 8/8 V-branch vs. K-branch finite-field audit (k = 3..10)
@@ -96,3 +96,11 @@ g++ -O3 -march=native -std=c++20 -pthread solver/pdc_solver_v3.cpp -o pdc_solver
 # 5. Recompile paper.pdf from paper.tex
 tectonic paper.tex
 ```
+
+The published-circuit check compares the three H-gadget files with the
+Feynman-derived diagonal cores on their emitted wires. For strict Feynman
+circuits it compares ordered boundary gates, the affine wire map, and exact
+modular phase coefficients up to global phase. For the ATQ artifacts it checks
+the diagonal phase against the first bundled decomposition. The pipeline test
+exercises reconstructed circuits and includes separate floating-point
+statevector comparisons.
