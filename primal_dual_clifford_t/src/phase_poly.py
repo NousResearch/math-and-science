@@ -61,6 +61,16 @@ def signature_tensor_from_parity(P: np.ndarray) -> np.ndarray:
     return S.astype(np.uint8)
 
 
+def is_tripartite_signature(S: np.ndarray, k: int) -> bool:
+    """Check all same-block index pairs of a symmetric signature tensor."""
+    if k < 1 or S.shape != (3 * k, 3 * k, 3 * k):
+        raise ValueError("Expected a (3*k, 3*k, 3*k) signature tensor with k >= 1")
+    return not any(
+        np.any(S[start : start + k, start : start + k, :])
+        for start in range(0, 3 * k, k)
+    )
+
+
 def f2_rank(mat: np.ndarray) -> int:
     """Exact rank of a binary matrix over GF(2)."""
     A = (np.asarray(mat, dtype=np.uint8) & 1).copy()

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from phase_poly import signature_tensor_from_parity, f2_rank
+from phase_poly import f2_rank, is_tripartite_signature, signature_tensor_from_parity
 from prep_wave3_gf import find_gl_isomorphism, generate_tensor_symmetries
 
 AUDIT_DIR = ROOT / "benchmarks" / "vartodd_audit"
@@ -42,13 +42,7 @@ for k, fname in v_files:
     Pv = Pv.astype(np.uint8) if Pv.shape[0] < Pv.shape[1] else Pv.T.astype(np.uint8)
     Sv = signature_tensor_from_parity(Pv)
     T = Sv[0:k, k:2*k, 2*k:3*k]
-    tri_ok = True
-    # Check if any non-tripartite triple exists
-    for u in range(3*k):
-        for v in range(u+1, 3*k):
-            if u // k == v // k and np.any(Sv[u, v, :]):
-                tri_ok = False
-                break
+    tri_ok = is_tripartite_signature(Sv, k)
     # Count zero divisors across ALL 2^k - 1 nonzero elements!
     min_rk = k
     zero_divs = 0
