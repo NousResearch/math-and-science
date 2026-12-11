@@ -147,6 +147,15 @@ def solve_m2_vec(f_m: np.ndarray, m1: np.ndarray) -> np.ndarray:
     return m2
 
 
+def joint_rv_mass_and_axis(period_days, eccentricity, k1_kms, inc_rad, primary_mass):
+    """Deproject the observed RV amplitude at the sampled Campbell inclination."""
+    sin_i = np.sin(inc_rad)  # The joint prior excludes 0 and pi.
+    f_spec = 1.0361e-7 * period_days * k1_kms**3 * (1.0 - eccentricity**2)**1.5
+    companion_mass = solve_m2_vec(f_spec / sin_i**3, primary_mass)
+    a1_au = k1_kms * np.sqrt(1.0 - eccentricity**2) * period_days * DAY_S / (2.0 * math.pi * sin_i * AU_KM)
+    return companion_mass, a1_au
+
+
 def mardling_aarseth(P_d: float, e: float, m1: float, m2: float):
     P_yr = P_d / 365.25
     a_out = ((m1 + m2) * P_yr * P_yr) ** (1.0 / 3.0)
@@ -637,12 +646,8 @@ def run_one_target(task):
     A2_zp = np.cbrt(f_astro_zp)
 
     if has_rv:
-        sin_i = np.maximum(0.05, np.sin(inc_rad_s))
-        f_spec = 1.0361e-7 * P_s * (K1_s ** 3) * ((1.0 - e_s ** 2) ** 1.5)
-        f_true = f_spec / (sin_i ** 3)
-        m2_draws = solve_m2_vec(f_true, m1_draws)
+        m2_draws, a1_au = joint_rv_mass_and_axis(P_s, e_s, K1_s, inc_rad_s, m1_draws)
         m2_ast_draws = solve_m2_vec(f_astro_zp, m1_draws)
-        a1_au = (K1_s * np.sqrt(1.0 - e_s ** 2) * P_s * DAY_S) / (2.0 * math.pi * sin_i * AU_KM)
         a1_mas_zp = a1_au * plx_zp
         eps_zp = a0_s / np.maximum(1e-6, a1_mas_zp)
         q_d = m2_draws / m1_draws
