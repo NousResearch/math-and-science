@@ -24,6 +24,8 @@ Let $I^{12}$ be the 12-vertex, 5-regular icosahedron graph (subgraphs need not b
 
 Our determination of the spectral extremal family $\mathrm{SPEX}(n, I^{12}) = \lbrace J_n \rbrace$ is completely self-contained: it invokes neither Simonovits's 1974 edge-extremal theorem, nor the graph removal lemma, nor Szemerédi's regularity lemma. Only the final equality with $\mathrm{EX}(n, I^{12})$ uses Simonovits's edge-extremal theorem.
 
+The order-19 example in the manuscript gives a necessary lower bound $N_0\ge 20$. The $I^{12}$-free graph $K_5\vee K_{7,7}$ has spectral radius $14$, while $J_{19}$ has spectral radius strictly below $14$. The least valid threshold remains open.
+
 ## Formal Verification Boundary
 
 | Layer | What is established |
