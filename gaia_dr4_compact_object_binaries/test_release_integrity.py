@@ -81,6 +81,25 @@ class ReleaseIntegrityTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "must record their seed identifiers"):
             self.check()
 
+    def test_joint_near_face_on_deprojection(self):
+        sid = "1635907555050148992"
+        with np.load(ROOT / "data" / "posterior_draws" / f"{sid}.npz") as archive:
+            draws = dict(archive)
+        # Hold the physical axis and mass fixed. K1 scales with the true sine.
+        sini = np.sin(np.deg2rad(draws["inc_deg"]))
+        small = np.rad2deg(np.arcsin(0.025))
+        draws["inc_deg"][::2] = small
+        draws["inc_deg"][1::2] = 180.0 - small
+        draws["K1"] *= 0.025 / sini
+        draws["K1_pred"] = draws["K1"].copy()
+        verify.check_draw_identities(sid, draws)
+
+        # With unchanged derived fields, the following would pass a 0.05-floor check.
+        draws["K1"] *= 2
+        draws["K1_pred"] = draws["K1"].copy()
+        with self.assertRaisesRegex(AssertionError, "Draw identity mismatch"):
+            verify.check_draw_identities(sid, draws)
+
     def test_permutations_preserve_marginals_but_break_identities(self):
         for sid, field in (("3529448096281322368", "m2"), ("1106573382943852032", "l_zp")):
             with np.load(ROOT / "data" / "posterior_draws" / f"{sid}.npz") as archive:

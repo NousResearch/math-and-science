@@ -289,7 +289,6 @@ def check_draw_identities(sid, draws):
     # AU in km and day in seconds give the velocity in km/s.
     velocity = 2 * np.pi * 149597870.7 / (period * 86400 * np.sqrt(1 - ecc**2))
     if sid in JOINT_SIDS:
-        sin_i = np.maximum(0.05, sin_i)  # Production floor for the spectroscopic inversion.
         k1 = draws["K1"]
         f_mass = 1.0361e-7 * period * (k1 / sin_i)**3 * (1 - ecc**2)**1.5
         compare("K1_pred", draws["K1_pred"], k1)
