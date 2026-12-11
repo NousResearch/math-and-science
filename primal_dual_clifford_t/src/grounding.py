@@ -49,58 +49,38 @@ def _up_to_global_phase_close(v1: np.ndarray, v2: np.ndarray, atol: float = 1e-9
     return err <= atol, err
 
 
-def _pyzx_gate_qubits(g) -> Tuple[int, ...]:
-    qs = []
-    if hasattr(g, "control") and g.control is not None:
-        qs.append(g.control)
-    if hasattr(g, "target") and g.target is not None:
-        qs.append(g.target)
-    return tuple(qs)
+_PYZX_ANF_GATES = {"NOT", "Z", "S", "T", "CNOT", "CZ", "ZPhase"}
+
+
+def _remove_pyzx_frame(gates: list, frame: list) -> list | None:
+    """Remove a matching frame, commuting it only past gates on disjoint wires."""
+    def wires(gate):
+        return {wire for wire in (getattr(gate, "control", None), gate.target) if wire is not None}
+
+    remaining = [(gate, wires(gate)) for gate in gates]
+    for expected in frame:
+        touched = wires(expected)
+        for i, (gate, gate_wires) in enumerate(remaining):
+            if touched.isdisjoint(gate_wires):
+                continue
+            if gate != expected:
+                return None
+            del remaining[i]
+            break
+        else:
+            return None
+    return [gate for gate, _ in remaining]
 
 
 def _pyzx_gate_stream_anf(c: zx.Circuit) -> Tuple[bool, dict, str]:
-    """Independent canonical Boolean ANF + affine map evaluator operating directly on
-    PyZX's parsed zx.Circuit gate objects (zero shared parser state with qc_parser.py!)."""
+    """Evaluate the Boolean ANF and affine map of a Hadamard-free PyZX circuit."""
     n = c.qubits
-    allowed_names = {"HAD", "NOT", "Z", "S", "T", "CNOT", "CZ", "ZPhase"}
     for g in c.gates:
-        if g.name not in allowed_names:
+        if g.name not in _PYZX_ANF_GATES:
             return False, {}, f"Disallowed PyZX gate '{g.name}'"
         if g.name == "ZPhase":
             if (g.phase * 4) % 1 != 0:
                 return False, {}, f"Non-Clifford+T ZPhase angle {g.phase}"
-
-    has_had = any(g.name == "HAD" for g in c.gates)
-    if has_had:
-        gates = list(c.gates)
-        pre_h = set()
-        touched = set()
-        kept_pre = []
-        for g in gates:
-            qs = _pyzx_gate_qubits(g)
-            if g.name == "HAD" and qs[0] not in touched:
-                pre_h.add(qs[0])
-            else:
-                touched.update(qs)
-                kept_pre.append(g)
-        post_h = set()
-        touched_back = set()
-        kept = []
-        for g in reversed(kept_pre):
-            qs = _pyzx_gate_qubits(g)
-            if g.name == "HAD" and qs[0] not in touched_back:
-                post_h.add(qs[0])
-            else:
-                touched_back.update(qs)
-                kept.append(g)
-        kept.reverse()
-        if any(g.name == "HAD" for g in kept):
-            return False, {}, "Internal HAD remains in PyZX stream (not pure outer-H)"
-        core_gates = kept
-    else:
-        pre_h = set()
-        post_h = set()
-        core_gates = list(c.gates)
 
     wmask = [1 << i for i in range(n)]
     wconst = [0 for _ in range(n)]
@@ -126,7 +106,7 @@ def _pyzx_gate_stream_anf(c: zx.Circuit) -> Tuple[bool, dict, str]:
                     for ic in range(ib + 1, k):
                         cub[a, b, bits[ic]] ^= 1
 
-    for g in core_gates:
+    for g in c.gates:
         if g.name == "NOT":
             wconst[g.target] ^= 1
         elif g.name == "CNOT":
@@ -156,8 +136,6 @@ def _pyzx_gate_stream_anf(c: zx.Circuit) -> Tuple[bool, dict, str]:
             return False, {}, f"Unexpected gate in core: {g.name}"
 
     return True, {
-        "pre_h": pre_h,
-        "post_h": post_h,
         "wmask": wmask,
         "wconst": wconst,
         "lin": lin % 8,
@@ -210,7 +188,24 @@ def _check_pyzx_unitary_equiv(
 
     # Method C: Complete independent PyZX-parsed gate-stream ANF canonical check
     # (pyzx.full_reduce lacks Reed-Muller 4-cube rules and is incomplete on TODD rewrites)
-    ok_opt, anf_opt, err_opt = _pyzx_gate_stream_anf(c_opt)
+    opt_core = c_opt
+    if spec.n_ancillas == 0:
+        # The supported frame gates have one target and at most one control.
+        if any(g.name not in _PYZX_ANF_GATES | {"HAD", "Y"} for g in c_opt.gates):
+            return False, "PyZX ANF inconclusive: unsupported gate in strict circuit"
+        qubits = [f"q{i}" for i in range(n_qubits)]
+        pre = zx.Circuit.from_qasm(Circuit("pre", qubits, spec.pre_gates).to_qasm2())
+        post = zx.Circuit.from_qasm(Circuit("post", qubits, spec.post_gates).to_qasm2())
+        remaining = _remove_pyzx_frame(c_opt.gates, pre.gates)
+        if remaining is None:
+            return False, "PyZX ANF inconclusive: could not match the input Clifford frame"
+        remaining = _remove_pyzx_frame(remaining[::-1], post.gates[::-1])
+        if remaining is None:
+            return False, "PyZX ANF inconclusive: could not match the output Clifford frame"
+        opt_core = zx.Circuit(n_qubits)
+        opt_core.gates = remaining[::-1]
+
+    ok_opt, anf_opt, err_opt = _pyzx_gate_stream_anf(opt_core)
     if not ok_opt:
         return False, f"PyZX full_reduce incomplete ({n_interior} spiders) & ANF failed: {err_opt}"
 
@@ -228,18 +223,14 @@ def _check_pyzx_unitary_equiv(
         return same, f"pyzx.tcount={pyzx_t}; PyZX-parsed ANF exact match={same} (n={n_qubits}, RM spiders={n_interior})"
     else:
         lin_t, quad_t, cub_t = compute_monomial_coeffs_mod8(spec.phase_terms, n_qubits)
-        expected_pre_h = {gt.qubits[0] for gt in spec.pre_gates if gt.name == "H"}
-        expected_post_h = {gt.qubits[0] for gt in spec.post_gates if gt.name == "H"}
         same = (
-            anf_opt["pre_h"] == expected_pre_h
-            and anf_opt["post_h"] == expected_post_h
-            and anf_opt["wmask"] == spec.final_wire_masks
+            anf_opt["wmask"] == spec.final_wire_masks
             and anf_opt["wconst"] == spec.final_wire_consts
             and bool(np.array_equal(anf_opt["lin"], lin_t))
             and bool(np.array_equal(anf_opt["quad"], quad_t))
             and bool(np.array_equal(anf_opt["cub"], cub_t))
         )
-        return same, f"pyzx.tcount={pyzx_t}; PyZX-parsed ANF+outerH exact match={same} (n={n_qubits}, RM spiders={n_interior})"
+        return same, f"pyzx.tcount={pyzx_t}; PyZX-parsed ANF and Clifford frames match={same} (n={n_qubits}, RM spiders={n_interior})"
 
 
 def _build_original_diagonal_core_circuit(spec: PhasePolynomialSpec) -> Circuit:
