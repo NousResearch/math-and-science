@@ -30,7 +30,10 @@ class GroundingVerdict:
     details: str = ""
 
 
-def _up_to_global_phase_close(v1: np.ndarray, v2: np.ndarray, atol: float = 1e-9) -> Tuple[bool, float]:
+STATEVECTOR_ATOL = 1e-9
+
+
+def _up_to_global_phase_close(v1: np.ndarray, v2: np.ndarray, atol: float = STATEVECTOR_ATOL) -> Tuple[bool, float]:
     """Check if complex vectors v1, v2 satisfy v1 == e^{i theta} v2."""
     n1 = float(np.linalg.norm(v1))
     n2 = float(np.linalg.norm(v2))
@@ -173,7 +176,7 @@ def _check_pyzx_unitary_equiv(
     expected_t: int,
     spec: PhasePolynomialSpec,
 ) -> Tuple[bool, str]:
-    """Independent Equivalence Checker #2 via PyZX parser + gate audit + exact verification."""
+    """Independent Equivalence Checker #2 via PyZX parser, gate audit, and tensor or symbolic comparison."""
     c_orig = zx.Circuit.from_qasm(orig_qasm_str)
     c_opt = zx.Circuit.from_qasm(opt_qasm_str)
     if c_orig.qubits != c_opt.qubits or c_opt.qubits != n_qubits:
@@ -183,10 +186,10 @@ def _check_pyzx_unitary_equiv(
     if pyzx_t != expected_t:
         return False, f"PyZX independent tcount={pyzx_t} != claimed {expected_t}"
 
-    # Method A: exact tensor comparison for small n <= 9
+    # Method A: numerical tensor comparison for small n <= 9
     if n_qubits <= 9:
         ok = bool(zx.compare_tensors(c_orig, c_opt, preserve_scalar=False))
-        return ok, f"pyzx.tcount={pyzx_t}; pyzx.compare_tensors(exact, n={n_qubits})={ok}"
+        return ok, f"pyzx.tcount={pyzx_t}; pyzx.compare_tensors(numerical, up to scalar, n={n_qubits})={ok}"
 
     # Method B: ZX-diagram adjoint reduction (only when graph is small enough that full_reduce is fast)
     n_interior = -1
@@ -282,6 +285,8 @@ def run_grounding_gate(
     n_random_states: int = 8,
 ) -> GroundingVerdict:
     """Run all Layer 3 Anti-Gaming Grounding checks on an emitted .qasm file on disk."""
+    if n_random_states < 0:
+        raise ValueError("n_random_states must be nonnegative")
     orig_circ = parse_qc_file(orig_qc_path)
 
     # Check 1: Strict re-parse of emitted QASM from disk (blocks hidden gates/ancillas/measurements!)
@@ -328,7 +333,7 @@ def run_grounding_gate(
             details=f"Qubit count mismatch for model {spec.model}: expected {expected_qubits}, got {parsed_opt.n_qubits}",
         )
 
-    # Check 2: Independent Verifier #1 (Exact Statevector / Basis Equivalence)
+    # Check 2: Independent Verifier #1 (numerical statevectors or symbolic core equivalence)
     rng = np.random.default_rng(1337)
     sv_ok = True
     sv_msg = ""
@@ -336,7 +341,7 @@ def run_grounding_gate(
     if spec.n_ancillas == 0:
         n = spec.n_logical
         if n <= 10:
-            # Exhaustive full unitary check on ALL 2^n computational basis states + 4 random Haar states!
+            # Compare each basis output up to phase, then check relative phases on four dense samples.
             max_err = 0.0
             for b in range(1 << n):
                 ket = np.zeros(1 << n, dtype=np.complex128)
@@ -347,7 +352,7 @@ def run_grounding_gate(
                 max_err = max(max_err, err)
                 if not ok:
                     sv_ok = False
-                    sv_msg = f"Basis state |{b}> mismatch (err={err:.2e})"
+                    sv_msg = f"Basis state |{b}> mismatch (err={err:.2e}, atol={STATEVECTOR_ATOL:g})"
                     break
             if sv_ok:
                 # Also check 4 random dense superpositions to catch relative phase errors between basis states!
@@ -360,10 +365,10 @@ def run_grounding_gate(
                     max_err = max(max_err, err)
                     if not ok:
                         sv_ok = False
-                        sv_msg = f"Random superposition {trial} mismatch (err={err:.2e})"
+                        sv_msg = f"Random superposition {trial} mismatch (err={err:.2e}, atol={STATEVECTOR_ATOL:g})"
                         break
             if sv_ok:
-                sv_msg = f"EXACT full unitary (all {1<<n} basis + 4 Haar superpositions, max_err={max_err:.2e})"
+                sv_msg = f"Numerical statevector (all {1<<n} basis states up to per-state phase + 4 Haar superpositions, atol={STATEVECTOR_ATOL:g}, max_err={max_err:.2e})"
         elif n <= 16:
             # Random dense Haar superpositions on full 2^n statevector (each tests ALL 2^n amplitudes simultaneously!)
             max_err = 0.0
@@ -376,18 +381,21 @@ def run_grounding_gate(
                 max_err = max(max_err, err)
                 if not ok:
                     sv_ok = False
-                    sv_msg = f"Haar superposition {trial} mismatch (err={err:.2e})"
+                    sv_msg = f"Haar superposition {trial} mismatch (err={err:.2e}, atol={STATEVECTOR_ATOL:g})"
                     break
-            if sv_ok:
-                sv_msg = f"EXACT 2^{n} statevector ({n_random_states} Haar superpositions, max_err={max_err:.2e})"
+            if n_random_states == 0:
+                sv_msg = "Numerical statevector skipped (zero random states requested)"
+            elif sv_ok:
+                sv_msg = f"Numerical statevector (n={n}, {n_random_states} Haar superpositions, atol={STATEVECTOR_ATOL:g}, max_err={max_err:.2e})"
         else:
-            sv_msg = f"n={n}>16 (deferred to algebraic phase-poly + PyZX exact check)"
+            sv_msg = f"Statevector skipped for n={n}>16. See the PyZX verdict."
     else:
-        # H-gadgetized circuit: verify exact logical unitary via post-selected gadget simulation for m <= 16!
+        # Compare sampled logical states after gadget postselection for m <= 15.
         if spec.m_vars <= 15:
             n = spec.n_logical
             max_err = 0.0
-            for trial in range(min(4, n_random_states)):
+            sample_count = min(4, n_random_states)
+            for trial in range(sample_count):
                 psi = rng.normal(size=1 << n) + 1j * rng.normal(size=1 << n)
                 psi /= np.linalg.norm(psi)
                 v1 = apply_circuit_to_statevector(orig_circ, psi)
@@ -396,10 +404,12 @@ def run_grounding_gate(
                 max_err = max(max_err, err)
                 if not ok:
                     sv_ok = False
-                    sv_msg = f"H-gadget logical Haar trial {trial} mismatch (err={err:.2e})"
+                    sv_msg = f"H-gadget logical Haar trial {trial} mismatch (err={err:.2e}, atol={STATEVECTOR_ATOL:g})"
                     break
-            if sv_ok:
-                sv_msg = f"EXACT H-gadget logical unitary (n={n}, m={spec.m_vars}, 4 Haar states, max_err={max_err:.2e})"
+            if sample_count == 0:
+                sv_msg = "Numerical H-gadget statevector skipped (zero random states requested)"
+            elif sv_ok:
+                sv_msg = f"Numerical H-gadget statevector (n={n}, m={spec.m_vars}, {sample_count} Haar states, atol={STATEVECTOR_ATOL:g}, max_err={max_err:.2e})"
         else:
             # Verify emitted QASM diagonal core computes the EXACT target mod-8 phase & identity linear map
             # by simulating the emitted QASM symbolically in the {CNOT, T, Tdg, S, Sdg, Z, CZ} algebra!

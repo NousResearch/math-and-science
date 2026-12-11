@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from atq_inputs import load_atq_parity
 from phase_poly import signature_tensor_from_parity, f2_rank
 from prep_wave3_gf import find_gl_isomorphism, generate_tensor_symmetries
 
@@ -80,7 +81,7 @@ for k, fname in v_files:
 
 # Map valid K_gf2p{6..10} onto DeepMind gf_2pow{6..10}_mult_comp1 via exact GL(3k, F2) isomorphism!
 print("\n=== Exact GL(3k, F2) Isomorphism Mapping: valid K_gf2p{6..10} -> DeepMind ATQ ===")
-d_gf = np.load(ROOT / "benchmarks/atq/multiplication_finite_fields_no_gadgets.npz", allow_pickle=True)
+atq_archive = ROOT / "benchmarks/atq/multiplication_finite_fields_no_gadgets.npz"
 
 def save_txt(path: Path, P: np.ndarray) -> None:
     m, r = P.shape
@@ -91,7 +92,7 @@ def save_txt(path: Path, P: np.ndarray) -> None:
 
 for k in [6, 7, 8, 9, 10]:
     key = f"gf_2pow{k}_mult_comp1"
-    P_atq = d_gf[key][0].T.astype(np.uint8)
+    P_atq = load_atq_parity(atq_archive, key, 3 * k)
     S_atq = signature_tensor_from_parity(P_atq)
     Pk = np.load(AUDIT_DIR / f"K_gf2p{k}.npy")
     Pk = Pk.astype(np.uint8) if Pk.shape[0] < Pk.shape[1] else Pk.T.astype(np.uint8)
