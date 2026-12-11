@@ -29,6 +29,7 @@
 #include <numeric>
 #include <random>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 #include <thread>
 #include <unordered_set>
@@ -851,17 +852,30 @@ static bool save_parity_file(const std::string& path, int m, const std::vector<u
         for (int b = 0; b < m; ++b) out << (((c >> b) & 1ULL) ? '1' : '0');
         out << "\n";
     }
-    return true;
+    out.close();
+    return static_cast<bool>(out);
 }
 
 int main(int argc, char** argv) {
     if (argc < 6) {
-        std::cerr << "Usage: pdc_solver_v3 <out_best.txt> <seconds> <threads> <target_stop> <seed1> [seed2 ...]\n";
+        std::cerr << "Usage: pdc_solver_v3 <out_best.txt> <seconds> <threads> <target_stop> <seed1> [seed2 ...]\n"
+                  << "  threads must be positive. target_stop <= 0 disables target-based stopping.\n";
         return 1;
     }
     std::string out_path = argv[1];
     double max_seconds = std::stod(argv[2]);
-    int n_threads = std::stoi(argv[3]);
+    int n_threads = 0;
+    try {
+        size_t parsed = 0;
+        n_threads = std::stoi(argv[3], &parsed);
+        if (argv[3][parsed] != '\0') n_threads = 0;
+    } catch (const std::logic_error&) {
+        n_threads = 0;
+    }
+    if (n_threads <= 0) {
+        std::cerr << "Worker count must be a positive integer: " << argv[3] << '\n';
+        return 1;
+    }
     int target_stop = std::stoi(argv[4]);
 
     int m = 0;
@@ -884,10 +898,20 @@ int main(int argc, char** argv) {
         if (!si.equals(target_S)) { std::cerr << "Seed " << i << " tensor mismatch!\n"; return 3; }
     }
 
-    // Diverse Elite Pool (up to 16 distinct decompositions at best_r!)
-    std::mutex pool_mtx;
     std::vector<u64> global_best = seeds[0];
     for (const auto& s : seeds) if (s.size() < global_best.size()) global_best = s;
+    if (target_stop > 0 && global_best.size() <= static_cast<size_t>(target_stop)) {
+        if (!save_parity_file(out_path, m, global_best)) {
+            std::cerr << "Failed to save starting seed: " << out_path << '\n';
+            return 5;
+        }
+        std::cout << "[DONE] m=" << m << " best_T=" << global_best.size()
+                  << " iters=0 saved=" << out_path << " (starting seed meets target)\n";
+        return 0;
+    }
+
+    // Diverse Elite Pool (up to 16 distinct decompositions at best_r!)
+    std::mutex pool_mtx;
     std::vector<std::vector<u64>> elite_pool;
     std::unordered_set<u64> elite_hashes;
     for (const auto& s : seeds) {
