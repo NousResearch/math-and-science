@@ -166,6 +166,43 @@ Dividing $|E_M(X)|\le C X/\Lshort{X}{A}$ by this lower bound yields the stated f
 
 Corollary~\ref{cor:semiprimes} is an external deduction, not an additional conjunct of \texttt{Challenge.lean}; it confirms that the exceptional bound is nonvacuous on comparable-prime semiprime families (without asserting that any semiprime is exceptional or providing a per-key guarantee).
 
+The same exceptional-set estimate also implies an almost-all bound for complete
+factorizations of general integers. Write
+$S_{1/4}(X)=(\log X)^{1/4}(\log\log X)^{3/4}$.
+
+\begin{corollary}[External corollary: complete factorization with abstention]
+Assume Definition~\ref{def:grh}\textup{(a)}. For every fixed $B>0$, a uniform
+deterministic algorithm on input $N\ge 4$ returns its complete prime
+factorization or abstains within $\Lshort{N}{O_B(1)}$ bit steps.
+For every integer $X\ge16$, it abstains in $[\lfloor X/2\rfloor,X)$ on at most
+$O_B(X\exp(-B S_{1/4}(X)))$ inputs.
+\end{corollary}
+
+\begin{proof}[Proof \textup{(}outside \texttt{Challenge.lean}\textup{)}]
+Use the machine of Theorem~\ref{thm:main} with $A=2B$.
+Set the integer threshold $Y_N=U(1,N)$ from \eqref{eq:factorcutoff} once
+at the root. At a node $d\le Y_N$, factor by trial division.
+At a larger node, first test primality deterministically in polynomial bit time
+\cite{AKS2004}. Output a prime leaf, or run the splitter on a composite and
+recurse on its two proper factors. An abstention at any node aborts the entire
+factorization. There are at most $2\log_2 N-1$ nodes since the leaf factors
+are at least $2$ and their product is $N$ (one can complete any partial tree
+arithmetically for this count). Factoring each small node costs at most
+$O(Y_N\operatorname{poly}(\log N))$ bit steps. Monotonicity of $S$ bounds
+each splitter call by $O_A(\Lshort{N}{c})$, so the stated time bound follows.
+
+For $N$ in the block put $Y=U(1,\lfloor X/2\rfloor)\le Y_N$.
+An abstention requires some composite divisor $d>Y$ at which this fixed
+splitter abstains. For every power of two $D$ with $2D>Y$ and $D<X$,
+Theorem~\ref{thm:main} at $2D$ bounds the number of such $d\in[D,2D)$
+by $2CD\exp(-A S(2D))$ for sufficiently large $X$. Each divides at most
+$X/D$ inputs below $X$. Summing over $O(\log X)$ blocks bounds all
+abstentions by $O_A(X\log X\exp(-A S(Y)))$. The cutoff satisfies
+$\log Y\sim S(X)$, so $S(Y)\sim S_{1/4}(X)/\sqrt{2}$.
+Since $A/\sqrt{2}>B$, the exponent slack absorbs $\log X$.
+Enlarging the prefactor covers the finite initial blocks.
+\end{proof}
+
 \subsection{Context and Scope}
 
 Table~\ref{tab:sota} summarizes the deterministic factoring literature as of November~2026 (compiled from the cited sources; not Lean output).
@@ -549,6 +586,24 @@ Integrating $|\mathcal{F}_{\text{mid}}(u)|^2 \ge a^2$ over the pairwise disjoint
 \]
 and dividing by $\frac{1}{10P}a^2$ concludes $|B(P)|\le P^{2/3}$.
 \end{proof}
+
+\begin{remark}[External sharpening of the bad-prime count]
+Retaining the logarithmic factors in the mid-frequency estimate gives an
+absolute $C>0$ such that $|B(P)|\ll\sqrt P\exp(CS(P))$.
+In particular $|B(P)|\le P^{1/2+\varepsilon}$ eventually for every
+$\varepsilon>0$. The formal theorem uses the exponent $2/3$.
+Indeed $R=e^{y/4}$, $T=P^2$ and $y\le\ell$, so
+\[
+ \frac{4}{(2\pi R)^2}+E_T \ll e^{-y/2}\ell^3.
+\]
+As $ky=\ell$ and $k\log\ell=O(S)$ with $S=S(P/2)$, squaring the $k$th
+power in the mid-band calculation gives $\exp(-\ell+O(S))$.
+The squared $L^2$ norm of the smoothing kernel is $O(\sqrt P)$, so
+$\|\mathcal F_{\rm mid}\|_2^2\ll P^{-1/2}\exp(O(S))$.
+The same low- and high-frequency bounds give a contribution of at least
+$a^2/(10P)$ to this integral from each disjoint bad-prime interval.
+Dividing by that contribution and using $a^{-2}=\exp(O(k))$ proves the claim.
+\end{remark}
 
 %% ============================================================================
 \section{Elliptic Curves of Prescribed Trace via Two Weight-Zero Lattice Products}
@@ -948,11 +1003,11 @@ An affine final point cannot equal $\OO_p$, so some guarded denominator must be 
 
 Fix a target exception exponent $A>0$ and an integer scale constant $D=D(A)\in\N$ (in \texttt{SourceExceptionBudgetFinish.lean}, any integer satisfying $D\ge 800+p_0+P_0+2(2400K)^2+800L^2+8(3A+15)$ suffices, where $p_0,P_0,K,L$ are the absolute thresholds and spectral constants from the preceding theorems).
 For any integer $N\ge 4$, let $n:=\lfloor\log_2 N\rfloor+1$ be its bit length, $m:=\lfloor\log_2 n\rfloor+1$, and define the purely integer cutoff
-\[
+\begin{equation}\label{eq:factorcutoff}
   U(D,N) \;:=\; 2^{D\,\lfloor\sqrt{n m}\rfloor},
   \qquad
   H_0(N) \;:=\; n^6.
-\]
+\end{equation}
 Note that $U(D,N)=\Lshort{N}{D+o(1)}$ and $H_0(N)\ge e(\log X)^5$ for large $N\in[\lfloor X/2\rfloor,X)$.
 
 \medskip
@@ -1201,6 +1256,11 @@ The weight-zero two-product proof architecture (\S\ref{sec:cm}), the complete Le
 %% ============================================================================
 {\raggedright
 \begin{thebibliography}{22}
+
+\bibitem{AKS2004}
+M.~Agrawal, N.~Kayal, and N.~Saxena,
+\emph{PRIMES is in P}, Ann. of Math. (2) \textbf{160} (2004), 781--793.
+\href{https://doi.org/10.4007/annals.2004.160.781}{doi:10.4007/annals.2004.160.781}.
 
 \bibitem{BetinaLecouturier2017}
 A.~Betina and E.~Lecouturier,
