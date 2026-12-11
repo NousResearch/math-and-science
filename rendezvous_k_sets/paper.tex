@@ -642,6 +642,30 @@ Combining this identity with $|N| + |I| \le n + 1$ and $|F_u(p')| \le s + 2$ for
 Apply Theorem~\ref{thm:frankl-pin} to $\calD$: there exists a word $v$ of length at most $\binom{n - |\calD| + 2}{2} \le \binom{n - (|N| - s - 2) + 2}{2}$ merging two distinct states $a, b \in \calD$. Finally, merge $p' \cdot v$ and $b \cdot v$ by a word $b'$ of length $\le B$. Under $uvb'$, the pairwise disjoint fibers $F_u(p')$, $F_u(a)$, and $F_u(b)$ unite into a single fiber of size at least $s + 2 + 2 = s + 4$, in total length at most $C_0 + \binom{n - (|N| - s - 2) + 2}{2} + B$, giving~(III).
 \end{proof}
 
+\begin{corollary}[A fixed-size three-state growth step, outside Lean]\label{cor:three-step}
+Fix $s\ge3$. If $\rdv(s,n)\le a_s n^2+O_s(n)$ for a constant $a_s\ge0$, then
+\[
+ \rdv(s+3,n)\le\left(a_s+\frac{5-\sqrt5}{4}\right)n^2+O_s(n).
+\]
+In particular, Su's four-state estimate~\cite{Su2026} gives
+$\rdv(7,n)\le(81/242+(5-\sqrt5)/4)n^2+O(n)$, with leading coefficient at most $1.025694$.
+\end{corollary}
+\begin{proof}
+Let $m$ be the size of the sink component. For sufficiently large $m$ (depending only on $s$), take
+$g=(3-\sqrt5)/2$ and $d=\lceil gm\rceil$, so $s+3<d<m$.
+On the restricted automaton, Lemma~\ref{lem:pivot-density} supplies a neighborhood of size $D\ge d$ with $t=\lfloor(md+1)/2\rfloor$.
+Start with a shortest $s$-set word. In Proposition~\ref{prop:branches} use $H=m$ and $B=\binom m2$.
+Branch~(I) is impossible. Both remaining branches yield at least $s+3$ states in one fiber.
+Beyond the common preparation cost $\binom{s+2}{2}+m$, branch~(II) costs at most
+$((1+g)/2)m^2+O(m)$. In branch~(III) the top of the compression binomial is
+$m-D+s+4\le(1-g)m+s+4$. Its cost including $B$ is at most
+$((1+(1-g)^2)/2)m^2+O_s(m)$. The two coefficients agree because $(1-g)^2=g$.
+
+For $m<s+3$, Lemma~\ref{lem:small-sink} gives a bound of order $O_s(n)$.
+For the bounded remaining sizes $m\ge s+3$ below the large-$m$ cutoff, reset the component in at most $\binom{m+1}{3}=O_s(1)$ steps.
+In each case the word lifts to the original automaton. Using $m\le n$ and the assumed bound for the starting $s$-set word proves the result.
+\end{proof}
+
 \subsection{\texorpdfstring{Optimal balancing and completion of Theorem~\ref{thm:main}(3)}{Optimal balancing and completion of Theorem 1.1(3)}}
 In Proposition~\ref{prop:branches}, with $t \approx \frac{g}{2}n^2$ and $B = \binom{n}{2} \approx \frac{1}{2}n^2$, the leading quadratic costs of branches~(II) ($\Delta = 3$) and~(III) ($\Delta = 4$) per unit of fiber growth are
 \[
@@ -820,7 +844,7 @@ Several natural problems remain open:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=3pt]
   \item \emph{Subquadratic rendezvous times.} Is $\rdv(3, n) = o(n^2)$, or indeed $\rdv(k, n) = O_k(n)$ (compare~\cite[\S2.5, Conjecture~11]{Szykula2026})? Even for $k=3$, a wide gap persists between $\lfloor 4n/3\rfloor$ (for $n \ge 6$)~\cite{Zhang2026} and $\frac{\sqrt{5}-1}{8}n^2 + O(n)$~\cite{GonzeJungers2016}.
   \item \emph{Lowering the asymptotic slope below $(8-\sqrt{19})/18$.} In Proposition~\ref{prop:branches}, both main branches still pay a full worst-case pair-merge cost $\binom{n}{2} \approx \frac{1}{2}n^2$ to attach the newly grown $3$- or $4$-fiber to the distinguished $s$-fiber $P$. Amortizing that attachment step---for example, by routing $P$ itself into a high-density pivot or tracking multiple simultaneous pivots---is a promising route toward pushing $\limsup_{k\to\infty}\limsup_{n\to\infty}\rdv(k,n)/(kn^2)$ further below $0.202283$.
-  \item \emph{Sharper $k=5$ and intermediate-$k$ bounds.} By Theorem~\ref{thm:main}(1), any future improvement to the best known upper bound on $\rdv(3, n)$ automatically improves the derived upper bound on $\rdv(5, n)$ by the same amount. Similarly, adapting Su's prefix-cut technique~\cite{Su2026} to $k = 5$ or seeding the iteration of Theorem~\ref{thm:strong-general} from $s_0 = 5$ rather than $s_0 = 1$ could yield sharper constants for moderate $k$ ($6 \le k \le 18$).
+  \item \emph{Sharper $k=5$ and intermediate-$k$ bounds.} By Theorem~\ref{thm:main}(1), any future improvement to the best known upper bound on $\rdv(3, n)$ automatically improves the derived upper bound on $\rdv(5, n)$ by the same amount. Corollary~\ref{cor:three-step} gives one such intermediate bound at $k=7$. Adapting Su's prefix-cut technique~\cite{Su2026} to $k = 5$ or seeding the iteration of Theorem~\ref{thm:strong-general} from $s_0 = 5$ rather than $s_0 = 1$ could yield sharper constants for moderate $k$ ($6 \le k \le 18$).
   \item \emph{End-to-end formalization of LP and rank-cut bounds.} Machine-checking Gonze and Jungers's linear-programming bound~\cite{GonzeJungers2016} for $k=3$ and completing an end-to-end formalization of Su's rank-cut bound~\cite{Su2026} for $k=4$ would place the entire known small-$k$ frontier ($k = 3, 4, 5$) on a unified formally verified foundation.
 \end{enumerate}
 
