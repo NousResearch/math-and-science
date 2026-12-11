@@ -2548,9 +2548,9 @@
       "challenge_lines": 253,
       "root_lines": 14,
       "src_files": 295,
-      "src_lines": 5558,
+      "src_lines": 5573,
       "closure_files": 241,
-      "closure_lines": 4605,
+      "closure_lines": 4620,
       "packaged_modules": 249,
       "packaged_files_sha256": {
         "Challenge.lean": "c7f7f0f80eb20ee96a56c8558913e94a9c52fdba2066465b9a062ff7b1c74919",
@@ -2696,7 +2696,7 @@
         "src/Lemmas/RealQuotient.lean": "b01951899d9e296e37328254b8eb99bd310e5bb86bb4a2a72fe75f0213195192",
         "src/Lemmas/RealTwoDims.lean": "d7754313f9795241da8b3993ff59628d6b7f84c1f9916871ba9b786744796ae4",
         "src/Lemmas/RelQuarticAssembly.lean": "caba41102dfc55395c4890dd3cde743745a7473e67c74012ce839c6edf295d40",
-        "src/Lemmas/RelQuarticCover.lean": "18b958bb243de0a12b0b8358fd2533e0c6e4202cf2b6a6f6d553252387c6e67d",
+        "src/Lemmas/RelQuarticCover.lean": "b0e809157b26f373b014c1fa74c64c994fd00955f06429f2e593283e5e794a08",
         "src/Lemmas/RelQuarticData.lean": "22d45a7386116cf411f646da5e1d02568346895cbae2bce3eaa1a5358d53c926",
         "src/Lemmas/RelQuarticFast.lean": "c5244eb60dced3e57b679e30b824b7e548f16f0d102db9ccd8b2a397983d6e68",
         "src/Lemmas/RelQuarticFiltered.lean": "65191e079e3884551ae93e09341085f5d12146a8981f70ab2531423d45e5c50e",
@@ -2813,6 +2813,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
+      "comparator_source_note": "Archived F-I-paranoid.log reflects the 2026-12-08 snapshot where RelQ.val_enrich triggered whnfCore fuel/recursion exhaustion in lean4lean, con-leche, and con-ron via definitional change + omega unfolding over 1048576. RelQuarticCover.lean now proves small via modular projection (Nat.add_mul_mod_self_left) and val_enrich via equational valCons rewrites without Classical.choice; Challenge.lean and src/Main.lean are unchanged.",
       "comparator_runs": [
         {
           "mode": "plain",

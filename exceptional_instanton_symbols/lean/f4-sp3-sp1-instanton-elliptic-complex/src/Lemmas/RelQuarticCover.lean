@@ -5,12 +5,27 @@ abbrev J := Fin 8036
 noncomputable section
 def tk (t : IncTuple 4) := FourSyz.key4 (t.val 0) (t.val 1) (t.val 2) (t.val 3)
 def vk (j : J) (t : IncTuple 4) : ℤ := val (bRow j.val) (order (tk t))
-private lemma small (n k : ℕ) (hn : n<1048576) (hk : k<1048576) : order n = order k ↔ n = k := by constructor; intro h; unfold order at h; omega; exact congrArg order
+private lemma enrich_cons (q : ℕ) (z : ℤ) (l : ZL) : enrich ((q,z) :: l) = (order q, z) :: enrich l := rfl
+private lemma small (n k : ℕ) (hn : n<1048576) (hk : k<1048576) : order n = order k ↔ n = k := by
+  constructor
+  · intro h
+    have hmod := congrArg (· % 1048576) h
+    dsimp only [order] at hmod
+    rw [Nat.add_comm _ n, Nat.add_comm _ k, Nat.mul_comm _ 1048576, Nat.mul_comm _ 1048576,
+        Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left,
+        Nat.mod_eq_of_lt hn, Nat.mod_eq_of_lt hk] at hmod
+    exact hmod
+  · exact congrArg order
 private theorem val_enrich (r : ZL) (h : ∀ p ∈ r, p.1<1048576) (k : ℕ) (hk : k<1048576) : val (enrich r) (order k) = val r k := by
   induction r with
   | nil => rfl
-  | cons p l ih => change (if order p.1 = order k then p.2 else 0)+val (enrich l) (order k) = (if p.1=k then p.2 else 0)+val l k
-                   simp only [small _ _ (h p (by simp)) hk,ih (fun q hq => h q (by simp [hq]))]
+  | cons p l ih =>
+    obtain ⟨q,z⟩ := p
+    rw [enrich_cons, valCons, valCons, ih (fun p' hp' => h p' (List.mem_cons_of_mem (q,z) hp'))]
+    by_cases heq : q = k
+    · simp only [heq, ite_true]
+    · have hne : order q ≠ order k := fun ho => heq ((small q k (h (q,z) List.mem_cons_self) hk).mp ho)
+      simp only [heq, hne, ite_false]
 private theorem ins_small (i a b c : U) (v : ℤ) (p : ℕ×ℤ) (hp : p ∈ FourSyz.ins i a b c v) : p.1 < 1048576 := by
   have H (a b c d : U) : FourSyz.key4 a b c d < 1048576 := by unfold FourSyz.key4; have := a.isLt; have := b.isLt; have := c.isLt; have := d.isLt; omega
   unfold FourSyz.ins at hp
