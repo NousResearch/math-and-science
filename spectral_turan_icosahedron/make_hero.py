@@ -9,6 +9,10 @@ Usage:
 
 from __future__ import annotations
 
+if not __debug__:
+    raise RuntimeError("Verification requires Python assertions. Remove -O/-OO and unset PYTHONOPTIMIZE.")
+
+
 import itertools
 import math
 from pathlib import Path
