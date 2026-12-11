@@ -171,6 +171,20 @@ Its squared norm is $\|y\|_2^2 = 2(9/4) + (n - 2) = n + 5/2$, and its quadratic 
 Expanding $(\frac{2}{3}n + \frac{5}{3})(n + \frac{5}{2}) = \frac{2}{3}n^2 + \frac{10}{3}n + \frac{25}{6}$ and subtracting gives $y^\top A_{J_n} y = (\frac{2}{3}n + \frac{5}{3})(n + \frac{5}{2}) - (9 + r)$, proving~\eqref{eq:jn-lb}.
 \end{proof}
 
+\begin{remark}[A finite obstruction at order 19]\label{rem:finite-obstruction}
+The threshold in Theorem~\ref{thm:main-lean} satisfies $N_0\ge 20$.
+Take $H=K_5\vee K_{7,7}$. Each of the two independent parts accommodates at most three vertices of $I^{12}$ by Lemma~\ref{lem:finite-certs}(i), and the five remaining vertices accommodate at most five.
+Thus $H$ is $I^{12}$-free.
+Weights $7$ on each $K_5$ vertex and $5$ on each ordinary vertex give a positive adjacency eigenvector of $H$ with eigenvalue $14$.
+By comparison, $J_{19}$ has part sizes $(1,1,5,6,6)$, and its secular sum from Section~\ref{sec:repair} at $t=14$ is
+\[
+   \frac{2}{15}+\frac{5}{19}+\frac{12}{20}=\frac{284}{285}<1.
+\]
+The secular sum is strictly decreasing, so $\lambda_1(J_{19})<14=\lambda_1(H)$.
+The edge counts run in the opposite order: $e(H)=10+70+49=129$, whereas $e(J_{19})=1+34+96=131$.
+This lower bound leaves the least valid threshold open.
+\end{remark}
+
 \section{Self-Contained Coarse Stability and Linear Edits}\label{sec:coarse}
 
 Work along an arbitrary sequence $n \to \infty$ of $I^{12}$-free spectral maximizers $G = G_n \in \Spex(n, I^{12})$ with $\lambda = \lambda_1(G) \ge \lambda_1(J_n)$.
