@@ -633,6 +633,7 @@
     "atq": 196,
     "fasttodd": 193,
     "arxiv_2612": 194,
+    "vartodd_valid_k": 157,
     "ours_atq_seed": 193,
     "ours_best": 169
   },
@@ -659,6 +660,7 @@
     "atq": 29,
     "fasttodd": 29,
     "arxiv_2612": 29,
+    "vartodd_valid_k": 29,
     "ours_atq_seed": 29,
     "ours_best": 29
   },
@@ -672,6 +674,7 @@
     "atq": 39,
     "fasttodd": 39,
     "arxiv_2612": 39,
+    "vartodd_valid_k": 39,
     "ours_atq_seed": 39,
     "ours_best": 39
   },
@@ -685,6 +688,7 @@
     "atq": 59,
     "fasttodd": 59,
     "arxiv_2612": 59,
+    "vartodd_valid_k": 59,
     "ours_atq_seed": 59,
     "ours_best": 59
   },
@@ -698,6 +702,7 @@
     "atq": 77,
     "fasttodd": 77,
     "arxiv_2612": 77,
+    "vartodd_valid_k": 77,
     "ours_atq_seed": 77,
     "ours_best": 77
   },
@@ -711,6 +716,7 @@
     "atq": 104,
     "fasttodd": 103,
     "arxiv_2612": 104,
+    "vartodd_valid_k": 101,
     "ours_atq_seed": 103,
     "ours_best": 103
   },
@@ -724,6 +730,7 @@
     "atq": 123,
     "fasttodd": 123,
     "arxiv_2612": 123,
+    "vartodd_valid_k": 123,
     "ours_atq_seed": 123,
     "ours_best": 123
   },
@@ -737,6 +744,7 @@
     "atq": 161,
     "fasttodd": 161,
     "arxiv_2612": 161,
+    "vartodd_valid_k": 139,
     "ours_atq_seed": 161,
     "ours_best": 139
   },

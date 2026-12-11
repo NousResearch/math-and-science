@@ -9,7 +9,13 @@
     "min_mult_rank": 2,
     "zero_divisors": 2,
     "nonzero_elements": 7,
-    "valid_field": false
+    "valid_field": false,
+    "k_file": "gf2^3.npy",
+    "k_init_r": 42,
+    "k_zero_divisors": 0,
+    "k_valid_field": true,
+    "audited_k_sota": 29,
+    "atq_baseline": 29
   },
   {
     "k": 4,
@@ -21,7 +27,13 @@
     "min_mult_rank": 3,
     "zero_divisors": 4,
     "nonzero_elements": 15,
-    "valid_field": false
+    "valid_field": false,
+    "k_file": "gf2^4.npy",
+    "k_init_r": 63,
+    "k_zero_divisors": 0,
+    "k_valid_field": true,
+    "audited_k_sota": 39,
+    "atq_baseline": 39
   },
   {
     "k": 5,
@@ -33,7 +45,13 @@
     "min_mult_rank": 2,
     "zero_divisors": 12,
     "nonzero_elements": 31,
-    "valid_field": false
+    "valid_field": false,
+    "k_file": "gf2^5.npy",
+    "k_init_r": 91,
+    "k_zero_divisors": 0,
+    "k_valid_field": true,
+    "audited_k_sota": 59,
+    "atq_baseline": 59
   },
   {
     "k": 6,
@@ -45,7 +63,13 @@
     "min_mult_rank": 5,
     "zero_divisors": 14,
     "nonzero_elements": 63,
-    "valid_field": false
+    "valid_field": false,
+    "k_file": "gf2^6.npy",
+    "k_init_r": 105,
+    "k_zero_divisors": 0,
+    "k_valid_field": true,
+    "audited_k_sota": 77,
+    "atq_baseline": 77
   },
   {
     "k": 7,
@@ -57,7 +81,13 @@
     "min_mult_rank": 6,
     "zero_divisors": 32,
     "nonzero_elements": 127,
-    "valid_field": false
+    "valid_field": false,
+    "k_file": "gf2^7.npy",
+    "k_init_r": 150,
+    "k_zero_divisors": 0,
+    "k_valid_field": true,
+    "audited_k_sota": 101,
+    "atq_baseline": 104
   },
   {
     "k": 8,
@@ -69,7 +99,13 @@
     "min_mult_rank": 5,
     "zero_divisors": 148,
     "nonzero_elements": 255,
-    "valid_field": false
+    "valid_field": false,
+    "k_file": "gf2^8.npy",
+    "k_init_r": 168,
+    "k_zero_divisors": 0,
+    "k_valid_field": true,
+    "audited_k_sota": 123,
+    "atq_baseline": 123
   },
   {
     "k": 9,
@@ -81,7 +117,13 @@
     "min_mult_rank": 4,
     "zero_divisors": 240,
     "nonzero_elements": 511,
-    "valid_field": false
+    "valid_field": false,
+    "k_file": "gf2^9.npy",
+    "k_init_r": 210,
+    "k_zero_divisors": 0,
+    "k_valid_field": true,
+    "audited_k_sota": 139,
+    "atq_baseline": 161
   },
   {
     "k": 10,
@@ -93,6 +135,12 @@
     "min_mult_rank": 5,
     "zero_divisors": 550,
     "nonzero_elements": 1023,
-    "valid_field": false
+    "valid_field": false,
+    "k_file": "gf2^10.npy",
+    "k_init_r": 231,
+    "k_zero_divisors": 0,
+    "k_valid_field": true,
+    "audited_k_sota": 157,
+    "atq_baseline": 196
   }
 ]
