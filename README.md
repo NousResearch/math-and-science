@@ -12,6 +12,12 @@ accompanies it.
 
 ## Results
 
+### December 11, 2026
+
+| Result | Paper | Artifacts |
+| --- | --- | --- |
+| [Zero-Gap Spectral Instability of Steady Rolls in the Nikolaevskiy Equation Down to Onset](nikolaevskiy_steady_roll_instability/) | [PDF](nikolaevskiy_steady_roll_instability/paper.pdf) · [TeX](nikolaevskiy_steady_roll_instability/paper.tex) | [Exact-&#8474; verifiers &amp; 9,611-box certificates](nikolaevskiy_steady_roll_instability/src/) · [Lean 4 core](nikolaevskiy_steady_roll_instability/lean/) · [6-check receipt](nikolaevskiy_steady_roll_instability/receipts/comparator-paranoid.log) |
+
 ### December 10, 2026
 
 | Result | Paper | Artifacts |

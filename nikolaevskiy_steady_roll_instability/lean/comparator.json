@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "NikolaevskiyInstability.schur_complement_eigenvector",
+    "NikolaevskiyInstability.real_ivt_instability",
+    "NikolaevskiyInstability.cubic_routh_hurwitz_quantitative",
+    "NikolaevskiyInstability.minimum_modulus_zero_existence",
+    "NikolaevskiyInstability.nikolaevskiy_tail_spectral_gap",
+    "NikolaevskiyInstability.nikolaevskiy_asymptotic_invariants"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}
