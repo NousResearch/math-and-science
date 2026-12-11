@@ -1,0 +1,12 @@
+{
+  "source_sha256": "7e14a34dd9b4eebcc2bc7b10976cccf7eb05fc7ad12388067efd56daf249f509",
+  "tripartite": true,
+  "zero_divisors": 0,
+  "reference_match": {
+    "key": "gf_2pow3_mult_comp2",
+    "archive_sha256": "281de9162aeeacb9316d974e957e3a9810130f328749e2874e1981df7f16528b",
+    "row_masks": [1, 2, 4, 48, 61, 43, 320, 450, 65],
+    "rank": 9,
+    "signature_equal": true
+  }
+}

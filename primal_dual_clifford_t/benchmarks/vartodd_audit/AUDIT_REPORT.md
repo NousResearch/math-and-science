@@ -36,6 +36,17 @@ For a tripartite pure-cubic signature tensor $S \in \mathbb{F}_2^{3k \times 3k \
 
 *(Machine-readable receipt: `benchmarks/vartodd_audit/full_v_audit.json`, reproduced by `python scripts/audit_all_v_and_prep_gf.py`.)*
 
+## Exact K-Branch GF(8) Reference Certificate
+
+The [GF(8) certificate](gf8_reference_certificate.json) records the tripartite and zero-divisor checks separately from full signature equality with the AlphaTensor-Quantum `gf_2pow3_mult_comp2` reference. The published [basis witness](https://github.com/NousResearch/math-and-science/issues/59) uses row masks with bit 0 denoting the first column. Its matrix acts on the left of the transposed K-branch parity array.
+
+From `primal_dual_clifford_t/`, pass a local copy of the [pinned VarTodd source array](https://github.com/DanilkaFish/VarTodd/blob/6282de24004be03894356b6def26f865cc8f93d8/data/init_npy/gf_mult_Khoruzhii_best/gf2%5E3.npy). The verifier checks both input digests, verifies the witness, and prints the verified receipt. If `benchmarks/vartodd_audit/K_gf2p3.npy` is present, the source path can be omitted.
+
+```sh
+python scripts/verify_vartodd_gf8.py /path/to/gf2^3.npy
+VARTODD_GF8_INPUT=/path/to/gf2^3.npy python scripts/test_vartodd_gf8.py
+```
+
 ## Explicit Algebraic Counterexamples ($k = 4, 5$)
 
 - **`V_gf2p4.npy` (nominal field $\mathbb{F}_2[x]/(x^4 + x + 1)$):** contains **23** nonzero triples (vs. **22** in standard polynomial-basis multiplication and **26** in Feynman's shifted basis). The entry $a_3 b_3$ evaluates to $c_0 + c_2 + c_3$ instead of $c_2 + c_3$, dropping slice ranks to `[8,8,8,6, 8,8,8,6, 8,8,8,8]`. Concrete zero-divisor product:
