@@ -38,7 +38,7 @@ Verifies every explicitly listed invariant across the release archive:
   7. 5-seed matched-support TI benchmark integrity & portable relative-path hygiene.
 
 `--self-test` runs 24 isolated adversarial mutations against a clean baseline copy and
-requires every single one to raise an `AssertionError` matching its expected failure reason.
+checks two additional failure cases for raw epoch provenance.
 """
 import ast
 import hashlib
@@ -172,7 +172,9 @@ def check_production_node_projection(pipe29_mod, data_dir: Path, root_dir: Path)
     sid = "3715719801411960320"
     m_info = json.loads((data_dir / "masks" / f"{sid}.json").read_text(encoding="utf-8"))
     al_mask = np.array(m_info["al_mask"], dtype=bool)
-    t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = pipe29_mod.load_raw_astro_weighted(int(sid))
+    t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = pipe29_mod.load_raw_astro_weighted(
+        int(sid), raw_dir=data_dir / "raw_epochs"
+    )
     t_c, w_c, sig_c, psi_c, pf_c = t_al[al_mask], w_al[al_mask], sig_al[al_mask], psi_rad[al_mask], pf_al[al_mask]
     dt_c = (t_c - pipe29_mod.T_REF) / 365.25
     sp_c, cp_c = np.sin(psi_c), np.cos(psi_c)
@@ -215,11 +217,8 @@ def check_production_node_projection(pipe29_mod, data_dir: Path, root_dir: Path)
 
 def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = ROOT):
     pipe29 = _load_module("pipe29_v", root_dir / "29_unified_verified_pipeline.py")
-    pipe29.RAW_DIR = DATA / "raw_epochs"
-    pipe29.DATA_DIR = data_dir
     mod30 = _load_module("mod30_v", root_dir / "30_make_all_figures_and_tables.py")
-    mod30.pipe29.RAW_DIR = DATA / "raw_epochs"
-    mod30.pipe29.DATA_DIR = data_dir
+    raw_dir = data_dir / "raw_epochs"
 
     J = json.loads((data_dir / "referee_hardened_campbell_mcmc.json").read_text(encoding="utf-8"))
     M = {**json.loads((data_dir / "finalists_metadata.json").read_text(encoding="utf-8")),
@@ -227,7 +226,7 @@ def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = 
     IPD = json.loads((data_dir / "ipd_all_source_astrometry.json").read_text(encoding="utf-8"))
     TI = json.loads((data_dir / "controlled_ti_vs_campbell.json").read_text(encoding="utf-8"))
     LED = json.loads((data_dir / "selection_ledger.json").read_text(encoding="utf-8"))
-    PM_M, PM_MG, _ = pipe29.load_mamajek_v20220416()
+    PM_M, PM_MG, _ = pipe29.load_mamajek_v20220416(data_dir=data_dir)
     assert len(PM_M) >= 60, "Mamajek v2022.04.16 sequence truncated!"
     assert abs(float(np.interp(0.37, PM_M, PM_MG)) - 10.05) < 0.01, "Mamajek M3V anchor mismatch!"
     assert abs(float(np.interp(0.44, PM_M, PM_MG)) - 9.29) < 0.01, "Mamajek M2V anchor mismatch!"
@@ -290,7 +289,7 @@ def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = 
             assert abs(l95_nn - r["fluxratio_l_95upper_nonneg"]) < 1e-4, f"NPZ l95_nonneg mismatch on {sid}"
 
         # Independent recomputation of AL mask identity (ESA K35 + coupled MAP chi2)
-        t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = pipe29.load_raw_astro_weighted(int(sid))
+        t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = pipe29.load_raw_astro_weighted(int(sid), raw_dir=raw_dir)
         assert len(t_al) == len(al_mask), f"Raw transit count mismatch on {sid}"
         tc, wc, sc, psic, pfc = t_al[al_mask], w_al[al_mask], sig_al[al_mask], psi_rad[al_mask], pf_al[al_mask]
         dtc = (tc - pipe29.T_REF) / 365.25
@@ -314,7 +313,10 @@ def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = 
 
         # Independent recomputation of RV mask epoch identity (catches swapped accepted/clipped RV epochs!)
         if sid in JOINT_SIDS:
-            rt, rv, re_rv = pipe29.load_raw_rv(int(sid))
+            rv_epochs = pipe29.load_raw_rv(int(sid), raw_dir=raw_dir)
+            if rv_epochs is None:
+                raise ValueError(f"No usable raw RV epochs for {sid} in {raw_dir}")
+            rt, rv, re_rv = rv_epochs
             assert len(rt) == len(rv_mask), f"Raw RV epoch count mismatch on {sid}"
             rt_c, rv_c, re_c = rt[rv_mask], rv[rv_mask], re_rv[rv_mask]
             K1_m = math.exp(float(th[7]))
@@ -450,17 +452,12 @@ def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = 
     # 4b. Full normalized-text source verification of tab1..tab5 against fresh script-30 regeneration
     #     (prevents any TeX-comment smuggling, altered captions/footnotes, or extra non-matching rows!).
     with tempfile.TemporaryDirectory() as td_tbl:
-        orig_paper_dir = mod30.PAPER_DIR
-        try:
-            mod30.PAPER_DIR = Path(td_tbl)
-            mod30.build_tables_tex(ledger_override=LED)
-            for tfn in ["tab1_selection.tex", "tab2_orbits.tex", "tab3_diagnostics.tex",
-                        "tab4_impostor.tex", "tab5_followup.tex"]:
-                exp_txt = (Path(td_tbl) / tfn).read_text(encoding="utf-8")
-                act_txt = (paper_dir / tfn).read_text(encoding="utf-8")
-                assert act_txt == exp_txt, f"Complete table normalized-text mismatch on {tfn}!"
-        finally:
-            mod30.PAPER_DIR = orig_paper_dir
+        mod30.build_tables_tex(ledger_override=LED, data_dir=data_dir, paper_dir=Path(td_tbl))
+        for tfn in ["tab1_selection.tex", "tab2_orbits.tex", "tab3_diagnostics.tex",
+                    "tab4_impostor.tex", "tab5_followup.tex"]:
+            exp_txt = (Path(td_tbl) / tfn).read_text(encoding="utf-8")
+            act_txt = (paper_dir / tfn).read_text(encoding="utf-8")
+            assert act_txt == exp_txt, f"Complete table normalized-text mismatch on {tfn}!"
 
     # 5. Controlled 5-seed TI benchmark integrity
     for sid_s, v in TI.items():
@@ -545,9 +542,12 @@ def _comment_spoof_id_tab2(p: Path):
 
 
 def run_mutation_self_test():
-    """Run 24 isolated adversarial mutations against a clean baseline and verify exact expected AssertionError messages."""
+    """Check an isolated baseline and reject each mutation for its expected reason."""
+    from astropy.table import Table
+
     def make_clean_copy(tdp: Path):
-        d_cp, p_cp, r_cp = tdp / "data", tdp / "paper", tdp
+        d_cp, p_cp, r_cp = tdp / "candidate-data", tdp / "paper", tdp
+        shutil.copytree(DATA / "raw_epochs", d_cp / "raw_epochs")
         shutil.copytree(DATA / "masks", d_cp / "masks")
         shutil.copytree(DATA / "posterior_draws", d_cp / "posterior_draws")
         for fn in ["referee_hardened_campbell_mcmc.json", "finalists_metadata.json", "new6_highsnr_metadata.json",
@@ -629,6 +629,34 @@ def run_mutation_self_test():
             raise AssertionError(f"MUTATION SELF-TEST FAILED: verifier did NOT catch `{label}`!")
 
     print(f"SELF-TEST PASSED: {len(mutants)}/{len(mutants)} isolated adversarial mutations matched expected AssertionError reasons!")
+
+    with tempfile.TemporaryDirectory() as td:
+        d_cp, p_cp, r_cp = make_clean_copy(Path(td))
+        path = d_cp / "raw_epochs" / "epoch_astro_gs_3715719801411960320.parquet"
+        path.unlink()
+        try:
+            verify_all(d_cp, p_cp, r_cp)
+        except FileNotFoundError as exc:
+            if f"Missing raw AL epochs for 3715719801411960320 in {path.parent}" not in str(exc):
+                raise
+        else:
+            raise AssertionError("A candidate archive with missing raw epochs passed verification")
+
+    with tempfile.TemporaryDirectory() as td:
+        d_cp, p_cp, r_cp = make_clean_copy(Path(td))
+        path = d_cp / "raw_epochs" / "astroquery_ea_5382685703794320768.ecsv"
+        epochs = Table.read(path, format="ascii.ecsv")
+        epochs["source_id"][0] = 5400670862165771008
+        epochs.write(path, format="ascii.ecsv", overwrite=True)
+        try:
+            verify_all(d_cp, p_cp, r_cp)
+        except ValueError as exc:
+            if f"source_id mismatch in {path.name} at row 1" not in str(exc):
+                raise
+        else:
+            raise AssertionError("A candidate archive with a wrong epoch source_id passed verification")
+
+    print("RAW EPOCH SELF-TEST PASSED: missing file and mismatched source_id rejected.")
 
 
 if __name__ == "__main__":

@@ -46,9 +46,10 @@ DAY_S = 86400.0
 PETERS_COEFF_GYR = 3.211414e8
 
 
-def load_mamajek_v20220416():
+def load_mamajek_v20220416(*, data_dir: Path | None = None):
     """Parse real Mamajek v2022.04.16 dwarf table (Msun, M_G, Bp-Rp) sorted by ascending Msun."""
-    p = DATA_DIR / "EEM_dwarf_UBVIJHK_colors_Teff.txt"
+    data_dir = DATA_DIR if data_dir is None else data_dir
+    p = data_dir / "EEM_dwarf_UBVIJHK_colors_Teff.txt"
     if not p.exists():
         raise FileNotFoundError(f"Missing Mamajek v2022.04.16 table: {p}")
     header = None
@@ -88,8 +89,6 @@ def load_mamajek_v20220416():
             uniq_br.append(br)
     return np.array(uniq_m), np.array(uniq_mg), np.array(uniq_br)
 
-
-PM_M, PM_MG, PM_BPRP = load_mamajek_v20220416()
 
 ROSTER = [
     # (sid, group, label, m1_mu, m1_sig, ag_est, m1_src, teff_note)
@@ -160,13 +159,30 @@ def mardling_aarseth(P_d: float, e: float, m1: float, m2: float):
     return a_out, r_p, a_in_max, P_in_days, P_in_hr, t_gw_gyr
 
 
-def load_raw_astro_weighted(sid: int):
-    pq_p = RAW_DIR / f"epoch_astro_gs_{sid}.parquet"
-    ecsv_p = RAW_DIR / f"astroquery_ea_{sid}.ecsv"
+def _verify_epoch_source_ids(table, path: Path, sid: int):
+    try:
+        source_ids = table["source_id"]
+    except KeyError as exc:
+        raise ValueError(f"{path.name} has no source_id column") from exc
+    # Gaia identifiers can exceed the exact integer range of floating point.
+    expected = str(sid)
+    for row_number, source_id in enumerate(source_ids, 1):
+        if str(source_id) != expected:
+            raise ValueError(
+                f"source_id mismatch in {path.name} at row {row_number}: "
+                f"expected {sid}, got {source_id}"
+            )
+
+
+def load_raw_astro_weighted(sid: int, *, raw_dir: Path | None = None):
+    raw_dir = RAW_DIR if raw_dir is None else raw_dir
+    pq_p = raw_dir / f"epoch_astro_gs_{sid}.parquet"
+    ecsv_p = raw_dir / f"astroquery_ea_{sid}.ecsv"
     t_al, w_al, sig_al, psi_al, pf_al, ccd_rchi2s = [], [], [], [], [], []
     n_skipped_ccds, n_zero_bary, n_skipped_pf = 0, 0, 0
     if pq_p.exists():
         ea = pq.read_table(pq_p).to_pydict()
+        _verify_epoch_source_ids(ea, pq_p, sid)
         nrows = len(ea["source_id"])
         def get_row(i):
             return (
@@ -175,8 +191,9 @@ def load_raw_astro_weighted(sid: int):
                 ea["scan_pos_angle"][i], ea["centroid_pos_al"][i],
                 ea["centroid_pos_error_al"][i], ea["used_by_agis_al"][i],
             )
-    else:
+    elif ecsv_p.exists():
         tb = Table.read(ecsv_p, format="ascii.ecsv")
+        _verify_epoch_source_ids(tb, ecsv_p, sid)
         nrows = len(tb)
         def get_row(i):
             r = tb[i]
@@ -186,6 +203,8 @@ def load_raw_astro_weighted(sid: int):
                 r["scan_pos_angle"], r["centroid_pos_al"],
                 r["centroid_pos_error_al"], r["used_by_agis_al"],
             )
+    else:
+        raise FileNotFoundError(f"Missing raw AL epochs for {sid} in {raw_dir}: expected {pq_p.name} or {ecsv_p.name}")
 
     for i in range(nrows):
         mp, bl, pf_raw, ts, bc, ps, ys, es, us = get_row(i)
@@ -239,11 +258,13 @@ def load_raw_astro_weighted(sid: int):
     return t_al, w_al, sig_al, psi_al, pf_al, med_ccd_rchi2, n_skipped_ccds, n_zero_bary, n_skipped_pf
 
 
-def load_raw_rv(sid: int):
-    p = RAW_DIR / f"rvs_epoch_{sid}.parquet"
+def load_raw_rv(sid: int, *, raw_dir: Path | None = None):
+    raw_dir = RAW_DIR if raw_dir is None else raw_dir
+    p = raw_dir / f"rvs_epoch_{sid}.parquet"
     if not p.exists():
         return None
     rv = pq.read_table(p).to_pydict()
+    _verify_epoch_source_ids(rv, p, sid)
     rv_t, rv_v, rv_e = [], [], []
     for i in range(len(rv["source_id"])):
         v, ve, vf, ti, ost = rv["radial_velocity"][i], rv["radial_velocity_error"][i], rv["rv_validity_flag"][i], rv["obs_time_rv"][i], rv["outlier_status"][i]
@@ -298,6 +319,7 @@ def sample_conditional_5p(t_c, w_c, sig_c, cp_c, sp_c, X5_c, P_s, e_s, lam0_s, a
 
 
 def run_one_target(task):
+    pm_m, pm_mg, _ = load_mamajek_v20220416()
     idx_job, row, obj, nbrs, ipd_rec = task
     sid, grp, label, m1_mu, m1_sig, ag_est, m1_src, teff_note = row
     gs = obj["gaia_source"]
@@ -684,12 +706,12 @@ def run_one_target(task):
 
     mg0 = g_mag + 5.0 * math.log10(plx_q[1]) - 10.0 - ag_est
     m2_lo = m2_q[0]
-    f_ms = 10.0 ** (-0.4 * (float(np.interp(m2_lo, PM_M, PM_MG)) - mg0))
-    f_msms = 10.0 ** (-0.4 * (float(np.interp(0.5 * m2_lo, PM_M, PM_MG)) - 0.752575 - mg0))
-    m_rem09 = max(float(PM_M[0]), m2_lo - 0.90)
-    f_wdms_09 = 10.0 ** (-0.4 * (float(np.interp(m_rem09, PM_M, PM_MG)) - mg0)) if m2_lo > 0.98 else 0.0
-    m_rem11 = max(float(PM_M[0]), m2_lo - 1.10)
-    f_wdms_11 = 10.0 ** (-0.4 * (float(np.interp(m_rem11, PM_M, PM_MG)) - mg0)) if m2_lo > 1.18 else 0.0
+    f_ms = 10.0 ** (-0.4 * (float(np.interp(m2_lo, pm_m, pm_mg)) - mg0))
+    f_msms = 10.0 ** (-0.4 * (float(np.interp(0.5 * m2_lo, pm_m, pm_mg)) - 0.752575 - mg0))
+    m_rem09 = max(float(pm_m[0]), m2_lo - 0.90)
+    f_wdms_09 = 10.0 ** (-0.4 * (float(np.interp(m_rem09, pm_m, pm_mg)) - mg0)) if m2_lo > 0.98 else 0.0
+    m_rem11 = max(float(pm_m[0]), m2_lo - 1.10)
+    f_wdms_11 = 10.0 ** (-0.4 * (float(np.interp(m_rem11, pm_m, pm_mg)) - mg0)) if m2_lo > 1.18 else 0.0
 
     pm_tot = math.hypot(float(obj["nss_orbit"].get("pmra") or 0.0), float(obj["nss_orbit"].get("pmdec") or 0.0))
     vtan = 4.74047 * pm_tot / plx_q[1]
