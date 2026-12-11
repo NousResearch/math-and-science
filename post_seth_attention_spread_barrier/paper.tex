@@ -272,6 +272,33 @@ To compare Theorem~\ref{thm:main} with Open Problem~3 of~\cite{Li2026}, put $L =
   \item \emph{Model scope.} Theorem~\ref{thm:main} is an obstruction to non-adaptive vector-by-vector gap embeddings of $\DISJ_{4m}$ satisfying Definition~\ref{def:embedding}, not a direct runtime lower bound for softmax attention. By scaling invariance it applies to \emph{every} positive gap $\Delta > 0$; its applicability depends on whether a reduction supplies the pointwise witness condition, uniform gap $\Delta$, and bounded ratio $R = W/\Delta$. (In particular, counting reductions with negated queries and small absolute gaps fall outside the large-gap corollary of~\cite[Theorem~5.6 and Corollary~5.7]{Li2026}, not merely because $\Delta$ is small.) Adaptive reductions and satisfiability reductions that do not factor through $\DISJ$ lie outside this model.
 \end{itemize}
 
+\subsection{A middle-layer dimension bound and the exact-spread endpoint}
+\label{sec:middle-layer}
+The scalar-compatible example $d=L^2$, $R=1+1/\ln L$ above can be excluded directly from Definition~\ref{def:embedding}. The next argument uses the same witness for a large set of diagonal pairs. It is a companion result outside Lean.
+
+Let $D=4m$ and identify inputs with subsets of $[D]$. Set $H=\binom{D}{\lfloor D/2\rfloor}$. For each middle-layer set $A$, choose a witness for the disjoint pair $(A,A^c)$. One copy serves a family $\mathcal F$ of $N\ge H/2^p$ such sets. In that copy put $B_{AC}=M_\mu(A,C^c)$ for $A,C\in\mathcal F$. Distinct sets in the layer have $A\setminus C\ne\emptyset$, so
+\[
+ B_{AA}\ge h(\mu,A),\qquad B_{AC}\le h(\mu,A)-\Delta \quad(C\ne A).
+\]
+Thus the columns of $B$ have pairwise $\ell^\infty$ distance at least $\Delta$ and diameter at most $W$. They lie in the column space of $B$, of dimension $r\le d$. In its induced norm, the open balls of radius $\Delta/2$ about these points are disjoint and contained in a ball of radius $W+\Delta/2$ about the first point. Comparing $r$-dimensional volumes (the one-point case is immediate) gives
+\[
+ N\le (1+2R)^d,\qquad
+ p+d\log_2(1+2R)\ge \log_2 H.
+\]
+Since $H\ge 2^D/(D+1)$, constant $R$ and $p=o(D)$ imply $d=\Omega(D)$.
+
+For $R=1+\varepsilon$ with $\varepsilon\to0$, we obtain $d/\ln N\to\infty$ whenever $N\to\infty$. To see this, take $N\ge2$, subtract the minimum $b_A$ from each row of $B$, and divide row $A$ by $B_{AA}-b_A\ge\Delta$. The resulting $E$ has rank at most $d+1$, unit diagonal, and off-diagonal entries in $[0,\varepsilon]$, since $B_{AC}-b_A\le B_{AA}-b_A-\Delta\le W-\Delta$ for $C\ne A$.
+Following the entrywise-power argument for perturbed identity matrices~\cite{Alon09}, write $F=E^{\circ t}$ for its entrywise $t$-th power. For $0<\varepsilon<1$ take $t=\lceil\ln N/(2\ln(1/\varepsilon))\rceil$, and for $\varepsilon=0$ take $t=1$. Then $t=o(\ln N)$ and $\|F\|_{\Frob}^2\le N+N(N-1)\varepsilon^{2t}\le 2N$. Lemma~\ref{lem:rank-trace} with $P=I_N$ and the homogeneous degree-$t$ monomials in a rank factorization give
+\[
+ N/2\le\frac{(\operatorname{tr} F)^2}{\|F\|_{\Frob}^2}
+ \le\rank(F)\le\binom{d+t}{t}.
+\]
+If $d\le C\ln N$ along a subsequence, Lemma~\ref{lem:binom} gives $\ln\binom{d+t}{t}\le t\ln(e(1+C\ln N/t))=o(\ln N)$, a contradiction. In particular, $p=o(D)$ implies $\ln N=\Theta(D)$, so $d=\omega(D)$. For Li's $D=4L^2$ and $p=o(L)$ this excludes every $d=O(L^2)$ at every rate $R=1+o(1)$. Dimensions growing faster than $L^2$ can still be polynomial in $L$.
+
+At $R=1$ the minimum dimension is exactly $\lceil(2^D-1)/2^p\rceil$. For each nonempty row $A$ and each copy, keep the row only if its maximum reaches $h(\mu,A)$. In a kept row every intersecting column has score $h(\mu,A)-\Delta$, by the spread bound and no-soundness. Subtract the score at $b=[D]$ from every entry of each kept row, and set other rows to zero. This matrix has rank at most $d$ per copy: it factors through the key differences $k(\mu,b)-k(\mu,[D])$ and the retained query vectors. Its entries are nonnegative and all intersecting pairs have value zero. The sum over copies is positive on every disjoint pair by yes-completeness. Index rows by nonempty $A$ and columns by $C^c$ for nonempty $C$, ordering $A,C$ by increasing cardinality. A positive entry requires $A\subseteq C$, so the sum is triangular with positive diagonal. Its rank gives $2^p d\ge 2^D-1$.
+
+Conversely, distribute the $2^D-1$ nonempty rows among the copies in groups of size at most $d=\lceil(2^D-1)/2^p\rceil$. In a row's assigned copy, take its query to be its coordinate vector, its threshold to be $\Delta$, and its key coordinate at $b$ to be $\Delta\,\mathbf1[A\cap b=\emptyset]$. In its other copies give the row query zero and threshold $\Delta$. Give the empty row query and threshold zero in all copies. Every row now has spread at most $\Delta$ and satisfies both gap conditions.
+
 \subsection{Relation to prior techniques}
 Our proof is entirely self-contained and assumes no external communication-complexity or approximate-degree lower bound. Conceptually, it blends three classical strands into a unified algebraic-analytic pipeline tailored to spread-bounded matrices:
 \begin{enumerate}[leftmargin=1.8em]
@@ -1122,6 +1149,11 @@ The Lean~4 development formally certifies Theorem~\ref{thm:main} (with explicit 
 S.~Aaronson and A.~Ambainis,
 \emph{Quantum search of spatial regions},
 Theory of Computing \textbf{1} (2005), no.~4, 47--79.
+
+\bibitem{Alon09}
+N.~Alon,
+\emph{Perturbed identity matrices have high rank: proof and applications},
+Combinatorics, Probability and Computing \textbf{18} (2009), 3--15.
 
 \bibitem{AlmanSong2023}
 J.~Alman and Z.~Song,
