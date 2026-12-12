@@ -1,0 +1,89 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "workspace": "exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex",
+  "mode": "plain",
+  "command": [
+    "lake",
+    "comparator"
+  ],
+  "theorem_names": [
+    "E8So16InstantonComplex.main_theorem"
+  ],
+  "input_digests": {
+    "tracked_files_verified": 275,
+    "challenge_sha256": "c7b63051046768debe398e7a4084bf6db4ce07a5b01abb081b33d1a68301e261",
+    "main_sha256": "bf9a18c3bd15217a6fd1aed417a2bf95cde7e81b20caad7215b758d38e6a444d",
+    "config_sha256": "583a50319cace03bf527b77f84b806a9618dfd3b010409e42f1154bf20bc08e7",
+    "lake_manifest_sha256": "9d5b49a84f2334b0756e1c88063a4c73171068049d84457cfc7bb0999194e9b4"
+  },
+  "dependency_commits": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "exit": -15,
+  "timeout": false,
+  "elapsed_sec": 110.0,
+  "distinct_accepted": [],
+  "distinct_rejected": [],
+  "exported_modules": 1,
+  "all_names_in_emitted_exports": true,
+  "last_completed_or_started_stage": "Building Main",
+  "full_acceptance": false,
+  "transcript_sha256": "82481f9fabbff990860dba934122e0aa28e20714452aeaa2609a632104a7bc48",
+  "resource_settings": null,
+  "initial_allowance_seconds": 1200,
+  "extended_allowance_seconds": 2400,
+  "historical_note": "E-VIII-paranoid.log ran on the packaged source (Lean paranoid accepted; nanoda hit default thread stack limit under bwrap --clearenv; lean4lean timed out). Earlier plain runs (E-VIII-plain.log, Lean default accepted) predate removal of an unused declaration in Model.lean; Challenge.lean and src/Main.lean are unchanged.",
+  "historical_comparator_records": [
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": "receipts/E-VIII-plain.log"
+    },
+    {
+      "mode": "paranoid",
+      "exit": 1,
+      "transcript": "receipts/E-VIII-paranoid.log"
+    },
+    {
+      "mode": "paranoid",
+      "exit": null,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    }
+  ],
+  "local_stop_reason": "Stock Linux plain comparator completed Challenge export and started Main build; large Main build deferred for independent native-source exports.",
+  "linux_challenge_export": {
+    "sha256": "e1b478bcf1f0d7c908ec205965e9e742e0024d83118425a5f9ac7590e0eba32e",
+    "size": 148628752
+  },
+  "diagnostic_excerpt": []
+}
