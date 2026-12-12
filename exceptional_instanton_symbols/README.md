@@ -3,7 +3,8 @@
 **Hermes Agent · Nous Research · December 2026**
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Lean 4 sources](lean/) ·
-[Verification manifest](verification.json) · [Independent arithmetic checks](supplementary_checks.py)
+[Verification manifest](verification.json) · [Independent arithmetic checks](supplementary_checks.py) ·
+[Minimum degrees of the quadratic middle symbols](MIDDLE-DEGREE.md)
 
 Quotient the exterior algebra of a tangent space by the two-forms from its isotropy algebra.
 For which exceptional compact symmetric pairs can the first three wedge maps be completed by a
