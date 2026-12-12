@@ -17,3 +17,23 @@ The checker verifies that every $v_s[0]$ is $1$ or $-1$, so $B_0$ is a signed pe
 For $u\ne0$, the vectors $y=B_0u$ and $Sy=(B_8+B_{10})u$ are nonzero and orthogonal. In a simple tensor $x\otimes h$, all components in the $h_g$ directions are scalar multiples of $x$. Thus $\ker W$ contains no nonzero simple tensor.
 
 Fix $\xi\ne0$. If $h=\xi\wedge\eta$ belongs to $H$, then $W(\xi\otimes h)=0$, so $h=0$. Orthogonal projection onto $Q_2=H^\perp$ is therefore injective on $\xi\wedge V$. The map $\eta\mapsto\xi\wedge\eta$ has kernel $\mathbb R\xi$, giving $\operatorname{rank}d_1(\xi)=127$. Since $d_0(\xi)$ sends $1$ to $\xi$, its rank is one. The remaining uniform rank bounds in the model concern $d_2$ and $d_3$.
+
+## Conditional Lean replay of the final argument
+
+The following replay checks what follows from the conjunction `RealDims ∧ RealBounds` in the packaged model. It produces a separate theorem named `E8So16InstantonComplex.main_from_rank_and_dimension_bounds`. Its conclusion is the full conclusion of the frozen `main_theorem`. The conjunction is an explicit hypothesis of the generated theorem. In the original project, `real_bounds_dims` must prove it. [Frozen Main](lean/e8-so16-instanton-elliptic-complex/src/Main.lean) · [Original rank theorem](lean/e8-so16-instanton-elliptic-complex/src/Lemmas/RealBounds.lean)
+
+The generator verifies the hashes of the challenge, model, eight helper files, and Main. It imports the packaged model, emits the eight helper bodies in dependency order with their local scopes separated, and replaces Main’s invocation of `real_bounds_dims` with the hypothesis. It verifies the SHA-256 digest of the complete generated source before emitting it. [Generator](e8_conditional.py)
+
+From this directory, use the pinned Lean toolchain and the project's mathlib cache.
+
+```sh
+scratch=$(mktemp -d)
+python3 e8_conditional.py > "$scratch/Conditional.lean"
+(
+  cd lean/e8-so16-instanton-elliptic-complex &&
+  lake build +Lemmas.Model:olean &&
+  lake env lean -j1 -s 32768 -DautoImplicit=false -DrelaxedAutoImplicit=false "$scratch/Conditional.lean"
+)
+```
+
+A successful replay exits with status zero and reports `'E8So16InstantonComplex.main_from_rank_and_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]`. This result certifies the implication. The integer checker above independently certifies the four dimensions and the first two ranks. The remaining mathematical hypotheses are $\operatorname{rank}d_2(\xi)\ge7881$ and $\operatorname{rank}d_3(\xi)\ge318263$ for every nonzero real $\xi$. The two checks have separate roles from the six-kernel comparator for the unconditional frozen theorem.
