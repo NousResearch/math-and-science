@@ -559,5 +559,6 @@
     "Lemmas/SplitSuccRows.lean",
     "Lemmas/SplitZRows.lean",
     "Lemmas/WedgeRange.lean"
-  ]
+  ],
+  "timing_note": "During the original WeightCert build, a separate leanchecker-paranoid --help process briefly ran in the guest; the command starts work rather than printing usage. It was explicitly stopped, after an observed 16 seconds and 1.23 GiB RSS. It did not read the focused export. Whole-guest availability was sampled during this interval. The build unit CPU and cgroup memory accounting exclude this separate process."
 }

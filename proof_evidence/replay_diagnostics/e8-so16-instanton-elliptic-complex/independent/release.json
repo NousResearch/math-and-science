@@ -8,7 +8,8 @@
   },
   "binary_sha256": {
     "nanoda_bin": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
-    "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8"
+    "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8",
+    "leanchecker-paranoid": "75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f"
   },
   "bubblewrap": "0.12.0",
   "python_minimum": "3.11"

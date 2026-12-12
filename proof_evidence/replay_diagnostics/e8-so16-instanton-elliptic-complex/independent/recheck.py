@@ -9,7 +9,6 @@ import signal
 import subprocess
 import sys
 import tempfile
-import time
 from pathlib import Path
 
 
@@ -59,7 +58,7 @@ def replay(args):
     solution = args.solution.resolve(strict=True)
     receipt = load("nanoda.json")
     release = load("release.json")
-    checker = "nanoda_bin" if args.kernel == "nanoda" else "con-ron"
+    checker = "nanoda_bin" if args.kernel == "nanoda" else args.kernel
     bwrap = shutil.which("bwrap")
     if not bwrap:
         raise SystemExit("bubblewrap is required")
@@ -77,14 +76,14 @@ def replay(args):
     config = "/tmp/tmp.XXfoltfH"
     with tempfile.TemporaryDirectory() as tmp:
         staged = Path(tmp) / "config.json"
-        shutil.copyfile(HERE / "nanoda-config.json", staged)
+        shutil.copyfile(HERE / ("nanoda-config.json" if args.kernel == "nanoda" else "stock-config.json"), staged)
         command = [
             bwrap, "--ro-bind", "/", "/", "--tmpfs", "/home", "--tmpfs", "/root",
             "--tmpfs", "/run/user", "--tmpfs", "/tmp", "--dir", "/tmp/home",
             "--dev", "/dev", "--proc", "/proc", "--clearenv", "--tmpfs", "/run",
             "--tmpfs", "/var",
         ]
-        if args.kernel == "nanoda":
+        if args.kernel in ("nanoda", "leanchecker-paranoid"):
             command += ["--ro-bind", str(staged), config]
         command += [
             "--ro-bind", str(solution), export,
@@ -94,12 +93,17 @@ def replay(args):
             "--unshare-all", "--die-with-parent", "--new-session", "--chdir", "/tmp",
             "--", binary,
         ]
-        if args.kernel == "con-ron":
-            command += ["--verified", "--jobs=1", "--progress=1000", export]
-            return subprocess.run(command, cwd="/tmp").returncode
-        command.append(config)
-        _, hard = resource.getrlimit(resource.RLIMIT_STACK)
-        resource.setrlimit(resource.RLIMIT_STACK, (256 << 20, hard))
+        if args.kernel == "nanoda":
+            command.append(config)
+            _, hard = resource.getrlimit(resource.RLIMIT_STACK)
+            resource.setrlimit(resource.RLIMIT_STACK, (256 << 20, hard))
+        elif args.kernel == "leanchecker-paranoid":
+            command += ["--silent", "--from-export", export]
+        else:
+            stride = "1" if args.full_guest else "1000"
+            command += ["--verified", "--jobs=1", "--progress=" + stride, export]
+            if not args.full_guest:
+                return subprocess.run(command, cwd="/tmp").returncode
         process = subprocess.Popen(command, cwd="/tmp")
         consecutive_low = 0
         while process.poll() is None:
@@ -108,8 +112,8 @@ def replay(args):
             consecutive_low = consecutive_low + 1 if low else 0
             if consecutive_low >= 3:
                 for child, name in descendants(process.pid):
-                    if name == "nanoda_bin":
-                        print("Stopping nanoda at the declared RAM/swap guard.", file=sys.stderr, flush=True)
+                    if name == checker[:15]:
+                        print(f"Stopping {checker} at the declared RAM/swap guard.", file=sys.stderr, flush=True)
                         os.kill(child, signal.SIGTERM)
                         return process.wait()
             try:
@@ -121,11 +125,12 @@ def replay(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kernel", choices=("nanoda", "con-ron"), required=True)
+    parser.add_argument("--kernel", choices=("nanoda", "con-ron", "leanchecker-paranoid"), required=True)
     parser.add_argument("--toolchain", type=Path, required=True)
     parser.add_argument("--challenge", type=Path, required=True)
     parser.add_argument("--solution", type=Path, required=True)
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--full-guest", action="store_true", help="For a con-ron repeat, print every completed check and apply the guest RAM/swap guard")
     status = replay(parser.parse_args())
     return 128 - status if status < 0 else status
 

@@ -40,3 +40,19 @@ For the first con-ron run, execute the following command from the same Bash sess
 systemd-run --user --wait --pipe -p MemoryMax=11500M -p MemorySwapMax=4096M -p CPUQuota=100% \
   python3 "$RECEIPTS/recheck.py" --kernel con-ron "${args[@]}"
 ```
+
+## Full solution export with the release Lean paranoid checker
+
+The separate fresh replay of the original solution used the same release checker executable and `--silent --from-export` invocation selected by Lake. It returned 143 after a controlled SIGTERM at 7,240.509 seconds, without an acceptance or rejection. The original stock transaction supplies the prior challenge-type and allowed-axiom checks. Lean default and Lean paranoid use the Lean kernel with distinct release builds. The existing fresh default acceptance and the repository's historical paranoid transcript have their own scopes. [Checker entry point](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/LeanChecker.lean#L62-L92) · [Historical transcript](https://github.com/NousResearch/math-and-science/blob/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/receipts/E-VIII-paranoid.log)
+
+The full guest had approximately 14.6 GiB RAM and reached 19 GiB configured swap after two recorded disk-swap extensions. The checker spent 40 minutes and 1.775 seconds at 26.968426–26.968952 GiB resident plus swapped. Its service accrued 190.194 seconds of user CPU and 303.124 seconds of system CPU in that interval. Over a separate 802.555-second observation within the interval, guest full I/O stalls consumed 47.093% of wall time and the checker's threads incurred 7,802 major page faults per second. A controlled stop at this sustained paging limit preserved the input for a larger machine. At the stop, 64,716 KiB guest RAM and 3,384,656 KiB swap were available. The exact config, earlier short preparatory overlaps, resource limits, timestamps and binary hashes are recorded in `leanchecker-paranoid-full.json`.
+
+The complete checker stdout/stderr is the zero-byte `leanchecker-paranoid-full.log`. The compressed `leanchecker-paranoid-samples.jsonl.gz` contains all 10-second samples and `leanchecker-paranoid-paging.jsonl` contains the separate paging measurements. The receipt binds both measurement streams to their SHA-256 digests. A reviewer can also repeat the stock binary command using the same `args` array as above. The reproduction driver checks the emergency free-memory threshold. The separate sustained-paging criterion was a local runtime decision and is recorded in the JSON.
+
+```bash
+python3 "$RECEIPTS/recheck.py" --kernel leanchecker-paranoid "${args[@]}" --verify-only
+systemd-run --user --wait --pipe -p CPUQuota=100% \
+  python3 "$RECEIPTS/recheck.py" --kernel leanchecker-paranoid "${args[@]}"
+gzip -dc "$RECEIPTS/leanchecker-paranoid-samples.jsonl.gz" > "$EXPORTS/native-paranoid-samples.jsonl"
+python3 "$RECEIPTS/replay-window.py" "$EXPORTS/native-paranoid-samples.jsonl" --minutes 40
+```
