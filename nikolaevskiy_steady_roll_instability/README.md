@@ -52,6 +52,8 @@ The checker keeps the original rectangular domains, frequencies and Fourier orde
 
 For the 23 distinct point claims, the release digest binds the coordinates, frequencies and quoted thresholds. Fresh solves meet all six-decimal growth floors and the published roll and Bloch radius ceilings about the new centers. All twelve printed first-mode values round to the displayed five decimal places. The six extended-parameter checks establish local roll and eigenpair existence at the listed points. The archive-wide growth bounds concern the selected modes and frequencies. [Point data](data/point_witnesses_certificate.json)
 
+The optional command `python3 -S src/certify_reported_growth.py` verifies each exact rational real-part lower bound reported in the release, including the 23 point bounds. With gmpy2 installed, `--gmp --progress` gives a faster replay. The checker regenerates the full parent ledger and verifies its digest against the pinned reconstruction receipt. On 7,227 original rectangles the primary witness already reaches the historical bound. A different normalization reaches the bound on 462 more whole rectangles. For boxes 1796 and 4760 (zero-based archive indices), both closed halves of a single $q$ bisection reach the historical bound at the original frequency and Fourier order. Exact translation preserves each affine center, and containment in a uniqueness ball identifies the child and parent rolls. These fresh witnesses establish the reported inequalities on all original domains. [Historical growth-floor receipt](receipts/reported-growth-verification.json)
+
 ### Regenerating the adaptive partition
 
 ```bash

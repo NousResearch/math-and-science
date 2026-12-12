@@ -1,0 +1,60 @@
+{
+  "input_release": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "parent_commit": "abd89b0df61a29ef4da20d236c15df909bd19360",
+  "parent_receipt_sha256": "90ac4d1734f984683cb5073d321b2c5235c456972913b903d10c5d1d59700c68",
+  "checker_sha256": "4f689ec4e5fb75d526e3738b943a734ee5a590e85e6254f3b6879b97bdafd3da",
+  "command": "python3 src/certify_reported_growth.py --gmp --progress",
+  "python": "3.14.10",
+  "gmpy2": "2.3.2",
+  "results": {
+    "additional_whole": 462,
+    "exact_point_floors": 23,
+    "historical_comparisons_sha256": "1400a2d6843c9b210fbb5284d268a011ce498cd182a6b2398cf9bc18e6425266",
+    "minimum_margin": "38533/2748779069440",
+    "primary_local_sha256": "3695c6b2653d8c6dbf002c3355560b7a24adab7545bba3994a975309b9a9f228",
+    "primary_whole": 7227,
+    "q_bisections": [
+      {
+        "M": 8,
+        "N": 10,
+        "child_bounds": [
+          "4476086947/137438953472",
+          "1128975193/34359738368"
+        ],
+        "historical": "187021529/10737418240",
+        "index": 1796,
+        "q": [
+          "1473/1600",
+          "737/800"
+        ],
+        "q_mid": "2947/3200",
+        "r": [
+          "841/20000",
+          "433/10000"
+        ],
+        "sigma": "1/10"
+      },
+      {
+        "M": 6,
+        "N": 10,
+        "child_bounds": [
+          "10634859059/274877906944",
+          "41403485063/1099511627776"
+        ],
+        "historical": "227308697/21474836480",
+        "index": 4760,
+        "q": [
+          "197/200",
+          "79/80"
+        ],
+        "q_mid": "789/800",
+        "r": [
+          "489/5000",
+          "257/2500"
+        ],
+        "sigma": "1/10"
+      }
+    ],
+    "verified": 7691
+  }
+}
