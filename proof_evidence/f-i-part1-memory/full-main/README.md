@@ -1,6 +1,6 @@
 # Full F I Main build and comparison
 
-The project built all 241 local modules with one source change to the frozen F I project, the Part1 repair in this PR. The build reused 228 compiled modules whose original sources and compiled hashes were verified, plus the independently checked repaired Part1 module. Lake then built the 12 remaining modules, including Main. The SHA-256 of the resulting Main.olean is `ce4535682c7fe755f050216a717b8df991b606cffa8a2e8320e34eca3003ccea`. The unchanged 83-module deletion lower bound has separate default and paranoid Lean module receipts. [Original source and lower-bound evidence](https://github.com/NousResearch/math-and-science/tree/dfc113a1f60cceffab6321df8134bfb2e0342313/proof_evidence/replay_diagnostics/f4-sp3-sp1-instanton-elliptic-complex/numeric-dimensions)
+The project built all 241 local modules reachable from Main with one source change to the frozen F I project, the Part1 repair in this PR. The build reused 228 compiled modules whose original sources and compiled hashes were verified, plus the independently checked repaired Part1 module. Lake then built the 12 remaining modules, including Main. The SHA-256 of the resulting Main.olean is `ce4535682c7fe755f050216a717b8df991b606cffa8a2e8320e34eca3003ccea`. The unchanged 83-module deletion lower bound has separate default and paranoid Lean module receipts. [Original source and lower-bound evidence](https://github.com/NousResearch/math-and-science/tree/dfc113a1f60cceffab6321df8134bfb2e0342313/proof_evidence/replay_diagnostics/f4-sp3-sp1-instanton-elliptic-complex/numeric-dimensions)
 
 Lake's type and axiom checks matched the complete `F4Sp3Sp1InstantonComplex.main_theorem` with the unmodified repository Challenge in 177.483 s. The reference for this comparison is the actual [frozen Challenge](https://github.com/NousResearch/math-and-science/blob/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex/Challenge.lean). It differs from the small reference fixture that tests only the Part1 statement. The full comparison allowed Classical.choice, Quot.sound and propext. The Part1-only project retains the frozen version of the separate private proof changed by [PR #3](https://github.com/NousResearch/math-and-science/pull/3).
 
@@ -11,9 +11,22 @@ Lake's type and axiom checks matched the complete `F4Sp3Sp1InstantonComplex.main
 
 The build receipt binds all 241 compiled modules. The compressed log archive contains the 12 commands that built on the 229 verified cached modules. The comparison receipt records the actual export commands, source hashes, output hashes and type comparison. The export log files are empty because the structured export was captured on standard output.
 
-The standard Linux comparator accepted the complete Part1-only solution in its nanoda and Lean paranoid configurations. The records bind the configuration and the exact export. [Nanoda acceptance](full-stock-nanoda.json) · [Lean paranoid acceptance](full-stock-lean-paranoid.json)
+## Complete stock comparator on the Part1-only Main
 
-A separate full build combines this source change with PR #3. [Build, original Challenge comparison and private proof identification](with-pr3/README.md)
+The standard Linux paranoid comparator ran all seven invocations on the complete 550,480,114-byte Part1-only solution. Its driver exited 1 after 14,065.441 seconds of wall time, including 2,089.819 seconds paused for two other recorded checks. The last driver diagnostic named lean4lean. [Terminal excerpt](full-lake-paranoid-excerpt.log) · [Complete compressed transcript](full-lake-paranoid.log.gz) · [Machine-readable commands, digests, timing and individual results](full-comparison.json)
+
+| Configuration | Invocations | Result on this full export |
+|---|---:|---|
+| nanoda | 2 | Both accepted. |
+| Lean paranoid | 1 | Accepted. |
+| lean4lean | 1 | Reported deep recursion in the original private `RelQ.val_enrich` proof. |
+| con-leche | 1 | Stopped individually after sustained paging. |
+| con-ron | 1 | Stopped individually at the resource budget. |
+| Lean default | 1 | Accepted. |
+
+The two multi-worker checks that ended at resource limits have no kernel verdict. Con-leche ran for 1,700.366 seconds. During its final 900.644-second window, resident plus swapped memory stayed between 23.82 and 24.55 GiB. The guest spent 72.23% of that time stalled on I/O, and the checker incurred about 17,375 major page faults per second. Con-ron ran for 2,707.482 seconds and was still doing useful work when it reached its 45-minute budget. Its working set ranged from 19.24 to 21.07 GiB in the final 901.021 seconds. In both cases the monitor signaled only that checker and Lake continued. The raw driver prints a rejection when the subprocess exits after a signal.
+
+The separate single-worker con-ron run on the same Part1-only bytes exhausted reduction fuel at the original `RelQ.val_enrich` helper after 418.893 seconds. With the PR #3 helper also applied, single-worker con-ron accepted all 67,014 declarations in the complete export. [Combined build and checker evidence](with-pr3/README.md)
 
 ## Which proofs the exports contain
 

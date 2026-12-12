@@ -521,8 +521,8 @@
           "MESSAGE": "eight-fi-part1-full-con-ron.service: Consumed 6min 57.170s CPU time, 10.6G memory peak."
         }
       ],
-      "published_output": "full-con-ron-excerpt.log",
       "excerpt_recipe": "First two lines, phase summaries, then final twelve raw lines. Full SHA-256 covers all raw bytes.",
+      "published_output": "full-con-ron-excerpt.log",
       "measurements": {
         "full-con-ron-resources.jsonl.gz": {
           "compressed_sha256": "aa0e7ddba3346ab8fca7c5e19fac07e37b756b28c38d05c67d80fd730de99db1",
@@ -533,6 +533,1022 @@
           "compressed_sha256": "16d69bd8ca6a85be6b3636c60f9702a11ebd62b53555afb16c15c06b34c00b6d",
           "raw_sha256": "be3f11897b5376276ad69610534c03dc4e70acc419a26c2927b35234d9079d1c",
           "samples": 42
+        }
+      }
+    },
+    "lake-paranoid": {
+      "operation": "lake-paranoid",
+      "variant": "part1",
+      "original_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+      "variant_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+      "source_blobs_checked": 254,
+      "target": "F4Sp3Sp1InstantonComplex.main_theorem",
+      "command": [
+        "/opt/audit/lean/bin/lake",
+        "comparator",
+        "--challenge-from-export",
+        "/opt/audit/eight/fi/original-main/challenge.ndjson",
+        "--solution-from-export",
+        "/opt/audit/eight/fi/part1-main/solution.ndjson",
+        "--paranoid"
+      ],
+      "began_utc": "2026-12-12T15:26:01.673880+00:00",
+      "ended_utc": "2026-12-12T19:20:27.406672+00:00",
+      "elapsed_s": 14065.441,
+      "exit": 1,
+      "log_sha256": "7fa95dc4649e397dc7da30ff6a975727af26cc6ae5e8304fd2c9b062d7d8e3c7",
+      "project_config_sha256": "48b57c3ea52bfb97517abee098d02a5e8648b5b4a1231cb3f6f8058940a4c2ac",
+      "checked_release_binaries_sha256": {
+        "lake": "3c36a30874edda465d5c0ca9da80d738cb9162bae54bd8d6395b8217fd89503e",
+        "lean": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+        "leanexport": "51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2",
+        "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8"
+      },
+      "source_variant": "Original commit with the independently checked one-file Part1 overlay",
+      "part1_sha256": "963178a2e087490aeedc5255f0affbe48a2977f520c23c9bbe67acc6819684fb",
+      "launch": {
+        "phase": "lake-paranoid",
+        "variant": "part1",
+        "source_base": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+        "root": "F4Sp3Sp1InstantonComplex.main_theorem",
+        "command": [
+          "/opt/audit/lean/bin/lake",
+          "comparator",
+          "--challenge-from-export",
+          "/opt/audit/eight/fi/original-main/challenge.ndjson",
+          "--solution-from-export",
+          "/opt/audit/eight/fi/part1-main/solution.ndjson",
+          "--paranoid"
+        ],
+        "project_config_sha256": "48b57c3ea52bfb97517abee098d02a5e8648b5b4a1231cb3f6f8058940a4c2ac",
+        "release_binaries": {
+          "lake": "3c36a30874edda465d5c0ca9da80d738cb9162bae54bd8d6395b8217fd89503e",
+          "lean": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+          "leanexport": "51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2",
+          "leanchecker": "525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c",
+          "leanchecker-paranoid": "75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f",
+          "nanoda_bin": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+          "lean4lean": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+          "con-leche": "1e65ffc8b0b3028741ed18750b6938d3a0eb11f67ae42aea4bcea85ecbb3bd8f",
+          "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8"
+        },
+        "challenge_sha256": "cb924bb6b5ac40e0d3ff9ebd11dab9d2ad4f0edc86964e198fbe19b7d8921367",
+        "solution_sha256": "2071a2cafde9a399500df642e6d7e3e431fc26f14223122c25c39b206ec1b84f",
+        "started": "2026-12-12T15:26:01.673880+00:00"
+      },
+      "raw_output_sha256": "7fa95dc4649e397dc7da30ff6a975727af26cc6ae5e8304fd2c9b062d7d8e3c7",
+      "raw_output_bytes": 21843,
+      "systemd_accounting": [
+        {
+          "__REALTIME_TIMESTAMP": "1797103227436715",
+          "UNIT_RESULT": "exit-code",
+          "MESSAGE": "eight-fi-part1-full-lake-paranoid.service: Failed with result 'exit-code'."
+        },
+        {
+          "__REALTIME_TIMESTAMP": "1797103227436842",
+          "CPU_USAGE_NSEC": "20674405186000",
+          "MEMORY_PEAK": "15310159872",
+          "MEMORY_SWAP_PEAK": "14001188864",
+          "MESSAGE": "eight-fi-part1-full-lake-paranoid.service: Consumed 5h 44min 34.405s CPU time, 14.2G memory peak, 13G memory swap peak."
+        }
+      ],
+      "excerpt_recipe": "First two lines, stock checker dispatches and verdicts, two lines immediately preceding each rejection, and final twelve lines in original order. Full SHA-256 covers all raw bytes.",
+      "complete_transcript": {
+        "file": "full-lake-paranoid.log.gz",
+        "compressed_sha256": "b253b5a9328a57d4803049450d268f9015be923bdd9f432b107b2be4f0e98e08",
+        "raw_sha256": "7fa95dc4649e397dc7da30ff6a975727af26cc6ae5e8304fd2c9b062d7d8e3c7"
+      },
+      "published_output": "full-lake-paranoid-excerpt.log",
+      "measurements": {
+        "full-lake-paranoid-resources.jsonl.gz": {
+          "compressed_sha256": "63423243df758a458826ee58dc30dca0e2ad963841c0e7f0894538cfbe3c95f9",
+          "raw_sha256": "7d2113c8ce016223cd3b29527cbc4dd7f26fd6f7ce60f53068bf6b27a7a4097f",
+          "samples": 1199
+        },
+        "full-lake-paranoid-process-pressure.jsonl.gz": {
+          "compressed_sha256": "0d28556e3c7cd8632c3cfd015b177840db924741e828dcb0a2113201e2d9844f",
+          "raw_sha256": "3865d29408873b72c44caeb207e120ab8e7307a0e751272a62d619bfd9bf7eb1",
+          "samples": 1198
+        }
+      },
+      "paging_stopped_dispatches": [
+        {
+          "pid": 48605,
+          "start_ticks": 3151046,
+          "exe": "/opt/audit/lean/bin/con-leche",
+          "argv": [
+            "/opt/audit/lean/bin/con-leche",
+            "/opt/audit/eight/fi/part1-main/solution.ndjson"
+          ],
+          "source": "lake-paranoid-process-pressure.jsonl",
+          "source_window": "stock-paging-window-48605.jsonl",
+          "window_sha256": "3ffeead289c89441782abd0d60a389217a097a7a053066d8c576ab154f265f67",
+          "samples": 91,
+          "thresholds": {
+            "window_s": 900,
+            "minimum_swap_kib": 4194304,
+            "maximum_available_kib": 524288,
+            "maximum_working_set_range_fraction": 0.03,
+            "maximum_user_core_quota_fraction": 0.15,
+            "minimum_full_io_stall_fraction": 0.6,
+            "minimum_checker_major_faults_per_s": 1000,
+            "stock_cpu_quota_cores": 4
+          },
+          "began": "2026-12-12T17:56:31.789435+00:00",
+          "ended": "2026-12-12T18:11:32.433537+00:00",
+          "seconds": 900.644,
+          "unchanged_driver_bytes": 21620,
+          "guest_physical_kib": 15330060,
+          "working_set_min_kib": 24980808,
+          "working_set_max_kib": 25742884,
+          "working_set_range_fraction": 0.02960336534166102,
+          "minimum_checker_swap_kib": 12771260,
+          "max_available_kib": 79376,
+          "user_cores": 0.39026591110532854,
+          "user_quota_fraction": 0.09756647777633214,
+          "full_io_stall_fraction": 0.7222506503337395,
+          "checker_major_faults_per_second": 17374.86969422873,
+          "signal": "SIGTERM to this identified checker only; allow the unmodified Lake driver to continue.",
+          "criterion": "multithreaded paging plateau",
+          "dispatch_wall_seconds": 1700.366,
+          "window_swap_gain_kib": 342028,
+          "signal_sent_utc": "2026-12-12T18:11:33.209657+00:00",
+          "published_window": {
+            "file": "stock-paging-window-48605.jsonl.gz",
+            "compressed_sha256": "f3e5fdaf867fc1137c06c7cb4d0bac096bde7a57eb9cc4fef8965f84df9245e1",
+            "raw_sha256": "3ffeead289c89441782abd0d60a389217a097a7a053066d8c576ab154f265f67"
+          }
+        },
+        {
+          "pid": 48759,
+          "start_ticks": 3321611,
+          "exe": "/opt/audit/lean/bin/con-ron",
+          "argv": [
+            "/opt/audit/lean/bin/con-ron",
+            "/opt/audit/eight/fi/part1-main/solution.ndjson"
+          ],
+          "source": "lake-paranoid-process-pressure.jsonl",
+          "source_window": "stock-paging-window-48759.jsonl",
+          "window_sha256": "ba2e3388a88baa9568861bf305d390b3567f6e92476e29e9ff70d4239dc03034",
+          "samples": 91,
+          "thresholds": {
+            "minimum_dispatch_wall_s": 2700,
+            "confirmation_window_s": 900,
+            "minimum_working_set_kib_exclusive": 15330060,
+            "minimum_checker_swap_kib": 4194304,
+            "minimum_dispatch_swap_growth_kib": 1048576,
+            "maximum_guest_available_kib": 524288,
+            "required_driver_bytes_changed": 0
+          },
+          "began": "2026-12-12T18:41:44.023654+00:00",
+          "ended": "2026-12-12T18:56:45.044933+00:00",
+          "seconds": 901.021,
+          "unchanged_driver_bytes": 21694,
+          "guest_physical_kib": 15330060,
+          "working_set_min_kib": 20173528,
+          "working_set_max_kib": 22090068,
+          "working_set_range_fraction": 0.08676025804900193,
+          "minimum_checker_swap_kib": 7536100,
+          "max_available_kib": 445052,
+          "user_cores": 1.7870357197070283,
+          "user_quota_fraction": 0.4467589299267571,
+          "full_io_stall_fraction": 0.17615917135242787,
+          "checker_major_faults_per_second": 37346.36710892574,
+          "signal": "SIGTERM to this identified checker only; allow the unmodified Lake driver to continue.",
+          "criterion": "45-minute individual dispatch budget with persistent resource pressure",
+          "dispatch_wall_seconds": 2707.482,
+          "window_swap_gain_kib": 781120,
+          "first_dispatch_sample": {
+            "utc": "2026-12-12T18:11:42.439097+00:00",
+            "swap_kib": 0,
+            "log_bytes": 21694
+          },
+          "dispatch_swap_gain_kib": 9132840,
+          "signal_sent_utc": "2026-12-12T18:56:46.025723+00:00",
+          "published_window": {
+            "file": "stock-paging-window-48759.jsonl.gz",
+            "compressed_sha256": "11cec07635046dc9cc3aa14e37e8c656e330e5a08e71fa4bb812e9eba9799ade",
+            "raw_sha256": "ba2e3388a88baa9568861bf305d390b3567f6e92476e29e9ff70d4239dc03034"
+          }
+        }
+      ],
+      "cpu_quota_transitions": [
+        {
+          "unit": "eight-fi-part1-full-lake-paranoid",
+          "reason": "The focused comparator exited, the dedicated guest has five online CPUs, the second nanoda process is active, and measured RAM and swap headroom permit parallel work.",
+          "command": [
+            "sudo",
+            "systemctl",
+            "set-property",
+            "--runtime",
+            "eight-fi-part1-full-lake-paranoid",
+            "CPUQuota=400%"
+          ],
+          "before": {
+            "utc": "2026-12-12T17:37:06.484120+00:00",
+            "mono": 31144.107357372,
+            "cpu_max": "160000 100000",
+            "cpu_stat": {
+              "usage_usec": "6468858370",
+              "user_usec": "6129544739",
+              "system_usec": "339313630",
+              "nice_usec": "0",
+              "nr_periods": "57759",
+              "nr_throttled": "11586",
+              "throttled_usec": "2778505202",
+              "nr_bursts": "0",
+              "burst_usec": "0"
+            },
+            "frozen": "0",
+            "members": {
+              "40927": {
+                "name": "python3",
+                "argv": [
+                  "/usr/bin/python3",
+                  "/opt/audit/eight/guest-fi-fullcheck.py",
+                  "lake-paranoid",
+                  "part1"
+                ],
+                "start_ticks": 2327885
+              },
+              "40929": {
+                "name": "lake",
+                "argv": [
+                  "/opt/audit/lean/bin/lake",
+                  "comparator",
+                  "--challenge-from-export",
+                  "/opt/audit/eight/fi/original-main/challenge.ndjson",
+                  "--solution-from-export",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "--paranoid"
+                ],
+                "start_ticks": 2327958
+              },
+              "48333": {
+                "name": "bwrap",
+                "argv": [
+                  "/usr/bin/bwrap",
+                  "--ro-bind",
+                  "/",
+                  "/",
+                  "--tmpfs",
+                  "/home",
+                  "--tmpfs",
+                  "/root",
+                  "--tmpfs",
+                  "/run/user",
+                  "--tmpfs",
+                  "/tmp",
+                  "--dir",
+                  "/tmp/home",
+                  "--dev",
+                  "/dev",
+                  "--proc",
+                  "/proc",
+                  "--clearenv",
+                  "--tmpfs",
+                  "/run",
+                  "--tmpfs",
+                  "/var",
+                  "--ro-bind",
+                  "/tmp/tmp.XXq7Ja3D",
+                  "/tmp/tmp.XXq7Ja3D",
+                  "--ro-bind",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "--ro-bind",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "--ro-bind",
+                  "/opt/audit/lean",
+                  "/opt/audit/lean",
+                  "--setenv",
+                  "LEAN_ABORT_ON_PANIC",
+                  "1",
+                  "--setenv",
+                  "HOME",
+                  "/tmp/home",
+                  "--unshare-all",
+                  "--die-with-parent",
+                  "--new-session",
+                  "--chdir",
+                  "/tmp",
+                  "--",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/tmp/tmp.XXq7Ja3D"
+                ],
+                "start_ticks": 3013587
+              },
+              "48334": {
+                "name": "bwrap",
+                "argv": [
+                  "/usr/bin/bwrap",
+                  "--ro-bind",
+                  "/",
+                  "/",
+                  "--tmpfs",
+                  "/home",
+                  "--tmpfs",
+                  "/root",
+                  "--tmpfs",
+                  "/run/user",
+                  "--tmpfs",
+                  "/tmp",
+                  "--dir",
+                  "/tmp/home",
+                  "--dev",
+                  "/dev",
+                  "--proc",
+                  "/proc",
+                  "--clearenv",
+                  "--tmpfs",
+                  "/run",
+                  "--tmpfs",
+                  "/var",
+                  "--ro-bind",
+                  "/tmp/tmp.XXq7Ja3D",
+                  "/tmp/tmp.XXq7Ja3D",
+                  "--ro-bind",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "--ro-bind",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "--ro-bind",
+                  "/opt/audit/lean",
+                  "/opt/audit/lean",
+                  "--setenv",
+                  "LEAN_ABORT_ON_PANIC",
+                  "1",
+                  "--setenv",
+                  "HOME",
+                  "/tmp/home",
+                  "--unshare-all",
+                  "--die-with-parent",
+                  "--new-session",
+                  "--chdir",
+                  "/tmp",
+                  "--",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/tmp/tmp.XXq7Ja3D"
+                ],
+                "start_ticks": 3013588
+              },
+              "48335": {
+                "name": "nanoda_bin",
+                "argv": [
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/tmp/tmp.XXq7Ja3D"
+                ],
+                "start_ticks": 3013588
+              }
+            },
+            "mem_kib": {
+              "MemAvailable": 9827268,
+              "SwapFree": 19863644
+            },
+            "guest_io_pressure": [
+              "some avg10=0.00 avg60=0.01 avg300=0.00 total=4600915953",
+              "full avg10=0.00 avg60=0.01 avg300=0.00 total=4590954294"
+            ]
+          },
+          "after": {
+            "utc": "2026-12-12T17:37:06.513019+00:00",
+            "mono": 31144.136167166,
+            "cpu_max": "400000 100000",
+            "cpu_stat": {
+              "usage_usec": "6468938153",
+              "user_usec": "6129624523",
+              "system_usec": "339313630",
+              "nice_usec": "0",
+              "nr_periods": "57760",
+              "nr_throttled": "11587",
+              "throttled_usec": "2778739954",
+              "nr_bursts": "0",
+              "burst_usec": "0"
+            },
+            "frozen": "0",
+            "members": {
+              "40927": {
+                "name": "python3",
+                "argv": [
+                  "/usr/bin/python3",
+                  "/opt/audit/eight/guest-fi-fullcheck.py",
+                  "lake-paranoid",
+                  "part1"
+                ],
+                "start_ticks": 2327885
+              },
+              "40929": {
+                "name": "lake",
+                "argv": [
+                  "/opt/audit/lean/bin/lake",
+                  "comparator",
+                  "--challenge-from-export",
+                  "/opt/audit/eight/fi/original-main/challenge.ndjson",
+                  "--solution-from-export",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "--paranoid"
+                ],
+                "start_ticks": 2327958
+              },
+              "48333": {
+                "name": "bwrap",
+                "argv": [
+                  "/usr/bin/bwrap",
+                  "--ro-bind",
+                  "/",
+                  "/",
+                  "--tmpfs",
+                  "/home",
+                  "--tmpfs",
+                  "/root",
+                  "--tmpfs",
+                  "/run/user",
+                  "--tmpfs",
+                  "/tmp",
+                  "--dir",
+                  "/tmp/home",
+                  "--dev",
+                  "/dev",
+                  "--proc",
+                  "/proc",
+                  "--clearenv",
+                  "--tmpfs",
+                  "/run",
+                  "--tmpfs",
+                  "/var",
+                  "--ro-bind",
+                  "/tmp/tmp.XXq7Ja3D",
+                  "/tmp/tmp.XXq7Ja3D",
+                  "--ro-bind",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "--ro-bind",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "--ro-bind",
+                  "/opt/audit/lean",
+                  "/opt/audit/lean",
+                  "--setenv",
+                  "LEAN_ABORT_ON_PANIC",
+                  "1",
+                  "--setenv",
+                  "HOME",
+                  "/tmp/home",
+                  "--unshare-all",
+                  "--die-with-parent",
+                  "--new-session",
+                  "--chdir",
+                  "/tmp",
+                  "--",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/tmp/tmp.XXq7Ja3D"
+                ],
+                "start_ticks": 3013587
+              },
+              "48334": {
+                "name": "bwrap",
+                "argv": [
+                  "/usr/bin/bwrap",
+                  "--ro-bind",
+                  "/",
+                  "/",
+                  "--tmpfs",
+                  "/home",
+                  "--tmpfs",
+                  "/root",
+                  "--tmpfs",
+                  "/run/user",
+                  "--tmpfs",
+                  "/tmp",
+                  "--dir",
+                  "/tmp/home",
+                  "--dev",
+                  "/dev",
+                  "--proc",
+                  "/proc",
+                  "--clearenv",
+                  "--tmpfs",
+                  "/run",
+                  "--tmpfs",
+                  "/var",
+                  "--ro-bind",
+                  "/tmp/tmp.XXq7Ja3D",
+                  "/tmp/tmp.XXq7Ja3D",
+                  "--ro-bind",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "/opt/audit/eight/fi/part1-main/solution.ndjson",
+                  "--ro-bind",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "--ro-bind",
+                  "/opt/audit/lean",
+                  "/opt/audit/lean",
+                  "--setenv",
+                  "LEAN_ABORT_ON_PANIC",
+                  "1",
+                  "--setenv",
+                  "HOME",
+                  "/tmp/home",
+                  "--unshare-all",
+                  "--die-with-parent",
+                  "--new-session",
+                  "--chdir",
+                  "/tmp",
+                  "--",
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/tmp/tmp.XXq7Ja3D"
+                ],
+                "start_ticks": 3013588
+              },
+              "48335": {
+                "name": "nanoda_bin",
+                "argv": [
+                  "/opt/audit/lean/bin/nanoda_bin",
+                  "/tmp/tmp.XXq7Ja3D"
+                ],
+                "start_ticks": 3013588
+              }
+            },
+            "mem_kib": {
+              "MemAvailable": 9821400,
+              "SwapFree": 19863644
+            },
+            "guest_io_pressure": [
+              "some avg10=0.00 avg60=0.01 avg300=0.00 total=4600916017",
+              "full avg10=0.00 avg60=0.01 avg300=0.00 total=4590954294"
+            ]
+          },
+          "guard": "Existing per-10-second headroom guard uses three consecutive samples below 384 MiB available RAM and 1 GiB swap. The independent sustained-paging guard remains active. No checker executable, options, input, worker flag or process was restarted."
+        }
+      ],
+      "concurrent_read_only_archive": {
+        "read_copy_utc_start": "2026-12-12T17:36:26.005843+00:00",
+        "read_copy_utc_end": "2026-12-12T17:36:28.793632+00:00",
+        "guest_read_priority": "idle I/O and nice 19"
+      },
+      "stock_dispatches": [
+        {
+          "ordinal": 1,
+          "kernel": "nanoda",
+          "stock_report": "accepts",
+          "outcome": "accepted"
+        },
+        {
+          "ordinal": 2,
+          "kernel": "Lean paranoid",
+          "stock_report": "accepts",
+          "outcome": "accepted"
+        },
+        {
+          "ordinal": 3,
+          "kernel": "lean4lean",
+          "stock_report": "rejected",
+          "diagnostics": [
+            "uncaught exception: at _private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.val_enrich: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit"
+          ],
+          "outcome": "stock checker rejected"
+        },
+        {
+          "ordinal": 4,
+          "kernel": "nanoda",
+          "stock_report": "accepts",
+          "outcome": "accepted"
+        },
+        {
+          "ordinal": 5,
+          "kernel": "con-leche",
+          "stock_report": "rejected",
+          "outcome": "resource-limited, no kernel verdict"
+        },
+        {
+          "ordinal": 6,
+          "kernel": "con-ron",
+          "stock_report": "rejected",
+          "outcome": "resource-limited, no kernel verdict"
+        },
+        {
+          "ordinal": 7,
+          "kernel": "Lean default",
+          "stock_report": "accepts",
+          "outcome": "accepted"
+        }
+      ],
+      "coordinated_exclusive_interval": {
+        "unit": "eight-fi-part1-full-lake-paranoid",
+        "created_utc": "2026-12-12T16:26:18.691073+00:00",
+        "paused_observers": [
+          {
+            "pid": 40751,
+            "ticks": 2277989,
+            "cmd": [
+              "sh",
+              "/opt/audit/eight/fi-part1/final-checks.sh"
+            ]
+          },
+          {
+            "pid": 40775,
+            "ticks": 2281006,
+            "cmd": [
+              "python3",
+              "/opt/audit/eight/fi-part1/watch-finals.py"
+            ]
+          },
+          {
+            "pid": 40928,
+            "ticks": 2327891,
+            "cmd": [
+              "python3",
+              "/opt/audit/eight/guard-unit.py",
+              "eight-fi-part1-full-lake-paranoid",
+              "/opt/audit/eight/fi/part1-main/lake-paranoid-resources.jsonl"
+            ]
+          }
+        ],
+        "restore": "systemctl thaw the stock unit and send SIGCONT only to the registered original observer PIDs with identical start times and command lines.",
+        "stock_log_at_request": "Running nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean paranoid kernel on solution\nLean paranoid kernel accepts the solution\nRunning lean4lean kernel on solution\n",
+        "memory_at_request": {
+          "MemAvailable": 13673348,
+          "SwapFree": 19863132
+        },
+        "charged_at_request": 1601589248,
+        "cpu_at_request": {
+          "usage_usec": 4218901828,
+          "user_usec": 3969400799,
+          "system_usec": 249501029,
+          "nice_usec": 0,
+          "nr_periods": 36174,
+          "nr_throttled": 10036,
+          "throttled_usec": 2407345361,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "frozen_utc": "2026-12-12T16:26:18.708058+00:00",
+        "frozen_monotonic": 26896.331199712,
+        "cpu_frozen": {
+          "usage_usec": 4218917967,
+          "user_usec": 3969409234,
+          "system_usec": 249508732,
+          "nice_usec": 0,
+          "nr_periods": 36175,
+          "nr_throttled": 10036,
+          "throttled_usec": 2407345361,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "cgroup_frozen": {
+          "populated": "1",
+          "frozen": "1"
+        },
+        "stock_log_at_freeze": "Running nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean paranoid kernel on solution\nLean paranoid kernel accepts the solution\nRunning lean4lean kernel on solution\n",
+        "frozen_members": [
+          {
+            "pid": 40927,
+            "ticks": 2327885,
+            "cmd": [
+              "/usr/bin/python3",
+              "/opt/audit/eight/guest-fi-fullcheck.py",
+              "lake-paranoid",
+              "part1"
+            ]
+          },
+          {
+            "pid": 40929,
+            "ticks": 2327958,
+            "cmd": [
+              "/opt/audit/lean/bin/lake",
+              "comparator",
+              "--challenge-from-export",
+              "/opt/audit/eight/fi/original-main/challenge.ndjson",
+              "--solution-from-export",
+              "/opt/audit/eight/fi/part1-main/solution.ndjson",
+              "--paranoid"
+            ]
+          },
+          {
+            "pid": 47703,
+            "ticks": 2679323,
+            "cmd": [
+              "/usr/bin/bwrap",
+              "--ro-bind",
+              "/",
+              "/",
+              "--tmpfs",
+              "/home",
+              "--tmpfs",
+              "/root",
+              "--tmpfs",
+              "/run/user",
+              "--tmpfs",
+              "/tmp",
+              "--dir",
+              "/tmp/home",
+              "--dev",
+              "/dev",
+              "--proc",
+              "/proc",
+              "--clearenv",
+              "--tmpfs",
+              "/run",
+              "--tmpfs",
+              "/var",
+              "--ro-bind",
+              "/tmp/tmp.XXTKZG6Y",
+              "/tmp/tmp.XXTKZG6Y",
+              "--ro-bind",
+              "/opt/audit/eight/fi/part1-main/solution.ndjson",
+              "/opt/audit/eight/fi/part1-main/solution.ndjson",
+              "--ro-bind",
+              "/opt/audit/lean/bin/lean4lean",
+              "/opt/audit/lean/bin/lean4lean",
+              "--ro-bind",
+              "/opt/audit/lean",
+              "/opt/audit/lean",
+              "--setenv",
+              "LEAN_ABORT_ON_PANIC",
+              "1",
+              "--setenv",
+              "HOME",
+              "/tmp/home",
+              "--unshare-all",
+              "--die-with-parent",
+              "--new-session",
+              "--chdir",
+              "/tmp",
+              "--",
+              "/opt/audit/lean/bin/lean4lean",
+              "--import",
+              "/opt/audit/eight/fi/part1-main/solution.ndjson"
+            ]
+          },
+          {
+            "pid": 47704,
+            "ticks": 2679324,
+            "cmd": [
+              "/usr/bin/bwrap",
+              "--ro-bind",
+              "/",
+              "/",
+              "--tmpfs",
+              "/home",
+              "--tmpfs",
+              "/root",
+              "--tmpfs",
+              "/run/user",
+              "--tmpfs",
+              "/tmp",
+              "--dir",
+              "/tmp/home",
+              "--dev",
+              "/dev",
+              "--proc",
+              "/proc",
+              "--clearenv",
+              "--tmpfs",
+              "/run",
+              "--tmpfs",
+              "/var",
+              "--ro-bind",
+              "/tmp/tmp.XXTKZG6Y",
+              "/tmp/tmp.XXTKZG6Y",
+              "--ro-bind",
+              "/opt/audit/eight/fi/part1-main/solution.ndjson",
+              "/opt/audit/eight/fi/part1-main/solution.ndjson",
+              "--ro-bind",
+              "/opt/audit/lean/bin/lean4lean",
+              "/opt/audit/lean/bin/lean4lean",
+              "--ro-bind",
+              "/opt/audit/lean",
+              "/opt/audit/lean",
+              "--setenv",
+              "LEAN_ABORT_ON_PANIC",
+              "1",
+              "--setenv",
+              "HOME",
+              "/tmp/home",
+              "--unshare-all",
+              "--die-with-parent",
+              "--new-session",
+              "--chdir",
+              "/tmp",
+              "--",
+              "/opt/audit/lean/bin/lean4lean",
+              "--import",
+              "/opt/audit/eight/fi/part1-main/solution.ndjson"
+            ]
+          },
+          {
+            "pid": 47705,
+            "ticks": 2679324,
+            "cmd": [
+              "/opt/audit/lean/bin/lean4lean",
+              "--import",
+              "/opt/audit/eight/fi/part1-main/solution.ndjson"
+            ]
+          }
+        ],
+        "combined_supervisor_exit": 0,
+        "combined_finished_utc": "2026-12-12T16:47:00.031789+00:00",
+        "cpu_before_thaw": {
+          "usage_usec": 4218917967,
+          "user_usec": 3969409234,
+          "system_usec": 249508732,
+          "nice_usec": 0,
+          "nr_periods": 36177,
+          "nr_throttled": 10036,
+          "throttled_usec": 2407345361,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "working_set_before_thaw": {
+          "MemAvailable": 13783212,
+          "SwapFree": 19862876
+        },
+        "thawed_utc": "2026-12-12T16:47:00.201919+00:00",
+        "thawed_monotonic": 28137.825426681,
+        "cpu_after_restore": {
+          "usage_usec": 4218958453,
+          "user_usec": 3969422416,
+          "system_usec": 249536037,
+          "nice_usec": 0,
+          "nr_periods": 36178,
+          "nr_throttled": 10036,
+          "throttled_usec": 2407345361,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "cgroup_after_restore": {
+          "populated": "1",
+          "frozen": "0"
+        },
+        "paused_wall_seconds": 1241.494
+      },
+      "driver_wall_seconds_excluding_freeze": 11975.622,
+      "focused_stock_overlap": {
+        "created_utc": "2026-12-12T17:17:29.657104+00:00",
+        "full_unit": "eight-fi-part1-full-lake-paranoid",
+        "focused_unit": "eight-fi-part1-candidate-stock",
+        "full_at_start": {
+          "memory": 913141760,
+          "swap": 20369408,
+          "cpu": {
+            "usage_usec": "6047372271",
+            "user_usec": "5712206653",
+            "system_usec": "335165617",
+            "nice_usec": "0",
+            "nr_periods": "54472",
+            "nr_throttled": "10038",
+            "throttled_usec": "2407394319",
+            "nr_bursts": "0",
+            "burst_usec": "0"
+          },
+          "frozen": "0"
+        },
+        "initial_guest": {
+          "MemAvailable": 14180085760,
+          "SwapFree": 20340109312
+        },
+        "held": [
+          {
+            "pid": 40751,
+            "start_ticks": 2277989,
+            "argv": [
+              "sh",
+              "/opt/audit/eight/fi-part1/final-checks.sh"
+            ]
+          },
+          {
+            "pid": 40928,
+            "start_ticks": 2327891,
+            "argv": [
+              "python3",
+              "/opt/audit/eight/guard-unit.py",
+              "eight-fi-part1-full-lake-paranoid",
+              "/opt/audit/eight/fi/part1-main/lake-paranoid-resources.jsonl"
+            ]
+          },
+          {
+            "pid": 40775,
+            "start_ticks": 2281006,
+            "argv": [
+              "python3",
+              "/opt/audit/eight/fi-part1/watch-finals.py"
+            ]
+          }
+        ],
+        "settings": "One CPU at nice 10, CPUWeight=5, IOWeight=5. Freeze the full group before it exceeds 2 GiB, or if available RAM falls below 5 GiB. Guaranteed thaw and observer restoration on coordinator exit.",
+        "focus_launched": "2026-12-12T17:17:29.658145+00:00",
+        "focus_command": [
+          "python3",
+          "/opt/audit/eight/guarded-phase.py",
+          "eight-fi-part1-candidate-stock",
+          "/opt/audit/eight/fi-part1/candidate-stock-resources.jsonl",
+          "100%",
+          "nice",
+          "-n",
+          "10",
+          "python3",
+          "/opt/audit/eight/guest-fi-subtargets.py",
+          "candidate-stock"
+        ],
+        "pre_freeze_utc": "2026-12-12T17:20:52.418664+00:00",
+        "before_freeze": {
+          "main": {
+            "memory": 2248155136,
+            "swap": 20361216,
+            "cpu": {
+              "usage_usec": "6267667869",
+              "user_usec": "5930541308",
+              "system_usec": "337126561",
+              "nice_usec": "0",
+              "nr_periods": "56500",
+              "nr_throttled": "10329",
+              "throttled_usec": "2477049287",
+              "nr_bursts": "0",
+              "burst_usec": "0"
+            },
+            "frozen": "0"
+          },
+          "focus": {
+            "memory": 2227601408,
+            "swap": 0,
+            "cpu": {
+              "usage_usec": "202409491",
+              "user_usec": "194920120",
+              "system_usec": "7489371",
+              "nice_usec": "198424000",
+              "nr_periods": "2027",
+              "nr_throttled": "941",
+              "throttled_usec": "276621122",
+              "nr_bursts": "0",
+              "burst_usec": "0"
+            },
+            "frozen": "0"
+          },
+          "system": {
+            "MemAvailable": 11330629632,
+            "SwapFree": 20340371456
+          }
+        },
+        "freeze_utc": "2026-12-12T17:20:52.495875+00:00",
+        "freeze_mono": 30170.119017468,
+        "frozen_main": {
+          "memory": 2254266368,
+          "swap": 20361216,
+          "cpu": {
+            "usage_usec": "6267722953",
+            "user_usec": "5930596391",
+            "system_usec": "337126561",
+            "nice_usec": "0",
+            "nr_periods": "56501",
+            "nr_throttled": "10330",
+            "throttled_usec": "2477279426",
+            "nr_bursts": "0",
+            "burst_usec": "0"
+          },
+          "frozen": "1"
+        },
+        "supervisor_done": "2026-12-12T17:35:00.770003+00:00",
+        "supervisor_exit": 0,
+        "full_at_end": {
+          "memory": 2256543744,
+          "swap": 20361216,
+          "cpu": {
+            "usage_usec": "6267723202",
+            "user_usec": "5930596640",
+            "system_usec": "337126561",
+            "nice_usec": "0",
+            "nr_periods": "56503",
+            "nr_throttled": "10330",
+            "throttled_usec": "2477279426",
+            "nr_bursts": "0",
+            "burst_usec": "0"
+          },
+          "frozen": "1"
+        },
+        "guest_at_end": {
+          "MemAvailable": 13376643072,
+          "SwapFree": 20340371456
+        },
+        "frozen_seconds": 848.325,
+        "thawed_utc": "2026-12-12T17:35:00.821065+00:00",
+        "restored_utc": "2026-12-12T17:35:00.821073+00:00",
+        "main_after_restore": {
+          "memory": 2256543744,
+          "swap": 20361216,
+          "cpu": {
+            "usage_usec": "6267807138",
+            "user_usec": "5930665527",
+            "system_usec": "337141610",
+            "nice_usec": "0",
+            "nr_periods": "56503",
+            "nr_throttled": "10330",
+            "throttled_usec": "2477279426",
+            "nr_bursts": "0",
+            "burst_usec": "0"
+          },
+          "frozen": "0"
         }
       }
     }
