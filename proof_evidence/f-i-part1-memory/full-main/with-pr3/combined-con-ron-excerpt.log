@@ -1,0 +1,17 @@
+con-ron: parse done: 67014 fold records — the file's 67014, 0 built-in prelude records synthesised; store 9793934 expression, 4017 level, 433266 name nodes t=2.852s (parse 2.852s)
+con-ron: install 0/67014 inductive Eq t=2.867s
+con-ron: install done: 67014/67014 declarations installed, 65920 checks pending; store 10360863 expression (10360863 persistent), 5037 level, 435273 name nodes t=4.729s (install 1.877s)
+con-ron: check done: 65920/65920 t=1237.987s (check 1233.258s)
+con-ron: done: parse 2.852s, install 1.877s, check 1233.258s, 1 worker t=1237.988s
+con-ron: check 65100/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.rowsSolo234_55._proof_1 t=1063.053s
+con-ron: check 65200/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.rowsM236_25._proof_1 t=1073.845s
+con-ron: check 65300/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.rowsM238_27 t=1076.842s
+con-ron: check 65400/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.rowsM244 t=1110.031s
+con-ron: check 65500/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.rowsM2a_7972_7976 t=1152.833s
+con-ron: check 65600/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.rowsM2c_8086_8088._proof_1 t=1187.108s
+con-ron: check 65700/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.rowsM3a_8208_8224 t=1207.286s
+con-ron: check 65800/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.rowsM3c_8436_8440 t=1222.178s
+con-ron: check 65900/65920 theorem MvPolynomial.isHomogeneous_C t=1237.630s
+con-ron: check done: 65920/65920 t=1237.987s (check 1233.258s)
+con-ron: done: parse 2.852s, install 1.877s, check 1233.258s, 1 worker t=1237.988s
+con-ron: accepted 67014 declarations (--verified)
