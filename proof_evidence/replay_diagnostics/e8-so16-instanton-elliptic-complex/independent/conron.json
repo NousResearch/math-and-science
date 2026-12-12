@@ -135,5 +135,5 @@
   "last_reported_completed_checks": 62000,
   "last_reported_completed_declaration": "_private.Lemmas.CubicOrbitChunks.0.E8So16InstantonComplex.chunkK",
   "progress_stride": 1000,
-  "progress_scope": "A check progress line is printed after a completed check at the configured stride. The exact next running declaration is unknown."
+  "progress_scope": "A progress line is emitted after an attempted check at the configured stride. The release worker can emit one on an error before termination. This first run ended at the cgroup limit without an error diagnostic, and its stride did not identify the next running declaration."
 }

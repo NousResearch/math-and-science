@@ -130,7 +130,7 @@ def main():
     parser.add_argument("--challenge", type=Path, required=True)
     parser.add_argument("--solution", type=Path, required=True)
     parser.add_argument("--verify-only", action="store_true")
-    parser.add_argument("--full-guest", action="store_true", help="For a con-ron repeat, print every completed check and apply the guest RAM/swap guard")
+    parser.add_argument("--full-guest", action="store_true", help="For a con-ron repeat, print every check progress message and apply the guest RAM/swap guard")
     status = replay(parser.parse_args())
     return 128 - status if status < 0 else status
 

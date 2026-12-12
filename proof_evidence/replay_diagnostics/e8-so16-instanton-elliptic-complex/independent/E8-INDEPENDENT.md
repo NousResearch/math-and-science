@@ -56,3 +56,29 @@ systemd-run --user --wait --pipe -p CPUQuota=100% \
 gzip -dc "$RECEIPTS/leanchecker-paranoid-samples.jsonl.gz" > "$EXPORTS/native-paranoid-samples.jsonl"
 python3 "$RECEIPTS/replay-window.py" "$EXPORTS/native-paranoid-samples.jsonl" --minutes 40
 ```
+
+## Verified-mode con-ron on the full guest
+
+The independent checker naturally exited 2 after 1,134.847 seconds with `arena: expr constructor at capacity` on the private rank-269 proof `_private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1`, fold position 64,008. The release calls this outcome *declined*. The first 62,922 of 65,649 queued checks succeeded. The 62,923rd step returned the capacity diagnostic and the final 2,726 remained unvisited. The single worker emits its heartbeat after storing the result, including when the result is an error. [Exit meanings](https://github.com/leanprover/con-ron/blob/dd8d8218892c871276b1e569d3decbb368bba1b6/crates/con-ron/src/driver.rs#L16-L24) · [Single-worker loop](https://github.com/leanprover/con-ron/blob/dd8d8218892c871276b1e569d3decbb368bba1b6/crates/con-ron/src/pool.rs#L170-L185)
+
+This run had 15,330,060 KiB RAM and 19 GiB configured swap available to the guest, with one checker worker, a one-core CPU quota and a progress stride of one. The service peaked at 14,998,024,192 bytes memory and 4,850,290,688 bytes swap. No operating-system OOM, local guard or time limit ended the run. The release's packed arena handles have a fixed $2^{27}$-row bound per constructor, per tier. The diagnostic leaves the triggering constructor and tier unspecified. [Packed handle capacity](https://github.com/leanprover/con-ron/blob/dd8d8218892c871276b1e569d3decbb368bba1b6/crates/con-ron-core/src/arena/handle.rs#L72-L77) · [Capacity test](https://github.com/leanprover/con-ron/blob/dd8d8218892c871276b1e569d3decbb368bba1b6/crates/con-ron-core/src/arena/store.rs#L242-L260)
+
+`con-ron-full.json` binds both original exports, the released binary, measurements and raw output. `con-ron-full-excerpt.log` gives the phase summaries and terminal diagnostic from the 10,506,399-byte raw transcript, SHA-256 `3826c7fb608b42304af4915be43147f80fec343591f3218f94eb1cc7cf8e75e0`. Reproduce the run from the export instructions above, then verify all printed declaration names and fold positions against the installation order.
+
+```bash
+set +e
+systemd-run --user --wait --pipe -p CPUQuota=100% \
+  python3 "$RECEIPTS/recheck.py" --kernel con-ron --full-guest "${args[@]}" > "$EXPORTS/con-ron-full.log" 2>&1
+checker_exit=$?
+set -e
+printf 'checker exit %s\n' "$checker_exit"
+python3 "$RECEIPTS/progress-order.py" "$EXPORTS/con-ron-full.log"
+```
+
+## The quartic pivot certificates
+
+The unmodified release con-ron checker completed the internal `full217._proof_1_1` declaration 108.776 seconds after the preceding check in the single-worker retry. The supplied pivot list also has a direct arithmetic replay. The standard-library verifier reconstructs the 120 two-forms and physical axis order, selects the `(2,2,2,2,2,2,2,0)` quartic block and applies the source's ordered 217 pivots. All 224 columns reduce to zero. Each active pivot isolates one dimension by fraction-free elimination over the integers, proving rank 217 over the rationals and complexes. In a control, removing the final pivot leaves 32 nonzero coordinates across the residual columns. This finite check covers the indicated rank theorem. [Pivot list and theorem](https://github.com/NousResearch/math-and-science/blob/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex/src/Lemmas/QuarticSparseTwoSeventeen.lean#L3-L7) · [Finite replay and soundness theorem](https://github.com/NousResearch/math-and-science/blob/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex/src/Lemmas/SparseReplay.lean#L39-L48)
+
+The second reconstruction uses the frozen 269 pivot keys in source order at weight `(2,2,2,2,1,1,1,1)`. It yields 280 columns with 5,904 signed entries and 1,712 distinct row coordinates. All 269 pivots are active and the residual is zero. Removing the final pivot leaves 84 nonzero entries. The source proves its Bloom-filtered scan agrees with the same integer elimination with empty columns discarded. Preserving empty placeholders gives the same first nonzero column at every pivot. [Rank-269 source](https://github.com/NousResearch/math-and-science/blob/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex/src/Lemmas/QuarticSparseTwoSixtyNine.lean#L3-L8) · [Scan and agreement proof](https://github.com/NousResearch/math-and-science/blob/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex/src/Lemmas/QuarticSparseScan.lean#L19-L32)
+
+Run `python3 quartic-pivots.py --repo /path/to/frozen/checkout --rank 217` and repeat with `--rank 269`. The verifier checks the SHA-256 digests of 16 Lean sources. The result files include signed matrix digests, pivot coefficients and negative controls.

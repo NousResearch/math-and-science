@@ -1,0 +1,28 @@
+{
+  "columns": 280,
+  "nonzero_initial_entries": 5904,
+  "initial_distinct_rows": 1712,
+  "matrix_serialization": "list of columns in source-generator then physical a<b order, each column a key-sorted list of [base-128 row key, integer coefficient]; compact UTF-8 JSON without trailing LF",
+  "matrix_sha256": "4fa76526ba18fd0f25141da9343de3ca54d885f54aaee597b9212255fc33a84e",
+  "supplied_pivots": 269,
+  "active_pivots": 269,
+  "final_nonzero_entries": 0,
+  "pivot_values": {
+    "-4194304": 1,
+    "-64": 2,
+    "-8": 4,
+    "-2": 2,
+    "-1": 109,
+    "1": 132,
+    "2": 5,
+    "4": 1,
+    "8": 4,
+    "64": 2,
+    "4096": 4,
+    "4194304": 3
+  },
+  "drop_last_pivot": {
+    "active_pivots": 268,
+    "remaining_nonzero_entries": 84
+  }
+}
