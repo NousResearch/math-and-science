@@ -96,3 +96,5 @@ g++ -O3 -march=native -std=c++20 -pthread solver/pdc_solver_v3.cpp -o pdc_solver
 # 5. Recompile paper.pdf from paper.tex
 tectonic paper.tex
 ```
+
+The [shadow-code supplement](shadow_bounds.md) gives stronger finite lower bounds for tripartite division-algebra signatures at degrees 4–10 and an asymptotic lower slope.
