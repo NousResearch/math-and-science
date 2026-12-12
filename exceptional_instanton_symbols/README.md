@@ -63,7 +63,7 @@ export PATH="$(lean --print-prefix)/bin:$PATH"
 lake comparator --paranoid
 ```
 
-From the paper directory, run the independent E V and G arithmetic checks with Python 3.9+,
+From the paper directory, run the independent E V, F II and G arithmetic checks with Python 3.9+,
 or rebuild the LaTeX source with Tectonic:
 
 ```bash
