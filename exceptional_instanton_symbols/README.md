@@ -70,3 +70,18 @@ or rebuild the LaTeX source with Tectonic:
 python3 supplementary_checks.py
 tectonic paper.tex
 ```
+
+## Reproduce the archived proof material
+
+The paper and `verification.json` identify a historical source archive by SHA-256 `076d84e4b3f61e9f081942df45dda1b6af2b841a85c7d05edaf055610bf563a1`. Its original bytes and packaging procedure have not been identified.
+
+The [release archive builder](build_proof_archive.py) creates a separately identified ZIP from immutable Git objects at commit `0cd09ee741e400dbb8fa2f08b53485259d3eca32`. Its 2,295 files comprise the repository MIT license, the 2,277 files listed in the twelve workspaces' `packaged_files_sha256` maps, the sixteen historical logs under `receipts/`, and the original `verification.json`. The ZIP is 5,113,530 bytes and its SHA-256 is `0ccc6b83d7a3cb758ed448b5baa9dc31890fb4712c08aac49c712a963af91b5b`.
+
+From the repository root, use a new path for the output file.
+
+```sh
+python3 exceptional_instanton_symbols/build_proof_archive.py --output exceptional-proofs-0cd09ee.zip
+python3 exceptional_instanton_symbols/build_proof_archive.py --verify exceptional-proofs-0cd09ee.zip
+```
+
+Creation requires Python 3 and a local Git checkout containing the release commit. The builder reads the exact blob bytes, stores regular files without compression or directory entries, and orders the repository-relative ASCII paths bytewise. Every entry uses the DOS timestamp 1980-01-01 00:00:00, Unix mode 0100644, ZIP version 2.0, and empty extra and comment fields. Verification of a supplied ZIP needs only Python. Both operations compare the entire ZIP against its recorded digest. The bundled logs retain their historical outcomes and source caveats.
