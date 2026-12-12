@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Lemmas.NeutralRowModel",
+  "solution_module": "Lemmas.NeutralRowModel",
+  "theorem_names": [
+    "E8So16InstantonComplex.Neutral.leftOK"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

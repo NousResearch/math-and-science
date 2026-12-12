@@ -1,0 +1,17 @@
+⚠ [9046/9070] Replayed Lemmas.Model
+warning: src/Lemmas/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9057/9070] Replayed Lemmas.SparseRank
+warning: src/Lemmas/SparseRank.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9076/9210] Replayed Lemmas.MonomialBlocks
+warning: src/Lemmas/MonomialBlocks.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9138/9210] Replayed Lemmas.CompactForms
+warning: src/Lemmas/CompactForms.lean:32:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CompactForms.lean:32:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9169/9210] Replayed Lemmas.OrbitRankSemi
+warning: src/Lemmas/OrbitRankSemi.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9210/9210] Built Lemmas.NeutralRowModel (11s)
+Build completed successfully (9210 jobs).

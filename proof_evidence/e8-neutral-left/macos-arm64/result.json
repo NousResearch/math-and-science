@@ -1,0 +1,31 @@
+{
+  "platform": "macOS arm64",
+  "lean_version": "4.35.0",
+  "lean4lean_sha256": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+  "checks": {
+    "original": {
+      "export_sha256": "5a8c507be034d7412ad1ed1593a27aa50922c897d74f5e314535491ec49dddd0",
+      "bytes": 6519809,
+      "command": [
+        "lean4lean",
+        "--import",
+        "original.ndjson"
+      ],
+      "elapsed_seconds": 67.228,
+      "exit_code": 1,
+      "transcript_sha256": "f9175eadac8da5aaacdc79348a26db2667b03dfaaefdd3b6bfd550b12697980b"
+    },
+    "candidate": {
+      "export_sha256": "bbfc50139743d27007df34dd8c8ce5f82ce71387f71614c601f8c41ede44307e",
+      "bytes": 6563332,
+      "command": [
+        "lean4lean",
+        "--import",
+        "candidate.ndjson"
+      ],
+      "elapsed_seconds": 67.034,
+      "exit_code": 0,
+      "transcript_sha256": "2b154d098b62ae36197e1041e6dfe845ba8c7bddc2a4d7c2f5ccd10e05f1df4f"
+    }
+  }
+}

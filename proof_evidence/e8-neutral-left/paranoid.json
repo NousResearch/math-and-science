@@ -1,0 +1,74 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "input_git_blobs_per_project": 275,
+  "target": "E8So16InstantonComplex.Neutral.leftOK",
+  "candidate_source_sha256": "fb02caf8252ed3c00c57a6c4ea0db003101032920f33587e185d4d70a45b9896",
+  "exports": {
+    "original": "5a8c507be034d7412ad1ed1593a27aa50922c897d74f5e314535491ec49dddd0",
+    "candidate": "bbfc50139743d27007df34dd8c8ce5f82ce71387f71614c601f8c41ede44307e"
+  },
+  "binary_sha256": {
+    "lake": "3c36a30874edda465d5c0ca9da80d738cb9162bae54bd8d6395b8217fd89503e",
+    "lean": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+    "leanchecker": "525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c",
+    "leanchecker-paranoid": "75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f",
+    "nanoda_bin": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+    "lean4lean": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+    "con-leche": "1e65ffc8b0b3028741ed18750b6938d3a0eb11f67ae42aea4bcea85ecbb3bd8f",
+    "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8"
+  },
+  "config": {
+    "challenge_module": "Lemmas.NeutralRowModel",
+    "solution_module": "Lemmas.NeutralRowModel",
+    "theorem_names": [
+      "E8So16InstantonComplex.Neutral.leftOK"
+    ],
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "enable_nanoda": true
+  },
+  "config_sha256": "2c1b76931de25128ac5a54774d75724cc50ff2f7fc1adafbeeb1209f9e7788f3",
+  "actual_command": [
+    "/opt/audit/lean/bin/lake",
+    "comparator",
+    "--config",
+    "/opt/audit/eight/neutral/single-theorem.json",
+    "--challenge-from-export",
+    "/opt/audit/eight/neutral/original.ndjson",
+    "--solution-from-export",
+    "/opt/audit/eight/neutral/candidate.ndjson",
+    "--paranoid"
+  ],
+  "cpu_quota_percent": 160,
+  "systemd_runtime_max_seconds": 600,
+  "began_utc": "2026-12-12T12:59:23.303025+00:00",
+  "exit": 0,
+  "elapsed_seconds": 385.879,
+  "ended_utc": "2026-12-12T13:05:49.182617+00:00",
+  "transcript_sha256": "04c45ef7669106d305d69cbd07891135e487618f75712efbf4266518a040e427",
+  "accepted": [
+    "nanoda",
+    "Lean paranoid",
+    "lean4lean",
+    "nanoda",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "reported_rejections": [],
+  "systemd_accounting": {
+    "CPU_USAGE_NSEC": 504093909000,
+    "MEMORY_PEAK": 15050870784,
+    "MEMORY_SWAP_PEAK": 335872
+  },
+  "emergency_guard": {
+    "condition": "3 consecutive 10s samples with <384 MiB guest MemAvailable and <1 GiB guest SwapFree",
+    "triggered": false,
+    "samples": 39,
+    "minimum_guest_available_kib": 1617068,
+    "minimum_guest_swap_free_kib": 19894612
+  }
+}
