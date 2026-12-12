@@ -8,7 +8,9 @@
 
 ## Overview
 
-This directory contains the publication manuscript, six complete Lean 4 verification workspaces (all accepted by all six independent kernels of `lake comparator --paranoid`: `nanoda`, `lean-default`, `leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`, using standard axioms `propext`, `Classical.choice`, `Quot.sound` only, with zero `sorryAx` and zero `Lean.ofReduceBool`), ten grounded OpenQASM 2.0 circuits, the C++20 primal solver, and the reproducible Layer 3 audit of `arXiv:2603.29894`.
+This directory contains the publication manuscript, six Lean 4 verification workspaces, ten grounded OpenQASM 2.0 circuits, the C++20 primal solver, and the reproducible Layer 3 audit of `arXiv:2603.29894`.
+
+All six workspaces passed `lake comparator --paranoid` with only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The six checker configurations include two builds of Lean's checker (`lean-default` and `leanchecker-paranoid`), plus `nanoda`, `lean4lean`, `con-leche` and `con-ron`. The two primal workspaces check signature equality by adding packed base-512 columns separately for each pair of variable indices and testing the parity of each digit.
 
 ## Scope & Strict Model Separation
 
@@ -70,7 +72,7 @@ Across all **60/60** tensors in `alphatensor_quantum@3def81a2` (`benchmarks`, `m
 
 - [paper.pdf](paper.pdf) / [paper.tex](paper.tex) — 12-page typeset manuscript with figures under [figures/](figures/).
 - [lean/](lean/) — All 6 standalone Lean 4 workspaces (`Challenge.lean`, `src/`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `comparator.json`).
-- [receipts/](receipts/) — Complete 6-kernel `lake comparator --paranoid` logs for all 6 Lean workspaces.
+- [receipts/](receipts/) — Complete six-configuration `lake comparator --paranoid` logs for all 6 Lean workspaces.
 - [results/circuits/](results/circuits/) — 10 executable OpenQASM 2.0 circuits (`.qasm` + `_parity.npy`), independently verified via PyZX parser + `c.tcount()` + exact `complex128` statevector / symbolic $\mathbb{Z}_8$ ANF equivalence.
 - [results/full_sweep_60_scoreboard.json](results/full_sweep_60_scoreboard.json), [results/primal_verified_manifest.json](results/primal_verified_manifest.json), [results/dual_verified_report.json](results/dual_verified_report.json), [results/milestone0_summary.json](results/milestone0_summary.json) — Machine-readable verification ledgers.
 - [solver/pdc_solver_v3.cpp](solver/pdc_solver_v3.cpp) — C++20 multi-island primal solver.
@@ -80,7 +82,7 @@ Across all **60/60** tensors in `alphatensor_quantum@3def81a2` (`benchmarks`, `m
 ## Reproducing Locally
 
 ```bash
-# 1. Verify any of the 6 Lean 4 workspaces with all six paranoid kernels
+# 1. Verify any of the 6 Lean 4 workspaces with all six checker configurations
 cd lean/pdc-dual-parametric-gf2k
 lake exe cache get && lake build && lake comparator --paranoid
 
