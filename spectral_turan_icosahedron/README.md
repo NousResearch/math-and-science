@@ -13,6 +13,7 @@ This directory contains the publication manuscript, figure-generation script, an
 - [Figure and finite-check script](make_hero.py) — reproducible external verification of `icosaAdj` and generator for `hero_icosa_spectral.pdf`
 - [Frozen Lean 4 challenge](lean/Challenge.lean) — locked statement `SpectralTuranIcosahedron.icosahedron_spectral_turan` (60 lines)
 - [Root Lean 4 proof](lean/src/Main.lean) — entry point assembling the complete proof (86 active modules / 3,612 lines in the transitive import closure of `lean/src/Main.lean`; 90 `.lean` files / 3,641 lines total under `lean/src/`)
+- [Complete multipartite classification and proof](multipartite_threshold.md) — $J_n$ is the unique spectral maximizer in this class for every $n\ge20$ and fails at $n=19$.
 
 ## Main Results
 
