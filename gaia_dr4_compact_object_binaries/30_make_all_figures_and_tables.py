@@ -575,8 +575,8 @@ def make_fig1_cmd_and_orbits():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.35), gridspec_kw={"width_ratios": [1.05, 1.05]})
 
     # R1 FIX: Plot ACTUAL Mamajek v2022.04.16 (Bp-Rp, M_G) sequence directly from archived file!
-    mask_ms = (pipe29.PM_BPRP >= -0.3) & (pipe29.PM_BPRP <= 3.15) & (pipe29.PM_MG >= 2.5) & (pipe29.PM_MG <= 15.0)
-    ax1.plot(pipe29.PM_BPRP[mask_ms], pipe29.PM_MG[mask_ms], "-", color="#888888", lw=2.3, alpha=0.65, label="Mamajek v2022.04.16 MS locus")
+    mask_ms = (PM_BR >= -0.3) & (PM_BR <= 3.15) & (PM_MG >= 2.5) & (PM_MG <= 15.0)
+    ax1.plot(PM_BR[mask_ms], PM_MG[mask_ms], "-", color="#888888", lw=2.3, alpha=0.65, label="Mamajek v2022.04.16 MS locus")
     # Schematic WD cooling guide (explicitly labeled schematic!)
     wd_bprp = np.array([-0.30, 0.00, 0.30, 0.60, 0.90, 1.25])
     wd_mg   = np.array([10.30, 11.35, 12.30, 13.15, 14.00, 14.85])

@@ -20,7 +20,10 @@ Closes EVERY Pass-2 referee blocker (R1–R8):
   - R7: Uses exact Gentile Fusillo+2021 catalogue uncertainty 0.5299 +/- 0.0770 Msun for 445305.
   - Exact Astropy-verified Peters (1964) circular GW constant 3.211414e8 Gyr.
 """
+import argparse
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
+import tempfile
 import json
 import math
 from pathlib import Path
@@ -46,9 +49,9 @@ DAY_S = 86400.0
 PETERS_COEFF_GYR = 3.211414e8
 
 
-def load_mamajek_v20220416():
+def load_mamajek_v20220416(data_dir=None):
     """Parse real Mamajek v2022.04.16 dwarf table (Msun, M_G, Bp-Rp) sorted by ascending Msun."""
-    p = DATA_DIR / "EEM_dwarf_UBVIJHK_colors_Teff.txt"
+    p = (data_dir or DATA_DIR) / "EEM_dwarf_UBVIJHK_colors_Teff.txt"
     if not p.exists():
         raise FileNotFoundError(f"Missing Mamajek v2022.04.16 table: {p}")
     header = None
@@ -89,7 +92,21 @@ def load_mamajek_v20220416():
     return np.array(uniq_m), np.array(uniq_mg), np.array(uniq_br)
 
 
-PM_M, PM_MG, PM_BPRP = load_mamajek_v20220416()
+TI_TARGETS = (3529448096281322368, 2820326936759269760, 3953192181044704896,
+              3985781052856829440, 3723361785181985280)
+SUMMARY = "referee_hardened_campbell_mcmc.json"
+BENCHMARK = "controlled_ti_vs_campbell.json"
+
+
+def campbell_seeds(index):
+    init = [20261203 + 100 * index + 17 * ensemble for ensemble in range(2)]
+    return {"initialization": init, "sampler": [seed + 999 for seed in init],
+            "posterior": 20269000 + index}
+
+
+def ti_seeds(sid):
+    return [{"initialization_and_posterior": 20267000 + 31 * index + sid % 997,
+             "sampler": 20268000 + 37 * index + sid % 997} for index in range(5)]
 
 ROSTER = [
     # (sid, group, label, m1_mu, m1_sig, ag_est, m1_src, teff_note)
@@ -160,9 +177,10 @@ def mardling_aarseth(P_d: float, e: float, m1: float, m2: float):
     return a_out, r_p, a_in_max, P_in_days, P_in_hr, t_gw_gyr
 
 
-def load_raw_astro_weighted(sid: int):
-    pq_p = RAW_DIR / f"epoch_astro_gs_{sid}.parquet"
-    ecsv_p = RAW_DIR / f"astroquery_ea_{sid}.ecsv"
+def load_raw_astro_weighted(sid: int, raw_dir=None):
+    raw_dir = raw_dir or RAW_DIR
+    pq_p = raw_dir / f"epoch_astro_gs_{sid}.parquet"
+    ecsv_p = raw_dir / f"astroquery_ea_{sid}.ecsv"
     t_al, w_al, sig_al, psi_al, pf_al, ccd_rchi2s = [], [], [], [], [], []
     n_skipped_ccds, n_zero_bary, n_skipped_pf = 0, 0, 0
     if pq_p.exists():
@@ -239,8 +257,8 @@ def load_raw_astro_weighted(sid: int):
     return t_al, w_al, sig_al, psi_al, pf_al, med_ccd_rchi2, n_skipped_ccds, n_zero_bary, n_skipped_pf
 
 
-def load_raw_rv(sid: int):
-    p = RAW_DIR / f"rvs_epoch_{sid}.parquet"
+def load_raw_rv(sid: int, raw_dir=None):
+    p = (raw_dir or RAW_DIR) / f"rvs_epoch_{sid}.parquet"
     if not p.exists():
         return None
     rv = pq.read_table(p).to_pydict()
@@ -297,8 +315,10 @@ def sample_conditional_5p(t_c, w_c, sig_c, cp_c, sp_c, X5_c, P_s, e_s, lam0_s, a
     return b5_draws, plx_s
 
 
-def run_one_target(task):
+def run_one_target(task, *, input_dir, output_dir):
     idx_job, row, obj, nbrs, ipd_rec = task
+    seeds = campbell_seeds(idx_job)
+    PM_M, PM_MG, _ = load_mamajek_v20220416(input_dir)
     sid, grp, label, m1_mu, m1_sig, ag_est, m1_src, teff_note = row
     gs = obj["gaia_source"]
     ra, dec = float(gs["ra"]), float(gs["dec"])
@@ -306,8 +326,8 @@ def run_one_target(task):
     zp = float(gs.get("tentative_parallax_bias") or 0.0)
     ipd_amp = float(ipd_rec["ipd_gof_harmonic_amplitude"])
 
-    t_al, w_al, sig_al, psi_rad, pf_al, med_ccd_rchi2, n_skip, n_zb, n_skip_pf = load_raw_astro_weighted(sid)
-    rv_data = load_raw_rv(sid)
+    t_al, w_al, sig_al, psi_rad, pf_al, med_ccd_rchi2, n_skip, n_zb, n_skip_pf = load_raw_astro_weighted(sid, input_dir / "raw_epochs")
+    rv_data = load_raw_rv(sid, input_dir / "raw_epochs")
     has_rv = rv_data is not None
     dt_yr = (t_al - T_REF) / 365.25
     sinp, cosp = np.sin(psi_rad), np.cos(psi_rad)
@@ -508,7 +528,7 @@ def run_one_target(task):
     max_walker_lp_gap = 0.0
 
     for ens_id in range(2):
-        seed_ens = 20261203 + 100 * idx_job + 17 * ens_id
+        seed_ens = seeds["initialization"][ens_id]
         rng_init = np.random.default_rng(seed_ens)
         mult = 1.0 if ens_id == 0 else 1.8
         pos = p_init + mult * scales * rng_init.normal(size=(nwalkers, ndim))
@@ -519,7 +539,7 @@ def run_one_target(task):
                 pos[w_i] = p_init + 0.35 * scales * rng_init.normal(size=ndim)
 
         sampler = emcee.EnsembleSampler(nwalkers, ndim, log_prob)
-        sampler._random = np.random.RandomState(seed_ens + 999)
+        sampler._random = np.random.RandomState(seeds["sampler"][ens_id])
         state = sampler.run_mcmc(pos, n_warm, progress=False)
 
         w_lp = state.log_prob
@@ -567,7 +587,7 @@ def run_one_target(task):
     ordered_chains = np.stack([c[::thin_stride] for c in chains_list], axis=0)  # (2, 100, 32, ndim)
     ordered_lp = np.stack([l[::thin_stride] for l in lp_list], axis=0)          # (2, 100, 32)
 
-    rng_post = np.random.default_rng(20269000 + idx_job)
+    rng_post = np.random.default_rng(seeds["posterior"])
     S_per_ens = []
     ens_ids = []
     for ei in range(2):
@@ -695,8 +715,10 @@ def run_one_target(task):
     vtan = 4.74047 * pm_tot / plx_q[1]
     next_tp_utc_q = per_draw_next_periastron_utc(T0_s, P_s, "2027-01-01T00:00:00")
 
-    DRAWS_DIR.mkdir(parents=True, exist_ok=True)
-    MASKS_DIR.mkdir(parents=True, exist_ok=True)
+    draws_dir = output_dir / "posterior_draws"
+    masks_dir = output_dir / "masks"
+    draws_dir.mkdir(parents=True, exist_ok=True)
+    masks_dir.mkdir(parents=True, exist_ok=True)
     save_dict = {
         "P": P_s, "e": e_s, "om": om_s, "Om": Om_rad_s, "lam0": lam0_s, "T0": T0_s,
         "a0": a0_s, "inc_deg": inc_deg_s, "plx": plx_s, "plx_zp": plx_zp,
@@ -707,8 +729,8 @@ def run_one_target(task):
     }
     if has_rv:
         save_dict.update({"K1": K1_s, "jit_rv": jit_rv_s, "eps_zp": eps_zp, "l_zp": l_zp, "gam_map": np.array([gam_map])})
-    np.savez_compressed(DRAWS_DIR / f"{sid}.npz", **save_dict)
-    (MASKS_DIR / f"{sid}.json").write_text(json.dumps({
+    np.savez_compressed(draws_dir / f"{sid}.npz", **save_dict)
+    (masks_dir / f"{sid}.json").write_text(json.dumps({
         "source_id": sid,
         "n_al_total": int(len(t_al)), "n_al_used": int(len(t_c)), "n_al_clipped": int(np.sum(~al_mask)),
         "al_mask": [bool(x) for x in al_mask],
@@ -782,10 +804,10 @@ def run_one_target(task):
     return str(sid), rec
 
 
-def _run_ti_one_target(args):
+def _run_ti_one_target(args, *, input_dir, masks_dir):
     sid, rec = args
-    mask_info = json.loads((MASKS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
-    t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = load_raw_astro_weighted(sid)
+    mask_info = json.loads((masks_dir / f"{sid}.json").read_text(encoding="utf-8"))
+    t_al, w_al, sig_al, psi_rad, pf_al, _, _, _, _ = load_raw_astro_weighted(sid, input_dir / "raw_epochs")
     al_mask = np.array(mask_info["al_mask"], dtype=bool)
     t_c, w_c, sig_c, psi_c, pf_c = t_al[al_mask], w_al[al_mask], sig_al[al_mask], psi_rad[al_mask], pf_al[al_mask]
     dt_c = (t_c - T_REF) / 365.25
@@ -819,8 +841,8 @@ def _run_ti_one_target(args):
         return -0.5 * (float(np.sum(r * r * iv)) + float(np.sum(np.log(var))) + 2.0 * float(np.sum(np.log(np.diag(L9)))))
 
     deltas, meds_ti = [], []
-    for s_idx in range(5):
-        rng = np.random.default_rng(20267000 + 31 * s_idx + (sid % 997))
+    for seed in ti_seeds(sid):
+        rng = np.random.default_rng(seed["initialization_and_posterior"])
         p0 = np.array([P0, math.sqrt(e0) * math.cos(om0), math.sqrt(e0) * math.sin(om0), lam0_0, -4.5])
         sc = np.array([P0 * 0.004, 0.02, 0.02, 0.03, 0.3])
         pos = p0 + sc * rng.normal(size=(24, 5))
@@ -828,7 +850,7 @@ def _run_ti_one_target(args):
             while not np.isfinite(lp_ti(pos[wi])):
                 pos[wi] = p0 + 0.3 * sc * rng.normal(size=5)
         smp = emcee.EnsembleSampler(24, 5, lp_ti)
-        smp._random = np.random.RandomState(20268000 + 37 * s_idx + (sid % 997))
+        smp._random = np.random.RandomState(seed["sampler"])
         smp.run_mcmc(pos, 3000, progress=False)
         fl = smp.get_chain(discard=800, thin=5, flat=True)
         S = fl[rng.choice(len(fl), size=min(2000, len(fl)), replace=False)]
@@ -863,57 +885,123 @@ def _run_ti_one_target(args):
     }
 
 
-def run_controlled_ti_vs_campbell(campbell_out: dict):
-    sids = [3529448096281322368, 2820326936759269760, 3953192181044704896, 3985781052856829440, 3723361785181985280]
-    out = {}
-    with ProcessPoolExecutor(max_workers=5) as ex:
-        for sid_s, res in ex.map(_run_ti_one_target, [(s, campbell_out[str(s)]) for s in sids]):
-            out[sid_s] = res
-    return out
+def run_controlled_ti_vs_campbell(campbell_out, *, input_dir=None, masks_dir=None, workers=5):
+    source = input_dir or DATA_DIR
+    run = partial(_run_ti_one_target, input_dir=source, masks_dir=masks_dir or source / "masks")
+    jobs = [(sid, campbell_out[str(sid)]) for sid in TI_TARGETS]
+    with ProcessPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
+        return dict(pool.map(run, jobs))
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Refit Gaia epoch data into a new run directory.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--target", type=int, choices=[row[0] for row in ROSTER],
+                       help="fit one Campbell target at its original roster seeds")
+    modes.add_argument("--ti-only", action="store_true",
+                       help="run five TI benchmarks from the input Campbell summary and masks")
+    parser.add_argument("--input-dir", type=Path, default=DATA_DIR, help="read-only release data directory")
+    parser.add_argument("--output-dir", type=Path, default=Path("refit-runs"),
+                        help="root for fresh run directories (default: ./refit-runs)")
+    parser.add_argument("--workers", type=int, default=4, help="maximum concurrent worker processes")
+    parser.add_argument("--campbell-dir", type=Path,
+                        help="with --ti-only, read summary and masks here (default: input directory)")
+    args = parser.parse_args()
+    if args.campbell_dir is not None and not args.ti_only:
+        parser.error("--campbell-dir requires --ti-only")
+    from refit_archive import check_campbell_inputs, file_hash, provenance, validate_draws, validate_mask, validate_ti
+    if args.workers < 1:
+        parser.error("--workers must be positive")
+    source = args.input_dir.resolve(strict=True)
+    campbell_source = (args.campbell_dir or source).resolve(strict=True)
+    root = args.output_dir.resolve()
+    if any(root.is_relative_to(p) for p in (source, campbell_source, DATA_DIR.resolve())):
+        parser.error("output root must be outside the input and release data directories")
+    root.mkdir(parents=True, exist_ok=True)
+    run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=root))
+    stage = run_dir / "partial"
+    stage.mkdir()
+    print(f"Staging refit in {stage}", flush=True)
+    chosen = [(i, row) for i, row in enumerate(ROSTER) if args.target is None or row[0] == args.target]
+    campbell_ids = [] if args.ti_only else [str(row[0]) for i, row in chosen]
+    ti_ids = [] if args.target else [str(sid) for sid in TI_TARGETS]
+    inputs = []
+    if campbell_ids:
+        inputs += [source / f for f in ("EEM_dwarf_UBVIJHK_colors_Teff.txt", "finalists_metadata.json",
+                   "new6_highsnr_metadata.json", "ipd_all_source_astrometry.json", "gaia_neighbors_5arcsec.json")]
+    raw_epochs = {}
+    for sid in sorted(set(campbell_ids + ti_ids)):
+        raw = source / "raw_epochs"
+        astro = raw / f"epoch_astro_gs_{sid}.parquet"
+        raw_epochs[sid] = astro if astro.exists() else raw / f"astroquery_ea_{sid}.ecsv"
+        inputs.append(raw_epochs[sid])
+        rv = raw / f"rvs_epoch_{sid}.parquet"
+        if sid in campbell_ids and rv.exists():
+            inputs.append(rv)
+    if args.ti_only:
+        inputs.append(campbell_source / SUMMARY)
+        inputs.extend(campbell_source / "masks" / f"{sid}.json" for sid in ti_ids)
+    info = provenance(Path(__file__).resolve(), inputs,
+                      {str(row[0]): campbell_seeds(i) for i, row in chosen if campbell_ids},
+                      {sid: ti_seeds(int(sid)) for sid in ti_ids}, args.workers)
+    info.update(input_dir=str(source), campbell_input_dir=str(campbell_source) if args.ti_only else None)
+    write_json(stage / "run.json", info)
+    if args.ti_only and (campbell_source != source or (campbell_source / "run.json").exists()):
+        check_campbell_inputs(campbell_source, raw_epochs, info["input_sha256"], SUMMARY)
+    written = []
+    if campbell_ids:
+        metadata = {**read_json(source / "finalists_metadata.json"), **read_json(source / "new6_highsnr_metadata.json")}
+        ipd = read_json(source / "ipd_all_source_astrometry.json")
+        neighbors = read_json(source / "gaia_neighbors_5arcsec.json")
+        jobs = [(i, row, metadata[str(row[0])], neighbors[str(row[0])], ipd[str(row[0])]) for i, row in chosen]
+        fit = partial(run_one_target, input_dir=source, output_dir=stage)
+        with ProcessPoolExecutor(max_workers=min(args.workers, len(jobs))) as pool:
+            records = {}
+            for sid, record in pool.map(fit, jobs):
+                records[sid] = record
+                print(f"Completed Campbell fit {sid} ({len(records)}/{len(jobs)})", flush=True)
+        write_json(stage / SUMMARY, records)
+        records = read_json(stage / SUMMARY)
+        if set(records) != set(campbell_ids):
+            raise ValueError("Incomplete Campbell summary")
+        written.append(stage / SUMMARY)
+        for sid in campbell_ids:
+            mask_path = stage / "masks" / f"{sid}.json"
+            draws_path = stage / "posterior_draws" / f"{sid}.npz"
+            validate_mask(read_json(mask_path), records[sid], sid)
+            validate_draws(draws_path, records[sid])
+            written.extend([mask_path, draws_path])
+    if ti_ids:
+        records = read_json(campbell_source / SUMMARY) if args.ti_only else records
+        masks = (campbell_source if args.ti_only else stage) / "masks"
+        if args.ti_only:
+            for sid in ti_ids:
+                validate_mask(read_json(masks / f"{sid}.json"), records[sid], sid)
+        ti = run_controlled_ti_vs_campbell(records, input_dir=source, masks_dir=masks, workers=args.workers)
+        write_json(stage / BENCHMARK, ti)
+        ti = read_json(stage / BENCHMARK)
+        if set(ti) != set(ti_ids):
+            raise ValueError("Incomplete TI benchmark")
+        for sid in ti_ids:
+            validate_ti(ti[sid], records[sid])
+        written.append(stage / BENCHMARK)
+    if any(file_hash(path) != info["input_sha256"][str(path)] for path in inputs):
+        raise ValueError("An input changed during the refit")
+    info["output_sha256"] = {str(p.relative_to(stage)): file_hash(p) for p in written}
+    info["status"] = "complete"
+    write_json(stage / "run.json", info)
+    completed = stage.rename(run_dir / "complete")
+    print(f"Completed refit: {completed}", flush=True)
+
 
 
 if __name__ == "__main__":
-    import sys
-    if "--ti-only" in sys.argv:
-        final_out = json.loads((DATA_DIR / "referee_hardened_campbell_mcmc.json").read_text(encoding="utf-8"))
-        ti_comp = run_controlled_ti_vs_campbell(final_out)
-        (DATA_DIR / "controlled_ti_vs_campbell.json").write_text(json.dumps(ti_comp, indent=2), encoding="utf-8")
-        for k, v in ti_comp.items():
-            print(f"  TI vs Campbell {k}: delta = {v['delta_mean']:+.4f} +/- {v['delta_sd']:.4f} Msun (5-seed range [{v['delta_range'][0]:+.4f}, {v['delta_range'][1]:+.4f}])", flush=True)
-        sys.exit(0)
-
-    m1_json = json.loads((DATA_DIR / "finalists_metadata.json").read_text(encoding="utf-8"))
-    m2_json = json.loads((DATA_DIR / "new6_highsnr_metadata.json").read_text(encoding="utf-8"))
-    all_meta = {**m1_json, **m2_json}
-    ipd_map = json.loads((DATA_DIR / "ipd_all_source_astrometry.json").read_text(encoding="utf-8"))
-    nbr_map = json.loads((DATA_DIR / "gaia_neighbors_5arcsec.json").read_text(encoding="utf-8"))
-
-    tasks = []
-    for i, row in enumerate(ROSTER):
-        sid_s = str(row[0])
-        if sid_s not in ipd_map:
-            raise KeyError(f"Missing ESA IPD record for {sid_s} in data/ipd_all_source_astrometry.json")
-        if sid_s not in nbr_map:
-            raise KeyError(f"Missing neighbor record for {sid_s} in data/gaia_neighbors_5arcsec.json")
-        tasks.append((i, row, all_meta[sid_s], nbr_map[sid_s], ipd_map[sid_s]))
-
-    print(f"=== UNIFIED VERIFIED PIPELINE V3 ({len(tasks)} TARGETS x 2 ENSEMBLES x 2-STAGE BURN + 10K PROD) ===", flush=True)
-    final_out = {}
-    with ProcessPoolExecutor(max_workers=min(12, len(tasks))) as ex:
-        for sid_s, rec in ex.map(run_one_target, tasks):
-            final_out[sid_s] = rec
-            print(
-                f"[{rec['group']:11s}] {sid_s} | gap={rec['max_walker_lp_gap']:5.2f} dM2={rec['ens_delta_m2_msun']:.4f} dP={rec['ens_delta_P_d']:.3f} tau={rec['tau_max']:.1f}({rec['n_tau_span']:.0f}t) | "
-                f"P={rec['P_q'][1]:.2f} e={rec['e_q'][1]:.3f} plx={rec['plx_zp_q'][1]:.3f}({rec['plx_snr']:.1f}s) | "
-                f"m2={rec['m2_q'][1]:.3f}[{rec['m2_q'][0]:.3f},{rec['m2_q'][2]:.3f}] P>1.4={rec['P_gt_1p40']:.1%} P>2.0={rec['P_gt_2p00']:.1%} | "
-                f"IPD={rec['ipd_gof_harmonic_amplitude']:.3f} K35={rec['chi2_5p_k35_esa']-rec['chi2_al_coupled_map']:.1f}",
-                flush=True,
-            )
-
-    (DATA_DIR / "referee_hardened_campbell_mcmc.json").write_text(json.dumps(final_out, indent=2), encoding="utf-8")
-    print("\nRunning 5-seed matched-support Flat-TI vs Campbell benchmark...", flush=True)
-    ti_comp = run_controlled_ti_vs_campbell(final_out)
-    (DATA_DIR / "controlled_ti_vs_campbell.json").write_text(json.dumps(ti_comp, indent=2), encoding="utf-8")
-    for k, v in ti_comp.items():
-        print(f"  TI vs Campbell {k}: delta = {v['delta_mean']:+.4f} +/- {v['delta_sd']:.4f} Msun (5-seed range [{v['delta_range'][0]:+.4f}, {v['delta_range'][1]:+.4f}])", flush=True)
-    print("DONE! V3 archive complete (zero stuck walkers, real Mamajek v2022.04.16, exact ESA K35, exact IPD)!", flush=True)
+    main()

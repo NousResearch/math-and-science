@@ -40,7 +40,22 @@ All 8 astrometry-only systems are candidates requiring spectroscopic follow-up (
 # Requires numpy, scipy, emcee, astropy, matplotlib, pyarrow, pillow
 python 31_verify_paper_consistency.py --self-test   # verifies live archive + 24/24 adversarial mutations
 python 30_make_all_figures_and_tables.py            # regenerates all 5 tables, 5 figures & SHA-256 manifest
-python 29_unified_verified_pipeline.py              # full raw-epoch coupled Campbell-prior MCMC refit
-python 29_unified_verified_pipeline.py --ti-only    # 5-seed matched-support Flat-TI vs Campbell benchmark
 cd paper && tectonic paper.tex                      # compiles paper/paper.pdf (zero warnings)
 ```
+
+### Raw-epoch refits
+
+Run these commands from this directory. The target run uses the same two Campbell ensembles and roster-index seeds as its counterpart in the full run.
+
+```bash
+python 29_unified_verified_pipeline.py --help
+python 29_unified_verified_pipeline.py --target 1106573382943852032 --workers 1 --output-dir ../refit-runs
+python 29_unified_verified_pipeline.py --output-dir ../refit-runs
+python 29_unified_verified_pipeline.py --ti-only --output-dir ../refit-runs
+```
+
+The full run fits all 12 targets and runs the five-target TI benchmark against the newly generated Campbell summary and masks. A TI-only run uses the archived Campbell summary and masks by default. Use `--campbell-dir PATH/TO/run-…/complete` to benchmark a completed full refit. The TI runner verifies the five raw epoch inputs and the selected Campbell masks and summary against that run’s digests before starting its workers. Use `--input-dir` to select the read-only directory containing raw epochs, catalogues and the Mamajek sequence.
+
+Each invocation creates a fresh directory under `--output-dir` (default `./refit-runs`). Workers write into its `partial/` directory. After validating the requested outputs, the parent process renames that directory to `complete/`. Its `run.json` records the workflow hashes, Git revision when available, Python and package versions, input and output digests and the seeds for each target. An interrupted run can be inspected under `partial/`; retrying creates a separate directory. To promote a completed full refit to a release, review its full output set in a separate checkout, regenerate the publication products and run the release verifier there.
+
+Run `python -m unittest test_refit_archive` to check command-line behavior, replay the full workflow with archived worker products, and exercise a real worker failure.
