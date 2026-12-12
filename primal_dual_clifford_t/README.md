@@ -22,6 +22,8 @@ Every lower bound and primal certificate in this directory applies strictly to *
 
 ## Headline Certified Primal–Dual Frontier
 
+The six release configurations name 11 lower and 10 upper endpoints in this table. The [endpoint evidence table](receipts/endpoint-evidence.md) identifies the evidence for all 26 values, including the five additional instances. The [replay index](receipts/README.md) links the source-bound transcripts.
+
 | Circuit / Tensor | Model | $m \to \rho$ | $r_Q$ | Isotropy Floor | Audited SOTA | Certified `[L_proved, U_best]` | Gap | Lean 4 `6/6` Receipts |
 |---|---|---:|---:|---:|---:|---|---:|---|
 | `mod5_4` | `strict_unitary_0anc` | $5 \to 3$ | 0 | 7 | 7 | **`[7, 7]`** | **0** | [dual](receipts/pdc-dual-starter6/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
