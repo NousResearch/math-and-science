@@ -11,6 +11,10 @@ Lake's type and axiom checks matched the complete `F4Sp3Sp1InstantonComplex.main
 
 The build receipt binds all 241 compiled modules. The compressed log archive contains the 12 commands that built on the 229 verified cached modules. The comparison receipt records the actual export commands, source hashes, output hashes and type comparison. The export log files are empty because the structured export was captured on standard output.
 
+The standard Linux comparator accepted the complete Part1-only solution in its nanoda and Lean paranoid configurations. The records bind the configuration and the exact export. [Nanoda acceptance](full-stock-nanoda.json) · [Lean paranoid acceptance](full-stock-lean-paranoid.json)
+
+A separate full build combines this source change with PR #3. [Build, original Challenge comparison and private proof identification](with-pr3/README.md)
+
 ## Which proofs the exports contain
 
 The module build encountered Part1 through its imports. The full main theorem instead uses the relative quartic bound. A streaming scan of every interned name in the full export found no `FourSyz.part1`. The focused export contains its checked theorem. The whole-project checker therefore addresses a different declaration closure. [Frozen symbol bound](https://github.com/NousResearch/math-and-science/blob/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex/src/Lemmas/SymbolBounds.lean#L4-L8) · [Export name checks](solution-declarations.json)

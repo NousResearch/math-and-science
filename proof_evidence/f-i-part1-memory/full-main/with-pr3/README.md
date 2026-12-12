@@ -1,0 +1,9 @@
+# Full F I build with the two proposed proof changes
+
+The source tree uses the Part1 proof from this PR and the relative-quartic proof in [PR #3](https://github.com/NousResearch/math-and-science/pull/3). Both changes apply to the same frozen [F I project](https://github.com/NousResearch/math-and-science/tree/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex). All 241 local modules built. The build receipt identifies each compiled object, the 187 verified inputs and the 54 rebuilt modules. The test used separate source and build directories.
+
+The original Challenge export has SHA-256 `cb924bb6b5ac40e0d3ff9ebd11dab9d2ad4f0edc86964e198fbe19b7d8921367`. The combined solution export has 550,471,644 bytes and SHA-256 `4c8445c46d5fe08c7befd540ab5f8df3b2abdacac17e87f747660d9f6d41a4cd`. The macOS release Lean 4.35.0 type and allowed-axiom comparison exited 0 in 195.584 s. An independent comparison of the exported proof terms found the PR #3 private proof of `RelQ.val_enrich` with the correct type. Its proof matches the focused PR #3 proof up to the display names of bound variables. [Native receipt and comparison code](native/README.md)
+
+The private helper occupies installation fold position 64,616 and pending check 63,525 in both full exports. The verified single-worker checker exhausted fuel on the original helper there. On the combined export the checker proceeded to later declarations, including check 63,600. [Fold-to-check calculation](val-enrich-folds.json) · [Full diagnostic for the Part1-only export](../full-con-ron-excerpt.log)
+
+To reproduce the combined full export, use the [same 34 roots and project build instructions](../README.md) with the two changed Lean source files. Use the combined digest above for the solution. The native verification directory gives the precise comparison procedure.

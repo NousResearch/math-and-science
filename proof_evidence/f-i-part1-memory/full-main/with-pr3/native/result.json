@@ -1,0 +1,63 @@
+{
+  "target": "F4Sp3Sp1InstantonComplex.main_theorem",
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "frozen_source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "native_platform": "macOS 27.2.1 arm64",
+  "pins": {
+    "lean": {
+      "bytes": 49968,
+      "sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf"
+    },
+    "helper": {
+      "bytes": 1129,
+      "sha256": "856d07dab9f704f36a7366e5d82620702912d16f5e752873d9a3e0e2892c63bd"
+    },
+    "challenge_archive": {
+      "bytes": 109159489,
+      "sha256": "310812248907eec56ee8570be933585e6a4cfbad74a8ee6a5baa0e207fcc8cdc"
+    },
+    "solution_archive": {
+      "bytes": 85564443,
+      "sha256": "e24aa0489eaafae846bcf95a36cfea67c6b0a2b892abc80e83d49d470c3ede59"
+    },
+    "original.ndjson": {
+      "bytes": 148663537,
+      "sha256": "cb924bb6b5ac40e0d3ff9ebd11dab9d2ad4f0edc86964e198fbe19b7d8921367"
+    },
+    "candidate.ndjson": {
+      "bytes": 550471644,
+      "sha256": "4c8445c46d5fe08c7befd540ab5f8df3b2abdacac17e87f747660d9f6d41a4cd"
+    }
+  },
+  "challenge_archive_member": "original-main/challenge.ndjson",
+  "command": [
+    "lean",
+    "-j1",
+    "--run",
+    "CompareFocused.lean",
+    "original.ndjson",
+    "candidate.ndjson",
+    "F4Sp3Sp1InstantonComplex.main_theorem"
+  ],
+  "start_utc": "2026-12-12T16:21:14.205183+00:00",
+  "elapsed_seconds": 195.584,
+  "exit_code": 0,
+  "guard_bytes": 3221225472,
+  "guard_stop": null,
+  "memory_poll_seconds": 0.05,
+  "successful_samples": 3335,
+  "peak_process_rss_bytes": 1455587328,
+  "peak_sampled_rss_bytes": 1455587328,
+  "peak_sampled_footprint_bytes": 1062718712,
+  "user_cpu_seconds": 191.664495,
+  "system_cpu_seconds": 1.759793,
+  "stdout_sha256": "1c944613538dac5be6f9ab4ba2c674e6ecc0e34d693a0c6a69305adcda7592c8",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runner_sha256": "596a74c389a50efeb32561ba08dd5506c8f9e7aec9f733d9c312a6a369ef765a",
+  "private_extracted_inputs_retired": true
+}
