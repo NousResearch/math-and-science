@@ -44,6 +44,16 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
 
 ## Independent Replay
 
+### Reconstructing the published boxes and points
+
+Run `python3 -S src/replay_affine_archive.py --progress` to verify the published 7,691 boxes and 23 point claims from the tracked data. The default command uses the Python standard library. With gmpy2 available, `python3 src/replay_affine_archive.py --gmp --progress` performs the same rational calculations using GMP. For a shorter replay, `--group sideband` checks all 49 real fixed-frequency boxes, `--group points` checks the 23 point claims, and `--box 0` checks the first oscillatory box.
+
+The checker keeps the original rectangular domains, frequencies and Fourier orders. It reconstructs omitted preconditioners, normalization indices, eigenvectors and affine tangents from the compact archive. Both local radii-polynomial verifiers run on each whole box. The 3,160 period-doubling boxes and 49 real sideband boxes certify positive real eigenvalues. The 4,482 oscillatory boxes additionally enclose the imaginary part strictly above $0.0724012$. Across all boxes the smallest real-part lower bound exceeds $0.0000629$. Twelve period-doubling boxes use the second available normalization. The global checks consume the new roll radii and bind both onset constants to the fresh Part 1 roll proof. The historical local matrices and eigenvectors remain unavailable. The numerical bounds in the receipt describe the reconstructed witnesses. [Reconstruction receipt](receipts/affine-archive-reconstruction.json)
+
+For the 23 distinct point claims, the release digest binds the coordinates, frequencies and quoted thresholds. Fresh solves meet all six-decimal growth floors and the published roll and Bloch radius ceilings about the new centers. All twelve printed first-mode values round to the displayed five decimal places. The six extended-parameter checks establish local roll and eigenpair existence at the listed points. The archive-wide growth bounds concern the selected modes and frequencies. [Point data](data/point_witnesses_certificate.json)
+
+### Regenerating the adaptive partition
+
 ```bash
 # Verify the shipped archive, then choose a directory for replay outputs.
 sha256sum -c SHA256SUMS.txt

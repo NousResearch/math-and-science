@@ -24,7 +24,6 @@ from fractions import Fraction
 from pathlib import Path
 
 from part2_affine_verifier import QI, q_sqrt_lb, q_sqrt_ub
-from part2_affine_cover import certify_affine_box
 from replay_output import DEFAULT_OUTPUT_DIR, PART1_CERTIFICATE, write_json_atomically
 
 
@@ -47,6 +46,8 @@ def max_rc_on_interval(q0: Fraction, q1: Fraction) -> Fraction:
 
 def cover_strip(args: tuple[int, str, str]) -> dict:
     """Worker: adaptively cover strip [q0, q1] x [r_bot, 1/4] with certified exact-Q 2D affine boxes!"""
+    from part2_affine_cover import certify_affine_box
+
     strip_idx, q0_s, q1_s = args
     q0, q1 = Fraction(q0_s), Fraction(q1_s)
     # Choose exact clean r_bot <= min_{q in [q0, q1]} r_c(q) + 1/100 (and strictly > max r_c(q) + 1/400 so roll is well away from bifurcation!):
@@ -156,8 +157,14 @@ def l1_nu_diff(a1: list[Fraction], a2: list[Fraction], nu: Fraction = NU) -> Fra
     return total
 
 
-def audit_tiling_and_gluing(strips: list[dict], part1_cert_path: Path) -> dict:
+def audit_tiling_and_gluing(strips: list[dict], part1_cert_path: Path, *, certified_onset: dict | None = None) -> dict:
     """Run the exact-Q global audits and Table 1 cross-check."""
+    part1_cert_bytes = part1_cert_path.read_bytes()
+    part1_cert = json.loads(part1_cert_bytes.decode("utf-8"))
+    if certified_onset is not None:
+        for key in ("r1","C_r"):
+            if Fraction(part1_cert["lemma_1_1_roll"][key]) != certified_onset[key]:
+                raise ValueError(f"Part 1 roll constant {key} differs from its fresh proof")
     print("\n=== RUNNING EXACT-Q COVER AUDITS AND CROSS-CHECKS ===")
     strips_sorted = sorted(strips, key=lambda s: s["strip"])
     all_boxes: list[dict] = []
@@ -251,8 +258,6 @@ def audit_tiling_and_gluing(strips: list[dict], part1_cert_path: Path) -> dict:
     print(f"  [Audit 2] EXACT INTERNAL GLUING VERIFIED: {edge_checks} shared edges checked, max (||da||+r0)/r1 = {float(max_gluing_ratio):.4f} (< 1.0)!")
 
     # 3. Exact-Q Part 1 <-> Part 2 Gluing Check along r = (1 - q^2)^2 + 1/100 (delta = 1/10)!
-    part1_cert_bytes = part1_cert_path.read_bytes()
-    part1_cert = json.loads(part1_cert_bytes.decode("utf-8"))
     r1_part1 = Fraction(part1_cert["lemma_1_1_roll"]["r1"])  # = 2/5
     delta = Fraction(1, 10)
     delta2 = Fraction(1, 100)

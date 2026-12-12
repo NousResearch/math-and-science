@@ -18,7 +18,6 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -68,6 +67,8 @@ def fmt_ceil_sci(x: Fraction, sig_figs: int = 2) -> str:
 
 def solve_roll_witness_pt(qf: float, rf: float, N: int, bits_a: int = 53, bits_A: int = 36):
     """Untrusted float64 Newton witness generator for a point (q, r)."""
+    import numpy as np
+
     rc = (1.0 - qf * qf) ** 2
     delta = math.sqrt(max(1e-12, rf - rc))
     ks = np.arange(1, N + 1, dtype=np.float64)
@@ -122,6 +123,8 @@ def solve_roll_witness_pt(qf: float, rf: float, N: int, bits_a: int = 53, bits_A
 
 def solve_bloch_witness_pt(qf: float, rf: float, sf: float, a_f: np.ndarray, M: int, bits_p: int = 53, bits_A: int = 36):
     """Untrusted float64 Bloch eigenpair witness generator (uses Schur complement near onset!)."""
+    import numpy as np
+
     N = len(a_f)
     dim_p = 2 * M + 1
     dim = dim_p + 1
