@@ -1,0 +1,252 @@
+{
+  "phase": "candidate-stock",
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "source_files_checked": 254,
+  "original_part1_sha256": "cdae718e8438fb51caa7403093762e4c15e05a4f4c464b85ca8e1449bb6438cf",
+  "theorem": "F4Sp3Sp1InstantonComplex.FourSyz.part1",
+  "started": "2026-12-12T17:17:30.099830+00:00",
+  "command": [
+    "/opt/audit/lean/bin/lake",
+    "comparator",
+    "--config",
+    "/opt/audit/eight/fi-part1/single-theorem.json",
+    "--challenge-from-export",
+    "/opt/audit/eight/fi-part1/reference.ndjson",
+    "--solution-from-export",
+    "/opt/audit/eight/fi-part1/candidate.ndjson",
+    "--paranoid"
+  ],
+  "exit": 0,
+  "elapsed_s": 1045.492,
+  "transcript_sha256": "85f58f618530ada0076bc559c61e7b3dc8ca6f347347471038d0ca4367d63895",
+  "ended": "2026-12-12T17:34:55.666182+00:00",
+  "launch": {
+    "phase": "candidate-stock",
+    "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+    "source_files_checked": 254,
+    "original_part1_sha256": "cdae718e8438fb51caa7403093762e4c15e05a4f4c464b85ca8e1449bb6438cf",
+    "theorem": "F4Sp3Sp1InstantonComplex.FourSyz.part1",
+    "started": "2026-12-12T17:17:30.099830+00:00",
+    "command": [
+      "/opt/audit/lean/bin/lake",
+      "comparator",
+      "--config",
+      "/opt/audit/eight/fi-part1/single-theorem.json",
+      "--challenge-from-export",
+      "/opt/audit/eight/fi-part1/reference.ndjson",
+      "--solution-from-export",
+      "/opt/audit/eight/fi-part1/candidate.ndjson",
+      "--paranoid"
+    ],
+    "source_config_sha256": "48b57c3ea52bfb97517abee098d02a5e8648b5b4a1231cb3f6f8058940a4c2ac",
+    "focused_config_sha256": "0eb5cc629d7b6c9fcbb3fb072a494a448cea7a46157348ad96da5ae6e5efedc6",
+    "challenge_export_sha256": "3ee076521569ab38e9d37aefa1cc396977622d342f29245825be430ffae56cbe",
+    "solution_export_sha256": "7331cff1cbc04eeb7f1c70fd9deace33058bd860a6c4b2e41cfad9028573ab42",
+    "release_binaries": {
+      "lake": "3c36a30874edda465d5c0ca9da80d738cb9162bae54bd8d6395b8217fd89503e",
+      "lean": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+      "leanexport": "51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2",
+      "leanchecker": "525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c",
+      "leanchecker-paranoid": "75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f",
+      "nanoda_bin": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+      "lean4lean": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+      "con-leche": "1e65ffc8b0b3028741ed18750b6938d3a0eb11f67ae42aea4bcea85ecbb3bd8f",
+      "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8"
+    }
+  },
+  "raw_output_sha256": "85f58f618530ada0076bc559c61e7b3dc8ca6f347347471038d0ca4367d63895",
+  "raw_output_bytes": 3466,
+  "systemd_accounting": [
+    {
+      "__REALTIME_TIMESTAMP": "1797096895672892",
+      "CPU_USAGE_NSEC": "1043512404000",
+      "MEMORY_PEAK": "7526039552",
+      "MEMORY_SWAP_PEAK": "0",
+      "MESSAGE": "eight-fi-part1-candidate-stock.service: Consumed 17min 23.512s CPU time, 7G memory peak."
+    }
+  ],
+  "published_output": "stock-paranoid.log",
+  "measurements": {
+    "stock-paranoid-resources.jsonl.gz": {
+      "compressed_sha256": "2c24ea15e5544342d8f9522a138c7eb39f6a89d1c88879ca56f3746910f954ac",
+      "raw_sha256": "fb1479fa0f22742258a73e7b6647e7841c17399999b05616b729d124b2216543",
+      "samples": 105
+    },
+    "stock-paranoid-overlap-process-pressure.jsonl.gz": {
+      "compressed_sha256": "1bb765e81095b067ecb78476d23ff4952407371c08ece4977367cc4681297598",
+      "raw_sha256": "e88ccc0968a43d06231b83df9211952e6c8ff58d31fe82f9d46488291b7ff96b",
+      "samples": 105
+    },
+    "coordinated-focus.jsonl.gz": {
+      "compressed_sha256": "4744c21050a8ac29c6d0bfe74b5decdc50ac5256c58ce5281d25642f1cabd135",
+      "raw_sha256": "c66ce7d103650ab9a3c6cd28502a7fde1843b260ce8c13561b615bcd7ec481b1",
+      "samples": 209
+    }
+  },
+  "focused_stock_overlap": {
+    "created_utc": "2026-12-12T17:17:29.657104+00:00",
+    "full_unit": "eight-fi-part1-full-lake-paranoid",
+    "focused_unit": "eight-fi-part1-candidate-stock",
+    "full_at_start": {
+      "memory": 913141760,
+      "swap": 20369408,
+      "cpu": {
+        "usage_usec": "6047372271",
+        "user_usec": "5712206653",
+        "system_usec": "335165617",
+        "nice_usec": "0",
+        "nr_periods": "54472",
+        "nr_throttled": "10038",
+        "throttled_usec": "2407394319",
+        "nr_bursts": "0",
+        "burst_usec": "0"
+      },
+      "frozen": "0"
+    },
+    "initial_guest": {
+      "MemAvailable": 14180085760,
+      "SwapFree": 20340109312
+    },
+    "held": [
+      {
+        "pid": 40751,
+        "start_ticks": 2277989,
+        "argv": [
+          "sh",
+          "/opt/audit/eight/fi-part1/final-checks.sh"
+        ]
+      },
+      {
+        "pid": 40928,
+        "start_ticks": 2327891,
+        "argv": [
+          "python3",
+          "/opt/audit/eight/guard-unit.py",
+          "eight-fi-part1-full-lake-paranoid",
+          "/opt/audit/eight/fi/part1-main/lake-paranoid-resources.jsonl"
+        ]
+      },
+      {
+        "pid": 40775,
+        "start_ticks": 2281006,
+        "argv": [
+          "python3",
+          "/opt/audit/eight/fi-part1/watch-finals.py"
+        ]
+      }
+    ],
+    "settings": "One CPU at nice 10, CPUWeight=5, IOWeight=5. Freeze the full group before it exceeds 2 GiB, or if available RAM falls below 5 GiB. Guaranteed thaw and observer restoration on coordinator exit.",
+    "focus_launched": "2026-12-12T17:17:29.658145+00:00",
+    "focus_command": [
+      "python3",
+      "/opt/audit/eight/guarded-phase.py",
+      "eight-fi-part1-candidate-stock",
+      "/opt/audit/eight/fi-part1/candidate-stock-resources.jsonl",
+      "100%",
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "/opt/audit/eight/guest-fi-subtargets.py",
+      "candidate-stock"
+    ],
+    "pre_freeze_utc": "2026-12-12T17:20:52.418664+00:00",
+    "before_freeze": {
+      "main": {
+        "memory": 2248155136,
+        "swap": 20361216,
+        "cpu": {
+          "usage_usec": "6267667869",
+          "user_usec": "5930541308",
+          "system_usec": "337126561",
+          "nice_usec": "0",
+          "nr_periods": "56500",
+          "nr_throttled": "10329",
+          "throttled_usec": "2477049287",
+          "nr_bursts": "0",
+          "burst_usec": "0"
+        },
+        "frozen": "0"
+      },
+      "focus": {
+        "memory": 2227601408,
+        "swap": 0,
+        "cpu": {
+          "usage_usec": "202409491",
+          "user_usec": "194920120",
+          "system_usec": "7489371",
+          "nice_usec": "198424000",
+          "nr_periods": "2027",
+          "nr_throttled": "941",
+          "throttled_usec": "276621122",
+          "nr_bursts": "0",
+          "burst_usec": "0"
+        },
+        "frozen": "0"
+      },
+      "system": {
+        "MemAvailable": 11330629632,
+        "SwapFree": 20340371456
+      }
+    },
+    "freeze_utc": "2026-12-12T17:20:52.495875+00:00",
+    "freeze_mono": 30170.119017468,
+    "frozen_main": {
+      "memory": 2254266368,
+      "swap": 20361216,
+      "cpu": {
+        "usage_usec": "6267722953",
+        "user_usec": "5930596391",
+        "system_usec": "337126561",
+        "nice_usec": "0",
+        "nr_periods": "56501",
+        "nr_throttled": "10330",
+        "throttled_usec": "2477279426",
+        "nr_bursts": "0",
+        "burst_usec": "0"
+      },
+      "frozen": "1"
+    },
+    "supervisor_done": "2026-12-12T17:35:00.770003+00:00",
+    "supervisor_exit": 0,
+    "full_at_end": {
+      "memory": 2256543744,
+      "swap": 20361216,
+      "cpu": {
+        "usage_usec": "6267723202",
+        "user_usec": "5930596640",
+        "system_usec": "337126561",
+        "nice_usec": "0",
+        "nr_periods": "56503",
+        "nr_throttled": "10330",
+        "throttled_usec": "2477279426",
+        "nr_bursts": "0",
+        "burst_usec": "0"
+      },
+      "frozen": "1"
+    },
+    "guest_at_end": {
+      "MemAvailable": 13376643072,
+      "SwapFree": 20340371456
+    },
+    "frozen_seconds": 848.325,
+    "thawed_utc": "2026-12-12T17:35:00.821065+00:00",
+    "restored_utc": "2026-12-12T17:35:00.821073+00:00",
+    "main_after_restore": {
+      "memory": 2256543744,
+      "swap": 20361216,
+      "cpu": {
+        "usage_usec": "6267807138",
+        "user_usec": "5930665527",
+        "system_usec": "337141610",
+        "nice_usec": "0",
+        "nr_periods": "56503",
+        "nr_throttled": "10330",
+        "throttled_usec": "2477279426",
+        "nr_bursts": "0",
+        "burst_usec": "0"
+      },
+      "frozen": "0"
+    }
+  }
+}

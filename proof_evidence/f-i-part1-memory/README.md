@@ -18,6 +18,16 @@ The macOS release Lean default and paranoid executables separately accepted the 
 
 The full F I Main built with the one-file repair. Its complete theorem type and allowed axioms matched the frozen repository Challenge. [Full project build and export comparison](full-main/README.md)
 
+## Focused release comparator
+
+The Linux arm64 Lean 4.35.0 `lake comparator --paranoid` command exited 0 in 1,045.492 s. The release checked the complete Part1 proof and its export dependencies against the original Part1 signature. All six named configurations accepted. The release driver invoked nanoda twice. Its other invocations were Lean paranoid, lean4lean, verified con-leche, verified con-ron and Lean default. The type-only reference and the proved candidate are described above. The complete F I Main has separate results. [Raw release transcript](stock-paranoid.log) · [Input digests, timing and overlap](stock-paranoid.json)
+
+After reproducing both exports below, run the complete comparison from the candidate project using the supplied single-theorem configuration.
+
+```bash
+(cd "$CANDIDATE" && lake comparator --config "$RECEIPTS/single-theorem.json" --challenge-from-export "$out/reference.ndjson" --solution-from-export "$out/candidate.ndjson" --paranoid)
+```
+
 ## Reproduction
 
 Use Bash and the Linux AArch64 Lean 4.35.0 release recorded in the receipt. Prepare two disposable copies of the frozen F I project with its pinned dependencies at `REFERENCE` and `CANDIDATE`. Set `RECEIPTS`, `REFERENCE`, `CANDIDATE` and `TOOLCHAIN` to absolute paths. The root of the project is `exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex`. The build reused the 17 original local prerequisite modules ending at `Lemmas.FourSyzygyReplay`. [Lean release](https://github.com/leanprover/lean4/releases/tag/v4.35.0)
