@@ -1,0 +1,73 @@
+{
+  "begin": "2026-12-12T13:39:47.941506+00:00",
+  "end": "2026-12-12T14:24:49.017633+00:00",
+  "seconds": 2701.076,
+  "user_seconds": 234.465,
+  "system_seconds": 332.125,
+  "one_core_user_fraction": 0.086804,
+  "full_io_stall_fraction": 0.480162,
+  "major_faults_per_s": 7564.1,
+  "min_rss_plus_swap_kib": 27381552,
+  "max_rss_plus_swap_kib": 27442820,
+  "maximum_total_range_fraction": 0.0022326,
+  "last_450_seconds_range_kib": 2516,
+  "one_sample_changes_over_16_mib": [
+    {
+      "at": "2026-12-12T14:16:48.823126+00:00",
+      "change_kib": -52844
+    }
+  ],
+  "narrow_40_minute_tolerance_met": false,
+  "narrow_criterion": "40 minutes with <=16 MiB footprint movement, <10% user CPU, >=35% full I/O stalls, >=100 major faults per second. The measured step exceeded 16 MiB.",
+  "required_conditions": "Supplementary decision after the small one-time footprint step. Observe 45\u201350 minutes with <0.30% total footprint range, <=8 MiB range over the last 450 seconds, <10% of one core in user code, >=40% full guest I/O stalls and >=100 major faults per second.",
+  "unit": "eight-fi-main-original",
+  "process": "lean",
+  "pid": 25737,
+  "active_frozen_module": "Lemmas.FourSyzygyPart1",
+  "guest_available_kib": 154352,
+  "guest_swap_free_kib": 3919644,
+  "termination": "Local SIGTERM to this one compiler process; no mathematical verdict.",
+  "requested_utc": "2026-12-12T14:24:55.566489+00:00",
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "compiler_live_snapshot": {
+    "observed": "2026-12-12T14:10:22.047936+00:00",
+    "pid": 25737,
+    "command": [
+      "/opt/audit/lean/bin/lean",
+      "/opt/audit/eight/fi/original/src/Lemmas/FourSyzygyPart1.lean",
+      "-o",
+      "/opt/audit/eight/fi/original/.lake/build/lib/lean/Lemmas/FourSyzygyPart1.olean",
+      "-i",
+      "/opt/audit/eight/fi/original/.lake/build/lib/lean/Lemmas/FourSyzygyPart1.ilean",
+      "-c",
+      "/opt/audit/eight/fi/original/.lake/build/ir/Lemmas/FourSyzygyPart1.c",
+      "--setup",
+      "/opt/audit/eight/fi/original/.lake/build/ir/Lemmas/FourSyzygyPart1.setup.json",
+      "--json"
+    ],
+    "executable": "/opt/audit/lean/bin/lean",
+    "executable_sha256": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+    "status": {
+      "Name": "lean",
+      "VmHWM": "14305896 kB",
+      "VmRSS": "11745732 kB",
+      "VmSwap": "15693068 kB",
+      "Threads": "9"
+    },
+    "cgroup": "0::/system.slice/eight-fi-main-original.service",
+    "source_sha256": "cdae718e8438fb51caa7403093762e4c15e05a4f4c464b85ca8e1449bb6438cf"
+  },
+  "module_build_elapsed_s": 3695.41,
+  "module_build_exit": 1,
+  "lean_compiler_exit_reported_by_Lake": 143,
+  "stock_main_gate": "Reached Lemmas.FourSyzygyPart1 after validating 150 of 241 local modules: 41 initial and 109 further modules. Full Main was not exported during this attempt.",
+  "command": [
+    "lake",
+    "build",
+    "+Lemmas.FourSyzygyPart1"
+  ],
+  "raw_transcript_sha256": "132993fb1ceed802e2cf4db4996ecff4ae24f5ebe64cc8b613fcf48ba3d71010",
+  "raw_pressure_samples_sha256": "9fd3533fbf5ba8d1ea0027908323495e9a4b3454efc533ea0a5f4e544b04dced",
+  "compressed_pressure_samples_sha256": "70e44bb93d3865c0409706387b016df51008fb3ea02c0b62e41a72bd65239b46",
+  "pressure_samples": 136
+}

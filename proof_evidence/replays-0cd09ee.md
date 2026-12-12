@@ -24,3 +24,5 @@ The [intact F I declaration replay](f-i-pr3-intact-declaration/README.md) compil
 Two [direct checks on the full E VIII export](replay_diagnostics/e8-so16-instanton-elliptic-complex/independent/E8-INDEPENDENT.md) record the resource limits reached by single-worker nanoda and the first verified con-ron attempt. Each records the solution and checker digests.
 
 The standalone [Lean paranoid full-export attempt](replay_diagnostics/e8-so16-instanton-elliptic-complex/independent/leanchecker-paranoid-full.json) ran for 7,240.509 seconds. It was stopped after a sustained paging interval with nearly 27 GiB of process memory resident plus swapped. The fresh attempt produced no verdict. The separate [E VIII left-band repair](https://github.com/NousResearch/math-and-science/pull/119) passed all six comparator configurations on its named declaration and actual dependencies.
+
+The [original F I dimension theorem](replay_diagnostics/f4-sp3-sp1-instanton-elliptic-complex/numeric-dimensions/README.md) passed a verified con-ron replay on its complete 61,611-declaration dependency export. The same record identifies the resource stop in the separate, larger `Main` build.
