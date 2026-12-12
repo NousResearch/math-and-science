@@ -1,0 +1,6 @@
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left2._proof_1_1: lean4lean took 8513
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left0._proof_1_1: lean4lean took 23885
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left4._proof_1_1: lean4lean took 5747
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left3._proof_1_1: lean4lean took 8189
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left1._proof_1_1: lean4lean took 20422
+uncaught exception: at E8So16InstantonComplex.Neutral.leftOK: (kernel) deterministic timeout

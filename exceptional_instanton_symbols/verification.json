@@ -1956,7 +1956,7 @@
         "src/Lemmas/NeutralAxisModel.lean": "1ee8ed3b35501cf8ccb3603505f79deb0e8b4aef40e87636b6b24076e8da248b",
         "src/Lemmas/NeutralLifts.lean": "0fafd83be874cae5cf289acef4ed49150c129548e2097a7d8ff7cae8a6d593a7",
         "src/Lemmas/NeutralOne.lean": "0f1ef26272b0361a329dbe4e5f6c79843ead58cf3e466b7a2569657195b8e38e",
-        "src/Lemmas/NeutralRowModel.lean": "29cc1645da4d97d3da693995bd603210ce392475ef72decd2f57ea39dd9fb34d",
+        "src/Lemmas/NeutralRowModel.lean": "fb02caf8252ed3c00c57a6c4ea0db003101032920f33587e185d4d70a45b9896",
         "src/Lemmas/NeutralSeven.lean": "26b54bc1338908c739cb710fb62de836fe91347ccb3d50b4059a85651f0f0ddf",
         "src/Lemmas/NeutralThirtyFive.lean": "d6fae83bc0f9bdb9fa0d0cc2c828171ed74c839da37a2ca018b0f227a2c548b4",
         "src/Lemmas/OrbitDiag.lean": "8f243b4976452c356cf51c80e623c6ca2b28c9278d41f7f43d2d7bd0aa04c6d3",
@@ -2156,7 +2156,7 @@
           "accepted": false
         }
       ],
-      "comparator_source_note": "E-VIII-paranoid.log ran on the packaged source (Lean paranoid accepted; nanoda hit default thread stack limit under bwrap --clearenv; lean4lean timed out). Earlier plain runs (E-VIII-plain.log, Lean default accepted) predate removal of an unused declaration in Model.lean; Challenge.lean and src/Main.lean are unchanged."
+      "comparator_source_note": "E-VIII-paranoid.log and the historical source and closure counts refer to release 0cd09ee741e400dbb8fa2f08b53485259d3eca32, with src/Lemmas/NeutralRowModel.lean SHA-256 29cc1645da4d97d3da693995bd603210ce392475ef72decd2f57ea39dd9fb34d. Lean paranoid accepted, nanoda hit its default thread stack limit under bwrap --clearenv and lean4lean timed out at Neutral.leftOK. The earlier E-VIII-plain.log predates removal of an unused Model.lean declaration. The focused replay in proof_evidence/e8-neutral-left records the current Neutral.leftOK proof and its declaration-level lean4lean acceptance. Challenge.lean and src/Main.lean have their original digests."
     },
     "E IX": {
       "project": "e8-e7-sp1-instanton-elliptic-complex",

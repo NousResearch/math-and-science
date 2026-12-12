@@ -6,10 +6,28 @@ open private combine from Lemmas.StreamLiteralTree
 open private covered good_tuple from Lemmas.QuarticSparseBridge
 set_option maxRecDepth 20000
 set_option maxHeartbeats 3000000
+private theorem all_of_left_bands {α : Type} (l : List α) (f : α → Bool)
+    (hlen : l.length = 816)
+    (h0 : ((l.drop 0).take 64).all f)
+    (h1 : ((l.drop 64).take 64).all f)
+    (h2 : ((l.drop 128).take 256).all f)
+    (h3 : ((l.drop 384).take 256).all f)
+    (h4 : ((l.drop 640).take 176).all f) : ∀ i ∈ l, f i := by
+  have tail : (l.drop 816).all f := by
+    rw [List.drop_eq_nil_of_le (Nat.le_of_eq hlen)]
+    rfl
+  exact List.all_eq_true.mp
+    (combine l f 0 64 h0
+      (combine l f 64 64 h1
+        (combine l f 128 256 h2
+          (combine l f 384 256 h3
+            (combine l f 640 176 h4 tail)))))
+
 lemma leftOK : ∀ i, Stream.leftCheck Stream.tree Stream.access i := by
-  have hl : ((List.finRange 816).drop 0).all (Stream.leftCheck Stream.tree Stream.access) := by
-    apply combine _ _ _ _ Stream.left0; apply combine _ _ _ _ Stream.left1; apply combine _ _ _ _ Stream.left2; apply combine _ _ _ _ Stream.left3; apply combine _ _ _ _ Stream.left4; decide +kernel
-  exact fun i => List.all_eq_true.mp hl i (List.mem_finRange i)
+  intro i
+  exact all_of_left_bands (List.finRange 816) (Stream.leftCheck Stream.tree Stream.access)
+    List.length_finRange Stream.left0 Stream.left1 Stream.left2 Stream.left3 Stream.left4
+    i (List.mem_finRange i)
 lemma rightOK : ∀ q ∈ Stream.tree.items, Stream.rightCheck Stream.tree Stream.access q := by
   have hr : (Stream.tree.items.drop 0).all (Stream.rightCheck Stream.tree Stream.access) := by
     apply combine _ _ _ _ Stream.right0; apply combine _ _ _ _ Stream.right1; apply combine _ _ _ _ Stream.right2; apply combine _ _ _ _ Stream.right3; apply combine _ _ _ _ Stream.right4; apply combine _ _ _ _ Stream.right5; decide +kernel

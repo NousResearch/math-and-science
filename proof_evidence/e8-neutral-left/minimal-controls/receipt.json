@@ -1,0 +1,25 @@
+{
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "host_platform": "darwin arm64",
+  "host_lean4lean_sha256": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+  "controls": {
+    "frozen": {
+      "source_sha256": "6b2caa27b66d9107b63b8a9b20a4936ece5d69efce2979b2662631961639670c",
+      "export_sha256": "9deb2e01e088b844ca844217edd4a5ce33a6b62d625b4a37edcb4fe0fe8d3856",
+      "lean4lean_exit": 1,
+      "checker_output": "uncaught exception: at Probe.allFin816: (kernel) deterministic timeout"
+    },
+    "tail-only": {
+      "source_sha256": "ba3ca2cd953da9ced27f34d5a4c8506d9007c4d073f56e5cc1adea05c9656f70",
+      "export_sha256": "81bbb9e77acefba5fa25a8fcc8ec83de730ee286bfc6ba3c861a61b09ddc5a68",
+      "lean4lean_exit": 1,
+      "checker_output": "uncaught exception: at Probe.allFin816: (kernel) deterministic timeout"
+    },
+    "repaired": {
+      "source_sha256": "b6b2efe73ddd67cd660ddfeabbe6d6a90435a8024192befed04ca41e734143be",
+      "export_sha256": "3f6ad39ace805939bcfb1adfe48e3264ce81aeea8e07992476cfc8373498389e",
+      "lean4lean_exit": 0,
+      "checker_output": "checked 463 declarations"
+    }
+  }
+}
