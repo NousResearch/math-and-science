@@ -16,6 +16,8 @@ The reference export uses the original signature and replaces only its old proof
 
 The macOS release Lean default and paranoid executables separately accepted the same exported proof in 67.240 s and 97.655 s. A single-worker macOS nanoda run reached a 5 GiB process-footprint guard after 29.042 s and returned no verdict. [Native checker transcripts and reproduction](macos-additional/README.md)
 
+The full F I Main built with the one-file repair. Its complete theorem type and allowed axioms matched the frozen repository Challenge. [Full project build and export comparison](full-main/README.md)
+
 ## Reproduction
 
 Use Bash and the Linux AArch64 Lean 4.35.0 release recorded in the receipt. Prepare two disposable copies of the frozen F I project with its pinned dependencies at `REFERENCE` and `CANDIDATE`. Set `RECEIPTS`, `REFERENCE`, `CANDIDATE` and `TOOLCHAIN` to absolute paths. The root of the project is `exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex`. The build reused the 17 original local prerequisite modules ending at `Lemmas.FourSyzygyReplay`. [Lean release](https://github.com/leanprover/lean4/releases/tag/v4.35.0)
