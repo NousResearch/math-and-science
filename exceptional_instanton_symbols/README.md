@@ -33,6 +33,8 @@ For the companion infinite-family study covering three classical compact symmetr
 ($\mathrm{BD\,I}(2,q)$, $\mathrm{A\,III}(2,q)/(3,q)$, and $\mathbb{H}\mathrm{P}^q = \mathrm{C\,II}(1,q)$ for arbitrary $q$),
 see [`classical_instanton_symbols/`](../classical_instanton_symbols/).
 
+The [real-fiber supplement](reduced_fibers.md) classifies all full-isotropy type G directions and computes the reduced prefixes in both Hermitian cases and all five exceptional Wolf spaces.
+
 ## Check the evidence
 
 All twelve Lean root theorems use only `propext`, `Classical.choice` and `Quot.sound`.

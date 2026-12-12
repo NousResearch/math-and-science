@@ -115,3 +115,5 @@ python3 supplementary_checks.py
 ```bash
 tectonic paper.tex
 ```
+
+For the real-fiber answers to Open Problem 8.4, see the [exceptional reduced-isotropy supplement](../exceptional_instanton_symbols/reduced_fibers.md).
