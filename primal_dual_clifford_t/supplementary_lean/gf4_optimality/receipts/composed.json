@@ -1,0 +1,48 @@
+{
+  "project": "composed",
+  "command": [
+    "/opt/audit/lean/bin/lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "target": [
+    "PdcParametricGF.gf2p2_exact_optimum"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 248.3,
+  "accepted": [
+    "nanoda",
+    "Lean paranoid",
+    "lean4lean",
+    "nanoda",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "input_sha256": {
+    "composed/Challenge.lean": "fe834e33adfe2a43158e893a7b60d491132b5b0fcb2f52a8ca45ecec19491ec9",
+    "composed/comparator.json": "41f3e4aac61d05e258ce24ed631e7bfa9f8f5a5d8db296b4f06d074b3a295780",
+    "composed/lake-manifest.json": "59b2f9ae1db0d080a4af6152249a8abfcdbd4924328de397311d75d3f793c07b",
+    "composed/lakefile.toml": "0a44113024649da538f93a570c321bc08e663e5502213d093e80da4339be6360",
+    "composed/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "composed/src/Lemmas/ConcreteGF.lean": "b73521a82a6aaf774ccac3ebbfc8bb894f2af56080f87318eb302a2a94a1111e",
+    "composed/src/Lemmas/Defs.lean": "47be5d29cf5231384407395e9e7ad34888b73c20aff420b6ac2ba155708690d2",
+    "composed/src/Lemmas/Optimality.lean": "cf17d313c21488f2a7e0ddffe07f4e493b1fd0ec7ac1fc5724d48ba0cafa231d",
+    "composed/src/Lemmas/ParametricCore.lean": "7da332aee6c32218a83956fd09a7bd4fa9522a9f04d6e2024270e5b637c8b834",
+    "composed/src/Main.lean": "0c34b673bd8de017c87f35583b8fb369f0cfa388e7e4fd43082517c3b5015343",
+    "composed/src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "binary_sha256": {
+    "lake": "3c36a30874edda465d5c0ca9da80d738cb9162bae54bd8d6395b8217fd89503e",
+    "lean": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+    "leanexport": "51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2",
+    "leanchecker": "525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c",
+    "leanchecker-paranoid": "75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f",
+    "nanoda_bin": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+    "lean4lean": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+    "con-leche": "1e65ffc8b0b3028741ed18750b6938d3a0eb11f67ae42aea4bcea85ecbb3bd8f",
+    "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8"
+  },
+  "bwrap_sha256": "b3b829e18a7d43ee589dc37e351cb9480ff7301b493d8227b8c754294638b976",
+  "transcript_sha256": "f39fabeb96c666a11102d6c86d55d08c249ef4aba52f79a7159b6765a0295225"
+}

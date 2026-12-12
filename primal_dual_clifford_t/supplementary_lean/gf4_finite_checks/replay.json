@@ -1,0 +1,39 @@
+{
+  "command": [
+    "lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "exit": 0,
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "named_theorems": [
+    "FixedSignatureAudit.frozenWeights",
+    "FixedSignatureAudit.momentCheckRank",
+    "FixedSignatureAudit.puncturedQuadraticRank",
+    "FixedSignatureAudit.frozenLowMoments"
+  ],
+  "distinct_acceptances": [
+    "Lean default",
+    "Lean paranoid",
+    "con-leche",
+    "con-ron",
+    "lean4lean",
+    "nanoda"
+  ],
+  "sha256": {
+    "Challenge.lean": "8ca3b302ad64b4a6750bc221851288aee9ce8a2f42c1cbe38ba2a8b891856b64",
+    "comparator.json": "b7007552769b34de9ccbc4741fd9d1fca8f8958c01583521a36df671118284fb",
+    "lakefile.toml": "0099b53ad87223037b0ea9058f1a7f14f04063bf0b8f0ba99b8c2e393d58de75",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "01ec00420723c444b635b4134dfd5e9ae6920ebab323e2d6d92c30588e180e29",
+    "src/Main.lean": "8a95b32de4bb86d61280470c75231235d48b2e3339e0942c1cbbc5beaf12acbe",
+    "comparator-paranoid.log": "0ab5a8e0880ed419b600960a3708940baff169d98a21a6da1f3c31f43686f585"
+  }
+}

@@ -1,0 +1,10 @@
+name = "gf4_finite_audit"
+srcDir = "src"
+defaultTargets = ["Main"]
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = ".."

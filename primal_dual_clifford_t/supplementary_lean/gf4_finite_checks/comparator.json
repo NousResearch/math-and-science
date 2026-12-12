@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "FixedSignatureAudit.frozenWeights",
+    "FixedSignatureAudit.momentCheckRank",
+    "FixedSignatureAudit.puncturedQuadraticRank",
+    "FixedSignatureAudit.frozenLowMoments"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}
