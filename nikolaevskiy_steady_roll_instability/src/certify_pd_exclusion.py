@@ -160,10 +160,15 @@ def low_roll(lo, hi):
     return Roll(lo, hi, a, [Q(0)] * 3, err, Q(0))
 
 
-def bounds(roll, lo, hi, sign, record, line=Q(0), isolated=None):
+def bounds(roll, lo, hi, sign, record, line=Q(0), isolated=None, ceiling=None):
     # Max norm over real scalars, Euclidean pairs (also valid for complex
     # vectors), and the individual tail coordinates. V is the identity on
     # the tail. Multiplication by a roll error has row sum <= 2*k*err.
+    # A real centered scalar disk with both real extrema in (line,ceiling)
+    # lies inside the circle having that interval as diameter.
+    if ceiling is None:
+        ceiling = -line
+    require(isolated is None or ceiling > line, "invalid isolating contour")
     sizes = record["blocks"]
     require(all(s in (1, 2) for s in sizes) and sum(sizes) == M, "invalid block sizes")
     v = [list(map(Q, row)) for row in record["basis"]]
@@ -196,7 +201,7 @@ def bounds(roll, lo, hi, sign, record, line=Q(0), isolated=None):
             )
             if i == isolated:
                 require(size == 1, "isolated block must be scalar")
-                row_bounds.append(max(line - (inside - outside), inside + outside + line))
+                row_bounds.append(max(line - (inside - outside), inside + outside - ceiling))
             else:
                 row_bounds.append(inside + outside - line)
             i += size
@@ -236,7 +241,7 @@ def verify(archive, certificate, positive):
         "Part 1 desingularized estimates failed",
     )
     rolls = read_rolls(archive)
-    positive_data = json.loads(positive.read_text())
+    positive_data = positive if isinstance(positive, dict) else json.loads(positive.read_text())
     replay_positive(positive_data)
     first = check_box(positive_data["intervals"][0])
     last = check_box(positive_data["intervals"][-1])

@@ -242,13 +242,12 @@ def check_crossing(lo, hi, archive, continued_rolls):
     return fr, disk, (min(slopes), max(slopes))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ROOT / "data")
-    args = parser.parse_args()
+def replay_crossings(data, positive=None):
     require(__debug__, "use Python with assertions enabled")
-    path = args.data / "part2_certificate.json"
-    verify(path, args.data / "pd_exclusion_bases.json", args.data / "pd_q1_interval.json")
+    path = data / "part2_certificate.json"
+    if positive is None:
+        positive = data / "pd_q1_interval.json"
+    verify(path, data / "pd_exclusion_bases.json", positive)
     archive = json.loads(path.read_text())["boxes"]
     continued = read_rolls(path)
     bounds = (
@@ -265,6 +264,13 @@ def main():
             f"Verified {float(slope_lo):.2f} < lambda'(r*) < {float(slope_hi):.2f} at the zero in [{lo}, {hi}]."
         )
     print("Verified one transverse neutral point in each bracket.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=ROOT / "data")
+    args = parser.parse_args()
+    replay_crossings(args.data)
 
 
 if __name__ == "__main__":
