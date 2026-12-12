@@ -1,0 +1,139 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "theorem": "E8So16InstantonComplex.main_theorem",
+  "scope": "Direct verified-mode con-ron replay of the complete original solution export after the stock Challenge comparison.",
+  "export_sha256": {
+    "challenge": "e1b478bcf1f0d7c908ec205965e9e742e0024d83118425a5f9ac7590e0eba32e",
+    "solution": "ad3b308042d3c4550debb66810488d3babbdc45406ba15db9cad3eada990b96b"
+  },
+  "binary_sha256": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8",
+  "bubblewrap_sha256": "b3b829e18a7d43ee589dc37e351cb9480ff7301b493d8227b8c754294638b976",
+  "release_cmake_pin": "dd8d8218892c871276b1e569d3decbb368bba1b6",
+  "command_reconstructed_from_executed_driver": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/",
+    "/",
+    "--tmpfs",
+    "/home",
+    "--tmpfs",
+    "/root",
+    "--tmpfs",
+    "/run/user",
+    "--tmpfs",
+    "/tmp",
+    "--dir",
+    "/tmp/home",
+    "--dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--clearenv",
+    "--tmpfs",
+    "/run",
+    "--tmpfs",
+    "/var",
+    "--ro-bind",
+    "/opt/audit/out/gap-exports/exceptional_instanton_symbols/solution.ndjson",
+    "/tmp/tmp.XXcqDTTg",
+    "--ro-bind",
+    "/opt/audit/lean/bin/con-ron",
+    "/opt/audit/lean/bin/con-ron",
+    "--ro-bind",
+    "/opt/audit/lean",
+    "/opt/audit/lean",
+    "--setenv",
+    "LEAN_ABORT_ON_PANIC",
+    "1",
+    "--setenv",
+    "HOME",
+    "/tmp/home",
+    "--unshare-all",
+    "--die-with-parent",
+    "--new-session",
+    "--chdir",
+    "/tmp",
+    "--",
+    "/opt/audit/lean/bin/con-ron",
+    "--verified",
+    "--jobs=1",
+    "--progress=1000",
+    "/tmp/tmp.XXcqDTTg"
+  ],
+  "systemd_limits": {
+    "MemoryMax_bytes": 12058624000,
+    "MemorySwapMax_bytes": 4294967296,
+    "CPUQuota_percent": 100
+  },
+  "began_utc_service": "2026-12-12T10:18:35.960176+00:00",
+  "ended_utc_service_accounting": "2026-12-12T10:37:57.814533+00:00",
+  "elapsed_seconds_service": 1161.854357,
+  "unit_cpu_seconds": 1151.43508,
+  "unit_memory_peak_bytes": 12058624000,
+  "unit_swap_peak_bytes": 4294967296,
+  "kernel_verdict": null,
+  "result": "Stopped by the test memory cgroup, which killed con-ron. No checker verdict.",
+  "unit_result": "oom-kill",
+  "linux_journal": [
+    "oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,mems_allowed=0,oom_memcg=/system.slice/eight-e8-conron.service,task_memcg=/system.slice/eight-e8-conron.service,task=con-ron,pid=2354,uid=501",
+    "Memory cgroup out of memory: Killed process 2354 (con-ron) total-vm:24661616kB, anon-rss:11741044kB, file-rss:1308kB, shmem-rss:0kB, UID:501 pgtables:31616kB oom_score_adj:0"
+  ],
+  "service_journal": [
+    {
+      "MESSAGE": "Started eight-e8-conron.service - [systemd-run] /usr/bin/python3 /opt/audit/eight/guest-e8-conron.py."
+    },
+    {
+      "MESSAGE": "eight-e8-conron.service: A process of this unit has been killed by the OOM killer."
+    },
+    {
+      "UNIT_RESULT": "oom-kill",
+      "MESSAGE": "eight-e8-conron.service: Failed with result 'oom-kill'."
+    },
+    {
+      "MEMORY_SWAP_PEAK": "4294967296",
+      "MEMORY_PEAK": "12058624000",
+      "MESSAGE": "eight-e8-conron.service: Consumed 19min 11.435s CPU time, 11.2G memory peak, 4G memory swap peak.",
+      "CPU_USAGE_NSEC": "1151435080000"
+    }
+  ],
+  "raw_transcript": "conron.log",
+  "raw_transcript_sha256": "36c3dad524d139ae9fcc03ac141b94608cc6a43f050b49597c447a01e1d6de79",
+  "raw_transcript_bytes": 11142,
+  "cgroup_measurements_sha256": "2aa3cc42cc74289f2a65ee9473b04a050f3a6146f18d9f012110ad3ac1530d73",
+  "cgroup_measurement_count": 106,
+  "last_cgroup_sample": {
+    "utc": "2026-12-12T10:37:54.713408+00:00",
+    "unit": "eight-e8-conron",
+    "last_log_line": "con-ron: check 62000/65649 theorem _private.Lemmas.CubicOrbitChunks.0.E8So16InstantonComplex.chunkK t=226.051s",
+    "memory.current": 12058050560,
+    "memory.peak": 12058624000,
+    "memory.swap.current": 3346448384,
+    "memory.swap.peak": 3346448384,
+    "cpu.stat": {
+      "usage_usec": "1148637495",
+      "user_usec": "1123097721",
+      "system_usec": "25539773",
+      "nice_usec": "0",
+      "nr_periods": "11588",
+      "nr_throttled": "2347",
+      "throttled_usec": "8802803",
+      "nr_bursts": "0",
+      "burst_usec": "0"
+    },
+    "memory.events": {
+      "low": "0",
+      "high": "0",
+      "max": "1854",
+      "oom": "0",
+      "oom_kill": "0",
+      "oom_group_kill": "0"
+    }
+  },
+  "file_records_parsed": 66751,
+  "file_records_installed": 66751,
+  "pending_type_checks": 65649,
+  "last_reported_completed_checks": 62000,
+  "last_reported_completed_declaration": "_private.Lemmas.CubicOrbitChunks.0.E8So16InstantonComplex.chunkK",
+  "progress_stride": 1000,
+  "progress_scope": "A check progress line is printed after a completed check at the configured stride. The exact next running declaration is unknown."
+}

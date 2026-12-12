@@ -586,8 +586,8 @@
       "method": "The stock binary matches the captured checker SHA-256. The four worker frames independently supply the same atomic work-dispatch address and declaration count. The local observer uses read-only access, preserves the running checker, and retains only counts. A second observation found exactly one pointer into the release declaration vector among the newest declarations in each worker stack. Names below are inferred from those four pointers. The release parser inserts ordinary declarations in export order, and inductive blocks in types, constructors, recursors order. Rebuilding this sequence from the captured solution produces exactly 69,065 names.",
       "stock_checker_sha256": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
       "solution_sha256": "ad3b308042d3c4550debb66810488d3babbdc45406ba15db9cad3eada990b96b",
-      "release_parser": "https://github.com/ammkrn/nanoda_lib/blob/f55114afa24efe39e007f62d31b7e8ac4243f2a6/src/parser.rs#L820-L881",
-      "release_dispatch": "https://github.com/ammkrn/nanoda_lib/blob/f55114afa24efe39e007f62d31b7e8ac4243f2a6/src/tc.rs#L150-L174",
+      "release_parser": "https://github.com/ammkrn/nanoda_lib/blob/3a2407216ee84a75f9e1aead6803d0578be06ae7/src/parser.rs#L820-L884",
+      "release_dispatch": "https://github.com/ammkrn/nanoda_lib/blob/3a2407216ee84a75f9e1aead6803d0578be06ae7/src/tc.rs#L150-L174",
       "dispatched_when_sampled": 66517,
       "total_declarations": 69065,
       "probable_inflight_declarations": [

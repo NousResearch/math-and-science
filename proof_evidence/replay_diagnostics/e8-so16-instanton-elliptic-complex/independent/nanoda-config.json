@@ -1,0 +1,13 @@
+{
+  "export_file_path": "/tmp/tmp.XXcqDTTg",
+  "nat_extension": true,
+  "num_threads": 1,
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "string_extension": true,
+  "unpermitted_axiom_hard_error": false,
+  "use_stdin": false
+}

@@ -67,9 +67,10 @@ def check(repo, entries):
             i, j = divmod(pos, 64)
             require(0 <= i < j < 28 and (g,i,j) not in split, "invalid split table")
             split[g,i,j] = (mag+1) * (1 if v > 0 else -1)
-    real_digest = sha256(entries.read_bytes()).hexdigest()
+    raw_entries = entries.read_bytes()
+    real_digest = sha256(raw_entries).hexdigest()
     real = {}
-    for line in entries.read_text().splitlines():
+    for line in raw_entries.decode().splitlines():
         g, i, j, v = map(int, line.split())
         require(0 <= g < 24 and 0 <= i < 28 and 0 <= j < 28 and
                 v and (g,i,j) not in real, "invalid real table")

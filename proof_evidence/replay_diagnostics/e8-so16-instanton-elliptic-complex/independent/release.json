@@ -1,0 +1,15 @@
+{
+  "lean_source_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "release_asset": "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux_aarch64.tar.zst",
+  "release_asset_sha256": "c8f0f8a3920e839718b1343e6781fd80a3e9b1024fbcd7078eb30f54e806b028",
+  "release_src_cmake_pins": {
+    "https://github.com/ammkrn/nanoda_lib": "3a2407216ee84a75f9e1aead6803d0578be06ae7",
+    "https://github.com/leanprover/con-ron": "dd8d8218892c871276b1e569d3decbb368bba1b6"
+  },
+  "binary_sha256": {
+    "nanoda_bin": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+    "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8"
+  },
+  "bubblewrap": "0.12.0",
+  "python_minimum": "3.11"
+}
