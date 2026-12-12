@@ -26,7 +26,7 @@ Every lower bound and primal certificate in this directory applies strictly to *
 |---|---|---:|---:|---:|---:|---|---:|---|
 | `mod5_4` | `strict_unitary_0anc` | $5 \to 3$ | 0 | 7 | 7 | **`[7, 7]`** | **0** | [dual](receipts/pdc-dual-starter6/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
 | `tof_4` | `h_gadget_4_anc` | $11 \to 9$ | 0 | 19 | 19 | **`[19, 19]`** | **0** | [dual](receipts/pdc-dual-starter6/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
-| `gf_2pow2_mult_comp2` | `strict_unitary_0anc` | $6 \to 6$ | 0 | 13 | 17 | **`[16, 17]`** | 1 | [dual (+3 beyond iso)](receipts/pdc-dual-parametric-gf2k/comparator-paranoid.log) |
+| `gf_2pow2_mult_comp2` | `strict_unitary_0anc` | $6 \to 6$ | 0 | 13 | 17 | **`[17, 17]`** | 0 | [exact optimum](supplementary_lean/gf4_optimality/receipts/composed.json) |
 | `gf_2pow3_mult_comp2` | `strict_unitary_0anc` | $9 \to 9$ | 0 | 19 | 29 | **`[21, 29]`** | 8 | [dual ($7k$)](receipts/pdc-dual-parametric-gf2k/comparator-paranoid.log) |
 | `gf2^4_mult` | `strict_unitary_0anc` | $12 \to 12$ | 0 | 25 | 39 | **`[30, 39]`** | 9 | [dual (+5, beats Delsarte LP 29)](receipts/pdc-dual-beyond-iso/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
 | `gf2^5_mult` | `strict_unitary_0anc` | $15 \to 15$ | 0 | 31 | 59\* | **`[36, 59]`** | 23 | [dual (+5)](receipts/pdc-dual-beyond-iso/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
@@ -66,11 +66,11 @@ Across all **60/60** tensors in `alphatensor_quantum@3def81a2` (`benchmarks`, `m
 | `pdc-primal-records` | Primal signature-tensor certificates for 6 starter circuits + 2 new Dec 2026 records | [`lean/pdc-primal-records/`](lean/pdc-primal-records/) | [comparator-paranoid.log](receipts/pdc-primal-records/comparator-paranoid.log) |
 | `pdc-primal-gf-extensions` | Primal signature-tensor certificates for $\mathrm{GF}(2^9)$ ($T = 139$) and $\mathrm{GF}(2^{10})$ ($T = 169$) | [`lean/pdc-primal-gf-extensions/`](lean/pdc-primal-gf-extensions/) | [comparator-paranoid.log](receipts/pdc-primal-gf-extensions/comparator-paranoid.log) |
 
-In the six-variable `gf_2pow2_mult_comp2` row, the frozen Lean lower bound is 16. A weight congruence in the [manuscript](paper.tex) excludes 16 and gives a fixed-signature optimum of **17**. From this directory, run `python scripts/check_gf2p2_minimum.py` with NumPy to exhaust all 4,194,304 reduced parity lists with that signature and check the nine released ATQ decompositions.
+In the six-variable `gf_2pow2_mult_comp2` row, the frozen Lean lower bound is 16. The [supplementary Lean theorem](supplementary_lean/gf4_optimality/README.md) combines that floor with a weight congruence, proves an attained fixed-signature optimum of **17**, and passed all six stock checker configurations. From this directory, run `python scripts/check_gf2p2_minimum.py` with NumPy to exhaust all 4,194,304 reduced parity lists with that signature and check the nine released ATQ decompositions.
 
 ## Repository Map
 
-- [paper.pdf](paper.pdf) / [paper.tex](paper.tex) — 12-page typeset manuscript with figures under [figures/](figures/).
+- [paper.pdf](paper.pdf) / [paper.tex](paper.tex) — 13-page typeset manuscript with figures under [figures/](figures/).
 - [lean/](lean/) — All 6 standalone Lean 4 workspaces (`Challenge.lean`, `src/`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `comparator.json`).
 - [receipts/](receipts/) — Complete 6-kernel `lake comparator --paranoid` logs for all 6 Lean workspaces.
 - [results/circuits/](results/circuits/) — 10 executable OpenQASM 2.0 circuits (`.qasm` + `_parity.npy`), independently verified via PyZX parser + `c.tcount()` + exact `complex128` statevector / symbolic $\mathbb{Z}_8$ ANF equivalence.

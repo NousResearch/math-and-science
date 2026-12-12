@@ -1,0 +1,45 @@
+{
+  "project": "deduction",
+  "command": [
+    "/opt/audit/lean/bin/lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "target": [
+    "PdcParametricGF.GF4Certificate.optimal_of_lower"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 117.9,
+  "accepted": [
+    "nanoda",
+    "Lean paranoid",
+    "lean4lean",
+    "nanoda",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "input_sha256": {
+    "deduction/Challenge.lean": "b2353510ab782445f02027395ea8526f9a76a87377d28713afb904b2468943b7",
+    "deduction/comparator.json": "63f0a549ec1d1b073a637527e04056e93ecac5ab462896e7d8c0dbaf29f1929c",
+    "deduction/lake-manifest.json": "87609188adc86690ff14dccf8b8f7a92883def7bdd5972d83881d5d6cdda7f8a",
+    "deduction/lakefile.toml": "417696b8a61feed34b88baa6b6f34607851f4573a563967315ac2a6d38ae0d62",
+    "deduction/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "deduction/src/Lemmas/Defs.lean": "d4a9a10593cc7398422fdd0605f3eb2d7ab6b6864eb85c31f53c2a396ec8994e",
+    "deduction/src/Lemmas/Optimality.lean": "cf17d313c21488f2a7e0ddffe07f4e493b1fd0ec7ac1fc5724d48ba0cafa231d",
+    "deduction/src/Main.lean": "36b9dc491a2aae76bea2f74d25200c5a787498be3c1a77bffa5d90c7f161b319"
+  },
+  "binary_sha256": {
+    "lake": "3c36a30874edda465d5c0ca9da80d738cb9162bae54bd8d6395b8217fd89503e",
+    "lean": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+    "leanexport": "51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2",
+    "leanchecker": "525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c",
+    "leanchecker-paranoid": "75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f",
+    "nanoda_bin": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+    "lean4lean": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+    "con-leche": "1e65ffc8b0b3028741ed18750b6938d3a0eb11f67ae42aea4bcea85ecbb3bd8f",
+    "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8"
+  },
+  "bwrap_sha256": "b3b829e18a7d43ee589dc37e351cb9480ff7301b493d8227b8c754294638b976",
+  "transcript_sha256": "6b7d2156aa004dddabea21f52d1eff5fcddca21adf710cbe173fce9b14680485"
+}

@@ -1,0 +1,52 @@
+{
+  "scope": "Separate sandboxed re-export of the original stock root lists after acceptance.",
+  "target": [
+    "PdcParametricGF.gf2p2_exact_optimum"
+  ],
+  "selected_names": [
+    "Quot",
+    "Quot.mk",
+    "Quot.lift",
+    "Quot.ind",
+    "PdcParametricGF.gf2p2_exact_optimum",
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "Nat.add",
+    "Nat.sub",
+    "Nat.mul",
+    "Nat.pow",
+    "Nat.gcd",
+    "Nat.div",
+    "Nat.mod",
+    "Nat.beq",
+    "Nat.ble",
+    "Nat.land",
+    "Nat.lor",
+    "Nat.xor",
+    "Nat.shiftLeft",
+    "Nat.shiftRight",
+    "String.ofList",
+    "Char.ofNat",
+    "List",
+    "eagerReduce",
+    "Nat",
+    "String",
+    "String.mk",
+    "Char",
+    "optParam",
+    "autoParam",
+    "semiOutParam",
+    "outParam"
+  ],
+  "exports": {
+    "Challenge": {
+      "sha256": "ec3e8f89e5c5f72f11f52e4a89420e2d0daa345da87761c488f2aab0142e2b2f",
+      "bytes": 1056130
+    },
+    "Main": {
+      "sha256": "36c2931d5062655a7e4a9903970ccd918049555ad8b68ae2d957b5fda0221d41",
+      "bytes": 110846037
+    }
+  }
+}

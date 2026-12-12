@@ -1,0 +1,50 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "platform": "Darwin arm64",
+  "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "modes": {
+    "deduction": {
+      "command": [
+        "lake",
+        "build",
+        "Main",
+        "Challenge"
+      ],
+      "exit": 0,
+      "axioms": "'PdcParametricGF.GF4Certificate.optimal_of_lower' depends on axioms: [propext, Quot.sound]",
+      "inputs_sha256": {
+        "Challenge.lean": "b2353510ab782445f02027395ea8526f9a76a87377d28713afb904b2468943b7",
+        "comparator.json": "63f0a549ec1d1b073a637527e04056e93ecac5ab462896e7d8c0dbaf29f1929c",
+        "lake-manifest.json": "87609188adc86690ff14dccf8b8f7a92883def7bdd5972d83881d5d6cdda7f8a",
+        "lakefile.toml": "417696b8a61feed34b88baa6b6f34607851f4573a563967315ac2a6d38ae0d62",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Lemmas/Defs.lean": "d4a9a10593cc7398422fdd0605f3eb2d7ab6b6864eb85c31f53c2a396ec8994e",
+        "src/Lemmas/Optimality.lean": "cf17d313c21488f2a7e0ddffe07f4e493b1fd0ec7ac1fc5724d48ba0cafa231d",
+        "src/Main.lean": "36b9dc491a2aae76bea2f74d25200c5a787498be3c1a77bffa5d90c7f161b319"
+      }
+    },
+    "composed": {
+      "command": [
+        "lake",
+        "build",
+        "+Main",
+        "Challenge"
+      ],
+      "exit": 0,
+      "axioms": "'PdcParametricGF.gf2p2_exact_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "inputs_sha256": {
+        "Challenge.lean": "fe834e33adfe2a43158e893a7b60d491132b5b0fcb2f52a8ca45ecec19491ec9",
+        "comparator.json": "41f3e4aac61d05e258ce24ed631e7bfa9f8f5a5d8db296b4f06d074b3a295780",
+        "lake-manifest.json": "59b2f9ae1db0d080a4af6152249a8abfcdbd4924328de397311d75d3f793c07b",
+        "lakefile.toml": "0a44113024649da538f93a570c321bc08e663e5502213d093e80da4339be6360",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Lemmas/ConcreteGF.lean": "b73521a82a6aaf774ccac3ebbfc8bb894f2af56080f87318eb302a2a94a1111e",
+        "src/Lemmas/Defs.lean": "47be5d29cf5231384407395e9e7ad34888b73c20aff420b6ac2ba155708690d2",
+        "src/Lemmas/Optimality.lean": "cf17d313c21488f2a7e0ddffe07f4e493b1fd0ec7ac1fc5724d48ba0cafa231d",
+        "src/Lemmas/ParametricCore.lean": "7da332aee6c32218a83956fd09a7bd4fa9522a9f04d6e2024270e5b637c8b834",
+        "src/Main.lean": "0c34b673bd8de017c87f35583b8fb369f0cfa388e7e4fd43082517c3b5015343",
+        "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+      }
+    }
+  }
+}

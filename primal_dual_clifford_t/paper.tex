@@ -79,7 +79,7 @@ All lower bounds hold strictly for signature-equivalent phase polynomials under 
   \centering
   \includegraphics[width=\textwidth]{figures/hero_primal_dual.pdf}
   \vspace{-0.6em}
-  \caption{\textbf{(a)}~Certified primal--dual $T$-count intervals $[L_{\mathrm{proved}}, U_{\mathrm{best}}]$ across eleven benchmarks under strictly tagged phase-polynomial models, including exact optima $[7,7]$ (\texttt{mod5\_4}) and $[19,19]$ (fixed-skeleton \texttt{tof\_4}), beyond-isotropy bounds on $\GF{k}$, and new records $[87,95]$ (\texttt{hamming\_15\_high\_block8}) and $[90,100]$ (\texttt{qcla\_mod\_7\_block2}). \textbf{(b)}~Parametric scaling on $\GF{k}$ ($m=3k$ qubits, $0$-ancilla unitary model): our Lean-verified universal theorem $7k$ ($\forall k \ge 1$) / $7k+1$ ($k \ge 16$) opens a margin $\ge k-1$ above the isotropy floor $6k+1$.}
+  \caption{\textbf{(a)}~Original release primal--dual $T$-count intervals $[L_{\mathrm{proved}}, U_{\mathrm{best}}]$ across eleven benchmarks under strictly tagged phase-polynomial models, including exact optima $[7,7]$ (\texttt{mod5\_4}) and $[19,19]$ (fixed-skeleton \texttt{tof\_4}), beyond-isotropy bounds on $\GF{k}$, and new records $[87,95]$ (\texttt{hamming\_15\_high\_block8}) and $[90,100]$ (\texttt{qcla\_mod\_7\_block2}). The supplementary $k=2$ interval is $[17,17]$ (Table~\ref{tab:gf-ladder}). \textbf{(b)}~Parametric scaling on $\GF{k}$ ($m=3k$ qubits, $0$-ancilla unitary model): our Lean-verified universal theorem $7k$ ($\forall k \ge 1$) / $7k+1$ ($k \ge 16$) opens a margin $\ge k-1$ above the isotropy floor $6k+1$.}
   \label{fig:hero}
 \end{figure}
 
@@ -134,7 +134,7 @@ For the pinned AlphaTensor-Quantum and Feynman target parity lists for $\GF{k}$ 
 \]
 \end{theorem}
 
-Remarkably, our one-step residual bound $T(\GF{4}) \ge 30$ strictly exceeds the strengthened self-orthogonal Delsarte linear-programming bound ($29$, Table~\ref{tab:gf-ladder}), and the frozen bound $T(\GF{2}) \ge 16$ gives the Lean interval $[16,17]$. The weight-congruence argument below closes the fixed-signature gap at $17$ outside Lean.
+Remarkably, our one-step residual bound $T(\GF{4}) \ge 30$ strictly exceeds the strengthened self-orthogonal Delsarte linear-programming bound ($29$, Table~\ref{tab:gf-ladder}), and the frozen bound $T(\GF{2}) \ge 16$ gives the Lean interval $[16,17]$. The supplementary Lean proof below combines the frozen floor with a weight congruence and certifies the attained optimum $17$.
 
 \subsection{Scope, compilation models, and specialist caveats}
 \label{sec:scope}
@@ -371,7 +371,7 @@ For $k = 4, 5, 6$, the pinned target parity lists are already in canonical tripa
 \end{itemize}
 \end{proof}
 
-\begin{remark}[Exact six-variable optimum outside Lean]
+\begin{remark}[Exact six-variable optimum]
 For the pinned $k=2$ target, the optimum in the fixed $\HasSameSig$ model is $17$.
 A shortest list uses only nonzero six-bit columns and uses each at most once:
 bits above the sixth do not affect the signature, zero columns contribute nothing,
@@ -402,7 +402,7 @@ $\texttt{gf2p2\_beyond\_iso}$ and the target itself give equality at $17$.
 The independent check \texttt{scripts/check\_gf2p2\_minimum.py} verifies the
 signature against all nine archived ATQ decompositions and enumerates all
 $2^{22}$ kernel translates. Exactly $1{,}008$ subsets attain weight $17$.
-The frozen Lean lower bound remains $16$. The exact result uses the same
+The supplemental Lean theorem \texttt{gf2p2\_exact\_optimum} combines the frozen floor of $16$ with the modulo-four exclusion and a $17$-column witness. All six comparator configurations accepted the unconditional theorem. The exact result uses the same
 phase-polynomial model modulo diagonal Clifford phases and applies to the
 pinned signature.
 \end{remark}
@@ -418,7 +418,7 @@ pinned signature.
 $k$ & $m$ & Isotropy & Universal & 1-Step & SO Delsarte & \textbf{Lean~4 Dual} & ATQ & Audited $K$-VarTODD & \textbf{Our Certified} \\
  & ($3k$) & $6k+1$ & $7k$ & $\mathrm{Res}_1$ & LP ($B_j \ge A_j$) & \textbf{$L_{\mathrm{proved}}$ (6/6)} & \cite{ruiz2025atq} & \cite{vartodd2026} & \textbf{Primal $U_{\mathrm{best}}$} \\
 \midrule
-2 & 6  & 13 & 14 & 16 & 14 & \textbf{16} (+3) & 17  & --- & 17 \\
+2 & 6  & 13 & 14 & 16 & 14 & \textbf{17} (+4) & 17  & --- & \textbf{17} \\
 3 & 9  & 19 & 21 & 21 & 21 & \textbf{21} (+2) & 29  & 29  & 29 \\
 4 & 12 & 25 & 28 & 30 & 29 & \textbf{30} (+5) & 39  & 39  & \textbf{39} (QASM+Lean) \\
 5 & 15 & 31 & 35 & 35 & 36 & \textbf{36} (+5) & 59  & 59\textsuperscript{$\dagger$} & \textbf{59} (QASM+Lean) \\
@@ -523,7 +523,7 @@ Circuit / Tensor & Model Tag & $m \to \rho$ & $r_Q$ & $L_{\mathrm{iso}}$ & Audit
 \midrule
 \texttt{mod5\_4} & \texttt{strict\_0anc} & $5 \to 3$ & 0 & 7 & 7 & $\mathbf{[7, 7]}$ & \textbf{0} & Exact optimum \\
 \texttt{tof\_4} & \texttt{h\_gadget\_4} & $11 \to 9$ & 0 & 19 & 19 & $\mathbf{[19, 19]}$ & \textbf{0} & Exact (fixed $H$) \\
-\texttt{gf\_2pow2\_comp2} & \texttt{strict\_0anc} & $6 \to 6$ & 0 & 13 & 17 & $\mathbf{[16, 17]}$ & 1 & Lean gap; exact $17$ outside Lean \\
+\texttt{gf\_2pow2\_comp2} & \texttt{strict\_0anc} & $6 \to 6$ & 0 & 13 & 17 & $\mathbf{[17, 17]}$ & 0 & Supplementary Lean theorem \\
 \texttt{gf\_2pow3\_comp2} & \texttt{strict\_0anc} & $9 \to 9$ & 0 & 19 & 29 & $\mathbf{[21, 29]}$ & 8 & Universal $7k$ \\
 \texttt{gf2\^{}4\_mult} & \texttt{strict\_0anc} & $12 \to 12$ & 0 & 25 & 39 & $\mathbf{[30, 39]}$ & 9 & Beats Delsarte (29) \\
 \texttt{gf2\^{}5\_mult} & \texttt{strict\_0anc} & $15 \to 15$ & 0 & 31 & 59\textsuperscript{$\dagger$} & $\mathbf{[36, 59]}$ & 23 & Beyond iso ($+5$) \\
