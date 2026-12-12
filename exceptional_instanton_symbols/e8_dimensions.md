@@ -1,6 +1,6 @@
 # Exact E VIII dimensions and symbol ranks
 
-Run `python3 e8_dimensions.py` from this directory with Python 3.9 or later. The script uses the standard library and checks the SHA-256 digests of the packaged E VIII model and challenge before reconstructing the integer Fock matrices in `so16FockEntry` and `so16Entry`. It verifies the four real dimensions in the first conjuncts of `main_theorem` and the ranks of $d_0$ and $d_1$ at every nonzero real covector. The spectral gap, existence and homogeneity of the middle symbol, and exactness at every nonzero covector require separate proofs. [Packaged model](lean/e8-so16-instanton-elliptic-complex/src/Lemmas/Model.lean) · [Frozen statement](lean/e8-so16-instanton-elliptic-complex/Challenge.lean) · [Dimension checker](e8_dimensions.py)
+Run `python3 e8_dimensions.py` from this directory with Python 3.9 or later. The script uses the standard library and checks the SHA-256 digests of the packaged E VIII model and challenge before reconstructing the integer Fock matrices in `so16FockEntry` and `so16Entry`. It verifies the four real dimensions in the first conjuncts of `main_theorem` and the ranks of $d_0$ and $d_1$ at every nonzero real covector. The split-axis and quartic checks below establish the remaining uniform rank bounds. Together with the separate Lean implication, they check the spectral gap, the polynomial middle symbol and exactness in the frozen conclusion. [Packaged model](lean/e8-so16-instanton-elliptic-complex/src/Lemmas/Model.lean) · [Frozen statement](lean/e8-so16-instanton-elliptic-complex/Challenge.lean) · [Dimension checker](e8_dimensions.py)
 
 The 120 reconstructed matrices are skew-symmetric. Their upper triangles give 120 two-forms $h_g$. The integer Gram matrix of these forms is diagonal, with eight entries equal to 64 and 112 equal to 32. Thus their real span has dimension 120 and its orthogonal complement $Q_2$ has dimension $\binom{128}{2}-120=8008$.
 
@@ -16,7 +16,7 @@ The checker verifies that every $v_s[0]$ is $1$ or $-1$, so $B_0$ is a signed pe
 
 For $u\ne0$, the vectors $y=B_0u$ and $Sy=(B_8+B_{10})u$ are nonzero and orthogonal. In a simple tensor $x\otimes h$, all components in the $h_g$ directions are scalar multiples of $x$. Thus $\ker W$ contains no nonzero simple tensor.
 
-Fix $\xi\ne0$. If $h=\xi\wedge\eta$ belongs to $H$, then $W(\xi\otimes h)=0$, so $h=0$. Orthogonal projection onto $Q_2=H^\perp$ is therefore injective on $\xi\wedge V$. The map $\eta\mapsto\xi\wedge\eta$ has kernel $\mathbb R\xi$, giving $\operatorname{rank}d_1(\xi)=127$. Since $d_0(\xi)$ sends $1$ to $\xi$, its rank is one. The remaining uniform rank bounds in the model concern $d_2$ and $d_3$.
+Fix $\xi\ne0$. If $h=\xi\wedge\eta$ belongs to $H$, then $W(\xi\otimes h)=0$, so $h=0$. Orthogonal projection onto $Q_2=H^\perp$ is therefore injective on $\xi\wedge V$. The map $\eta\mapsto\xi\wedge\eta$ has kernel $\mathbb R\xi$, giving $\operatorname{rank}d_1(\xi)=127$. Since $d_0(\xi)$ sends $1$ to $\xi$, its rank is one. The following split and quartic calculations handle $d_2$ and $d_3$.
 
 ## Second symbol on the 128 coordinate lines
 
@@ -26,7 +26,26 @@ $$\operatorname{rank}d_2(e_0)=8001-\dim W_3+\operatorname{rank}(\pi|_{W_3}).$$
 
 The checker discards triples containing index zero and finds 15,112 independent rows across the XOR blocks modulo 1009. This gives rank at least $8001-15232+15112=7881$. The opposite bound follows from $d_2(e_0)d_1(e_0)=0$ and the rank 127 of $d_1(e_0)$ established above. Indeed, wedging $e_0\wedge v$ again gives zero, and subtracting its $H$ component before the second wedge contributes only to $W_3$. Thus $\operatorname{rank}d_2(e_0)\le\dim Q_2-127=7881$.
 
-To transfer this calculation, write $M_g$ for the skew matrix of $\omega_g$. The script checks that $M_0$ and the six sums $M_g+M_{g+2}$ for $g=8,12,16,20,24,28$ act as signed permutations of the basis. For each transformation it verifies that the induced action on every $\omega_g$ is another generator up to sign. These orthogonal transformations therefore preserve $H$, $W_3$, and their orthogonal complements. The script enumerates the orbit of the line through $e_0$ and verifies that it contains all 128 coordinate lines. The rank assertion for arbitrary nonzero real covectors remains a separate part of `RealBounds`.
+To transfer this calculation, write $M_g$ for the skew matrix of $\omega_g$. The script checks that $M_0$ and the six sums $M_g+M_{g+2}$ for $g=8,12,16,20,24,28$ act as signed permutations of the basis. For each transformation it verifies that the induced action on every $\omega_g$ is another generator up to sign. These orthogonal transformations therefore preserve $H$, $W_3$, and their orthogonal complements. The script enumerates the orbit of the line through $e_0$ and verifies that it contains all 128 coordinate lines. The split-basis calculation below extends this result to every nonzero real covector.
+
+## All four ranks at every nonzero real covector
+
+| Map | Real rank |
+| --- | ---: |
+| $d_0$ | 1 |
+| $d_1$ | 127 |
+| $d_2$ | 7,881 |
+| $d_3$ | 318,263 |
+
+Run the following commands in this directory with Python 3.9 or later.
+
+```sh
+python3 e8_dimensions.py
+python3 e8_split.py
+python3 e8_quartic.py
+```
+
+The complex split basis is related to the packaged real basis by an invertible change of variables. The programs verify its action on all 120 two-forms. They compute the ranks at a split coordinate axis, verify the signed symmetries that carry it to all 128 split axes, and check that the diagonal action used to take a limit preserves the ideal. Every nonzero covector has a nonzero split component. Rescaling the diagonal action isolates its lowest-weight component. A minor nonzero at that limit yields the same rank lower bound at the original covector. Scalar extension preserves the rank of the real map. The upper bounds follow from consecutive wedge maps composing to zero and the dimensions of their common spaces. [Cubic rank and degeneration](e8_split.md) · [Exact quartic ranks and basis change](e8_quartic.md)
 
 ## Conditional Lean replay of the final argument
 
@@ -46,4 +65,4 @@ python3 e8_conditional.py > "$scratch/Conditional.lean"
 )
 ```
 
-A successful replay exits with status zero and reports `'E8So16InstantonComplex.main_from_rank_and_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]`. This result certifies the implication. The integer checker independently certifies the four dimensions and the first two ranks. With `--coordinate-rank`, it also certifies the rank of $d_2$ on the 128 coordinate lines. The remaining mathematical hypotheses are $\operatorname{rank}d_2(\xi)\ge7881$ and $\operatorname{rank}d_3(\xi)\ge318263$ for every nonzero real $\xi$. The two checks have separate roles from the six-kernel comparator for the unconditional frozen theorem.
+A successful replay exits with status zero and reports `'E8So16InstantonComplex.main_from_rank_and_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]`. The implication has its dimensions and uniform rank bounds as explicit Lean hypotheses. The three Python checks above establish those hypotheses mathematically on the same frozen model. The independently checked conclusion and the whole-source Linux comparator have separate records. [Full-workspace replay evidence](https://github.com/NousResearch/math-and-science/pull/107)

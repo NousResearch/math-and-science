@@ -45,7 +45,7 @@ backed by archived checker logs in [`receipts/`](receipts/):
 - **8 / 12** accepted by `lean4lean` and `con-leche` (E II, E III, E IV, E V, E VI, E VII, F II, G).
 - **6 / 12** completed full six-check `--paranoid` exit 0 (`nanoda`, `leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`, `lean-default`): **E II, E IV, E V, E VII, F II, G**. (E III and E VI passed 5/6 with `con-ron` hitting its static resource cap; E I, F I, and E IX passed plain exit 0 plus `leanchecker-paranoid`.)
 
-The [E VIII dimension calculation](e8_dimensions.md) checks four claims directly on the packaged model.
+The E VIII calculation checks the four quotient-space dimensions and all four wedge-map ranks at every nonzero real covector in the packaged model. A separate Lean replay verifies the implication from those bounds to the frozen conclusion. [Derivation and reproduction commands](e8_dimensions.md)
 
 The `lean/` directory contains all twelve separate projects. To build E V with `elan` on Linux or WSL,
 start in this directory:
