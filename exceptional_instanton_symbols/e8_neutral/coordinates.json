@@ -1,0 +1,15 @@
+{
+  "encoding": "gzip, empty original filename, compression level 9, mtime zero",
+  "sort_order": "increasing numeric packed row key, then source column",
+  "columns": [
+    "packed_row_key",
+    "source_column",
+    "signed_integer_coefficient"
+  ],
+  "compressed_bytes": 69870,
+  "compressed_sha256": "4aa08f4062569bc3f91ab50760efd4ab34260dc0ef7f3d3eec0abc706deeb6a3",
+  "uncompressed_bytes": 305140,
+  "uncompressed_sha256": "322888393048c974ae1fab6bb3a596b90c727f33a272bc7836221a70506a4f78",
+  "data_rows": 18912,
+  "header": false
+}
