@@ -1,4 +1,4 @@
-import Lemmas.SplitFull
+import Lemmas.SplitDefs
 
 namespace F4Sp3Sp1InstantonComplex
 open Filter Topology

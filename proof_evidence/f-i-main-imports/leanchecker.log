@@ -1,0 +1,6 @@
+replaying Main
+replaying Lemmas.Forward
+replaying Lemmas.SymbolBounds
+replaying Lemmas.SplitRankTwo
+replaying Lemmas.SplitRankOne
+replaying Lemmas.LowestWeight

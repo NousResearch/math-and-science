@@ -1,0 +1,29 @@
+{
+  "bytes_per_export": 550480114,
+  "lines_per_export": 10298404,
+  "old_sha256": "2071a2cafde9a399500df642e6d7e3e431fc26f14223122c25c39b206ec1b84f",
+  "new_sha256": "6450a591355ccf2dade1bf11c3093652050d2b6b45183ac1754244705c789b3b",
+  "difference": {
+    "line": 9232952,
+    "byte_offsets_zero_based": [
+      493840660
+    ]
+  },
+  "interned_name_index": 402743,
+  "old_name": "F4Sp3Sp1InstantonComplex.cRank_weight_orbit_le._proof_1_2",
+  "new_name": "F4Sp3Sp1InstantonComplex.cRank_weight_orbit_le._proof_1_3",
+  "renamed_descendants": 0,
+  "old_name_unique": true,
+  "new_name_absent_from_old_table": true,
+  "declaration": {
+    "kind": "thm",
+    "type": 8764021,
+    "value": 8764443,
+    "line": 9233454
+  },
+  "occurrences_of_index_after_interning_outside_name_table": {
+    "const.name": 1,
+    "thm.all.[]": 1,
+    "thm.name": 1
+  }
+}

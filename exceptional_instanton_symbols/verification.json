@@ -2549,8 +2549,14 @@
       "root_lines": 14,
       "src_files": 295,
       "src_lines": 5558,
-      "closure_files": 241,
-      "closure_lines": 4605,
+      "closure_files": 153,
+      "closure_lines": 3609,
+      "main_import_note": {
+        "original_source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+        "original_closure_files": 241,
+        "original_closure_lines": 4605,
+        "current_scope": "Local modules reachable from Main. All 249 packaged Lean modules remain available to the complete library build. The archived kernel receipts refer to their recorded source revisions."
+      },
       "packaged_modules": 249,
       "packaged_files_sha256": {
         "Challenge.lean": "c7f7f0f80eb20ee96a56c8558913e94a9c52fdba2066465b9a062ff7b1c74919",
@@ -2688,7 +2694,7 @@
         "src/Lemmas/Grading.lean": "35801253cea75c8fde88c10068c68422479ed67e8e932bce9cef688aa99ff8fe",
         "src/Lemmas/Hyperplane.lean": "bea1498db2a5fa3f1c190cc13091d1937fc4b72acf0f78079d9bdc66972d88ba",
         "src/Lemmas/Literal.lean": "2a5bd99e545918c5e304ccd43e0e70a20c87815a77316d4798a4ea1d469fd832",
-        "src/Lemmas/LowestWeight.lean": "ce112107a17c2308b8946b40a5dcf817084e64cbc8ce57cf0287016e96433730",
+        "src/Lemmas/LowestWeight.lean": "bcd3b211e9d60e8945a78fb42814e60d46d123e8f1bfc8509e4685e305426d9c",
         "src/Lemmas/PullRank.lean": "3366dffbfb9a63f9cef6555d5f2b92aaec5d9b898ce6d027e318eb22a7959dc7",
         "src/Lemmas/PullSpaces.lean": "b9114b231da4e05e6c15393fdffd76b4f0fb217d8e965fe72633c741917739f4",
         "src/Lemmas/Quadratic.lean": "48dcb6b59c4fb3f0ac54048641ce3066a3d558b3fb5ba7fe49096953d1600e72",
