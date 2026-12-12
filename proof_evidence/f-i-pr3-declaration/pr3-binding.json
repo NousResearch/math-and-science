@@ -1,0 +1,105 @@
+{
+  "variant": "pr3",
+  "source_commit": "8a69f727c82956ed844b17b0c5f9137ded4dc877",
+  "source_chunks": [
+    {
+      "commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+      "file": "exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex/src/Lemmas/SplitSparseCheck.lean",
+      "git_blob": "c39d07c0c945b4774c942fc08407e2229eb9a157",
+      "source_sha256": "6a1d3d44198210a33619e85657326d45601e3f3164508c336c60e8d4616bf514",
+      "source_byte_offsets_half_open": [
+        68,
+        219
+      ],
+      "source_unicode_offsets_half_open": [
+        68,
+        216
+      ],
+      "source_line_first": 3,
+      "source_next_line": 5,
+      "chunk_sha256": "8a1df4be806f8cedfd608a8f4c2c7ca22a76bc33bafeabffd2a31fcebd116614",
+      "output_file": "src/Lemmas/Support.lean",
+      "output_byte_offsets_half_open": [
+        125,
+        276
+      ]
+    },
+    {
+      "commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+      "file": "exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex/src/Lemmas/SplitTripleRows.lean",
+      "git_blob": "7e1147e79f1fde07e7bf24eb60e1e18b6a13f2ed",
+      "source_sha256": "a5450942f72feaeedb78f9c3f5dec01f1c40aa4a27477a04af589679d05f1d72",
+      "source_byte_offsets_half_open": [
+        1074,
+        1208
+      ],
+      "source_unicode_offsets_half_open": [
+        1047,
+        1179
+      ],
+      "source_line_first": 14,
+      "source_next_line": 15,
+      "chunk_sha256": "5fb49068d5e8c07b3ddd461a4488a530230086eaed2d70ebc16ffc9b83e19e04",
+      "output_file": "src/Lemmas/Support.lean",
+      "output_byte_offsets_half_open": [
+        367,
+        501
+      ]
+    },
+    {
+      "commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+      "file": "exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex/src/Lemmas/RelQuarticWitness.lean",
+      "git_blob": "d64076f95f81fba33c1e502bdf5e9a8b17189438",
+      "source_sha256": "7f170b9338ceb679e5d1e8e1c4d9343b4c3877d52131878a4d2957b4d55dd00f",
+      "source_byte_offsets_half_open": [
+        116,
+        387
+      ],
+      "source_unicode_offsets_half_open": [
+        116,
+        378
+      ],
+      "source_line_first": 5,
+      "source_next_line": 9,
+      "chunk_sha256": "295a9f12da44ca63168d941e2d40b984ed2815cc1df4503dd097e8dc6c78af0e",
+      "output_file": "src/Lemmas/Support.lean",
+      "output_byte_offsets_half_open": [
+        580,
+        851
+      ]
+    },
+    {
+      "commit": "8a69f727c82956ed844b17b0c5f9137ded4dc877",
+      "file": "exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex/src/Lemmas/RelQuarticCover.lean",
+      "git_blob": "8f4f889878da231cf385bb959ce4cf654d81c716",
+      "source_sha256": "b0e809157b26f373b014c1fa74c64c994fd00955f06429f2e593283e5e794a08",
+      "source_byte_offsets_half_open": [
+        288,
+        1371
+      ],
+      "source_unicode_offsets_half_open": [
+        286,
+        1344
+      ],
+      "source_line_first": 8,
+      "source_next_line": 29,
+      "chunk_sha256": "fed6df2a8ded594623a64f4f8b8a8354e52b34ba9e34bcdacff7a487a6208fc9",
+      "output_file": "src/Lemmas/RelQuarticCover.lean",
+      "output_byte_offsets_half_open": [
+        104,
+        1187
+      ]
+    }
+  ],
+  "generated_files_sha256": {
+    "Challenge.lean": "1d8e284ba660ceb60221e32ca4d5d837616972c30701fb0ac255201a53f6a02f",
+    "comparator.json": "c6a79cdff49e9c5b639bbd585b9f38ade31f25b7526500cee0631e7e6e8644dc",
+    "lake-manifest.json": "d5a75f046ab044dc88ca351302018dc23fad5723a9aecc94c89b2908cee9e39d",
+    "lakefile.toml": "72c1317e6058899492ccf9161eb98bad8d9fa1ac8df38e34dda40e3517693e14",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "src/Lemmas/RelQuarticCover.lean": "abd667715646920fb56c882127a29b27166bae61740b47377997f770e6ade5f6",
+    "src/Lemmas/Support.lean": "b6ee0d16cfbbe4361db3daa7b9f61e3287cc4dd2bbd327bce873ad5104034686",
+    "src/Main.lean": "67ecff2768283adeaaf25db95e7485ac72d9cb82ab3ff67349765f1f58167543",
+    "src/Statements.lean": "349792fd972f2e5e58fa94a946ff8af5654798eebb2d7285a6c70c2b2bf9ec5b"
+  }
+}
