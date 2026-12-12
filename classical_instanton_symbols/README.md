@@ -32,6 +32,8 @@ Across three classical compact symmetric-space families of fixed symmetric-space
   - *Internal Lean lemmas:* supporting results proved in `src/Lemmas/` and imported by `Main` (including `cii_canonical_one` and `cii_transport` giving $H^1 = 0$ for all $q \ge 2$, `primitiveQuotEquiv`, `cii_middle_word_ideal`, and `ciiKC_exact_iff` for all $1 \le k < q$, transferred to literal real degrees via `cii_eval_higher`, `cii_quadratic_exact_transfer`, and `cii_degree_collapse`).
   - *Paper-only consequences:* the piecewise real quotient dimension formula $\dim_{\mathbb{R}} Q_k = (k+1)(\binom{2q}{k} - \binom{2q}{k-2})$ for $0 \le k \le q$ (with $\binom{2q}{r} = 0$ for $r < 0$) and $\dim_{\mathbb{R}} Q_k = 0$ for $k > q$, together with the 36 numeric cells in Figure 1(a) (where shading denotes exactness/collapse, not formal certification of numeric dimensions), the terminal cohomology formula $\dim_{\mathbb{R}} H^q(\xi) = \frac{q+2}{q+1}\binom{2q}{q} > 0$ ($3, 8, 25, 84$ at $q = 1, 2, 3, 4$), the separating cubic functional for $\mathrm{BD\ I}(2,3)$, and the equality $\dim_{\mathbb{R}} \ker F = 2$ for $\mathrm{BD\ I}(2,q)$ ($q \ge 3$).
 
+The [complex-covector calculation](cii_complex_cohomology.md) computes the type C II cohomology at each tensor rank, with exact checks on the original complexified quadratic generators.
+
 ## Formal Verification Summary
 
 | Component | Lean declaration (`CartanClassicalInstantonSymbols.*`) | Active files / lines | Axioms |
