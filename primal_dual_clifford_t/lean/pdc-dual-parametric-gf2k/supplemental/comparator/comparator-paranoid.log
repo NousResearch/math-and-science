@@ -1,0 +1,467 @@
+Resolving dependencies
+Building LowerChallenge
+⚠ [512/513] Replayed LowerChallenge
+warning: src/LowerChallenge.lean: imports `Mathlib.Data.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/LowerChallenge.lean:76:8: declaration uses `sorry`
+warning: src/LowerChallenge.lean:84:8: declaration uses `sorry`
+Build completed successfully (513 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Degree9Lower.frozen_lower, Degree10Lower.frozen_lower, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from LowerChallenge
+Building LowerSolution
+⚠ [511/753] Replayed Lemmas.Defs
+warning: src/Lemmas/Defs.lean: imports `Mathlib.Data.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1903/1909] Replayed Lemmas.ParametricCore
+warning: src/Lemmas/ParametricCore.lean: imports `Mathlib.Algebra.Field.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ParametricCore.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ParametricCore.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ParametricCore.lean: imports `Mathlib.FieldTheory.Finiteness` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ParametricCore.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ParametricCore.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ParametricCore.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ParametricCore.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ParametricCore.lean: imports `Mathlib.Tactic.Zify` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/ParametricCore.lean:688:23: This simp argument is unused:
+  dite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/ParametricCore.lean:1252:28: Variable name `hrn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/Lemmas/ParametricCore.lean:1524:18: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [aB, h1, boolToZ2_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/ParametricCore.lean:1528:18: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bB, h1, boolToZ2_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/ParametricCore.lean:1600:32: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/Lemmas/ParametricCore.lean:1848:30: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [1906/1909] Replayed PackedChunk9
+info: src/PackedChunk9.lean:366:0: 'Degree9Lower.frozen_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1907/1909] Replayed PackedChunk10
+info: src/PackedChunk10.lean:651:0: 'Degree10Lower.frozen_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1908/1909] Built LowerSolution (8.4s)
+Build completed successfully (1909 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Degree9Lower.frozen_lower, Degree10Lower.frozen_lower, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from LowerSolution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g13._proof_1_1: lean4lean took 1800
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g87._proof_1_1: lean4lean took 1293
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g183._proof_1_1: lean4lean took 3495
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g179._proof_1_1: lean4lean took 1432
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g181._proof_1_1: lean4lean took 1920
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g187._proof_1_1: lean4lean took 1746
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g188._proof_1_1: lean4lean took 2102
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g185._proof_1_1: lean4lean took 1965
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g186._proof_1_1: lean4lean took 2066
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g189._proof_1_1: lean4lean took 2402
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g176._proof_1_1: lean4lean took 3181
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g177._proof_1_1: lean4lean took 3127
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g184._proof_1_1: lean4lean took 1493
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g182._proof_1_1: lean4lean took 1918
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g180._proof_1_1: lean4lean took 1534
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g191._proof_1_1: lean4lean took 1720
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g178._proof_1_1: lean4lean took 1500
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g190._proof_1_1: lean4lean took 1780
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g197._proof_1_1: lean4lean took 1606
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g110._proof_1_1: lean4lean took 1366
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g9._proof_1_1: lean4lean took 1738
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g25._proof_1_1: lean4lean took 1182
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g104._proof_1_1: lean4lean took 1170
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g81._proof_1_1: lean4lean took 1755
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g146._proof_1_1: lean4lean took 1599
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g88._proof_1_1: lean4lean took 1193
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g67._proof_1_1: lean4lean took 1036
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g130._proof_1_1: lean4lean took 1694
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g228._proof_1_1: lean4lean took 1578
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g120._proof_1_1: lean4lean took 1582
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g92._proof_1_1: lean4lean took 1098
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g243._proof_1_1: lean4lean took 1497
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g17._proof_1_1: lean4lean took 1026
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g6._proof_1_1: lean4lean took 1497
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g80._proof_1_1: lean4lean took 1146
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g103._proof_1_1: lean4lean took 1101
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g76._proof_1_1: lean4lean took 1057
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g62._proof_1_1: lean4lean took 1026
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g38._proof_1_1: lean4lean took 1473
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g40._proof_1_1: lean4lean took 1370
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g45._proof_1_1: lean4lean took 1421
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g35._proof_1_1: lean4lean took 1348
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g36._proof_1_1: lean4lean took 1508
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g46._proof_1_1: lean4lean took 1609
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g43._proof_1_1: lean4lean took 1732
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g42._proof_1_1: lean4lean took 1523
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g32._proof_1_1: lean4lean took 1548
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g39._proof_1_1: lean4lean took 1677
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g37._proof_1_1: lean4lean took 1450
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g47._proof_1_1: lean4lean took 1468
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g33._proof_1_1: lean4lean took 1597
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g41._proof_1_1: lean4lean took 1533
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g44._proof_1_1: lean4lean took 1594
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g34._proof_1_1: lean4lean took 1393
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g71._proof_1_1: lean4lean took 1032
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g7._proof_1_1: lean4lean took 1358
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g70._proof_1_1: lean4lean took 1071
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g112._proof_1_1: lean4lean took 1558
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g73._proof_1_1: lean4lean took 1602
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g154._proof_1_1: lean4lean took 1677
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g233._proof_1_1: lean4lean took 1567
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g119._proof_1_1: lean4lean took 1416
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g122._proof_1_1: lean4lean took 1470
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g91._proof_1_1: lean4lean took 1484
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g39._proof_1_1: lean4lean took 1145
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g14._proof_1_1: lean4lean took 1046
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g107._proof_1_1: lean4lean took 1160
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g173._proof_1_1: lean4lean took 1620
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g12._proof_1_1: lean4lean took 1729
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g84._proof_1_1: lean4lean took 1084
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g99._proof_1_1: lean4lean took 1183
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g45._proof_1_1: lean4lean took 1212
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g53._proof_1_1: lean4lean took 1883
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g250._proof_1_1: lean4lean took 1767
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g22._proof_1_1: lean4lean took 1023
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g19._proof_1_1: lean4lean took 1115
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g23._proof_1_1: lean4lean took 1503
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g96._proof_1_1: lean4lean took 1410
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g85._proof_1_1: lean4lean took 1154
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g219._proof_1_1: lean4lean took 1645
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g134._proof_1_1: lean4lean took 1464
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g76._proof_1_1: lean4lean took 1549
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g234._proof_1_1: lean4lean took 1580
+[anonymous]:thmDecl Degree10Lower.table_certificate._proof_1_1: lean4lean took 1460
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g68._proof_1_1: lean4lean took 1594
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g53._proof_1_1: lean4lean took 1172
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g8._proof_1_1: lean4lean took 1549
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g113._proof_1_1: lean4lean took 1222
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g6._proof_1_1: lean4lean took 1147
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g109._proof_1_1: lean4lean took 1311
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g42._proof_1_1: lean4lean took 1356
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g115._proof_1_1: lean4lean took 2070
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g123._proof_1_1: lean4lean took 1359
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g116._proof_1_1: lean4lean took 1265
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g10._proof_1_1: lean4lean took 1859
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g30._proof_1_1: lean4lean took 1565
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g44._proof_1_1: lean4lean took 1418
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g89._proof_1_1: lean4lean took 1487
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g136._proof_1_1: lean4lean took 1987
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g21._proof_1_1: lean4lean took 1589
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g231._proof_1_1: lean4lean took 2437
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g196._proof_1_1: lean4lean took 2195
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g101._proof_1_1: lean4lean took 1596
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g64._proof_1_1: lean4lean took 2085
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g79._proof_1_1: lean4lean took 2517
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g36._proof_1_1: lean4lean took 1560
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g50._proof_1_1: lean4lean took 2410
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g100._proof_1_1: lean4lean took 1523
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g255._proof_1_1: lean4lean took 1741
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g152._proof_1_1: lean4lean took 1862
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g3._proof_1_1: lean4lean took 1582
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g89._proof_1_1: lean4lean took 2136
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g2._proof_1_1: lean4lean took 1765
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g236._proof_1_1: lean4lean took 1774
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g224._proof_1_1: lean4lean took 1915
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g235._proof_1_1: lean4lean took 1778
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g237._proof_1_1: lean4lean took 2140
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g229._proof_1_1: lean4lean took 2031
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g226._proof_1_1: lean4lean took 1970
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g238._proof_1_1: lean4lean took 2457
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g230._proof_1_1: lean4lean took 2516
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g239._proof_1_1: lean4lean took 2645
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g225._proof_1_1: lean4lean took 2355
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g227._proof_1_1: lean4lean took 1828
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g232._proof_1_1: lean4lean took 1899
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g99._proof_1_1: lean4lean took 1722
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g165._proof_1_1: lean4lean took 1505
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g153._proof_1_1: lean4lean took 1573
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g100._proof_1_1: lean4lean took 1626
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g60._proof_1_1: lean4lean took 1452
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g48._proof_1_1: lean4lean took 1274
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g61._proof_1_1: lean4lean took 1578
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g55._proof_1_1: lean4lean took 1348
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g56._proof_1_1: lean4lean took 1512
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g50._proof_1_1: lean4lean took 1585
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g58._proof_1_1: lean4lean took 1503
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g52._proof_1_1: lean4lean took 1518
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g63._proof_1_1: lean4lean took 1271
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g57._proof_1_1: lean4lean took 1337
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g59._proof_1_1: lean4lean took 1327
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g51._proof_1_1: lean4lean took 1304
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g49._proof_1_1: lean4lean took 1480
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g54._proof_1_1: lean4lean took 1435
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g29._proof_1_1: lean4lean took 1716
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g148._proof_1_1: lean4lean took 1543
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g144._proof_1_1: lean4lean took 1660
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g98._proof_1_1: lean4lean took 1615
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g72._proof_1_1: lean4lean took 1767
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g14._proof_1_1: lean4lean took 1701
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g86._proof_1_1: lean4lean took 1549
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g23._proof_1_1: lean4lean took 1213
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g109._proof_1_1: lean4lean took 1603
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g51._proof_1_1: lean4lean took 2142
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g10._proof_1_1: lean4lean took 1136
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g253._proof_1_1: lean4lean took 2082
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g43._proof_1_1: lean4lean took 1147
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g59._proof_1_1: lean4lean took 1438
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g84._proof_1_1: lean4lean took 1523
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g75._proof_1_1: lean4lean took 1151
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g114._proof_1_1: lean4lean took 1170
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g217._proof_1_1: lean4lean took 1673
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g124._proof_1_1: lean4lean took 1762
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g106._proof_1_1: lean4lean took 1162
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g33._proof_1_1: lean4lean took 1109
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g83._proof_1_1: lean4lean took 1660
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g11._proof_1_1: lean4lean took 1198
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g105._proof_1_1: lean4lean took 1157
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g162._proof_1_1: lean4lean took 1602
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g94._proof_1_1: lean4lean took 1251
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g249._proof_1_1: lean4lean took 1713
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g28._proof_1_1: lean4lean took 1519
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g195._proof_1_1: lean4lean took 1624
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g73._proof_1_1: lean4lean took 1300
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g241._proof_1_1: lean4lean took 2033
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g25._proof_1_1: lean4lean took 2482
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g58._proof_1_1: lean4lean took 1999
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g172._proof_1_1: lean4lean took 1777
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g216._proof_1_1: lean4lean took 1696
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g17._proof_1_1: lean4lean took 2335
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g18._proof_1_1: lean4lean took 1180
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g103._proof_1_1: lean4lean took 1619
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g108._proof_1_1: lean4lean took 1635
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g105._proof_1_1: lean4lean took 1622
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g107._proof_1_1: lean4lean took 1653
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g104._proof_1_1: lean4lean took 1548
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g111._proof_1_1: lean4lean took 1471
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g110._proof_1_1: lean4lean took 1550
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g101._proof_1_1: lean4lean took 1615
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g102._proof_1_1: lean4lean took 1622
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g97._proof_1_1: lean4lean took 1914
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g106._proof_1_1: lean4lean took 1483
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g1._proof_1_1: lean4lean took 1291
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g77._proof_1_1: lean4lean took 2261
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g4._proof_1_1: lean4lean took 1462
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g163._proof_1_1: lean4lean took 2201
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g141._proof_1_1: lean4lean took 2839
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g11._proof_1_1: lean4lean took 2317
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g95._proof_1_1: lean4lean took 3584
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g169._proof_1_1: lean4lean took 2136
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g19._proof_1_1: lean4lean took 1661
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g27._proof_1_1: lean4lean took 1339
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g113._proof_1_1: lean4lean took 2456
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g240._proof_1_1: lean4lean took 2368
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g244._proof_1_1: lean4lean took 1530
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g242._proof_1_1: lean4lean took 1456
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g246._proof_1_1: lean4lean took 1885
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g252._proof_1_1: lean4lean took 1402
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g248._proof_1_1: lean4lean took 6801
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g254._proof_1_1: lean4lean took 1986
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g247._proof_1_1: lean4lean took 1599
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g245._proof_1_1: lean4lean took 1286
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g251._proof_1_1: lean4lean took 1575
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g137._proof_1_1: lean4lean took 1555
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g21._proof_1_1: lean4lean took 1477
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g150._proof_1_1: lean4lean took 1425
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g116._proof_1_1: lean4lean took 4573
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g170._proof_1_1: lean4lean took 1424
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g66._proof_1_1: lean4lean took 1696
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g160._proof_1_1: lean4lean took 1352
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g125._proof_1_1: lean4lean took 1790
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g90._proof_1_1: lean4lean took 1552
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g115._proof_1_1: lean4lean took 1089
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g20._proof_1_1: lean4lean took 1461
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g41._proof_1_1: lean4lean took 1094
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g34._proof_1_1: lean4lean took 1090
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g208._proof_1_1: lean4lean took 3102
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g95._proof_1_1: lean4lean took 1127
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g3._proof_1_1: lean4lean took 1297
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g90._proof_1_1: lean4lean took 2010
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g74._proof_1_1: lean4lean took 1439
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g15._proof_1_1: lean4lean took 1907
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g75._proof_1_1: lean4lean took 1561
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g69._proof_1_1: lean4lean took 1288
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g85._proof_1_1: lean4lean took 2751
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g174._proof_1_1: lean4lean took 2023
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g78._proof_1_1: lean4lean took 1776
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g117._proof_1_1: lean4lean took 1154
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g138._proof_1_1: lean4lean took 1704
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g147._proof_1_1: lean4lean took 1618
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g91._proof_1_1: lean4lean took 1203
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g218._proof_1_1: lean4lean took 1509
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g221._proof_1_1: lean4lean took 1520
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g213._proof_1_1: lean4lean took 1462
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g215._proof_1_1: lean4lean took 1726
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g212._proof_1_1: lean4lean took 1617
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g214._proof_1_1: lean4lean took 1752
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g210._proof_1_1: lean4lean took 1483
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g209._proof_1_1: lean4lean took 3585
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g223._proof_1_1: lean4lean took 1687
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g211._proof_1_1: lean4lean took 1369
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g222._proof_1_1: lean4lean took 1351
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g220._proof_1_1: lean4lean took 1396
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g200._proof_1_1: lean4lean took 1259
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g31._proof_1_1: lean4lean took 1128
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g140._proof_1_1: lean4lean took 1313
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g164._proof_1_1: lean4lean took 1452
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g121._proof_1_1: lean4lean took 1748
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g135._proof_1_1: lean4lean took 1464
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g142._proof_1_1: lean4lean took 1627
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g143._proof_1_1: lean4lean took 1378
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g131._proof_1_1: lean4lean took 1545
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g133._proof_1_1: lean4lean took 1657
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g132._proof_1_1: lean4lean took 1763
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g139._proof_1_1: lean4lean took 1620
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g129._proof_1_1: lean4lean took 1682
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g128._proof_1_1: lean4lean took 1531
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g69._proof_1_1: lean4lean took 2135
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g158._proof_1_1: lean4lean took 1787
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g149._proof_1_1: lean4lean took 1676
+[anonymous]:thmDecl Degree9Lower.table_certificate._proof_1_1: lean4lean took 1035
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g198._proof_1_1: lean4lean took 3163
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g46._proof_1_1: lean4lean took 1372
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g206._proof_1_1: lean4lean took 1661
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g151._proof_1_1: lean4lean took 1536
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g93._proof_1_1: lean4lean took 1080
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g5._proof_1_1: lean4lean took 1765
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g159._proof_1_1: lean4lean took 1594
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g63._proof_1_1: lean4lean took 1841
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g102._proof_1_1: lean4lean took 1396
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g127._proof_1_1: lean4lean took 1859
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g123._proof_1_1: lean4lean took 1885
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g114._proof_1_1: lean4lean took 1727
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g126._proof_1_1: lean4lean took 1772
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g117._proof_1_1: lean4lean took 1827
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g118._proof_1_1: lean4lean took 2004
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g88._proof_1_1: lean4lean took 1641
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g156._proof_1_1: lean4lean took 1563
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g205._proof_1_1: lean4lean took 1984
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g28._proof_1_1: lean4lean took 1396
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g119._proof_1_1: lean4lean took 1385
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g81._proof_1_1: lean4lean took 1385
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g70._proof_1_1: lean4lean took 1677
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g56._proof_1_1: lean4lean took 1878
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g8._proof_1_1: lean4lean took 1162
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g4._proof_1_1: lean4lean took 1108
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g26._proof_1_1: lean4lean took 2502
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g125._proof_1_1: lean4lean took 1447
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g32._proof_1_1: lean4lean took 1686
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g171._proof_1_1: lean4lean took 2019
+[anonymous]:thmDecl Degree9Lower.tripartite_certificate._proof_1_1: lean4lean took 12679
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g111._proof_1_1: lean4lean took 1214
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g118._proof_1_1: lean4lean took 1154
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g82._proof_1_1: lean4lean took 1172
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g82._proof_1_1: lean4lean took 1816
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g124._proof_1_1: lean4lean took 1330
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g168._proof_1_1: lean4lean took 1812
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g54._proof_1_1: lean4lean took 1901
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g26._proof_1_1: lean4lean took 1120
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g126._proof_1_1: lean4lean took 1912
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g40._proof_1_1: lean4lean took 1143
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g201._proof_1_1: lean4lean took 1916
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g202._proof_1_1: lean4lean took 1713
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g31._proof_1_1: lean4lean took 1753
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g161._proof_1_1: lean4lean took 1999
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g175._proof_1_1: lean4lean took 1970
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g167._proof_1_1: lean4lean took 1613
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g166._proof_1_1: lean4lean took 2120
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g52._proof_1_1: lean4lean took 2104
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g13._proof_1_1: lean4lean took 1210
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g108._proof_1_1: lean4lean took 1051
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g96._proof_1_1: lean4lean took 1170
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g98._proof_1_1: lean4lean took 1287
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g97._proof_1_1: lean4lean took 1661
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g192._proof_1_1: lean4lean took 2032
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g62._proof_1_1: lean4lean took 1732
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g77._proof_1_1: lean4lean took 1315
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g194._proof_1_1: lean4lean took 1881
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g9._proof_1_1: lean4lean took 1458
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g22._proof_1_1: lean4lean took 2071
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g7._proof_1_1: lean4lean took 1150
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g67._proof_1_1: lean4lean took 1974
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g204._proof_1_1: lean4lean took 1959
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g29._proof_1_1: lean4lean took 1477
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g112._proof_1_1: lean4lean took 1172
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g199._proof_1_1: lean4lean took 2752
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g65._proof_1_1: lean4lean took 1696
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g203._proof_1_1: lean4lean took 2035
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g47._proof_1_1: lean4lean took 1556
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g94._proof_1_1: lean4lean took 2228
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g55._proof_1_1: lean4lean took 3977
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g87._proof_1_1: lean4lean took 1997
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g16._proof_1_1: lean4lean took 1893
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g79._proof_1_1: lean4lean took 1309
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g155._proof_1_1: lean4lean took 2055
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g68._proof_1_1: lean4lean took 2431
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g207._proof_1_1: lean4lean took 2121
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g121._proof_1_1: lean4lean took 1437
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g120._proof_1_1: lean4lean took 1363
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g122._proof_1_1: lean4lean took 1316
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g92._proof_1_1: lean4lean took 2158
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g30._proof_1_1: lean4lean took 1471
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g20._proof_1_1: lean4lean took 1011
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g74._proof_1_1: lean4lean took 1452
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g49._proof_1_1: lean4lean took 1499
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g15._proof_1_1: lean4lean took 1020
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g12._proof_1_1: lean4lean took 1008
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g60._proof_1_1: lean4lean took 1550
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g64._proof_1_1: lean4lean took 1412
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g27._proof_1_1: lean4lean took 1418
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g24._proof_1_1: lean4lean took 1487
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g18._proof_1_1: lean4lean took 1453
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g157._proof_1_1: lean4lean took 1493
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g145._proof_1_1: lean4lean took 1418
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g71._proof_1_1: lean4lean took 1315
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g48._proof_1_1: lean4lean took 1345
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g61._proof_1_1: lean4lean took 1329
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g57._proof_1_1: lean4lean took 1397
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g193._proof_1_1: lean4lean took 1341
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g93._proof_1_1: lean4lean took 1407
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g80._proof_1_1: lean4lean took 1439
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g0._proof_1_1: lean4lean took 1170
+[anonymous]:thmDecl _private.PackedChunk10.0.Degree10Lower.g1._proof_1_1: lean4lean took 1266
+[anonymous]:thmDecl Degree10Lower.tripartite_certificate._proof_1_1: lean4lean took 23961
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g65._proof_1_1: lean4lean took 1022
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g83._proof_1_1: lean4lean took 1046
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g35._proof_1_1: lean4lean took 1028
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g86._proof_1_1: lean4lean took 1011
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g16._proof_1_1: lean4lean took 1042
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g72._proof_1_1: lean4lean took 1170
+[anonymous]:thmDecl _private.PackedChunk9.0.Degree9Lower.g78._proof_1_1: lean4lean took 1103
+checked 20548 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 20551 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 20551 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

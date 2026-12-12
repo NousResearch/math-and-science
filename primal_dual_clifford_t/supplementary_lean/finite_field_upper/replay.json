@@ -1,0 +1,51 @@
+{
+  "kind": "Independent three-theorem addendum to frozen Clifford suite",
+  "command": [
+    "lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "resource_settings": {
+    "MemoryMax": "1500M",
+    "MemorySwapMax": "256M",
+    "CPUWeight": 10,
+    "Nice": 15
+  },
+  "kernel_acceptances": [
+    "Lean default",
+    "Lean paranoid",
+    "con-leche",
+    "con-ron",
+    "lean4lean",
+    "nanoda"
+  ],
+  "exit": 0,
+  "elapsed_sec": 47.73,
+  "named_theorems": [
+    "PdcPrimalGFExt.gf2p2_primal_upper_bound",
+    "PdcPrimalGFExt.gf2p3_primal_upper_bound",
+    "PdcPrimalGFExt.gf2p6_primal_upper_bound"
+  ],
+  "log_sha256": "9034bc237f7d1c8a2e02579cc0044ede07e62ccaee8450ecdf1b0deae180c415",
+  "workspace_files_sha256": {
+    "Challenge.lean": "7352447594c9dddd08eee4e4dc0fc678b3c05584581184fcef6965dfd271c55f",
+    "comparator.json": "e865cd60657421fb1edaefe069b3e24ab0592a2877684a041095f264facc9a05",
+    "lake-manifest.json": "903aa2ba1237182fefbc2918af4458915c690303fa16dc1a63c6ed3e64b21c09",
+    "lakefile.toml": "86060aff96fc669b6001ca8f46490c084168bf953001ecfd9fe3c8e4a345a765",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "src/Lemmas/Defs.lean": "33606ea785a175132c7ae7d0ebcd14a81e6f7d6184740b9be991816161fdecab",
+    "src/Lemmas/FastCheck.lean": "12e1510dbb0f27ce7b6894c2e3b467743cfdbc3a852e5cd9d06114ff25905e26",
+    "src/Main.lean": "3ab72f5f7ec0435dc7d126f06433674dcc3805f85117bc9e985aa344eee14d56",
+    "src/Statements.lean": "c7a3699f3b450ad5ce382438f055e3839d779e57390b4fc2e3c774fedb41f101"
+  },
+  "log": "comparator-paranoid.log",
+  "pinned_target_revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "toolchain_release_sha256": "c8f0f8a3920e839718b1343e6781fd80a3e9b1024fbcd7078eb30f54e806b028",
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ]
+}

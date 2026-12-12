@@ -1,0 +1,47 @@
+{
+  "repository": "NousResearch/math-and-science",
+  "frozen_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "platform": "macOS arm64",
+  "check": "Lean kernel, decide +kernel, upstream Main.olean, sequential",
+  "results": [
+    {
+      "degree": 9,
+      "columns": 161,
+      "nonzero_masks": 511,
+      "lower_bound": 63,
+      "theorem": "Degree9Lower.frozen_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "seconds": {
+        "real": 141.14,
+        "user": 98.01,
+        "sys": 11.15
+      },
+      "source_sha256": "c39753ab3e34f34daf490b5e7390cd01a24d9a3abb25c1ccb6754bc2901159b1",
+      "target_declaration_sha256": "e77fe866da61fdb2e6cc128c3eac1d240ba72db451a11505d773d8310e93e5b7"
+    },
+    {
+      "degree": 10,
+      "columns": 196,
+      "nonzero_masks": 1023,
+      "lower_bound": 70,
+      "theorem": "Degree10Lower.frozen_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "seconds": {
+        "real": 421.53,
+        "user": 254.61,
+        "sys": 43.89
+      },
+      "source_sha256": "ebfbb9b172539b977c76a6a8635135bb66b4aa71e873de79fcbf53982ec5464e",
+      "target_declaration_sha256": "4bbad96cf7c4e3ea8fe75a7963464ca102058dc6b83c2f799e8b262fe3c32c1c"
+    }
+  ]
+}
