@@ -1,0 +1,259 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "workspace": "spectral_turan_icosahedron/lean",
+  "mode": "paranoid",
+  "command": [
+    "lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "theorem_names": [
+    "SpectralTuranIcosahedron.icosahedron_spectral_turan"
+  ],
+  "input_digests": {
+    "tracked_files_verified": 95,
+    "challenge_sha256": "1c07e7ffd78efaefef780a4f0768ca7e53a76375d47f0d52465323ffc29217bd",
+    "main_sha256": "d729bdc18717f4e667402aa66757ef26aa6c078b72d87c9aaf7b7b4c0532b00e",
+    "config_sha256": "774f92ea3f008ae77460d8761e5407a6feda0de7f1c8186fc919935b16dae8e3",
+    "lake_manifest_sha256": "6b29effd413d02b52d95096f44fcdaab337a5d3083086f5c30be8860b1cbf7b3"
+  },
+  "dependency_commits": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "exit": 0,
+  "timeout": false,
+  "elapsed_sec": 264.8,
+  "distinct_accepted": [
+    "nanoda",
+    "Lean paranoid",
+    "lean4lean",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "distinct_rejected": [],
+  "exported_modules": 2,
+  "all_names_in_emitted_exports": true,
+  "last_completed_or_started_stage": "Your solution is okay!",
+  "full_acceptance": true,
+  "transcript_sha256": "5345f8ff352a086748b76db51505c4eb8ff0ed77d5e0677db26e7d66a57e0268",
+  "resource_settings": null,
+  "initial_allowance_seconds": null,
+  "extended_allowance_seconds": null,
+  "stock_export_hashes": {
+    "challenge": {
+      "sha256": "8a13c5b3f1963213af663f3968590687b274f1c7673fd47b76b92356c170d47f",
+      "bytes": 24572497
+    },
+    "solution": {
+      "sha256": "4e30af36263a61843a9b8e51ade07664316f7bc7e8193cfa8dc299da9397ff7f",
+      "bytes": 114856986
+    }
+  },
+  "cached_recovery": {
+    "run_kind": "Separate cached recovery after all other original and supplemental guest runs ended",
+    "cache_initial_traces": 14,
+    "cache_final_traces": 88,
+    "initial_state": {
+      "timestamp_utc": "2026-12-12T03:24:01.224931+00:00",
+      "memory_pressure": [
+        "some avg10=0.00 avg60=0.00 avg300=0.20 total=1040298289",
+        "full avg10=0.00 avg60=0.00 avg300=0.19 total=947495301"
+      ],
+      "meminfo": [
+        "MemTotal:        9149216 kB",
+        "MemAvailable:    8459380 kB",
+        "SwapTotal:       8912880 kB",
+        "SwapFree:        8862648 kB"
+      ]
+    },
+    "final_state": {
+      "timestamp_utc": "2026-12-12T03:28:26.041854+00:00",
+      "memory_pressure": [
+        "some avg10=0.00 avg60=0.16 avg300=0.40 total=1042687183",
+        "full avg10=0.00 avg60=0.15 avg300=0.39 total=949871401"
+      ],
+      "meminfo": [
+        "MemTotal:        9149216 kB",
+        "MemAvailable:    8430016 kB",
+        "SwapTotal:       8912880 kB",
+        "SwapFree:        8872156 kB"
+      ]
+    },
+    "completed_traces_over_time": [
+      [
+        0,
+        14
+      ],
+      [
+        28,
+        15
+      ],
+      [
+        32,
+        17
+      ],
+      [
+        36,
+        20
+      ],
+      [
+        40,
+        22
+      ],
+      [
+        44,
+        24
+      ],
+      [
+        48,
+        25
+      ],
+      [
+        52,
+        26
+      ],
+      [
+        56,
+        28
+      ],
+      [
+        60,
+        30
+      ],
+      [
+        64,
+        31
+      ],
+      [
+        68,
+        32
+      ],
+      [
+        72,
+        34
+      ],
+      [
+        76,
+        37
+      ],
+      [
+        80,
+        38
+      ],
+      [
+        84,
+        40
+      ],
+      [
+        88,
+        43
+      ],
+      [
+        92,
+        44
+      ],
+      [
+        96,
+        47
+      ],
+      [
+        100,
+        49
+      ],
+      [
+        104,
+        52
+      ],
+      [
+        108,
+        55
+      ],
+      [
+        112,
+        56
+      ],
+      [
+        116,
+        58
+      ],
+      [
+        120,
+        60
+      ],
+      [
+        124,
+        62
+      ],
+      [
+        128,
+        65
+      ],
+      [
+        132,
+        68
+      ],
+      [
+        136,
+        71
+      ],
+      [
+        140,
+        73
+      ],
+      [
+        144,
+        77
+      ],
+      [
+        148,
+        79
+      ],
+      [
+        152,
+        80
+      ],
+      [
+        156,
+        82
+      ],
+      [
+        184,
+        83
+      ],
+      [
+        188,
+        84
+      ],
+      [
+        192,
+        85
+      ],
+      [
+        196,
+        86
+      ],
+      [
+        200,
+        88
+      ]
+    ],
+    "local_stop_reason": null
+  },
+  "diagnostic_excerpt": []
+}
