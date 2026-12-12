@@ -1,0 +1,47 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "environment": "Lean 4.35.0 arm64-apple-darwin, Python standard library",
+  "driver_sha256": "2dda68105113f81a68559b26f9978a42f1ef4d1c0bd93e90cde65a1aa589e2ed",
+  "frozen_module_sha256": {
+    "SplitPairRows": "0fed4406f365bc66862c3946f3af26ba1bdd8f313c79a336bba01ff4058de980",
+    "SplitTripleRows": "a5450942f72feaeedb78f9c3f5dec01f1c40aa4a27477a04af589679d05f1d72",
+    "FourSyzygyRows": "8600a1493d52d40045cbb721e0c08209d05873fa74814603eec3b328431ecb19",
+    "FourSyzygyAnti": "d2b24f35f0673dc50a1284dd79461ec1bb6b318fa6b34c96b8bb3b82dabbaa8e",
+    "SplitRankGen": "5fd1a088eee14e4b647de84e7f0aec8f039bdcfe40479afa649e36fb68caf6a4",
+    "RelQuarticWitness": "7f170b9338ceb679e5d1e8e1c4d9343b4c3877d52131878a4d2957b4d55dd00f",
+    "RelQuarticOwners": "c888de059ac1b13ec9044a0f4c022c43e6681a39a092c36e9f33f60ad191da74",
+    "SplitRankReplay": "c2db0f4d947c0a53f03f50eb18df617aba0114c41d3f90b0048e45a33cd13673",
+    "RelQuarticCover": "18b958bb243de0a12b0b8358fd2533e0c6e4202cf2b6a6f6d553252387c6e67d",
+    "RelQuarticAssembly": "caba41102dfc55395c4890dd3cde743745a7473e67c74012ce839c6edf295d40",
+    "RelQuarticReverse": "0ee7c5e7d245992aa9155bcd8a1825a42c1acd4abe2022c9b380d259cd84c1d4",
+    "RelQuarticRankFromRows": "8f2d76784a4ff334a5e549729234310456c04e8762769e23b8a9638a946d9749",
+    "RelQuarticPivots": "c0746a77aef7f6de2c566272a1155203383cda5f6c8d40f90d6419e92b385ba4"
+  },
+  "result": {
+    "row_identities": 9072,
+    "basis_rows": 8036,
+    "owner_witnesses": 8036,
+    "raw_nonzero_terms": 85150,
+    "basis_nonzero_terms": 115305,
+    "factor_nonzero_terms": 60730,
+    "max_basis_length": 189,
+    "max_factor_length": 108,
+    "max_multiplier": 120,
+    "pivot_blocks": [
+      6820,
+      596,
+      596,
+      24
+    ],
+    "coordinate_21_pivots": 620,
+    "coordinate_27_pivots": 620,
+    "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+    "tables_sha256": "b775a456c16303c6b6c85366af12ff14482b5aa908bc3592b9840d65fea2a5ef"
+  },
+  "negative_controls": {
+    "wrong factor sign": "row identity failed at 0",
+    "wrong pivot": "bad echelon pivot",
+    "zero row multiplier": "nonpositive denominator",
+    "duplicate owner": "duplicate owner"
+  }
+}

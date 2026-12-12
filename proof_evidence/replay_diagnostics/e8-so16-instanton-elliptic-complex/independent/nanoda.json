@@ -1,0 +1,156 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "parent_replay": "https://github.com/NousResearch/math-and-science/pull/107",
+  "parent_stock_transcript_sha256": "f82cff62ffce1370d1712a71230b4d166a4367bf393ebedfa3acb514947bb2d1",
+  "theorem": "E8So16InstantonComplex.main_theorem",
+  "scope": "Direct, single-threaded release nanoda recheck of the retained stock solution export. The parent stock transaction performed Challenge matching and allowed-axiom validation.",
+  "solution_sha256": "ad3b308042d3c4550debb66810488d3babbdc45406ba15db9cad3eada990b96b",
+  "challenge_sha256": "e1b478bcf1f0d7c908ec205965e9e742e0024d83118425a5f9ac7590e0eba32e",
+  "nanoda_sha256": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+  "bubblewrap_sha256": "b3b829e18a7d43ee589dc37e351cb9480ff7301b493d8227b8c754294638b976",
+  "release_checker_config": {
+    "export_file_path": "/tmp/tmp.XXcqDTTg",
+    "nat_extension": true,
+    "num_threads": 1,
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "string_extension": true,
+    "unpermitted_axiom_hard_error": false,
+    "use_stdin": false
+  },
+  "reportable_configuration_changes": {
+    "checker_threads": "4 to 1",
+    "main_thread_stack_soft_bytes": 268435456,
+    "guest_kernel_stock": "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "guest_kernel_this_run": "Linux 6.12.121+deb13-cloud-arm64 aarch64",
+    "guest_swap_this_run": "8 GiB zstd zram plus a 6 GiB guest swap file; the previous replay used separate swap volumes",
+    "other_jobs": "Two separately cgroup-capped GF(4) checks shared the guest early in this run. They finished before the F I build.",
+    "input_mounts": "Host source paths for the exact retained solution export and serial checker config. The sandbox paths and other mount arguments are identical."
+  },
+  "direct_checker_exit": 143,
+  "elapsed_seconds": 4768.87,
+  "local_stop": "Three consecutive samples with under 384 MiB available memory and 1 GiB free guest swap",
+  "began_utc": "2026-12-12T08:59:01.968366+00:00",
+  "ended_utc": "2026-12-12T10:18:30.842985+00:00",
+  "transcript_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "measurements_sha256": "7436c81b1daae0f676133587d33781dd7f812fe4f9b54e136f10bf5d6f7d6a1b",
+  "serial_pid_sample_count": 476,
+  "peak_sampled_kib_or_cpu_ticks": {
+    "resident_kib": 14670060,
+    "swap_kib": 13614668,
+    "user_ticks": 191854,
+    "system_ticks": 104819
+  },
+  "peak_sampled_resident_plus_swap_kib": 25043008,
+  "elapsed_sampling_seconds": 10,
+  "clock_ticks_per_second": 100,
+  "observed_threads": [
+    1
+  ],
+  "final_guard_samples": [
+    {
+      "utc": "2026-12-12T10:18:07.376409+00:00",
+      "elapsed_s": 4745.4,
+      "available_kib": 41544,
+      "swap_free_kib": 1036464,
+      "checker": {
+        "pid": 842,
+        "threads": 1,
+        "resident_kib": 11418768,
+        "swap_kib": 13608048,
+        "user_ticks": 191679,
+        "system_ticks": 104546
+      }
+    },
+    {
+      "utc": "2026-12-12T10:18:17.381431+00:00",
+      "elapsed_s": 4755.4,
+      "available_kib": 27776,
+      "swap_free_kib": 1045544,
+      "checker": {
+        "pid": 842,
+        "threads": 1,
+        "resident_kib": 11435756,
+        "swap_kib": 13599060,
+        "user_ticks": 191770,
+        "system_ticks": 104683
+      }
+    },
+    {
+      "utc": "2026-12-12T10:18:27.391020+00:00",
+      "elapsed_s": 4765.4,
+      "available_kib": 30436,
+      "swap_free_kib": 1036008,
+      "checker": {
+        "pid": 842,
+        "threads": 1,
+        "resident_kib": 11434064,
+        "swap_kib": 13608944,
+        "user_ticks": 191854,
+        "system_ticks": 104819
+      }
+    }
+  ],
+  "actual_command": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/",
+    "/",
+    "--tmpfs",
+    "/home",
+    "--tmpfs",
+    "/root",
+    "--tmpfs",
+    "/run/user",
+    "--tmpfs",
+    "/tmp",
+    "--dir",
+    "/tmp/home",
+    "--dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--clearenv",
+    "--tmpfs",
+    "/run",
+    "--tmpfs",
+    "/var",
+    "--ro-bind",
+    "/opt/audit/eight/nanoda-serial.json",
+    "/tmp/tmp.XXfoltfH",
+    "--ro-bind",
+    "/opt/audit/out/gap-exports/exceptional_instanton_symbols/solution.ndjson",
+    "/tmp/tmp.XXcqDTTg",
+    "--ro-bind",
+    "/opt/audit/lean/bin/nanoda_bin",
+    "/opt/audit/lean/bin/nanoda_bin",
+    "--ro-bind",
+    "/opt/audit/lean",
+    "/opt/audit/lean",
+    "--setenv",
+    "LEAN_ABORT_ON_PANIC",
+    "1",
+    "--setenv",
+    "HOME",
+    "/tmp/home",
+    "--unshare-all",
+    "--die-with-parent",
+    "--new-session",
+    "--chdir",
+    "/tmp",
+    "--",
+    "/opt/audit/lean/bin/nanoda_bin",
+    "/tmp/tmp.XXfoltfH"
+  ],
+  "input_sizes_bytes": {
+    "challenge": 148628752,
+    "solution": 553002053
+  },
+  "signal": "SIGTERM sent by local resource monitor",
+  "observed_result": "Resource-limited, no checker verdict",
+  "full_measurements": "nanoda-samples.jsonl",
+  "checker_output_bytes": 0
+}

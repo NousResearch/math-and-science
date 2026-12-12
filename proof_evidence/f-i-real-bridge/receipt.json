@@ -1,0 +1,12 @@
+{
+  "release": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "real_entries_sha256": "5277e84f0fc4f5e2dd014100d1c612fb9ea6d2f09281a7157ca674632fa9450a",
+  "lower_degrees_erased_axes": 28,
+  "erased_ranks": [
+    24,
+    620
+  ],
+  "checked_pairs": 9072,
+  "nonzero_pairs": 276,
+  "conjugated_columns_mismatches": 160
+}

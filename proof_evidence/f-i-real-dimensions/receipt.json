@@ -1,0 +1,137 @@
+{
+  "frozen_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "frozen_Challenge_sha256": "c7f7f0f80eb20ee96a56c8558913e94a9c52fdba2066465b9a062ff7b1c74919",
+  "generated_driver_sha256": "dde23e19ea057201e661e5c824383b7e2f3ae4c4c043c4bffb80bb4c8657575d",
+  "integer_matrix_export_sha256": "5277e84f0fc4f5e2dd014100d1c612fb9ea6d2f09281a7157ca674632fa9450a",
+  "result": {
+    "dimensions": {
+      "sp3Subspace": 21,
+      "W3_sp3": 588,
+      "sp3sp1Subspace": 24,
+      "Q2": 354,
+      "W3": 644,
+      "Q3": 2632
+    },
+    "weighted_squared_norms_in_generator_order": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      14,
+      14,
+      14
+    ],
+    "nonzero_matrix_entries": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      28,
+      28,
+      28
+    ],
+    "coordinate_covectors": 28,
+    "mixed_sparse_covectors_in_scaled_coordinates": [
+      {
+        "0": 1,
+        "1": 1
+      },
+      {
+        "0": 2,
+        "14": -3
+      },
+      {
+        "8": 1,
+        "22": 1
+      },
+      {
+        "0": 1,
+        "8": 1,
+        "14": 1,
+        "22": -1
+      },
+      {
+        "1": 2,
+        "6": -1,
+        "9": 3,
+        "15": 1,
+        "21": -2,
+        "25": 1
+      }
+    ],
+    "mixed_dense_covector_formulas": [
+      "1",
+      "(i mod 5) - 2"
+    ],
+    "number_of_nonzero_samples": 35,
+    "ranks_at_every_selected_nonzero_covector": [
+      1,
+      27,
+      327
+    ],
+    "coordinate_quotient_W2_W3_ranks": [
+      24,
+      620
+    ],
+    "zero_covector_ranks": [
+      0,
+      0,
+      0
+    ]
+  },
+  "negative_controls": {
+    "change sign of K": "quaternion orientation differs",
+    "pretend the diagonal pullback is orthonormal": "quaternion square is inconsistent with the metric",
+    "change one realification entry": "literal matrix is not skew",
+    "omit I": {
+      "two_form_rank": 23,
+      "three_form_rank": 644
+    },
+    "omit J": {
+      "two_form_rank": 23,
+      "three_form_rank": 644
+    },
+    "omit K": {
+      "two_form_rank": 23,
+      "three_form_rank": 644
+    },
+    "omit J and K": {
+      "two_form_rank": 22,
+      "three_form_rank": 616
+    }
+  }
+}

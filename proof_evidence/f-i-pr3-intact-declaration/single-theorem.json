@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Lemmas.RelQuarticCover",
+  "solution_module": "Lemmas.RelQuarticCover",
+  "theorem_names": [
+    "_private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.val_enrich"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

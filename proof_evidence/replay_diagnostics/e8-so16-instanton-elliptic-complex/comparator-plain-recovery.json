@@ -1,0 +1,399 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "workspace": "exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex",
+  "mode": "plain",
+  "command": [
+    "lake",
+    "comparator"
+  ],
+  "theorem_names": [
+    "E8So16InstantonComplex.main_theorem"
+  ],
+  "input_digests": {
+    "tracked_files_verified": 275,
+    "challenge_sha256": "c7b63051046768debe398e7a4084bf6db4ce07a5b01abb081b33d1a68301e261",
+    "main_sha256": "bf9a18c3bd15217a6fd1aed417a2bf95cde7e81b20caad7215b758d38e6a444d",
+    "config_sha256": "583a50319cace03bf527b77f84b806a9618dfd3b010409e42f1154bf20bc08e7",
+    "lake_manifest_sha256": "9d5b49a84f2334b0756e1c88063a4c73171068049d84457cfc7bb0999194e9b4"
+  },
+  "dependency_commits": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "exit": null,
+  "timeout": false,
+  "elapsed_sec": 4275.5,
+  "distinct_accepted": [],
+  "distinct_rejected": [],
+  "exported_modules": 1,
+  "all_names_in_emitted_exports": true,
+  "last_completed_or_started_stage": "Building Main",
+  "full_acceptance": false,
+  "transcript_sha256": "4cee65dfe91980342e7fc19cfd21ec11708f8ef103e4a3e934eeb0d06c532757",
+  "resource_settings": null,
+  "initial_allowance_seconds": null,
+  "extended_allowance_seconds": null,
+  "historical_note": "E-VIII-paranoid.log ran on the packaged source (Lean paranoid accepted; nanoda hit default thread stack limit under bwrap --clearenv; lean4lean timed out). Earlier plain runs (E-VIII-plain.log, Lean default accepted) predate removal of an unused declaration in Model.lean; Challenge.lean and src/Main.lean are unchanged.",
+  "historical_comparator_records": [
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": "receipts/E-VIII-plain.log"
+    },
+    {
+      "mode": "paranoid",
+      "exit": 1,
+      "transcript": "receipts/E-VIII-paranoid.log"
+    },
+    {
+      "mode": "paranoid",
+      "exit": null,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    }
+  ],
+  "cached_recovery": {
+    "run_kind": "Separate cached recovery after all other original and supplemental guest runs ended",
+    "cache_initial_traces": 2,
+    "cache_final_traces": 74,
+    "initial_state": {
+      "timestamp_utc": "2026-12-12T03:28:26.378125+00:00",
+      "memory_pressure": [
+        "some avg10=0.00 avg60=0.16 avg300=0.40 total=1042687314",
+        "full avg10=0.00 avg60=0.15 avg300=0.39 total=949871531"
+      ],
+      "meminfo": [
+        "MemTotal:        9149216 kB",
+        "MemAvailable:    8432516 kB",
+        "SwapTotal:       8912880 kB",
+        "SwapFree:        8878380 kB"
+      ]
+    },
+    "final_state": {
+      "timestamp_utc": "2026-12-12T04:39:41.833396+00:00",
+      "memory_pressure": [
+        "some avg10=39.65 avg60=30.24 avg300=30.70 total=2101855740",
+        "full avg10=39.65 avg60=29.82 avg300=29.08 total=1991841456"
+      ],
+      "meminfo": [
+        "MemTotal:        9149216 kB",
+        "MemAvailable:    2378436 kB",
+        "SwapTotal:      18350052 kB",
+        "SwapFree:       12443952 kB"
+      ]
+    },
+    "completed_traces_over_time": [
+      [
+        0,
+        2
+      ],
+      [
+        20,
+        3
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        28,
+        5
+      ],
+      [
+        36,
+        7
+      ],
+      [
+        40,
+        8
+      ],
+      [
+        44,
+        10
+      ],
+      [
+        52,
+        11
+      ],
+      [
+        168,
+        13
+      ],
+      [
+        252,
+        15
+      ],
+      [
+        268,
+        16
+      ],
+      [
+        284,
+        17
+      ],
+      [
+        1306,
+        18
+      ],
+      [
+        1334,
+        19
+      ],
+      [
+        1342,
+        20
+      ],
+      [
+        1346,
+        22
+      ],
+      [
+        1350,
+        24
+      ],
+      [
+        1355,
+        26
+      ],
+      [
+        1379,
+        27
+      ],
+      [
+        1391,
+        28
+      ],
+      [
+        1403,
+        29
+      ],
+      [
+        1575,
+        30
+      ],
+      [
+        1739,
+        31
+      ],
+      [
+        1827,
+        32
+      ],
+      [
+        1911,
+        33
+      ],
+      [
+        1979,
+        34
+      ],
+      [
+        2075,
+        35
+      ],
+      [
+        4275,
+        74
+      ]
+    ],
+    "local_stop_reason": "Explicit operator stop",
+    "supervisor_last_trace_count": 74,
+    "extended_duration_events": [
+      {
+        "timestamp_unix": 1797048208,
+        "event": "Defer the local timeout supervisor while the stock comparator continues. Only an explicit measured blocker ends this extended window.",
+        "elapsed_sec": 2102,
+        "cached_local_modules": 35,
+        "memory_pressure": [
+          "some avg10=27.60 avg60=22.02 avg300=18.90 total=1417974040",
+          "full avg10=27.33 avg60=21.78 avg300=18.72 total=1323384674"
+        ],
+        "last_log_lines": [
+          "\u2714 [9079/9225] Built Lemmas.ExposedRank (405s)",
+          "\u2714 [9080/9225] Built Lemmas.WeightBlocks (337s)"
+        ]
+      },
+      {
+        "timestamp_unix": 1797048508,
+        "event": "Guest progress sample",
+        "elapsed_sec": 2402,
+        "cached_local_modules": 37,
+        "memory_pressure": [
+          "some avg10=7.89 avg60=13.83 avg300=20.20 total=1490086069",
+          "full avg10=7.75 avg60=13.58 avg300=19.88 total=1394105656"
+        ],
+        "last_log_lines": [
+          "\u2714 [9081/9225] Built Lemmas.QuadraticContainment (323s)",
+          "\u2714 [9082/9225] Built Lemmas.CubicEntries (276s)"
+        ]
+      },
+      {
+        "timestamp_unix": 1797048809,
+        "event": "Guest progress sample",
+        "elapsed_sec": 2703,
+        "cached_local_modules": 37,
+        "memory_pressure": [
+          "some avg10=49.03 avg60=51.23 avg300=34.81 total=1607443749",
+          "full avg10=49.03 avg60=51.22 avg300=34.67 total=1511252530"
+        ],
+        "last_log_lines": [
+          "\u2714 [9081/9225] Built Lemmas.QuadraticContainment (323s)",
+          "\u2714 [9082/9225] Built Lemmas.CubicEntries (276s)"
+        ]
+      },
+      {
+        "timestamp_unix": 1797049109,
+        "event": "Guest progress sample",
+        "elapsed_sec": 3003,
+        "cached_local_modules": 68,
+        "memory_pressure": [
+          "some avg10=11.75 avg60=15.50 avg300=27.53 total=1691026710",
+          "full avg10=11.75 avg60=15.48 avg300=27.45 total=1594740390"
+        ],
+        "last_log_lines": [
+          "\u2714 [9112/9225] Built Lemmas.QuarticSparseSixteen (44s)",
+          "\u2714 [9113/9225] Built Lemmas.QuarticSparseTrim (9.8s)"
+        ]
+      },
+      {
+        "timestamp_unix": 1797049409,
+        "event": "Guest progress sample",
+        "elapsed_sec": 3303,
+        "cached_local_modules": 70,
+        "memory_pressure": [
+          "some avg10=27.85 avg60=32.99 avg300=35.05 total=1815065785",
+          "full avg10=27.83 avg60=32.97 avg300=35.01 total=1718716497"
+        ],
+        "last_log_lines": [
+          "\u2714 [9114/9225] Built Lemmas.QuarticSparseSeventyOne (32s)",
+          "\u2714 [9115/9225] Built Lemmas.QuarticSparseNinety (235s)"
+        ]
+      },
+      {
+        "timestamp_unix": 1797049709,
+        "event": "Guest progress sample",
+        "elapsed_sec": 3603,
+        "cached_local_modules": 72,
+        "memory_pressure": [
+          "some avg10=15.98 avg60=16.68 avg300=26.42 total=1887375081",
+          "full avg10=15.98 avg60=16.55 avg300=26.29 total=1790428031"
+        ],
+        "last_log_lines": [
+          "\u2714 [9116/9225] Built Lemmas.QuarticSparseScan (479s)",
+          "\u2714 [9117/9225] Built Lemmas.ModeSwapEntries (500s)"
+        ]
+      },
+      {
+        "timestamp_unix": 1797050010,
+        "event": "Guest progress sample",
+        "elapsed_sec": 3904,
+        "cached_local_modules": 72,
+        "memory_pressure": [
+          "some avg10=33.08 avg60=35.67 avg300=30.69 total=1981204485",
+          "full avg10=29.84 avg60=32.79 avg300=29.38 total=1879441342"
+        ],
+        "last_log_lines": [
+          "\u2714 [9116/9225] Built Lemmas.QuarticSparseScan (479s)",
+          "\u2714 [9117/9225] Built Lemmas.ModeSwapEntries (500s)"
+        ]
+      },
+      {
+        "timestamp_unix": 1797050311,
+        "event": "Guest progress sample",
+        "elapsed_sec": 4205,
+        "cached_local_modules": 74,
+        "memory_pressure": [
+          "some avg10=17.44 avg60=23.41 avg300=30.51 total=2079446663",
+          "full avg10=17.33 avg60=22.09 avg300=28.46 total=1969442873"
+        ],
+        "last_log_lines": [
+          "\u2714 [9118/9225] Built Lemmas.QuarticSparseTwoSeventeen (1182s)",
+          "\u2714 [9119/9225] Built Lemmas.QuarticSwapRank (697s)"
+        ]
+      },
+      {
+        "timestamp_unix": 1797050381,
+        "event": "Explicit measured blocker; resume the local supervisor",
+        "elapsed_sec": 4275,
+        "cached_local_modules": 74,
+        "memory_pressure": [
+          "some avg10=39.65 avg60=30.24 avg300=30.70 total=2101848206",
+          "full avg10=39.65 avg60=29.82 avg300=29.08 total=1991833981"
+        ],
+        "last_log_lines": [
+          "\u2714 [9118/9225] Built Lemmas.QuarticSparseTwoSeventeen (1182s)",
+          "\u2714 [9119/9225] Built Lemmas.QuarticSwapRank (697s)"
+        ]
+      },
+      {
+        "timestamp_unix": 1797050381,
+        "event": "Return the terminal child to its original supervisor for the actual exit code",
+        "elapsed_sec": 4275,
+        "cached_local_modules": 74,
+        "memory_pressure": [
+          "some avg10=39.65 avg60=30.24 avg300=30.70 total=2101848789",
+          "full avg10=39.65 avg60=29.82 avg300=29.08 total=1991834564"
+        ],
+        "last_log_lines": [
+          "\u2714 [9118/9225] Built Lemmas.QuarticSparseTwoSeventeen (1182s)",
+          "\u2714 [9119/9225] Built Lemmas.QuarticSwapRank (697s)"
+        ]
+      }
+    ],
+    "source_cache_note": "The Linux stock recovery reused its Linux Challenge artifact and pinned dependency cache. All remaining project source artifacts were built locally. The independent macOS checkpoint supplied no modules.",
+    "scheduling_note": "The local runner staggered original compiler processes and used additional guest zstd-compressed swap on RAM. The stock checking command and tracked Lean sources were unchanged. A timeout monitor was held past 35 minutes so progress could continue.",
+    "resource_samples": {
+      "count": 55,
+      "first_utc": "2026-12-12T03:45:52Z",
+      "last_utc": "2026-12-12T04:39:54Z",
+      "raw_progress_sha256": "d12d1d7a7c58a5f16ea4b16a39885abc189cfbab17979f49724befe077797725"
+    },
+    "observed_compiler_peaks_kib": {
+      "FockSymmetry": {
+        "process_high_water_rss": 8338696,
+        "sampled_rss_plus_swap": 12423328
+      },
+      "XorCoordinates": {
+        "process_high_water_rss": 6403668,
+        "sampled_rss_plus_swap": 12394236
+      },
+      "QuarticSparseTwoSeventeen": {
+        "process_high_water_rss": 5950720,
+        "sampled_rss_plus_swap": 13189804
+      }
+    }
+  },
+  "local_process_returncode": -15,
+  "local_stop_reason": "Voluntary measured resource checkpoint after stock rank-217 source success (1182 seconds). Its 12.9 GiB private working set on 9 GiB guest memory spent 51 system seconds and about 2.2 useful user seconds per minute with more than four million major faults. Increase the same guest to 15 GiB at this completed-module boundary before the next analogous rank reductions. Preserve original run separately.",
+  "exit_note": "The operator sent SIGTERM after completing the rank-217 module to resize the guest. The comparator supplied no natural exit or kernel verdict.",
+  "next_attempt": "comparator-plain-resized",
+  "diagnostic_excerpt": []
+}

@@ -1,0 +1,91 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "workspace": "deterministic_factoring_l12_almost_all/lean",
+  "mode": "paranoid",
+  "command": [
+    "lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "theorem_names": [
+    "AlmostAllDetFactorL12.main_theorem"
+  ],
+  "input_digests": {
+    "tracked_files_verified": 297,
+    "challenge_sha256": "4b59adf4691882c65b7b2460564d373e9324624b62f60e904ecfdeeec19fd351",
+    "main_sha256": "cda78859b7ca4ad6ed6738792558142f9b264c977336c7fa67bde17328b8812d",
+    "config_sha256": "c4a2d2c4c768937195cee5fd70355bb977a750c8b26195ecadb819821809de3c",
+    "lake_manifest_sha256": "d6cdd8202e851055b7643fead3d6341cccdd2a5ef695e5a7131f9bcc7d6e071d"
+  },
+  "dependency_commits": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "exit": 0,
+  "timeout": false,
+  "elapsed_sec": 1391.4,
+  "distinct_accepted": [
+    "nanoda",
+    "Lean paranoid",
+    "lean4lean",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "distinct_rejected": [],
+  "exported_modules": 2,
+  "all_names_in_emitted_exports": true,
+  "last_completed_or_started_stage": "Your solution is okay!",
+  "full_acceptance": true,
+  "transcript_sha256": "e386fdb723f10201edd5909215144aee06fd38823c0caf940f4488272fdd4bbf",
+  "resource_settings": null,
+  "initial_allowance_seconds": 1200,
+  "extended_allowance_seconds": 2400,
+  "stock_export_hashes": {
+    "challenge": {
+      "sha256": "e50b11796193e590106d1f88f20ffa1ffff3deaae716b961d300bccdd5313ac5",
+      "bytes": 354483176
+    },
+    "solution": {
+      "sha256": "212f67900f8ef3243f85f067abad27b345c8be14c94416e11880d810ba53d2f1",
+      "bytes": 802215014
+    }
+  },
+  "adaptive_local_scheduling": [
+    {
+      "project": "deterministic_factoring_l12_almost_all/lean",
+      "kind": "extended_live_invocation",
+      "initial_elapsed_sec": 1031,
+      "observed_build_lines": 284,
+      "counter": 9330,
+      "kernel_stage": true,
+      "method": "Compiler and checker continue normally; only the local timeout supervisor is paused.",
+      "time_unix": 1797045477.6
+    },
+    {
+      "project": "deterministic_factoring_l12_almost_all/lean",
+      "kind": "resume_timeout_supervisor",
+      "elapsed_sec": 1391,
+      "observed_build_lines": 284,
+      "counter": 9330,
+      "kernel_stage": true,
+      "time_unix": 1797045838.1
+    }
+  ],
+  "allowance_note": "The initial 20-minute stopwatch was extended while the original comparator continued to make progress. Local scheduling events document the actual elapsed time.",
+  "diagnostic_excerpt": []
+}
