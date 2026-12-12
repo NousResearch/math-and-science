@@ -1,0 +1,46 @@
+{
+  "checker": "leanchecker",
+  "arguments": [
+    "--silent",
+    "--from-export",
+    "candidate.ndjson"
+  ],
+  "input_image": "candidate.ndjson",
+  "nanoda_config": null,
+  "environment": {
+    "LEAN_ABORT_ON_PANIC": "1",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "process_stack_limit_bytes": [
+    8372224,
+    67092480
+  ],
+  "input_bytes": 27315612,
+  "input_sha256": "7331cff1cbc04eeb7f1c70fd9deace33058bd860a6c4b2e41cfad9028573ab42",
+  "binary_sha256": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "export_archive_sha256": "33e1bc1dff8e797a86c9a76b8f948a10b2564006770349467d6894f4ec5946f9",
+  "theorem": "F4Sp3Sp1InstantonComplex.FourSyz.part1",
+  "frozen_source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "compiled_module_sha256": "ec1c78b12396a33eb172af33b25a211bb587fa3694e70c68adfb52824fbc9542",
+  "runner_sha256": "b0f6a8497e4140c3e75d288c63f068305416d0a894a0f69572a1498646f39541",
+  "platform": "27.2.1 macOS arm64",
+  "start_utc": "2026-12-12T15:08:06.997466+00:00",
+  "end_utc": "2026-12-12T15:09:14.237275+00:00",
+  "elapsed_seconds": 67.24,
+  "exit_code": 0,
+  "killed_by_guard": null,
+  "guard_bytes": 5368709120,
+  "time_limit_seconds": 360,
+  "memory_poll_seconds": 0.05,
+  "successful_samples": 1161,
+  "peak_sampled_rss_bytes": 1729167360,
+  "peak_sampled_footprint_bytes": 1677395792,
+  "process_max_rss_bytes": 1729183744,
+  "user_cpu_seconds": 65.909978,
+  "system_cpu_seconds": 1.287046,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "",
+  "last_stderr_line": ""
+}
