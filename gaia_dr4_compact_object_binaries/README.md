@@ -16,6 +16,8 @@ Independent raw-epoch search, coupled Campbell-prior Bayesian MCMC refitting (tw
   - [`31_verify_paper_consistency.py`](31_verify_paper_consistency.py) — adversarial regression verifier (`--self-test`: 24/24 isolated exact-reason mutations) checking production node projection, all 12 NPZ draw arrays, AL & RV epoch-identity masks, ESA K3/K5, keyed ESA IPD, Mamajek v2022.04.16 flux ratios, Astropy-exact Peters (1964) / Mardling–Aarseth ceilings, per-draw UTC ephemerides, 100% of all columns and complete normalized text across all 5 tables, and SHA-256 figure digests
 - **Archived data (`data/`):** raw Gaia DR4 epoch slices (`raw_epochs/`), exact boolean clipping masks (`masks/`), ordered thinned chains & posterior draws (`posterior_draws/`), optical cutouts (`cutouts/`), Mamajek v2022.04.16 sequence (`EEM_dwarf_UBVIJHK_colors_Teff.txt`), keyed ESA IPD (`ipd_all_source_astrometry.json`), ID-level selection ledger (`selection_ledger.json`), 5-seed TI benchmark (`controlled_ti_vs_campbell.json`), and unified posterior JSON (`referee_hardened_campbell_mcmc.json`)
 
+The [two-epoch radial-velocity calculation](rv_extrema.md) gives the next two extrema and the predicted fixed-date velocity contrast for every astrometry-only primary candidate.
+
 ## Primary Sample Summary (9 Brand-New Gaia DR4 Systems)
 
 All 9 primary targets are absent from `bh_two_body_orbit` and DR3 `nss_two_body_orbit`, have zero catalog matches in ATNF ($60''$), eRASS1 ($20''$, noting `110657` and `282032` lie outside the western-Galactic public eRASS1 footprint), and 2RXS ($30''$), and have zero other Gaia DR4 sources within $5''$:
