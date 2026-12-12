@@ -27,6 +27,17 @@ An initial Linux comparison of the full theorem type stopped when the guest had 
 
 The targeted build shared the host with an active comparator. Reuse and resource telemetry in the receipts describe this run. The module counts provide the comparison of build scope.
 
+## Combining the proposed changes
+
+PR #3, PR #122 and this change edit different Lean files. Their source-line counters in the F I verification JSON have to describe the combined sources. The 249 packaged modules include optional proofs. The source-workspace total below applies the exact line deltas to the repository’s historical count of 5,558. The other two columns come directly from walking each proposed Main import graph. [All eight combinations and pinned inputs](source-combinations.json)
+
+| Sources | Main modules | Reachable lines | Source-workspace lines |
+|---|---:|---:|---:|
+| This PR | 153 | 3,609 | 5,558 |
+| This PR and #3 | 153 | 3,624 | 5,573 |
+| This PR and #122 | 153 | 3,609 | 5,677 |
+| All three | 153 | 3,624 | 5,692 |
+
 ## Reproduction
 
 The project is `exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex`. Use the pinned Lean 4.35.0 release and its declared project dependencies. With `PROJECT` and `RECEIPTS` set to the absolute paths of the project and this evidence directory, reproduce the local import inventory and build with Bash.
