@@ -85,6 +85,58 @@ def su8():
         print('E V',k,'full/deleted (ideal rank, occupied profiles, orbits):',*got)
 
 
+def cayley_plane():
+    """Build the sixteen cubic F II wedge blocks in the paper's Fano basis."""
+    cycles = [(1, 2, 3), (1, 4, 5), (1, 7, 6), (2, 4, 6),
+              (2, 5, 7), (3, 4, 7), (3, 6, 5)]
+    # L_a sends e_i to oct_sign[a,i] times e_(a XOR i).
+    oct_sign = {(0, a): 1 for a in range(8)}
+    for a in range(1, 8):
+        oct_sign[a, 0] = 1
+        oct_sign[a, a] = -1
+    for a, b, c in cycles:
+        for i, j in [(a, b), (b, c), (c, a)]:
+            oct_sign[i, j] = 1
+            oct_sign[j, i] = -1
+
+    def gamma(a, column):
+        if a == 8:
+            return column, 1 if column < 8 else -1
+        unit = column % 8
+        target = unit ^ a
+        if column < 8:   # Lower block L_a transpose.
+            return target + 8, oct_sign[a, target]
+        return target, oct_sign[a, unit]
+
+    columns = defaultdict(list)
+    for a, b in combinations(range(9), 2):
+        form = {}
+        for j in range(16):
+            mid, first_sign = gamma(b, j)
+            i, second_sign = gamma(a, mid)
+            if i < j:
+                form[i, j] = first_sign * second_sign
+        for k in range(16):
+            col = wedge((k,), form)
+            blocks = {i ^ j ^ l for i, j, l in col}
+            require(len(blocks) == 1, 'F II column crosses XOR blocks')
+            columns[blocks.pop()].append(col)
+
+    for h in range(16):
+        triples = [t for t in combinations(range(16), 3) if t[0] ^ t[1] ^ t[2] == h]
+        require((len(triples), len(columns[h])) == (35, 36), 'F II block size')
+        rows = [[col.get(t, 0) for col in columns[h]] for t in triples]
+        gram = [[sum(x*y for x, y in zip(r, s)) for s in rows] for r in rows]
+        for i, r in enumerate(gram):
+            for j, s in enumerate(gram):
+                require(22*r[j] - sum(x*y for x, y in zip(r, s)) == 72*(i == j),
+                        'F II scaled right-inverse identity')
+        # Signs coincide modulo two. Count column vectors in a 35-dimensional target.
+        binary_columns = {tuple(col.get(t, 0) % 2 for t in triples) for col in columns[h]}
+        require(len(binary_columns) == 15, 'F II mod-two column count')
+    print('F II: all 16 cubic blocks give 72 I, with 15 distinct columns per block mod 2')
+
+
 def type_g():
     # Apply x_i -> sqrt(3) x_i for i<4 to the six two-forms in the paper.
     forms=[{(0,5):3,(1,4):-3,(2,7):3,(3,6):-3,(4,7):-2,(5,6):-2},
@@ -131,4 +183,4 @@ def balances():
     print('12 dimension balances; 8 axis rank balances; E VII bound 17/45')
 
 if __name__=='__main__':
-    balances();type_g();su8()
+    balances();cayley_plane();type_g();su8()

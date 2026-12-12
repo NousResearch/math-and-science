@@ -352,7 +352,7 @@ The center is not absorbed in \emph{degree two}: it increases $\dim\kk$ from $45
 Set $H^2(x)=\ker d_2(x)/\im d_1(x)$. This is a quotient, not simply the kernel of the outgoing wedge. The following calculations give an obstruction independent of any proposed $D_3$.
 
 \subsection{The Cayley plane: a collapsed target}
-The prototype already obtained the F~II obstruction by a finite-field rank check and sphere transitivity \cite[\S8]{Albert}. The separate formal proof uses integer right inverses and excludes all simple two-forms directly. Take the real spin module of $\Spin(9)$, with the nine symmetric Clifford matrices on $\mathbb O\oplus\mathbb O$:
+The prototype already obtained the F~II obstruction by a finite-field rank check and sphere transitivity \cite[\S8]{Albert}. The separate formal proof uses a scaled integer certificate for real surjectivity and excludes all simple two-forms directly. Take the real spin module of $\Spin(9)$, with the nine symmetric Clifford matrices on $\mathbb O\oplus\mathbb O$:
 \[
  \Gamma_a=\begin{pmatrix}0&L_a\\L_a^\mathsf{T}&0\end{pmatrix}\quad(0\le a<8),\qquad \Gamma_8=\diag(I_8,-I_8).
 \]
@@ -362,11 +362,11 @@ Here $L_a$ is left multiplication by the $a$th octonion unit, including $1$. The
 For F~II one has $Q_3=0$ and $\dim H^2(x)=69$ for every $x\ne0$.
 \end{proposition}
 \begin{proof}
-For the cubic calculation take the upper triangle of each $\Gamma_a\Gamma_b$ as a column of coefficients. Wedge those two-forms with each of the $16$ basis covectors, giving $560$ rows and $576$ columns. In the binary labeling of the two octonion summands, entries of each Clifford product occupy a fixed XOR difference. Assign a three-form row the XOR of its three indices; this splits the matrix into sixteen $35\times36$ blocks $B_h$. For reference the integer right-inverse check on each block is
+For the cubic calculation take the upper triangle of each $\Gamma_a\Gamma_b$ as a column of coefficients. Wedge those two-forms with each of the $16$ basis covectors, giving $560$ rows and $576$ columns. In the binary labeling of the two octonion summands, entries of each Clifford product occupy a fixed XOR difference. Assign a three-form row the XOR of its three indices; this splits the matrix into sixteen $35\times36$ blocks $B_h$. For each block the scaled right-inverse identity over the integers is
 \[
  B_h B_h^\mathsf{T}(22I-B_hB_h^\mathsf{T})=72I.
 \]
-For this check use the positive Fano cycles $(123)$, $(145)$, $(176)$, $(246)$, $(257)$, $(347)$ and $(365)$ with the wedge signs in \eqref{eq:column}. Thus $B_h^\mathsf{T}(22I-B_hB_h^\mathsf{T})/72$ produces every basis row as an image. Hence $W_3=E^3$.
+For this check use the positive Fano cycles $(123)$, $(145)$, $(176)$, $(246)$, $(257)$, $(347)$ and $(365)$ with the wedge signs in \eqref{eq:column}. Dividing by $72$ gives a right inverse over $\mathbb{Q}$, hence $W_3=E^3$ over $\R$. There is no integer right inverse in these bases. Indeed, modulo $2$ each Clifford product has a fixed nonzero XOR difference $\delta$ and the signs disappear. Its two-form is the sum of all unordered pairs $\{i,i\mathbin{\mathrm{xor}}\delta\}$. In block $h$ the wedging covector is therefore indexed by $h\mathbin{\mathrm{xor}}\delta$, so the block has at most $15$ distinct columns modulo $2$, fewer than its $35$ rows. An integer right inverse would reduce to a right inverse modulo $2$.
 
 There is no nonzero simple two-form in the represented $\so(9)$. Conjugate a nonzero compact generator into a Cartan, with parameters $a_1,\ldots,a_4$. Its complex spin eigenvalues are $\tfrac i2(\pm a_1\pm a_2\pm a_3\pm a_4)$. Choose $j$ with $a_j\ne0$; in each pair obtained by flipping just that sign at most one eigenvalue can vanish. Thus its matrix rank is at least eight, whereas a nonzero decomposable real two-form has rank two. It follows that projecting $x\wedge V^*$ to $Q_2$ loses no rank. It has dimension $15$ for $x\ne0$; the entire $84$-space is the kernel at the next arrow. Their difference is $69$, proving the claim. The formal proof of the no-simple-form step uses the two $8\times8$ diagonal blocks of the Clifford representation and the Pl\"ucker relation instead of conjugation.
 \end{proof}
