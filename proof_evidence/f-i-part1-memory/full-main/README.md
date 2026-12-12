@@ -11,6 +11,18 @@ Lake's type and axiom checks matched the complete `F4Sp3Sp1InstantonComplex.main
 
 The build receipt binds all 241 compiled modules. The compressed log archive contains the 12 commands that built on the 229 verified cached modules. The comparison receipt records the actual export commands, source hashes, output hashes and type comparison. The export log files are empty because the structured export was captured on standard output.
 
+## Which proofs the exports contain
+
+The module build encountered Part1 through its imports. The full main theorem instead uses the relative quartic bound. A streaming scan of every interned name in the full export found no `FourSyz.part1`. The focused export contains its checked theorem. The whole-project checker therefore addresses a different declaration closure. [Frozen symbol bound](https://github.com/NousResearch/math-and-science/blob/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex/src/Lemmas/SymbolBounds.lean#L4-L8) · [Export name checks](solution-declarations.json)
+
+The full Main export does contain the original private `RelQ.val_enrich` theorem. Verified con-ron checked the full export with one worker and exited 3 after 418.893 s with `fuel exhausted: whnfCore` at that theorem, fold position 64,616. The checker reported the same private declaration on the earlier, smaller original export. PR #3 changes that declaration. Its separate focused test passed all six Lake checker configurations. [Whole-export terminal diagnostic](full-con-ron-excerpt.log) · [PR #3](https://github.com/NousResearch/math-and-science/pull/3)
+
+For any of the pinned exports, the following command reproduces the name-table inspection.
+
+```sh
+python3 check-export-scope.py "$EXPECTED_SHA256" < "$EXPORT"
+```
+
 ## Reproduction
 
 Use Bash, the pinned Linux arm64 Lean 4.35.0 release and the project's pinned dependencies. Set `RECEIPTS` to this directory, `ORIGINAL` to the frozen F I project and `CANDIDATE` to the F I project on this PR.

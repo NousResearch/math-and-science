@@ -1,0 +1,21 @@
+{
+  "sha256": "2071a2cafde9a399500df642e6d7e3e431fc26f14223122c25c39b206ec1b84f",
+  "theorems": {
+    "F4Sp3Sp1InstantonComplex.FourSyz.part1": {
+      "interned": false,
+      "theorem": false
+    },
+    "F4Sp3Sp1InstantonComplex.main_theorem": {
+      "interned": true,
+      "theorem": true,
+      "type_expr": 9793997,
+      "proof_expr": 9794105
+    },
+    "_private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.val_enrich": {
+      "interned": true,
+      "theorem": true,
+      "type_expr": 9704610,
+      "proof_expr": 9704774
+    }
+  }
+}
