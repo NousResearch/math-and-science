@@ -1,0 +1,176 @@
+Pinned upstream 0cd09ee741e400dbb8fa2f08b53485259d3eca32 | spectral_wegner_3_over_sqrt2/lean
+Command: lake comparator --paranoid
+Resolving dependencies
+Building Challenge
+⚠ [1572/1573] Built Challenge (16s)
+warning: src/../Challenge.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean: imports `Mathlib.Combinatorics.SimpleGraph.Metric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:34:8: declaration uses `sorry`
+Build completed successfully (1573 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SpectralWegner3Sqrt2.spectral_wegner_3_over_sqrt2, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9109] Built Statements (171s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9109] Built Lemmas.SWBase (171s)
+warning: src/Lemmas/SWBase.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9049/9109] Built Lemmas.SWCombSites (139s)
+✔ [9050/9109] Built Lemmas.SWSeparators (139s)
+✔ [9051/9109] Built Lemmas.SWStripSlots (366s)
+✔ [9052/9109] Built Lemmas.SWFiniteFits (422s)
+✔ [9053/9109] Built Lemmas.SWPlainCycle (540s)
+✔ [9054/9109] Built Lemmas.SWSlotRange (441s)
+✔ [9055/9109] Built Lemmas.SWLiftMetric (527s)
+✔ [9056/9109] Built Lemmas.SWBlocks (316s)
+✔ [9057/9109] Built Lemmas.SWDeepOrder (279s)
+✔ [9058/9109] Built Lemmas.SWShortFerrers (172s)
+✔ [9059/9109] Built Lemmas.SWShortGeometry (144s)
+✔ [9060/9109] Built Lemmas.SWDensitySeparation (68s)
+✔ [9061/9109] Built Lemmas.SWGreenCycle (61s)
+✔ [9062/9109] Built Lemmas.SWGreenModel (54s)
+✔ [9063/9109] Built Lemmas.SWGreenTooth (53s)
+✔ [9064/9109] Built Lemmas.SWDoubledEmbedding (54s)
+✔ [9065/9109] Built Lemmas.SWHalfFits (54s)
+⚠ [9066/9109] Built Lemmas.SWShapeLayoutMetric (69s)
+warning: src/Lemmas/SWShapeLayoutMetric.lean:27:53: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [swCirc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/SWShapeLayoutMetric.lean:29:38: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [swCirc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/SWShapeLayoutMetric.lean:30:60: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [swCirc] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/SWShapeLayoutMetric.lean:40:84: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [D, ite_true, ite_false, hab, Nat.dist]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/SWShapeLayoutMetric.lean:37:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/SWShapeLayoutMetric.lean:37:66: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9067/9109] Built Lemmas.SWRayleigh (76s)
+✔ [9068/9109] Built Lemmas.SWShapeCycleCopy (73s)
+✔ [9069/9109] Built Lemmas.SWGreedy (72s)
+⚠ [9070/9109] Built Lemmas.SWTreeOrder (71s)
+warning: src/Lemmas/SWTreeOrder.lean:5:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9071/9109] Built Lemmas.SWComponents (60s)
+✔ [9072/9109] Built Lemmas.SWSlotMap (58s)
+✔ [9073/9109] Built Lemmas.SWSmallPower (64s)
+✔ [9074/9109] Built Lemmas.SWShortShallow (68s)
+✔ [9075/9109] Built Lemmas.SWGreen (66s)
+✔ [9076/9109] Built Lemmas.SWShortDeep (80s)
+✔ [9077/9109] Built Lemmas.SWExceptionalColor (62s)
+✔ [9078/9109] Built Lemmas.SWCombBudgetCert (68s)
+✔ [9079/9109] Built Lemmas.SWShapeForkTechnical (58s)
+⚠ [9080/9109] Built Lemmas.SWShapeCycleRadius (38s)
+warning: src/Lemmas/SWShapeCycleRadius.lean:21:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/SWShapeCycleRadius.lean:32:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9081/9109] Built Lemmas.SWReinsert (34s)
+✔ [9082/9109] Built Lemmas.SWCoreExclude (48s)
+✔ [9083/9109] Built Lemmas.SWTree (28s)
+✔ [9084/9109] Built Lemmas.SWSlots (21s)
+✔ [9085/9109] Built Lemmas.SWShort (24s)
+✔ [9086/9109] Built Lemmas.SWPacking (34s)
+✔ [9087/9109] Built Lemmas.SWCombGraph (32s)
+✔ [9088/9109] Built Lemmas.SWCombOriginalBudget (23s)
+⚠ [9089/9109] Built Lemmas.SWShapeThin (16s)
+warning: src/Lemmas/SWShapeThin.lean:5:97: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9090/9109] Built Lemmas.SWShapeCycleSeed (29s)
+⚠ [9091/9109] Built Lemmas.SWShapeChordless (24s)
+warning: src/Lemmas/SWShapeChordless.lean:12:48: `SimpleGraph.cycleGraph_connected` has been deprecated: Use `SimpleGraph.connected_cycleGraph_add_one` instead
+
+Hint: Replace the deprecated name:
+  c̵y̵c̵l̵e̵G̵r̵a̵p̵h̵_̵c̵o̵n̵n̵e̵c̵t̵e̵d̵c̲o̲n̲n̲e̲c̲t̲e̲d̲_̲c̲y̲c̲l̲e̲G̲r̲a̲p̲h̲_̲a̲d̲d̲_̲o̲n̲e̲
+✔ [9092/9109] Built Lemmas.SWUnitLarge (16s)
+✔ [9093/9109] Built Lemmas.SWCombDirectional (17s)
+✔ [9094/9109] Built Lemmas.SWCombTable (30s)
+✔ [9095/9109] Built Lemmas.SWCombUpper (28s)
+✔ [9096/9109] Built Lemmas.SWCombReduce (24s)
+✔ [9097/9109] Built Lemmas.SWShapeCoreLocal (29s)
+✔ [9098/9109] Built Lemmas.SWShapeNoFork (22s)
+✔ [9099/9109] Built Lemmas.SWShapeSpanningFrame (10s)
+✔ [9100/9109] Built Lemmas.SWCombEdgeBudget (20s)
+✔ [9101/9109] Built Lemmas.SWCombFees (11s)
+✔ [9102/9109] Built Lemmas.SWShapeFrameEdges (12s)
+✔ [9103/9109] Built Lemmas.SWShapeLayout (11s)
+⚠ [9104/9109] Built Lemmas.SWCombWitness (13s)
+warning: src/Lemmas/SWCombWitness.lean:24:39: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fee, eq, show ∃ b, f b = i from ⟨j, hj⟩]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/SWCombWitness.lean:52:97: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9105/9109] Built Lemmas.SWShape (18s)
+✔ [9106/9109] Built Lemmas.SWCapacity (17s)
+✔ [9107/9109] Built Lemmas.SWLong (52s)
+✔ [9108/9109] Built Main (208s)
+Build completed successfully (9109 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SpectralWegner3Sqrt2.spectral_wegner_3_over_sqrt2, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Lemmas.SWShapeLayoutMetric.0.SWShapeGeom.tri._proof_1_7: lean4lean took 2646
+[anonymous]:thmDecl _private.Lemmas.SWShapeLayoutMetric.0.SWShapeGeom.circleTriangle._proof_1_1: lean4lean took 1804
+[anonymous]:thmDecl SWComb.steps._proof_1_6: lean4lean took 1755
+[anonymous]:thmDecl SWComb.steps._proof_1_5: lean4lean took 1024
+[anonymous]:thmDecl swShortAntipodes._proof_1_1: lean4lean took 2430
+[anonymous]:thmDecl _private.Lemmas.SWFiniteFits.0.SWFC.certificate._proof_1_1: lean4lean took 21288
+checked 17670 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 17673 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 17673 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

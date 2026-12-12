@@ -5,6 +5,7 @@ These records cover fresh invocations on the frozen release at [0cd09ee](https:/
 | Workspace | Mode | Observed result | Record and transcript |
 |---|---|---|---|
 | `rendezvous_k_sets/lean` | paranoid | 6 checkers accepted (exit 0) | [Record](../rendezvous_k_sets/receipts/replays-0cd09ee/comparator-paranoid.json) · [Log](../rendezvous_k_sets/receipts/replays-0cd09ee/comparator-paranoid.log) |
+| `spectral_wegner_3_over_sqrt2/lean` | paranoid | 6 checkers accepted (exit 0) | [Record](../spectral_wegner_3_over_sqrt2/receipts/replays-0cd09ee/comparator-paranoid.json) · [Log](../spectral_wegner_3_over_sqrt2/receipts/replays-0cd09ee/comparator-paranoid.log) |
 | `exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex` | plain | Incomplete at Building Main | [Record](replay_diagnostics/e8-so16-instanton-elliptic-complex/comparator-plain.json) · [Log](replay_diagnostics/e8-so16-instanton-elliptic-complex/comparator-plain.log) |
 | `exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex` | plain | Incomplete at Building Main | [Record](replay_diagnostics/f4-sp3-sp1-instanton-elliptic-complex/comparator-plain-trial.json) · [Log](replay_diagnostics/f4-sp3-sp1-instanton-elliptic-complex/comparator-plain-trial.log) |
 
