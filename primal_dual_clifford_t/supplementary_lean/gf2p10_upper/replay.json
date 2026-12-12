@@ -1,0 +1,48 @@
+{
+  "kind": "Independent 157-column upper bound for the frozen GF(2^10) target",
+  "command": [
+    "lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "resource_settings": {
+    "MemoryMax": "1850M",
+    "MemorySwapMax": "384M",
+    "CPUWeight": 10,
+    "Nice": 15
+  },
+  "kernel_acceptances": [
+    "Lean default",
+    "Lean paranoid",
+    "con-leche",
+    "con-ron",
+    "lean4lean",
+    "nanoda"
+  ],
+  "exit": 0,
+  "elapsed_sec": 234.94,
+  "named_theorems": [
+    "PdcPrimalGFExt.gf2p10_primal_157_upper_bound"
+  ],
+  "log_sha256": "59091fab42e6cb7c7c5a5eb82159ec8b31062e418e08c56abb2c0eece4351ec0",
+  "workspace_files_sha256": {
+    "Challenge.lean": "cf4f172bc6442cba8c2541dc9f950bd3c5225d917a0b8d3fa6396c73ed7472c4",
+    "comparator.json": "35b3a57d26e384cd0e8636880bffbbb251a0577a4e45cd1e7a3659592e5d598f",
+    "lake-manifest.json": "903aa2ba1237182fefbc2918af4458915c690303fa16dc1a63c6ed3e64b21c09",
+    "lakefile.toml": "86060aff96fc669b6001ca8f46490c084168bf953001ecfd9fe3c8e4a345a765",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "src/Lemmas/Defs.lean": "d6cb9ba7373eeb2843f02a78607a793e4156fc0429eaef3bf931d357a9efd1a8",
+    "src/Lemmas/FastCheck.lean": "12e1510dbb0f27ce7b6894c2e3b467743cfdbc3a852e5cd9d06114ff25905e26",
+    "src/Main.lean": "b70165d0356f11723bafd1a86f02bb03723daa93acce1bed10fd91d82f1dc9c2",
+    "src/Statements.lean": "c7a3699f3b450ad5ce382438f055e3839d779e57390b4fc2e3c774fedb41f101"
+  },
+  "log": "comparator-paranoid.log",
+  "pinned_target_revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ]
+}

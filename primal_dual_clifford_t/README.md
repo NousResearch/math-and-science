@@ -22,7 +22,7 @@ Every lower bound and primal certificate in this directory applies strictly to *
 
 ## Headline Certified Primal–Dual Frontier
 
-| Circuit / Tensor | Model | $m \to \rho$ | $r_Q$ | Isotropy Floor | Audited SOTA | Certified `[L_proved, U_best]` | Gap | Lean 4 `6/6` Receipts |
+| Circuit / Tensor | Model | $m \to \rho$ | $r_Q$ | Isotropy Floor | Audited SOTA | Certified `[L_proved, U_best]` | Gap | Endpoint evidence |
 |---|---|---:|---:|---:|---:|---|---:|---|
 | `mod5_4` | `strict_unitary_0anc` | $5 \to 3$ | 0 | 7 | 7 | **`[7, 7]`** | **0** | [dual](receipts/pdc-dual-starter6/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
 | `tof_4` | `h_gadget_4_anc` | $11 \to 9$ | 0 | 19 | 19 | **`[19, 19]`** | **0** | [dual](receipts/pdc-dual-starter6/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
@@ -32,11 +32,13 @@ Every lower bound and primal certificate in this directory applies strictly to *
 | `gf2^5_mult` | `strict_unitary_0anc` | $15 \to 15$ | 0 | 31 | 59\* | **`[36, 59]`** | 23 | [dual (+5)](receipts/pdc-dual-beyond-iso/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
 | `gf_2pow6_mult_comp1` | `strict_unitary_0anc` | $18 \to 18$ | 0 | 37 | 77 | **`[44, 77]`** | 33 | [dual (+7)](receipts/pdc-dual-parametric-gf2k/comparator-paranoid.log) |
 | `gf_2pow9_mult_comp1` | `strict_unitary_0anc` | $27 \to 27$ | 0 | 55 | 139 (`ATQ: 161`) | **`[63, 139]`** | 76 | [dual ($7k$)](receipts/pdc-dual-parametric-gf2k/comparator-paranoid.log) · [primal (-22 vs ATQ)](receipts/pdc-primal-gf-extensions/comparator-paranoid.log) |
-| `gf_2pow10_mult_comp1` | `strict_unitary_0anc` | $30 \to 30$ | 0 | 61 | 157 (`ATQ: 196`) | **`[70, 169]`** | 99 | [dual ($7k$)](receipts/pdc-dual-parametric-gf2k/comparator-paranoid.log) · [primal (-27 vs ATQ)](receipts/pdc-primal-gf-extensions/comparator-paranoid.log) |
+| `gf_2pow10_mult_comp1` | `strict_unitary_0anc` | $30 \to 30$ | 0 | 61 | 157 (`ATQ: 196`) | **`[70, 157]`** | 87 | [dual ($7k$)](receipts/pdc-dual-parametric-gf2k/comparator-paranoid.log) · [transported K witness](benchmarks/vartodd_audit/gf2p10_k157.json) |
 | `ham15-low` | `h_gadget_32_anc` | $49 \to 35$ | 0 | 71 | 73 | **`[71, 73]`** | 2 | [dual](receipts/pdc-dual-starter6/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
 | **`hamming_15_high_block8`** | `phase_poly_m58_no_gadgets` | $58 \to 48$ | 9 | 87 | 97 (`ATQ: 100`) | **`[87, 95]`** | 8 | [dual](receipts/pdc-dual-world-records/comparator-paranoid.log) · [primal (**-2 / -5**)](receipts/pdc-primal-records/comparator-paranoid.log) |
 | **`qcla_mod_7_block2`** | `phase_poly_m59_no_gadgets` | $59 \to 54$ | 18 | 90 | 102 (`ATQ: 104`) | **`[90, 100]`** | 10 | [dual](receipts/pdc-dual-world-records/comparator-paranoid.log) · [primal (**-2 / -4**)](receipts/pdc-primal-records/comparator-paranoid.log) |
 | `qcla_adder_10` | `h_gadget_25_anc` | $61 \to 50$ | 0 | 101 | 107 | **`[101, 107]`** | 6 | [dual](receipts/pdc-dual-starter6/comparator-paranoid.log) · [primal](receipts/pdc-primal-records/comparator-paranoid.log) |
+
+The degree-10 upper endpoint uses Fisher et al.'s 157-column Khoruzhii-branch output. The [witness](benchmarks/vartodd_audit/gf2p10_k157.json) gives its invertible basis change and all 157 parity masks in the frozen challenge coordinates. From this directory run `python3 scripts/check_gf2p10_k157.py` to verify every signature entry. Supply the downloaded original matrix as `--source PATH` to also reproduce the transport. The [new Lean declaration](supplementary_lean/gf2p10_upper/Challenge.lean) certifies 157 columns. All six distinct checker configurations accepted that theorem. The original declaration certifies a separate 169-column decomposition. [Strict replay transcript](supplementary_lean/gf2p10_upper/comparator-paranoid.log) · [Source and transcript hashes](supplementary_lean/gf2p10_upper/replay.json) [Authors' matrix](https://github.com/DanilkaFish/gigaevo-core-vartodd/blob/d9e411d3e8abbe64f5b8aa7f3a30f72a497975af/evolution_results/gf2%5E10_khor/gf2%5E10_khor_157.npy) · [Published results](https://arxiv.org/abs/2603.29894) · [Lean declaration](lean/pdc-primal-gf-extensions/Challenge.lean#L75-L78)
 
 \* Audited valid SOTA on genuine $\mathrm{GF}(2^5)$ multiplication is `59`; see [benchmarks/vartodd_audit/AUDIT_REPORT.md](benchmarks/vartodd_audit/AUDIT_REPORT.md) for our reproducible audit of all 8 `V`-branch files (`V_gf2p3..10`) vs. all 8 valid `K`-branch files (`K_gf2p3..10`) in `arXiv:2603.29894`.
 
