@@ -20,7 +20,7 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
    - **7,691** exact-$\mathbb{Q}$ certified 2D boxes (`3,160` real period-doubling $\sigma = q/2$, `49` other real sideband, `4,482` complex Hopf–Bloch) using pure stdlib first-order rational Taylor models ([`src/part2_affine_verifier.py`](src/part2_affine_verifier.py)).
    - Verified by 4 independent exact-$\mathbb{Q}$ global audits: exact rational tiling (0 overlaps, 0 gaps), **17,255** internal shared-edge gluings (max ratio $0.8460 < 1$), **1,515** Part 1 $\leftrightarrow$ Part 2 boundary segments along $\delta = 0.10$ (max ratio $0.9250 < 1$), and quantitative Table 1 cross-check at $(1, 0.25)$ ($a_1 = 2.959981$, $r_0 \le 5.5 \times 10^{-16}$; full $\ell^1_{1.05}$ branch identity with `arXiv:2610.39611` Theorem A established at onset $\delta \to 0^+$ inside Lemma 2.1's uniqueness ball $\bar{B}_{2/5}$).
 3. **Re-Entrant Near-Onset Period-Doubling Bubble & Extended Regime ([`src/certify_point_witnesses.py`](src/certify_point_witnesses.py)):**
-   - At $q=1$, a real period-doubling mode has growth above $0.00024$ over the full interval $0.00295\le r\le0.1107$. The 40 intervals are joined on the same steady-roll family. At $r=0.042$ a certified witness exceeds $0.172298$. The shaded transition locations in Figure 1(b) are numerical estimates. [Exact transect inputs](data/pd_q1_interval.json)
+   - At $q=1$, a real period-doubling mode has growth above $0.00024$ over the full interval $0.00295\le r\le0.1107$. The 40 intervals are joined on the same steady-roll family. At $r=0.042$ a certified witness exceeds $0.172298$. At the same Floquet exponent, all eigenvalues have negative real part for $0<r\le0.0029$ and $0.111\le r\le0.25$. Each intervening bracket contains a neutral eigenvalue. The shading in Figure 1(b) uses numerically sampled spectra. [Exact transect inputs](data/pd_q1_interval.json)
    - The two-dimensional boxes reach $q=0.9375$. Point witnesses include $\Lambda^*\ge0.594548$ at $(1.10,0.14)$, six extended-regime points, three Table 1 checkpoints and two off-critical checkpoints. [Point certificates](data/point_witnesses_certificate.json)
 
 ## Verification Boundary
@@ -43,6 +43,8 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
 - [`SHA256SUMS.txt`](SHA256SUMS.txt) — cryptographic digests for every manuscript, Lean source, verifier script, and certificate artifact.
 
 ## Independent Replay
+
+Run `python3 src/certify_pd_exclusion.py` to verify the upper and lower stability ranges for the anti-periodic sector at $q=1$. The standard-library checker derives 51 fresh roll enclosures from the published centers, checks both reflection sectors on 44 intervals, and isolates one real eigenvalue throughout each of the two transition brackets. A zero exists inside each bracket. [Rational bases](data/pd_exclusion_bases.json)
 
 Run `python3 src/certify_pd_transect.py` to check the continuous $q=1$ period-doubling interval and both growth checkpoints from the complete rational inputs. The default run uses only Python’s standard library. With NumPy installed, `--regenerate NEW_FILE` builds and checks a fresh set of inputs on the archived partition.
 
