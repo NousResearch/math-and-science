@@ -36,6 +36,8 @@ All 8 astrometry-only systems are candidates requiring spectroscopic follow-up (
 
 ## Reproduction & Verification
 
+Run `python check_wd_dwarf_photocentre.py` in this directory to reproduce the joint light and photocentre test for WD+dwarf examples on all eight astrometry-only primary targets in Table 4, including the M3V and M2V sources. It prints draw counts by source, white dwarf mass, extinction and photocentre orientation. The script uses the archived parallax, primary mass and orbital draws for each source.
+
 ```bash
 # Requires numpy, scipy, emcee, astropy, matplotlib, pyarrow, pillow
 python 31_verify_paper_consistency.py --self-test   # verifies live archive + 24/24 adversarial mutations

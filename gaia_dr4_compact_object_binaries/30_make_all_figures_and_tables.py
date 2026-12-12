@@ -387,14 +387,14 @@ Gaia DR4 \texttt{source\_id} & $N_{\rm AL}$ (clip) & $N_{\rm RV}$ (clip) & CCD $
     # TABLE 4: Stability & Real Mamajek v2022.04.16 Companion-to-Observed-Total Flux Ratios
     t4_lines = [r"""\begin{table*}[!htbp]
 \centering
-\caption{Coplanar prograde Mardling--Aarseth inner-orbit stability ceilings (computed at adopted $m_1$ center and final medians $P,e,m_2$) and companion-to-observed-total $G$-band flux ratios $f_{\rm tot}\equiv F_{\rm model}/F_{\rm obs,tot}$ interpolated directly from the published Mamajek v2022.04.16 dwarf sequence (\texttt{EEM\_dwarf\_UBVIJHK\_colors\_Teff.txt}) at $m_{2,16\%}$ (omitting WD flux in WD+MS entries).}
+\caption{Coplanar prograde Mardling--Aarseth inner-orbit stability ceilings (computed at adopted $m_1$ center and final medians $P,e,m_2$) and companion-to-observed-total $G$-band flux ratios $f_{\rm tot}\equiv F_{\rm model}/F_{\rm obs,tot}$ interpolated directly from the published Mamajek v2022.04.16 dwarf sequence (\texttt{EEM\_dwarf\_UBVIJHK\_colors\_Teff.txt}) at $m_{2,16\%}$ (omitting WD flux in WD+MS entries). The companion flux columns screen photometry alone. The text tests the joint photocentre constraint for WD+dwarf examples on the eight astrometry-only primary targets.}
 \label{tab:impostor}
 \footnotesize
 \setlength{\tabcolsep}{3.0pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc >{\raggedright\arraybackslash}p{4.8cm}@{}}
 \toprule
-Gaia DR4 \texttt{source\_id} & $m_{2,16\%}$ & $a_{\rm in,max}$ & $P_{\rm in,max}$ & $f_{\rm tot}$(MS) & $f_{\rm tot}$(MS+MS) & $f_{\rm tot}$(0.90\,WD & $f_{\rm tot}$(1.10\,WD & Viable dark / faint alternatives \\
+Gaia DR4 \texttt{source\_id} & $m_{2,16\%}$ & $a_{\rm in,max}$ & $P_{\rm in,max}$ & $f_{\rm tot}$(MS) & $f_{\rm tot}$(MS+MS) & $f_{\rm tot}$(0.90\,WD & $f_{\rm tot}$(1.10\,WD & Dark / faint alternatives to test \\
  & ($M_\odot$) & ($R_\odot$) & & & & +MS) & +MS) & \\
 \midrule"""]
     for sid_s in PRIMARY_SIDS:
