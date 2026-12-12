@@ -35,6 +35,16 @@ done
 
 This replay exercises the named neutral certificate with its actual frozen dependencies. The full `E8So16InstantonComplex.main_theorem` has a separate export and checker history. [Frozen full-project checker transcript](https://github.com/NousResearch/math-and-science/blob/0cd09ee741e400dbb8fa2f08b53485259d3eca32/exceptional_instanton_symbols/receipts/E-VIII-paranoid.log#L249)
 
+## Stock paranoid comparator on the repaired declaration
+
+The complete stock transaction returned exit 0. Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron each accepted the candidate. Both configured nanoda invocations accepted. lean4lean reported 811 checked declarations, and each of con-leche and con-ron reported 814 accepted declarations in verified mode. These are the counts each checker printed for the same candidate export. The complete stdout/stderr is in `paranoid.log`. The receipt `paranoid.json` records the exact exports, original configuration adapted to the named declaration, binary hashes, runtime and resource peaks. The exercise compares the candidate against the original theorem type.
+
+```bash
+(cd "$CANDIDATE" && lake comparator --config "$RECEIPTS/single-theorem.json" \
+  --challenge-from-export "$EXPORTS/original.ndjson" \
+  --solution-from-export "$EXPORTS/candidate.ndjson" --paranoid)
+```
+
 The [three minimal controls](minimal-controls/cases) use the same closed predicate, hypotheses and target theorem. The original assembly and a change limited to the final empty-tail proof each produce the same deterministic timeout. The parametric assembly passes. Run `python3 minimal-controls/cases/replay.py /path/to/lean-4.35.0/bin` from this directory. The [matrix replay in PR #106](https://github.com/NousResearch/math-and-science/pull/106) separately checks the numerical contents of the bands.
 
 The full solution export has a separate [comparator record](https://github.com/NousResearch/math-and-science/pull/107). The evidence here covers the named declaration with all its actual proof dependencies.

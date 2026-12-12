@@ -1,0 +1,23 @@
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left2._proof_1_1: lean4lean took 7930
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left0._proof_1_1: lean4lean took 20312
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left4._proof_1_1: lean4lean took 6088
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left3._proof_1_1: lean4lean took 8501
+[anonymous]:thmDecl E8So16InstantonComplex.Stream.left1._proof_1_1: lean4lean took 20327
+checked 811 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 814 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 814 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
