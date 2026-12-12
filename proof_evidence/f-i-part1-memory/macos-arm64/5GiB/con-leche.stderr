@@ -1,0 +1,11 @@
+con-leche: parse done: 3462 fold records — the file's 3461, 1 built-in prelude records synthesised t=0.2s (parse 0.2s)
+con-leche: install 0/3462 inductive Eq t=0.2s
+con-leche: install 1000/3462 def List.cons.noConfusion t=0.4s
+con-leche: install 2000/3462 theorem Std.DTreeMap.Internal.Impl.size_balanceRErase t=0.4s
+con-leche: install 3000/3462 theorem _private.Init.Data.List.Lemmas.0.List.mem_append._simp_1_1 t=0.5s
+con-leche: install done: 3462/3462 declarations installed, 3270 checks pending t=0.8s (install 0.6s)
+con-leche: check 1000/3270 theorem Int.neg_mul t=0.9s
+con-leche: check 2000/3270 theorem Std.DTreeMap.Internal.Impl.Tree.size_impl t=2.8s
+con-leche: check 3000/3270 definition _private.Init.Data.List.Erase.0.List.exists_of_eraseP.match_1_3 t=3.4s
+con-leche: check done: 3270/3270 t=98.9s (check 98.1s)
+con-leche: done: parse 0.2s, install 0.6s, check 98.1s, 1 worker t=98.9s

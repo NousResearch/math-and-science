@@ -1,0 +1,31 @@
+{
+  "checker": "con-ron",
+  "flags": [
+    "--verified",
+    "--jobs=1",
+    "--progress=1000"
+  ],
+  "input_image": "candidate.ndjson",
+  "input_bytes": 27315612,
+  "input_sha256": "7331cff1cbc04eeb7f1c70fd9deace33058bd860a6c4b2e41cfad9028573ab42",
+  "binary_sha256": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8",
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "platform": "27.2.1 macOS arm64",
+  "start_utc": "2026-12-12T14:59:05.381874+00:00",
+  "end_utc": "2026-12-12T14:59:22.257145+00:00",
+  "elapsed_seconds": 16.875,
+  "exit_code": -9,
+  "killed_by_guard": "1.5 GiB sampled process-memory guard",
+  "guard_bytes": 1610612736,
+  "memory_poll_seconds": 0.05,
+  "successful_samples": 289,
+  "peak_sampled_rss_bytes": 1623195648,
+  "peak_sampled_footprint_bytes": 1572030432,
+  "process_max_rss_bytes": 1624031232,
+  "user_cpu_seconds": 15.617123,
+  "system_cpu_seconds": 0.349466,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "c3f1018bf0440c2d8f26163fa7d90689d46ebc59cedd7f6578fd540314e01732",
+  "stdout": "",
+  "last_stderr_line": "con-ron: check 3000/3270 definition _private.Init.Data.List.Erase.0.List.exists_of_eraseP.match_1_3 t=1.378s"
+}

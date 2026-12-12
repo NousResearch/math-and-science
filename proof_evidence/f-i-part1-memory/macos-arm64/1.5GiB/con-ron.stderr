@@ -1,0 +1,9 @@
+con-ron: parse done: 3462 fold records — the file's 3461, 1 built-in prelude records synthesised; store 494641 expression, 87 level, 29979 name nodes t=0.099s (parse 0.099s)
+con-ron: install 0/3462 inductive Eq t=0.111s
+con-ron: install 1000/3462 def List.cons.noConfusion t=0.176s
+con-ron: install 2000/3462 theorem Std.DTreeMap.Internal.Impl.size_balanceRErase t=0.193s
+con-ron: install 3000/3462 theorem _private.Init.Data.List.Lemmas.0.List.mem_append._simp_1_1 t=0.218s
+con-ron: install done: 3462/3462 declarations installed, 3270 checks pending; store 550605 expression (550605 persistent), 194 level, 30265 name nodes t=0.291s (install 0.192s)
+con-ron: check 1000/3270 theorem Int.neg_mul t=0.327s
+con-ron: check 2000/3270 theorem Std.DTreeMap.Internal.Impl.Tree.size_impl t=1.103s
+con-ron: check 3000/3270 definition _private.Init.Data.List.Erase.0.List.exists_of_eraseP.match_1_3 t=1.378s
