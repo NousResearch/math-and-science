@@ -287,7 +287,7 @@ Our proof overcomes all three obstacles simultaneously on almost all composites 
 
   \item \emph{Marked 2-torsion splitting and deterministic cofactor mixing (\S\ref{sec:splitter}--\S\ref{sec:sampler}).}
   Because $h\equiv 2\pmod 4$, every counted curve has a unique rational $2$-torsion point, which translates to $(0,0)$ on the marked model $y^2=x(x^2+ax+b)$ with $\chi_p(a^2-4b)=-1$.
-  Choosing a small integer $s$ that is a square mod~$p$ and a nonsquare mod a second prime $q\mid N$ (Pillar~I supplies such an $s\le\lceil e(\log X)^5\rceil$) places the trial point $P=(sj^2,sju)$ inside the odd-order subgroup $2E(\F_p)$ (order $h/2$, odd and $L_p(2)$-smooth) while keeping $P\notin 2E(\F_q)$.
+  Choose a small integer $s$ that is a square mod~$p$ and a nonsquare mod a second prime $q\mid N$ (Pillar~I supplies such an $s\le\lceil e(\log X)^5\rceil$). On a hit as in~\eqref{eq:validhit}, the initial gcd guards either split $N$ immediately or ensure smooth reduction at both primes. In the latter case the point $P=(sj^2,sju)$ lies in the odd-order subgroup $2E(\F_p)$ (of $L_p(2)$-smooth order $h/2$), while $P\notin 2E(\F_q)$.
   Multiplying $P$ sequentially by all odd integers $r=3,5,\dots,U$ (each repeated $n+2$ times) annihilates $P\bmod p$, while asymmetric $2$-descent protections ensure that doubling denominators never vanish mod~$p$ and post-doubling addition denominators never vanish mod~$q$; thus no guarded denominator can vanish modulo both $p$ and $q$ simultaneously, forcing a nontrivial $\gcd$ with $N$ (the first nonunit may occur mod~$p$, mod~$q$, or at a third prime divisor of~$N$).
   To hit the dense marked fiber $T_j\subset\F_p$ deterministically without knowing~$p$, we evaluate $u_k = \lfloor kN/M\rfloor\pmod N$ for $M=2^{L+2}\in(4p,8p)$ and odd $k\le U$.
   Because $N=pm'$, we have $u_k\equiv \lfloor p[km']_M/M\rfloor\pmod p$: as $k$ runs over odd primes, multiplication by $k$ mixes on $(\Z/M\Z)^\times$ with nontrivial Fourier bound $\lambda\ll U^{-1/2}(\log X)^3$ from Pillar~I, so almost every cofactor $m'\in(\Z/M\Z)^\times$ hits the target cell.
@@ -640,13 +640,13 @@ which satisfy the exact algebraic identity (independent of characteristic $>3$)
   w(A,B)\,g(A,B) \;=\; J(A,B)\bigl(J(A,B)-1728\bigr) \;=:\; W(J).
 \end{equation}
 \begin{remark}[Why the specific pairing $w\cdot g = J(J-1728)$ reads off the trace]
-The diagonal modular polynomial $F_p(X)=\Phi_p(X,X)$~\cite{Sutherland2021,BetinaLecouturier2017} is blind to the \emph{value} of the trace~$t$: any CM lattice $\Lambda$ with an endomorphism $\beta$ of norm~$p$ yields a self-overlattice $\beta^{-1}\Lambda$ of index~$p$ having the exact same $j$-invariant as $\Lambda$, so $F_p$ detects that $\overline{J(\Lambda)}\in\F_p$ and forces distinctness, yet loses the eigenvalue $\beta$.
+A norm-$p$ endomorphism $\beta$ of a CM lattice $\Lambda$ gives a self-overlattice $\beta^{-1}\Lambda$ of index~$p$ with the same $j$-invariant. The diagonal modular polynomial $F_p(X)=\Phi_p(X,X)$~\cite{Sutherland2021,BetinaLecouturier2017} records the coincidence but loses the eigenvalue $\beta$. For our distinct generic $J$-values, two distinct self-overlattices give roots of multiplicity at least two. Their reductions at one common place $\PP\mid p$ must be distinct because every root of $-(X^p-X)^2$ has multiplicity exactly two.
 To capture $\beta$ inside a weight-$0$ modular invariant, we pair a weight-$-2$ invariant $w(\Lambda)$ on the base lattice with a weight-$+2$ invariant $g(\Lambda')$ on each overlattice $\Lambda'$ of index~$p$.
 Simultaneous homothety $\Lambda\mapsto\mu\Lambda$ cancels $\mu^2\cdot\mu^{-2}=1$, keeping each indexed pair homogeneous of weight~$0$, whereas on the \emph{self-overlattice} $\Lambda'=\beta^{-1}\Lambda$ the scaling law $g(\beta^{-1}\Lambda)=\beta^2 g(\Lambda)$ yields
 \[
   w(\Lambda)\,g(\beta^{-1}\Lambda) \;=\; \beta^2\,w(\Lambda)\,g(\Lambda) \;=\; \beta^2\,W(J(\Lambda)).
 \]
-Thus $C_p(J,V)$ converts the algebraic CM eigenvalue $\beta$ (which satisfies $\beta^2-t\beta+p=0$) into an explicit root $V_0=\beta^2 W(J)$ whose reduction modulo~$\PP$ is $t^2 W(j)$, allowing us to read off $\Hasse_p(A,B)^2\equiv t^2\pmod p$ from a $q$-expansion congruence without reducing a morphism of curves.
+Fix this place and a retained reduction $j\notin\{0,1728\}$. Since $\pi\bar\pi=p$ and $\pi+\bar\pi=t$ with $p\nmid t$, the two residues are $0$ and $t$. Choose $\beta$ to be the $\PP$-unit among $\pi,\bar\pi$. Its root $V_0=\beta^2 W(J)$ of $C_p(J,V)$ reduces to $t^2 W(j)\ne0$, so the $q$-expansion congruence determines $\Hasse_p(A,B)^2\equiv t^2\pmod p$ without reducing a morphism of curves. The other conjugate gives $V=0$, which satisfies the congruence for every value of the Hasse invariant.
 \end{remark}
 
 Now define the \emph{two weight-zero overlattice products}:
@@ -1161,7 +1161,7 @@ A source-wide scan finds zero occurrences of \texttt{sorry}, \texttt{admit}, \te
 \[
   \texttt{[propext, Classical.choice, Quot.sound]}.
 \]
-The \texttt{lake comparator --paranoid} verification run ($9{,}331$ build jobs, exit code~$0$, using the checkers bundled with Lean~4.35.0 inside \texttt{bubblewrap}) verified definitional equality of \texttt{AlmostAllDetFactorL12.\allowbreak main\_theorem} against \texttt{Challenge.lean} across six distinct checker labels: \texttt{nanoda}, \texttt{lean-default}, \texttt{leanchecker-paranoid}, \texttt{lean4lean} (reporting \texttt{88{,}660} checked declarations), \texttt{con-leche} (\texttt{88{,}663} declarations accepted with \texttt{--verified}), and \texttt{con-ron} (\texttt{88{,}663} declarations accepted with \texttt{--verified}).
+The \texttt{lake comparator --paranoid} verification run ($9{,}331$ build jobs, exit code~$0$, using the checkers bundled with Lean~4.35.0 inside \texttt{bubblewrap}) compared the exported statement of \texttt{AlmostAllDetFactorL12.\allowbreak main\_theorem} with the frozen challenge and checked the permitted axioms. After this comparison, six checker configurations accepted the solution export. They were \texttt{nanoda} (invoked twice), \texttt{lean-default}, \texttt{leanchecker-paranoid}, \texttt{lean4lean} (reporting \texttt{88{,}660} checked declarations), \texttt{con-leche} (\texttt{88{,}663} declarations accepted with \texttt{--verified}), and \texttt{con-ron} (\texttt{88{,}663} declarations accepted with \texttt{--verified}).
 
 Table~\ref{tab:leanmap} maps each major theorem in this paper to its corresponding Lean~4 modules and declarations.
 
