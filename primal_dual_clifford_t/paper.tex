@@ -68,7 +68,7 @@
 \begin{abstract}
 Minimizing non-Clifford $T$-gate counts in fault-tolerant quantum circuits reduces, for fixed phase-polynomial skeletons, to minimizing the symmetric $3$-tensor Waring rank of a binary signature tensor over $\F_2$.
 We pair heuristic synthesis with machine-checked lower bounds in Lean~4, independently verified across six type-checking kernels using standard axioms only.
-Every tripartite pure-cubic division-algebra tensor on $3k$ variables---including every finite-field multiplier $\GF{k}$---requires at least $7k$ $T$ gates for all $k \ge 1$ and $7k+1$ for all $k \ge 16$, strictly beating the isotropy floor $6k+1$; we also certify the non-pure-cubic isotropy floor $2\rho - r_Q$.
+Every tripartite pure-cubic division-algebra tensor on $3k$ variables---including every finite-field multiplier $\GF{k}$---requires at least $7k$ $T$ gates for all $k \ge 1$ and $7k+1$ for all $k \ge 16$, with strict improvement over the isotropy floor $6k+1$ for $k \ge 2$; we also certify the non-pure-cubic isotropy floor $2\rho - r_Q$.
 A multi-island Reed--Muller and TODD solver lowers twelve of sixty AlphaTensor-Quantum benchmarks with zero regressions and sets two records.
 All lower bounds hold strictly for signature-equivalent phase polynomials under fixed Hadamard-gadget skeletons, not measurement-assisted models.
 \end{abstract}
@@ -134,7 +134,7 @@ For the pinned AlphaTensor-Quantum and Feynman target parity lists for $\GF{k}$ 
 \]
 \end{theorem}
 
-Remarkably, our one-step residual bound $T(\GF{4}) \ge 30$ strictly exceeds the strengthened self-orthogonal Delsarte linear-programming bound ($29$, Table~\ref{tab:gf-ladder}), and $T(\GF{2}) \ge 16$ pinches $\GF{2}$ to $[16, 17]$ (gap $1$).
+Remarkably, our one-step residual bound $T(\GF{4}) \ge 30$ strictly exceeds the strengthened self-orthogonal Delsarte linear-programming bound ($29$, Table~\ref{tab:gf-ladder}), and the frozen bound $T(\GF{2}) \ge 16$ gives the Lean interval $[16,17]$. The weight-congruence argument below closes the fixed-signature gap at $17$ outside Lean.
 
 \subsection{Scope, compilation models, and specialist caveats}
 \label{sec:scope}
@@ -165,7 +165,7 @@ Given a list of bitmasks $C = [c_1, \dots, c_r]$ and ambient dimension $m \in \N
 Two parity lists $P_0$ and $C$ satisfy $\HasSameSig(m, P_0, C)$ if $S(C)_{u,v,w} = S(P_0)_{u,v,w}$ for all $u,v,w \in \{0,\dots,m-1\}$.
 \end{definition}
 
-Using the identity $(a \oplus b) = a + b - 2ab \pmod{8}$ for $a,b \in \{0,1\}$, expanding the $\Z_8$-valued phase polynomial $\sum_{t=1}^r (c_t^\top x \bmod 2)$ in algebraic normal form (ANF) yields degree-$3$ terms $4 \sum_{u < v < w} S(C)_{u,v,w} x_u x_v x_w$, degree-$2$ terms modulo $4$ determined by $2 S(C)_{u,u,v}$ up to Clifford $S$ gates (since $S = T^2$ shifts quadratic coefficients by $2 \pmod{8}$), and linear terms modulo $2$ determined by $S(C)_{u,u,u}$ up to Clifford $Z = T^4$ gates. Thus, by Amy and Mosca~\cite[Theorem~1]{amymosca2019}, $\HasSameSig(m, P_0, C)$ holds if and only if $C$ realizes the same phase polynomial as $P_0$ modulo a diagonal Clifford circuit in $\{\mathrm{CNOT}, S, Z\}$ (requiring zero additional $T$ gates).
+Using the identity $(a \oplus b) = a + b - 2ab \pmod{8}$ for $a,b \in \{0,1\}$, expanding the $\Z_8$-valued phase polynomial $\sum_{t=1}^r (c_t^\top x \bmod 2)$ in algebraic normal form (ANF) yields degree-$3$ terms $4 \sum_{u < v < w} S(C)_{u,v,w} x_u x_v x_w$, quadratic coefficients congruent to $2 S(C)_{u,u,v}$ modulo $4$ for $u<v$, and linear coefficients congruent to $S(C)_{u,u,u}$ modulo $2$. Equal signatures therefore leave only even linear differences and quadratic differences divisible by $4$ modulo $8$. Powers of $S=T^2$ supply the even linear phases. Applying $S$ to a computed parity and uncomputing it contributes $2(x_u\oplus x_v)=2x_u+2x_v-4x_ux_v$ modulo $8$. Local $S^{-1}$ gates remove the linear terms, giving the $4x_ux_v$ phase of $\mathrm{CZ}$. Conversely, these diagonal Clifford phases preserve every signature entry. Thus, by Amy and Mosca~\cite[Theorem~1]{amymosca2019}, $\HasSameSig(m, P_0, C)$ holds if and only if $C$ realizes the same phase polynomial as $P_0$ modulo a diagonal Clifford circuit in $\{\mathrm{CNOT}, S, Z\}$ (requiring zero additional $T$ gates).
 
 We also record linear covariance of $\HasSameSig$, proved in Lean~4 as \texttt{hasSameSignature\_mapLinear}:
 
@@ -337,7 +337,7 @@ Writing $k = 5 + m$ ($m \ge 0$), the difference between the right-hand product a
 where the leading coefficient is $7^7 - 16 \cdot 6^6 = 823543 - 746496 = 77047 > 0$. By induction on $m = k - 5 \ge 0$, $\binom{7(k+1)-1}{k+1} > 16 \binom{7k-1}{k} > 16 \cdot 2^{4k-2} = 2^{4(k+1)-2}$, establishing~\eqref{eq:binom-7k} for all $k \ge 1$ and contradicting~\eqref{eq:pascal-sp}.
 
 \emph{Proof of~\eqref{eq:univ-7k1} ($\forall k \ge 16,\, r \ge 7k + 1$).}
-Suppose $r \le 7k$ and apply~\eqref{eq:pascal-sp} with $n = 7k$ to obtain $\binom{7k}{k} \le 2^{4k-1}$. At the base case $k = 16$, direct exact integer arithmetic verifies $\binom{112}{16} = 11066510715250344525 > 9223372036854775808 = 2^{63}$. For $k = 16 + m$ ($m \ge 0$), the shifted $7$-step binomial identity (\texttt{choose\_seven\_step\_exact}),
+Suppose $r \le 7k$ and apply~\eqref{eq:pascal-sp} with $n = 7k$ to obtain $\binom{7k}{k} \le 2^{4k-1}$. At the base case $k = 16$, direct exact integer arithmetic verifies $\binom{112}{16} = 9516306085765295355 > 9223372036854775808 = 2^{63}$. For $k = 16 + m$ ($m \ge 0$), the shifted $7$-step binomial identity (\texttt{choose\_seven\_step\_exact}),
 \[
   (k+1)\prod_{j=1}^{6}(6k+j) \cdot \binom{7(k+1)}{k+1} \;=\; \prod_{j=1}^{7}(7k+j) \cdot \binom{7k}{k},
 \]
@@ -371,6 +371,42 @@ For $k = 4, 5, 6$, the pinned target parity lists are already in canonical tripa
 \end{itemize}
 \end{proof}
 
+\begin{remark}[Exact six-variable optimum outside Lean]
+For the pinned $k=2$ target, the optimum in the fixed $\HasSameSig$ model is $17$.
+A shortest list uses only nonzero six-bit columns and uses each at most once:
+bits above the sixth do not affect the signature, zero columns contribute nothing,
+and two identical columns cancel over $\F_2$. Encode such a list by its
+indicator on $X=\F_2^6\setminus\{0\}$. Its signature is the vector of
+inner products with the evaluations of the $6+15+20=41$ nonconstant
+squarefree monomials of degrees at most three. These checks are independent:
+evaluation on point supports of sizes one through three is triangular with
+unit diagonal when ordered by size.
+
+The signature kernel therefore has dimension $63-41=22$. A basis is given by
+evaluating the constant, six linear, and fifteen quadratic squarefree monomials
+on $X$. Indeed, each product with a signature check is a nonconstant monomial
+of degree at most five, of even weight. The $22$ evaluations are independent:
+a polynomial of degree at most two that vanishes on $X$ cannot be supported
+only at the origin, whose indicator has multilinear degree six.
+
+Write $p$ for the indicator of the frozen $17$-column target. The nonconstant
+kernel generators have weights $32$ or $16$, and their pairwise intersections
+have even size. By $\wt(a+b)=\wt(a)+\wt(b)-2|\mathrm{supp}(a)\cap\mathrm{supp}(b)|$,
+their span is doubly even. Each is orthogonal to $p$ because the target has
+zero linear and quadratic moments ($Q=0$). Adding any element of this span
+to $p$ thus preserves its weight modulo four. The constant generator
+complements all $63$ coordinates, so every reduced list has weight congruent
+to $17$ or $63-17$ modulo four. This rules out $16$; the bound
+$\texttt{gf2p2\_beyond\_iso}$ and the target itself give equality at $17$.
+
+The independent check \texttt{scripts/check\_gf2p2\_minimum.py} verifies the
+signature against all nine archived ATQ decompositions and enumerates all
+$2^{22}$ kernel translates. Exactly $1{,}008$ subsets attain weight $17$.
+The frozen Lean lower bound remains $16$. The exact result uses the same
+phase-polynomial model modulo diagonal Clifford phases and applies to the
+pinned signature.
+\end{remark}
+
 \begin{table}[htbp]
 \centering
 \caption{Comparison of phase-polynomial $T$-count lower bounds ($\HasSameSig$, \texttt{strict\_unitary\_0anc} model) and certified primal upper bounds on finite-field multipliers $\GF{k}$ ($k = 2,\dots,10$). Entries in \textbf{bold} are formally verified in Lean~4 across all six paranoid kernels; the Delsarte LP column is computed outside Lean~4 for diagnostic comparison.}
@@ -398,7 +434,26 @@ $k$ & $m$ & Isotropy & Universal & 1-Step & SO Delsarte & \textbf{Lean~4 Dual} &
 \end{table}
 
 \begin{remark}[Diagnostic Delsarte LP probe; outside Lean~4]
-To test whether standard linear-programming coding bounds improve upon Theorem~\ref{thm:concrete-gf}, we solved the strengthened self-orthogonal Delsarte LP (enforcing MacWilliams non-negativity $B_j \ge A_j$ for self-orthogonal codes) for $k = 2,\dots,8$ (Table~\ref{tab:gf-ladder}). Remarkably, on $\GF{4}$ the SO Delsarte LP returns $29$, strictly weaker than our Lean~4 residual bound $30$; on $\GF{5}$ it ties our two-step residual bound at $36$. On \texttt{ham15-low} ($m=49, \rho=35, Q=0$), basis slices have minimum rank $2$ rather than $2k$, so any global slice-rank bound would require checking all $2^{35}-1$ nonzero slices; we therefore retain its certified isotropy bound $L_{\mathrm{proved}} = 71$ (gap $2$ from $U_{\mathrm{best}} = 73$).
+To test whether standard linear-programming coding bounds improve upon Theorem~\ref{thm:concrete-gf}, we solved the strengthened self-orthogonal Delsarte LP (enforcing MacWilliams non-negativity $B_j \ge A_j$ for self-orthogonal codes) for $k = 2,\dots,8$ (Table~\ref{tab:gf-ladder}). Remarkably, on $\GF{4}$ the SO Delsarte LP returns $29$, strictly weaker than our Lean~4 residual bound $30$; on $\GF{5}$ it ties our two-step residual bound at $36$.
+
+For \texttt{ham15-low} ($m=49$, $\rho=35$, $Q=0$), the minimum rank among
+nonzero contractions is exactly two. Indeed, writing the committed $49$-by-$73$
+parity matrix as $P$, we have $PP^\top=0$ over $\F_2$. Every contraction
+$S_w=P\,\mathrm{diag}(P^\top w)P^\top$ is symmetric with zero diagonal,
+hence alternating and of even rank. At the zero-based coordinate $w=e_8$
+the only nonzero entries are $(11,12),(12,11),(12,13),(13,12)$, giving rank
+two. Directions in the radical give the zero contraction. The certified
+isotropy interval remains $[71,73]$.
+
+The command \texttt{python scripts/check\_coding\_diagnostics.py} checks this
+witness and the self-orthogonal Delsarte column. Write $M=2^{3k}$, fix $A_0=1$,
+and allow nonnegative $A_i$ only at even weights $i\ge2k+2$. The constraints are
+$\sum_i A_i=M$ and $\sum_i K_j(i)A_i\ge M A_j$ for each $j$, where
+$K_j$ is the binary Krawtchouk polynomial of length $n$. HiGHS supplies
+candidate multipliers, and rational arithmetic verifies feasibility or a
+strict dual obstruction at every tested length from $6k$ to the first
+feasible length. Feasibility here concerns the relaxed enumerator, which
+need not come from an actual code.
 \end{remark}
 
 \section{Primal Synthesis and Full 60-Tensor Benchmark Sweep}
@@ -468,7 +523,7 @@ Circuit / Tensor & Model Tag & $m \to \rho$ & $r_Q$ & $L_{\mathrm{iso}}$ & Audit
 \midrule
 \texttt{mod5\_4} & \texttt{strict\_0anc} & $5 \to 3$ & 0 & 7 & 7 & $\mathbf{[7, 7]}$ & \textbf{0} & Exact optimum \\
 \texttt{tof\_4} & \texttt{h\_gadget\_4} & $11 \to 9$ & 0 & 19 & 19 & $\mathbf{[19, 19]}$ & \textbf{0} & Exact (fixed $H$) \\
-\texttt{gf\_2pow2\_comp2} & \texttt{strict\_0anc} & $6 \to 6$ & 0 & 13 & 17 & $\mathbf{[16, 17]}$ & 1 & Beyond iso ($+3$) \\
+\texttt{gf\_2pow2\_comp2} & \texttt{strict\_0anc} & $6 \to 6$ & 0 & 13 & 17 & $\mathbf{[16, 17]}$ & 1 & Lean gap; exact $17$ outside Lean \\
 \texttt{gf\_2pow3\_comp2} & \texttt{strict\_0anc} & $9 \to 9$ & 0 & 19 & 29 & $\mathbf{[21, 29]}$ & 8 & Universal $7k$ \\
 \texttt{gf2\^{}4\_mult} & \texttt{strict\_0anc} & $12 \to 12$ & 0 & 25 & 39 & $\mathbf{[30, 39]}$ & 9 & Beats Delsarte (29) \\
 \texttt{gf2\^{}5\_mult} & \texttt{strict\_0anc} & $15 \to 15$ & 0 & 31 & 59\textsuperscript{$\dagger$} & $\mathbf{[36, 59]}$ & 23 & Beyond iso ($+5$) \\

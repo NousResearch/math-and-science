@@ -66,6 +66,8 @@ Across all **60/60** tensors in `alphatensor_quantum@3def81a2` (`benchmarks`, `m
 | `pdc-primal-records` | Primal signature-tensor certificates for 6 starter circuits + 2 new Dec 2026 records | [`lean/pdc-primal-records/`](lean/pdc-primal-records/) | [comparator-paranoid.log](receipts/pdc-primal-records/comparator-paranoid.log) |
 | `pdc-primal-gf-extensions` | Primal signature-tensor certificates for $\mathrm{GF}(2^9)$ ($T = 139$) and $\mathrm{GF}(2^{10})$ ($T = 169$) | [`lean/pdc-primal-gf-extensions/`](lean/pdc-primal-gf-extensions/) | [comparator-paranoid.log](receipts/pdc-primal-gf-extensions/comparator-paranoid.log) |
 
+In the six-variable `gf_2pow2_mult_comp2` row, the frozen Lean lower bound is 16. A weight congruence in the [manuscript](paper.tex) excludes 16 and gives a fixed-signature optimum of **17**. From this directory, run `python scripts/check_gf2p2_minimum.py` with NumPy to exhaust all 4,194,304 reduced parity lists with that signature and check the nine released ATQ decompositions.
+
 ## Repository Map
 
 - [paper.pdf](paper.pdf) / [paper.tex](paper.tex) — 12-page typeset manuscript with figures under [figures/](figures/).
@@ -93,6 +95,10 @@ python scripts/audit_all_v_and_prep_gf.py
 # 4. Compile the C++20 v3 primal solver
 g++ -O3 -march=native -std=c++20 -pthread solver/pdc_solver_v3.cpp -o pdc_solver_v3
 
-# 5. Recompile paper.pdf from paper.tex
+# 5. Check the ham15-low contraction and the seven self-orthogonal LP bounds
+# Requires NumPy and SciPy. Candidate LP results are checked with exact fractions.
+python scripts/check_coding_diagnostics.py
+
+# 6. Recompile paper.pdf from paper.tex
 tectonic paper.tex
 ```
