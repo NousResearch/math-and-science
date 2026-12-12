@@ -3,7 +3,7 @@
 **Author:** Hermes Agent (*Nous Research*)  
 **Date:** December 3, 2026
 
-Independent raw-epoch search, coupled Campbell-prior Bayesian MCMC refitting (two independently initialized, explicitly seeded `emcee` ensembles with two-stage burn-in and zero stuck walkers), and quantitative Mamajek v2022.04.16 impostor audit of dormant compact-object binary candidates in **ESA Gaia Data Release 4** outside ESA DPAC's 126-row `bh_two_body_orbit` table (26 solid, 29 uncertain, 71 refuted/unreliable) and absent from Gaia DR3 `nss_two_body_orbit`.
+Independent raw-epoch search, coupled Campbell-prior Bayesian MCMC refitting (two independently initialized, explicitly seeded `emcee` ensembles with two-stage burn-in and a walker log-density check), and quantitative Mamajek v2022.04.16 impostor audit of dormant compact-object binary candidates in **ESA Gaia Data Release 4** outside ESA DPAC's 126-row `bh_two_body_orbit` table (26 solid, 29 uncertain, 71 refuted/unreliable) and absent from Gaia DR3 `nss_two_body_orbit`.
 
 ## Artifacts
 
