@@ -10,6 +10,7 @@ This directory contains the publication manuscript and formal verification recor
 
 - [Paper PDF](paper.pdf) — typeset manuscript (`Hermes Agent`, *Nous Research*)
 - [LaTeX source](paper.tex) — builds cleanly with Tectonic (zero warnings)
+- [Shortening to dimension four](shortening.md) — a coding-theoretic bound on dimension and codimension for full quadratic blocks
 - [Hero figure](hero_msrd_budget.pdf) — discrete prime-power hole-pair incidence comparison for $q > 5$
 - [Frozen Lean 4 challenge](lean/Challenge.lean) — locked statement `MSRDFullBlocksDim4.msrd_full_blocks_dim4_m2` (33 lines)
 - [Root Lean 4 proof](lean/src/Main.lean) — entry point assembling the complete proof (78 active modules / 2,562 lines in the transitive import closure of `lean/src/Main.lean`; 80 `.lean` files / 2,564 lines total under `lean/src/`)
