@@ -31,7 +31,7 @@ Verifies every explicitly listed invariant across the release archive:
        `ens_delta_m2`, `gap`, `N_prod/tau`, and exact 3dp string `IPD`).
      - Table 4 (`tab4_impostor.tex`): ALL 9 columns checked (`source_id`, `m2_16`,
        `a_in_max`, `P_in_max`, `MS`, `MSMS`, `WD09_MS`, `WD11_MS`, and reviewed
-       per-ID `Viable dark / faint alternatives` text).
+       per-ID alternatives text).
      - Table 5 (`tab5_followup.tex`): ALL 9 columns checked (`source_id`, `Class`,
        `RA`, `Dec`, `G`, `P`, `K1`, `2K1`, exact ordered `median [q16..q84]` UTC triple).
   6. Exact SHA-256 verification of all 5 figure PDFs & PNGs against `figures_manifest.json`.
