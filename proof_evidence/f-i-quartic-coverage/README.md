@@ -31,3 +31,5 @@ Each distinguished coordinate therefore occurs in 620 pivots. The frozen filtere
 ## Independent generator reconstruction
 
 The [direct-rank check](DIRECT-RANK.md) constructs the two-forms from the six-dimensional generators and performs fraction-free elimination without reading the five witness tables. It gives the same full rank of 8,036. Erasing each of the 28 coordinates separately gives rank 7,416 in all 28 cases. This second computation also checks the 9,072 weight identities from the original generator matrices.
+
+The [real-coordinate evaluation](../f-i-real-dimensions/README.md) reconstructs the six dimension clauses from the frozen Challenge. The [all-covector argument](../f-i-real-bridge/README.md) identifies its complexified generators with the same split ideal, propagates the coordinate ranks, and deduces exactness, a quadratic middle map and existence of the uniform gap.
