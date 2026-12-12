@@ -20,7 +20,8 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
    - **7,691** exact-$\mathbb{Q}$ certified 2D boxes (`3,160` real period-doubling $\sigma = q/2$, `49` other real sideband, `4,482` complex Hopf–Bloch) using pure stdlib first-order rational Taylor models ([`src/part2_affine_verifier.py`](src/part2_affine_verifier.py)).
    - Verified by 4 independent exact-$\mathbb{Q}$ global audits: exact rational tiling (0 overlaps, 0 gaps), **17,255** internal shared-edge gluings (max ratio $0.8460 < 1$), **1,515** Part 1 $\leftrightarrow$ Part 2 boundary segments along $\delta = 0.10$ (max ratio $0.9250 < 1$), and quantitative Table 1 cross-check at $(1, 0.25)$ ($a_1 = 2.959981$, $r_0 \le 5.5 \times 10^{-16}$; full $\ell^1_{1.05}$ branch identity with `arXiv:2610.39611` Theorem A established at onset $\delta \to 0^+$ inside Lemma 2.1's uniqueness ball $\bar{B}_{2/5}$).
 3. **Re-Entrant Near-Onset Period-Doubling Bubble & Extended Regime ([`src/certify_point_witnesses.py`](src/certify_point_witnesses.py)):**
-   - Certified discovery of a re-entrant real period-doubling ($\sigma = q/2$) instability bubble below $r = 0.25$ reaching down to $q = 0.9375$ and $r = 0.0032$ at $q = 1$ (peaking at $\Lambda^* \ge 0.172030$ at $(1, 0.04)$ and $\Lambda^* \ge 0.594548$ at $(1.10, 0.14)$), plus 6 extended-regime point certifications ($q \in [0.7, 1.3], r \le 8$), 3 Table 1 checkpoints, and 2 off-critical $O(t^{5/3})$ checkpoints ([`data/point_witnesses_certificate.json`](data/point_witnesses_certificate.json)).
+   - At $q=1$, a real period-doubling mode has growth above $0.00024$ over the full interval $0.00295\le r\le0.1107$. The 40 intervals are joined on the same steady-roll family. At $r=0.042$ a certified witness exceeds $0.172298$. The shaded transition locations in Figure 1(b) are numerical estimates. [Exact transect inputs](data/pd_q1_interval.json)
+   - The two-dimensional boxes reach $q=0.9375$. Point witnesses include $\Lambda^*\ge0.594548$ at $(1.10,0.14)$, six extended-regime points, three Table 1 checkpoints and two off-critical checkpoints. [Point certificates](data/point_witnesses_certificate.json)
 
 ## Verification Boundary
 
@@ -33,7 +34,7 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
 
 ## Repository Map
 
-- [`paper.pdf`](paper.pdf) / [`paper.tex`](paper.tex) — 11-page `amsart` manuscript (builds with zero warnings under `tectonic` and `pdflatex`).
+- [`paper.pdf`](paper.pdf) / [`paper.tex`](paper.tex) — 12-page `amsart` manuscript.
 - [`fig_phase_diagram.pdf`](fig_phase_diagram.pdf) / [`fig_phase_diagram.png`](fig_phase_diagram.png) — two-panel hero phase diagram and $q = 1$ three-regime onset transect.
 - [`lean/`](lean/) — self-contained Lean 4 formalization (`Challenge.lean`, `src/Main.lean`, `src/Lemmas/*.lean`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `comparator.json`).
 - [`receipts/comparator-paranoid.log`](receipts/comparator-paranoid.log) — archived 6-kernel `lake comparator --paranoid` acceptance receipt (`nanoda`, `lean-default`, `leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`).
@@ -42,6 +43,8 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
 - [`SHA256SUMS.txt`](SHA256SUMS.txt) — cryptographic digests for every manuscript, Lean source, verifier script, and certificate artifact.
 
 ## Independent Replay
+
+Run `python3 src/certify_pd_transect.py` to check the continuous $q=1$ period-doubling interval and both growth checkpoints from the complete rational inputs. The default run uses only Python’s standard library. With NumPy installed, `--regenerate NEW_FILE` builds and checks a fresh set of inputs on the archived partition.
 
 ```bash
 # 1. Exact-Q Part 1 verification (pure Python 3.9+ stdlib, ~19 s; run without -O)

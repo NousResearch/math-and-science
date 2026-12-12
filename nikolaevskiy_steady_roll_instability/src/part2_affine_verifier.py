@@ -3,11 +3,10 @@
 ZERO external dependencies (pure stdlib `fractions`, `math`).
 Uses exact 1st-order 2D Taylor Models (`QJet2`) in (u, v) = (q - qc, r - rc) in [-hq, hq] x [-hr, hr]:
   f(u, v) in c0 + cu * u + cv * v + rem
-so affine approximate centers:
-  a_bar(u, v) = a0 + u*aq + v*ar
-  (lam_bar, p_bar)(u, v) = (lam0, p0) + u*(lam_q, p_q) + v*(lam_r, p_r)
-cancel BOTH 0th-order AND 1st-order residuals identically, yielding O(h^2) Y0 bounds (100x-1000x smaller!)
-and allowing large certified 2D parameter boxes across all of R_2 = {q in [9/10, 11/10], r_c(q)+1/100 <= r <= 1/4}.
+The roll center and approximate inverse use implicit derivatives to reduce their
+constant and linear defects. For fixed dyadic inputs the jets bound the actual
+constant and linear coefficients as well as the quadratic remainder. Truncation
+and outward rounding can contribute even at zero box width.
 """
 
 from __future__ import annotations
@@ -210,7 +209,7 @@ def verify_roll_box_affine_q(
     Ar_N: list[list[Fraction]] | None = None,
 ) -> dict:
     """Exact-Q 2D Radii-Polynomial certification for steady roll with affine center a_bar(u,v) = a0 + u*aq + v*ar
-    and optional affine approximate inverse A_N(u,v) = A_N + u*Aq_N + v*Ar_N (giving O(h^2) Z0 even at onset!)."""
+    and optional affine approximate inverse A_N(u,v) = A_N + u*Aq_N + v*Ar_N."""
     N = len(a0)
     assert len(aq) == N and len(ar) == N and len(A_N) == N
     use_aff_A = (Aq_N is not None and Ar_N is not None)
