@@ -1,0 +1,656 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "workspace": "exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex",
+  "mode": "plain",
+  "command": [
+    "lake",
+    "comparator"
+  ],
+  "theorem_names": [
+    "E8So16InstantonComplex.main_theorem"
+  ],
+  "input_digests": {
+    "tracked_files_verified": 275,
+    "challenge_sha256": "c7b63051046768debe398e7a4084bf6db4ce07a5b01abb081b33d1a68301e261",
+    "main_sha256": "bf9a18c3bd15217a6fd1aed417a2bf95cde7e81b20caad7215b758d38e6a444d",
+    "config_sha256": "583a50319cace03bf527b77f84b806a9618dfd3b010409e42f1154bf20bc08e7",
+    "lake_manifest_sha256": "9d5b49a84f2334b0756e1c88063a4c73171068049d84457cfc7bb0999194e9b4"
+  },
+  "dependency_commits": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "exit": 1,
+  "timeout": false,
+  "elapsed_sec": 15103.6,
+  "distinct_accepted": [
+    "Lean default"
+  ],
+  "distinct_rejected": [],
+  "exported_modules": 2,
+  "all_names_in_emitted_exports": true,
+  "last_completed_or_started_stage": "Running Lean default kernel on solution",
+  "full_acceptance": false,
+  "transcript_sha256": "f82cff62ffce1370d1712a71230b4d166a4367bf393ebedfa3acb514947bb2d1",
+  "resource_settings": "15 GiB configured RAM, five virtual CPUs, same warmed Linux build and dependency caches; high-memory source workers staggered; pre-existing swap files plus initially 3 GiB, then 8 GiB and finally 12 GiB combined compressed-RAM logical swap capacity.",
+  "initial_allowance_seconds": null,
+  "extended_allowance_seconds": null,
+  "historical_note": "E-VIII-paranoid.log ran on the packaged source (Lean paranoid accepted; nanoda hit default thread stack limit under bwrap --clearenv; lean4lean timed out). Earlier plain runs (E-VIII-plain.log, Lean default accepted) predate removal of an unused declaration in Model.lean; Challenge.lean and src/Main.lean are unchanged.",
+  "historical_comparator_records": [
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": "receipts/E-VIII-plain.log"
+    },
+    {
+      "mode": "paranoid",
+      "exit": 1,
+      "transcript": "receipts/E-VIII-paranoid.log"
+    },
+    {
+      "mode": "paranoid",
+      "exit": null,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    }
+  ],
+  "stock_export_hashes": {
+    "challenge": {
+      "sha256": "e1b478bcf1f0d7c908ec205965e9e742e0024d83118425a5f9ac7590e0eba32e",
+      "bytes": 148628752
+    },
+    "solution": {
+      "sha256": "ad3b308042d3c4550debb66810488d3babbdc45406ba15db9cad3eada990b96b",
+      "bytes": 553002053
+    }
+  },
+  "cached_recovery": {
+    "run_kind": "Separate stock source transaction after gracefully resizing the same Linux guest to 15 GiB; 9 GiB attempt preserved separately",
+    "cache_initial_traces": 74,
+    "cache_final_traces": 179,
+    "initial_state": {
+      "timestamp_utc": "2026-12-12T04:41:25.969518+00:00",
+      "memory_kib": {
+        "MemTotal": 15330060,
+        "MemAvailable": 14969496,
+        "SwapTotal": 12058604,
+        "SwapFree": 12058604
+      },
+      "pressure": [
+        "some avg10=0.00 avg60=0.00 avg300=0.00 total=54",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=1"
+      ]
+    },
+    "final_state": {
+      "timestamp_utc": "2026-12-12T08:53:09.939504+00:00",
+      "memory_kib": {
+        "MemTotal": 15330060,
+        "MemAvailable": 14628900,
+        "SwapTotal": 21495780,
+        "SwapFree": 21455172
+      },
+      "pressure": [
+        "some avg10=0.00 avg60=1.19 avg300=10.38 total=2895486059",
+        "full avg10=0.00 avg60=1.19 avg300=10.35 total=2653259706"
+      ]
+    },
+    "completed_traces_over_time": [
+      [
+        0,
+        74
+      ],
+      [
+        34,
+        75
+      ],
+      [
+        47,
+        76
+      ],
+      [
+        55,
+        77
+      ],
+      [
+        171,
+        78
+      ],
+      [
+        188,
+        79
+      ],
+      [
+        192,
+        80
+      ],
+      [
+        200,
+        81
+      ],
+      [
+        205,
+        82
+      ],
+      [
+        209,
+        83
+      ],
+      [
+        1148,
+        84
+      ],
+      [
+        1169,
+        85
+      ],
+      [
+        1178,
+        87
+      ],
+      [
+        1186,
+        88
+      ],
+      [
+        1195,
+        89
+      ],
+      [
+        1199,
+        90
+      ],
+      [
+        1353,
+        91
+      ],
+      [
+        1361,
+        92
+      ],
+      [
+        1382,
+        94
+      ],
+      [
+        1387,
+        96
+      ],
+      [
+        1391,
+        97
+      ],
+      [
+        1395,
+        99
+      ],
+      [
+        1399,
+        101
+      ],
+      [
+        1404,
+        102
+      ],
+      [
+        1408,
+        103
+      ],
+      [
+        2129,
+        104
+      ],
+      [
+        2171,
+        105
+      ],
+      [
+        2180,
+        106
+      ],
+      [
+        2192,
+        108
+      ],
+      [
+        2197,
+        109
+      ],
+      [
+        2201,
+        110
+      ],
+      [
+        2209,
+        111
+      ],
+      [
+        2218,
+        112
+      ],
+      [
+        2269,
+        113
+      ],
+      [
+        5100,
+        114
+      ],
+      [
+        5104,
+        115
+      ],
+      [
+        5129,
+        118
+      ],
+      [
+        5133,
+        120
+      ],
+      [
+        5138,
+        121
+      ],
+      [
+        5146,
+        122
+      ],
+      [
+        5159,
+        123
+      ],
+      [
+        5167,
+        124
+      ],
+      [
+        5180,
+        125
+      ],
+      [
+        5188,
+        127
+      ],
+      [
+        5197,
+        129
+      ],
+      [
+        5205,
+        130
+      ],
+      [
+        5214,
+        131
+      ],
+      [
+        5218,
+        132
+      ],
+      [
+        5222,
+        135
+      ],
+      [
+        5227,
+        137
+      ],
+      [
+        5231,
+        139
+      ],
+      [
+        5235,
+        141
+      ],
+      [
+        5239,
+        142
+      ],
+      [
+        5248,
+        143
+      ],
+      [
+        5252,
+        144
+      ],
+      [
+        5256,
+        146
+      ],
+      [
+        5269,
+        148
+      ],
+      [
+        5278,
+        149
+      ],
+      [
+        5282,
+        150
+      ],
+      [
+        5307,
+        151
+      ],
+      [
+        5329,
+        152
+      ],
+      [
+        5337,
+        153
+      ],
+      [
+        5350,
+        154
+      ],
+      [
+        5354,
+        155
+      ],
+      [
+        5367,
+        156
+      ],
+      [
+        5371,
+        157
+      ],
+      [
+        5375,
+        158
+      ],
+      [
+        5384,
+        160
+      ],
+      [
+        5405,
+        161
+      ],
+      [
+        5435,
+        162
+      ],
+      [
+        5452,
+        164
+      ],
+      [
+        5469,
+        165
+      ],
+      [
+        5473,
+        166
+      ],
+      [
+        5477,
+        168
+      ],
+      [
+        5490,
+        170
+      ],
+      [
+        5503,
+        171
+      ],
+      [
+        5511,
+        172
+      ],
+      [
+        5524,
+        174
+      ],
+      [
+        5528,
+        175
+      ],
+      [
+        5537,
+        176
+      ],
+      [
+        5541,
+        177
+      ],
+      [
+        5545,
+        179
+      ]
+    ],
+    "local_stop_reason": null
+  },
+  "verified_export_declarations": {
+    "challenge": {
+      "workspace": "exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex",
+      "module": "Challenge",
+      "fully_qualified_name": "E8So16InstantonComplex.main_theorem",
+      "declaration": {
+        "kind": "thm",
+        "name_index": 168147,
+        "type_index": 2564259,
+        "has_value": true
+      },
+      "raw_sha256": "e1b478bcf1f0d7c908ec205965e9e742e0024d83118425a5f9ac7590e0eba32e",
+      "raw_bytes": 148628752,
+      "export_header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "version": "4.35.0"
+        }
+      }
+    },
+    "solution": {
+      "workspace": "exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex",
+      "module": "Main",
+      "fully_qualified_name": "E8So16InstantonComplex.main_theorem",
+      "declaration": {
+        "kind": "thm",
+        "name_index": 436502,
+        "type_index": 9858005,
+        "has_value": true
+      },
+      "raw_sha256": "ad3b308042d3c4550debb66810488d3babbdc45406ba15db9cad3eada990b96b",
+      "raw_bytes": 553002053,
+      "export_header": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "version": "4.35.0"
+        }
+      }
+    }
+  },
+  "pre_checker_validation": {
+    "passed_before_first_checker": true,
+    "configured_theorems": [
+      "E8So16InstantonComplex.main_theorem"
+    ],
+    "configured_permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "driver_order": "verifyMatch executes compareAt and checkAxioms on the two exports before runKernels.",
+    "release_driver_source": "https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/lake/Lake/CLI/Check.lean#L516-L527"
+  },
+  "stock_checker_outcomes": [
+    {
+      "checker": "nanoda",
+      "verdict": "locally interrupted",
+      "checker_exit": null,
+      "launch": "stock_frozen_plain",
+      "local_signal": "SIGTERM",
+      "local_stop_reason": "External four-worker nanoda approached the actual guest memory limit. At the last pre-action sample only 202 MiB of physical RAM and 1,622 MiB of 20,991 MiB logical swap remained (19,369 MiB used). Swap free had fallen from 4,807 MiB across about 16 minutes, with 72 percent 60-second I/O pressure. At least eight minutes of repeated samples dispatched no declaration beyond 66,517 of 69,065; the four large finite computations were still using CPU. Stopping only this checker protected the continuing stock driver and its default Lean kernel, without allocating additional host-backed disk. No natural verdict from nanoda was observed.",
+      "local_stop_time_utc": "2026-12-12T07:42:06.656551+00:00",
+      "observed_driver_child_status": 143
+    },
+    {
+      "checker": "Lean default",
+      "verdict": "accepted",
+      "checker_exit": 0,
+      "launch": "stock_frozen_plain"
+    }
+  ],
+  "distinct_driver_reported_rejections": [
+    "nanoda"
+  ],
+  "exit_note": "The stock comparator continued after an operator interrupted its nanoda child. Its process exit aggregates the interrupted check and the other recorded stock outcomes.",
+  "kernel_resource_sampling": {
+    "samples": 630,
+    "sha256": "ca5f283dc2746014610907552bf4139ada665ac131641aea9baf8dfa4b9ddd33",
+    "unit": "KiB",
+    "sampled_checkers": {
+      "nanoda_bin": {
+        "peak_sampled_resident_plus_swap": 27923964,
+        "peak_reported_resident": 14201700,
+        "last_sampled_elapsed_s": 5261.5,
+        "last_sampled_user_s": 4886.18,
+        "last_sampled_system_s": 4557.13
+      },
+      "leanchecker": {
+        "peak_sampled_resident_plus_swap": 22962812,
+        "peak_reported_resident": 14570812,
+        "last_sampled_elapsed_s": 4234.8,
+        "last_sampled_user_s": 2637.17,
+        "last_sampled_system_s": 1466.57
+      }
+    }
+  },
+  "external_checker_dispatch_observation": {
+    "first": {
+      "timestamp_utc": "2026-12-12T07:33:12.654263+00:00",
+      "dispatched": 66517,
+      "available": 69065,
+      "worker_count": 4,
+      "percent_dispatched": 96.3107
+    },
+    "last": {
+      "timestamp_utc": "2026-12-12T07:41:27.800856+00:00",
+      "dispatched": 66517,
+      "available": 69065,
+      "worker_count": 4,
+      "percent_dispatched": 96.3107
+    },
+    "observations": 12,
+    "raw_sha256": "773dff0f7d352b2501ae74c7d7e506651827825be48cbae6e07ff1ec303f2983",
+    "interpretation": "Dispatched declarations include up to four in flight. Declaration counts do not measure total computational work.",
+    "source_reconstruction": {
+      "method": "The stock binary matches the captured checker SHA-256. The four worker frames independently supply the same atomic work-dispatch address and declaration count. The local observer uses read-only access, preserves the running checker, and retains only counts. A second observation found exactly one pointer into the release declaration vector among the newest declarations in each worker stack. Names below are inferred from those four pointers. The release parser inserts ordinary declarations in export order, and inductive blocks in types, constructors, recursors order. Rebuilding this sequence from the captured solution produces exactly 69,065 names.",
+      "stock_checker_sha256": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+      "solution_sha256": "ad3b308042d3c4550debb66810488d3babbdc45406ba15db9cad3eada990b96b",
+      "release_parser": "https://github.com/ammkrn/nanoda_lib/blob/f55114afa24efe39e007f62d31b7e8ac4243f2a6/src/parser.rs#L820-L881",
+      "release_dispatch": "https://github.com/ammkrn/nanoda_lib/blob/f55114afa24efe39e007f62d31b7e8ac4243f2a6/src/tc.rs#L150-L174",
+      "dispatched_when_sampled": 66517,
+      "total_declarations": 69065,
+      "probable_inflight_declarations": [
+        {
+          "zero_based_index": 66506,
+          "name": "_private.Lemmas.QuarticAutoMidB.0.E8So16InstantonComplex.checks._proof_1_1"
+        },
+        {
+          "zero_based_index": 66516,
+          "name": "_private.Lemmas.QuarticSparseDeletedTwoTen.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1"
+        },
+        {
+          "zero_based_index": 66273,
+          "name": "_private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1"
+        },
+        {
+          "zero_based_index": 66219,
+          "name": "E8So16InstantonComplex.QuarticSparse.full217._proof_1_1"
+        }
+      ],
+      "not_all_equal_cost": true
+    }
+  },
+  "previous_record": "comparator-plain-recovery",
+  "source_cache_note": "The same Linux build disk supplies 74 completed local traces and its pinned dependency cache across a clean 9-to-15 GiB guest restart. The stock source command builds the remaining workspace modules. No native macOS module supplied input.",
+  "memory_policy": "The local scheduler staggered large original Lean file workers. It changed no package configuration or proof. Existing guest disk swap and an initial 3 GiB compressed-RAM device were available. A second, capped 5 GiB compressed-RAM device was enabled when the rank-269 compiler's anonymous working set exceeded physical guest RAM and disk-backed swap was stalling I/O. No new disk file was allocated. A final 4 GiB logical compressed-RAM device brought the capped total to 12 GiB during the rank-262 reduction. The existing disk files retained their original sizes.",
+  "source_integrity_after_resize": {
+    "verified_tracked_project_files": 3204,
+    "clean_pinned_dependencies": 9,
+    "guest_kernel_usable_memory_kib": 15330060,
+    "restored_frozen_dependency_mounts": 33
+  },
+  "local_resource_timeseries": {
+    "samples": 255,
+    "sha256": "44a40d6e91ad807a1ed545b96c82ba155141eb6ac8891fcca7a5223aa131bd1e"
+  },
+  "stock_nanoda_settings": {
+    "executable_sha256": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+    "num_threads": 4,
+    "inherited_stack_limit": [
+      "Max stack size            8388608              unlimited            bytes     "
+    ]
+  },
+  "stock_default_invocation": {
+    "executable": "leanchecker",
+    "executable_sha256": "525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c",
+    "arguments": [
+      "--silent",
+      "--from-export",
+      "<stock solution export>"
+    ],
+    "raw_solution_sha256": "ad3b308042d3c4550debb66810488d3babbdc45406ba15db9cad3eada990b96b"
+  },
+  "stock_default_observations": {
+    "samples": 24,
+    "sha256": "5fcaa256a173f74a25ed75b9eafb1203b444892d399ec1f7cc8723c9c8d0ac67",
+    "scope": "Read-only observations of the currently supplied Lean declaration and, where available, the replay state. The terminal driver transcript supplies the checker verdict.",
+    "first_sampled_declaration": "_private.Lemmas.DelMedium262.0.E8So16InstantonComplex.checked._proof_1_1",
+    "last_sampled_declaration": "_private.Lemmas.FockSymmetry.0.E8So16InstantonComplex.active._proof_1_1",
+    "release_checker": "https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/LeanChecker.lean#L60-L90"
+  },
+  "diagnostic_excerpt": [
+    "nanoda kernel rejected the solution",
+    "error: nanoda exited with 143"
+  ]
+}

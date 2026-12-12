@@ -76,6 +76,8 @@ Each linked tree identifies the frozen workspace in Git. The [manifest](https://
 
 E I’s paranoid log records a lean4lean timeout and stops during con-leche. E IX’s stops during lean4lean. E III and E VI record con-ron’s expression-arena capacity limit. E VIII’s packaged paranoid run records Lean paranoid acceptance, nanoda stack overflow and a lean4lean timeout, and stops during con-leche. Its earlier plain run records nanoda failure and Lean default acceptance before an unused declaration was removed from `Model.lean`. The earlier imported source digest is unavailable. The two E VIII runs share the same Challenge and Main roots.
 
+A fresh Linux replay on the packaged E VIII workspace built the full solution and matched `E8So16InstantonComplex.main_theorem` against the frozen Challenge. **Lean default accepted the solution.** The operator stopped nanoda when the guest had 202 MiB of physical memory and 1,622 MiB of logical swap available. Nanoda produced no mathematical verdict. Its child status was 143, and the comparator exited 1 after 15,103.6 seconds. [Run record](../proof_evidence/replay_diagnostics/e8-so16-instanton-elliptic-complex/comparator-plain-resized.json) · [Raw transcript](../proof_evidence/replay_diagnostics/e8-so16-instanton-elliptic-complex/comparator-plain-resized.log)
+
 F I’s entries refer to the frozen release. The changed helper and its verification are discussed in [PR #3](https://github.com/NousResearch/math-and-science/pull/3). Later source-bound comparisons have separate records in [PR #107](https://github.com/NousResearch/math-and-science/pull/107).
 
 The `lean/` directory contains all twelve separate projects. To build E V with `elan` on Linux or WSL,

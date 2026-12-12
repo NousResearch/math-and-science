@@ -1,0 +1,139 @@
+Pinned upstream 0cd09ee741e400dbb8fa2f08b53485259d3eca32 | exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex
+Command: lake comparator
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:158:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8So16InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9046/9225] Replayed Lemmas.OrbitRankSemi
+warning: src/Lemmas/OrbitRankSemi.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9225] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9225] Replayed Lemmas.Model
+warning: src/Lemmas/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9055/9225] Replayed Lemmas.SparseRank
+warning: src/Lemmas/SparseRank.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9085/9225] Replayed Lemmas.MonomialBlocks
+warning: src/Lemmas/MonomialBlocks.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9100/9225] Replayed Lemmas.CompactForms
+warning: src/Lemmas/CompactForms.lean:32:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CompactForms.lean:32:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9120/9225] Built Lemmas.CubicOrbit (3.4s)
+✔ [9121/9225] Built Lemmas.QuarticSmallRepsDiagonal (15s)
+✔ [9122/9225] Built Lemmas.QuarticSmallRepsSixteen (23s)
+✔ [9123/9225] Built Lemmas.QuarticSparseDeletedTwoTen (138s)
+✔ [9124/9225] Built Lemmas.DeletedOrbitCount (156s)
+✔ [9125/9225] Built Lemmas.CubicOrbitSupport (157s)
+✔ [9126/9225] Built Lemmas.QuarticSmallRepsOneCols (143s)
+✔ [9127/9225] Built Lemmas.DeletedAssembly (16s)
+✔ [9128/9225] Built Lemmas.CubicOrbitTable (18s)
+✔ [9129/9225] Built Lemmas.QuarticSparseTwoSixtyNine (1100s)
+✔ [9130/9225] Built Lemmas.CubicRepPivots (961s)
+✔ [9131/9225] Built Lemmas.DeletedAssemblyReps (972s)
+✔ [9132/9225] Built Lemmas.CubicTotals (32s)
+✔ [9133/9225] Built Lemmas.QuarticSmallRepsOneRelations (989s)
+✔ [9134/9225] Built Lemmas.CubicOrbitStages (986s)
+✔ [9135/9225] Built Lemmas.CubicOrbitXor (29s)
+✔ [9136/9225] Built Lemmas.QuarticSparseDeletedTwoThirtyFour (172s)
+✔ [9137/9225] Built Lemmas.CubicOrbitSmall (183s)
+✔ [9138/9225] Built Lemmas.DeletedAssemblyCanonical (192s)
+✔ [9139/9225] Built Lemmas.QuarticSmallRepsKneser (187s)
+✔ [9140/9225] Built Lemmas.CubicTotalsCompressed (26s)
+✔ [9141/9225] Built Lemmas.QuarticSparseRanks (7.9s)
+✔ [9142/9225] Built Lemmas.DeletedAssemblyPending (8.8s)
+✔ [9143/9225] Built Lemmas.QuarticSmallReps (9.2s)
+✔ [9144/9225] Built Lemmas.CubicOrbitChunks (196s)
+✔ [9145/9225] Built Lemmas.CubicTotalsSix (10s)
+✔ [9146/9225] Built Lemmas.QuarticAutoElim (7.2s)
+✔ [9147/9225] Built Lemmas.CubicOrbitCentralFull (50s)
+✔ [9148/9225] Built Lemmas.FullQuarticAssembly (10s)
+✔ [9149/9225] Built Lemmas.QuarticAutoMidB (730s)
+✔ [9150/9225] Built Lemmas.QuarticAutoMidA (772s)
+✔ [9151/9225] Built Lemmas.CubicOrbitRemaining (781s)
+✔ [9152/9225] Built Lemmas.StreamTranspose (61s)
+✔ [9153/9225] Built Lemmas.RelLossCheck (786s)
+✔ [9154/9225] Built Lemmas.CentralAction (17s)
+✔ [9155/9225] Built Lemmas.RanksThree (9.9s)
+✔ [9156/9225] Built Lemmas.StreamAlgebra (18s)
+✔ [9157/9225] Built Lemmas.RelLossChunks (21s)
+✔ [9158/9225] Built Lemmas.QuarticAutoSmall (863s)
+✔ [9159/9225] Built Lemmas.DelMedium262 (2926s)
+✔ [9160/9225] Built Lemmas.CentralCharacters (2903s)
+✔ [9161/9225] Built Lemmas.RealDimensionsProved (2916s)
+✔ [9162/9225] Built Lemmas.StreamRun (2910s)
+✔ [9163/9225] Built Lemmas.QuarticJointAssembly (31s)
+✔ [9164/9225] Built Lemmas.RealLowExact (7.0s)
+✔ [9165/9225] Built Lemmas.CentralFourier (30s)
+✔ [9166/9225] Built Lemmas.DelMediumParts (11s)
+✔ [9167/9225] Built Lemmas.RealQuarticLoss (12s)
+✔ [9168/9225] Built Lemmas.StreamInput00 (30s)
+✔ [9169/9225] Built Lemmas.DelMediumRecipe (26s)
+✔ [9170/9225] Built Lemmas.DelMedium268Chunk3 (31s)
+✔ [9171/9225] Built Lemmas.CentralSeeds (53s)
+✔ [9172/9225] Built Lemmas.DelMedium268Chunk2 (28s)
+✔ [9173/9225] Built Lemmas.DelMedium268Chunk1 (31s)
+✔ [9174/9225] Built Lemmas.RelLossTwoZero (2932s)
+✔ [9175/9225] Built Lemmas.DelMedium268Chunk0 (25s)
+✔ [9176/9225] Built Lemmas.StreamInput02 (25s)
+✔ [9177/9225] Built Lemmas.StreamInput03 (28s)
+✔ [9178/9225] Built Lemmas.DelMediumSound (22s)
+✔ [9179/9225] Built Lemmas.CentralOrigin (17s)
+✔ [9180/9225] Built Lemmas.StreamInput01 (26s)
+✔ [9181/9225] Built Lemmas.DelMedium268Input (9.2s)
+✔ [9182/9225] Built Lemmas.CentralPlanes (6.5s)
+✔ [9183/9225] Built Lemmas.StreamRows765 (5.0s)
+✔ [9184/9225] Built Lemmas.RelLossAssembly (17s)
+✔ [9185/9225] Built Lemmas.CentralLoss (6.0s)
+✔ [9186/9225] Built Lemmas.StreamCheckedTranspose (6.8s)
+✔ [9187/9225] Built Lemmas.CentralRows (4.3s)
+✔ [9188/9225] Built Lemmas.DelMedium268Solved (22s)
+✔ [9189/9225] Built Lemmas.CentralReplay (11s)
+✔ [9190/9225] Built Lemmas.DelMedium268 (6.2s)
+✔ [9191/9225] Built Lemmas.CentralBatch (5.8s)
+✔ [9192/9225] Built Lemmas.StreamTree765 (33s)
+✔ [9193/9225] Built Lemmas.CentralFrozen (13s)
+✔ [9194/9225] Built Lemmas.StreamRight765 (9.6s)
+✔ [9195/9225] Built Lemmas.StreamFixture (14s)
+✔ [9196/9225] Built Lemmas.StreamLeft765 (36s)
+✔ [9197/9225] Built Lemmas.CentralBandZero (57s)
+✔ [9198/9225] Built Lemmas.StreamR4 (59s)
+✔ [9199/9225] Built Lemmas.StreamR3 (69s)
+✔ [9200/9225] Built Lemmas.StreamR2 (69s)
+✔ [9201/9225] Built Lemmas.StreamR1 (59s)
+✔ [9202/9225] Built Lemmas.StreamR5 (43s)
+✔ [9203/9225] Built Lemmas.StreamL4 (37s)
+✔ [9204/9225] Built Lemmas.StreamL3 (34s)
+✔ [9205/9225] Built Lemmas.StreamL2 (30s)
+✔ [9206/9225] Built Lemmas.StreamL1 (40s)
+✔ [9207/9225] Built Lemmas.CentralBandThree (62s)
+✔ [9208/9225] Built Lemmas.StreamLiteralTree (45s)
+✔ [9209/9225] Built Lemmas.CentralBandTwo (77s)
+✔ [9210/9225] Built Lemmas.CentralBandOne (84s)
+✔ [9211/9225] Built Lemmas.CentralFull (5.6s)
+✔ [9212/9225] Built Lemmas.CentralDeleted (2.4s)
+✔ [9213/9225] Built Lemmas.NeutralAxisModel (3.5s)
+✔ [9214/9225] Built Lemmas.NeutralRowModel (10s)
+✔ [9215/9225] Built Lemmas.NeutralLifts (2.2s)
+✔ [9216/9225] Built Lemmas.NeutralOne (12s)
+✔ [9217/9225] Built Lemmas.NeutralAPiv0 (6.5s)
+✔ [9218/9225] Built Lemmas.NeutralAEraseFirst (14s)
+✔ [9219/9225] Built Lemmas.NeutralAPivs (14s)
+✔ [9220/9225] Built Lemmas.NeutralSeven (25s)
+✔ [9221/9225] Built Lemmas.NeutralAEraseLast (26s)
+✔ [9222/9225] Built Lemmas.NeutralThirtyFive (3.8s)
+✔ [9223/9225] Built Lemmas.RealBounds (3.1s)
+✔ [9224/9225] Built Main (2.8s)
+Build completed successfully (9225 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8So16InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel rejected the solution
+Running Lean default kernel on solution
+error: nanoda exited with 143
+Lean default kernel accepts the solution
