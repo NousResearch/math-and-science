@@ -1,0 +1,71 @@
+{
+  "source_sha256": {
+    "SplitSparseCheck": "6a1d3d44198210a33619e85657326d45601e3f3164508c336c60e8d4616bf514",
+    "SplitPairRows": "0fed4406f365bc66862c3946f3af26ba1bdd8f313c79a336bba01ff4058de980",
+    "SplitTripleRows": "a5450942f72feaeedb78f9c3f5dec01f1c40aa4a27477a04af589679d05f1d72",
+    "SplitRankGen": "5fd1a088eee14e4b647de84e7f0aec8f039bdcfe40479afa649e36fb68caf6a4",
+    "FourSyzygyRows": "8600a1493d52d40045cbb721e0c08209d05873fa74814603eec3b328431ecb19",
+    "FourSyzygyAnti": "d2b24f35f0673dc50a1284dd79461ec1bb6b318fa6b34c96b8bb3b82dabbaa8e",
+    "FourSyzygyTable": "870749b4f795e0dc96e7dc7f13a1dc783e09a1009caa27faf0acdc319faad366",
+    "FourSyzygyReplay": "be6107e5a48ab13a6d7190b1bd621cdfccef4d5178db2b78e42ad9e8743e2e8b",
+    "FourSyzygyPart1": "cdae718e8438fb51caa7403093762e4c15e05a4f4c464b85ca8e1449bb6438cf"
+  },
+  "literal_driver_sha256": "83a0406a974a1c8e172ceac45f9fa2732278b6f64833403a723416b6a0468742",
+  "literal_dense_output_sha256": "6354cc68c4cf93c2b32c42bfd73c958da376d586ae4b16a4780e0b69d21b2328",
+  "result": {
+    "frozen_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+    "relation_origins": {
+      "cubic_kernel_dimension": 28,
+      "lifted_cubic_generators": 784,
+      "lifted_cubic_rank": 784,
+      "commutativity_generators": 276,
+      "commutativity_rank": 276,
+      "combined_relation_rank": 1036,
+      "intersection_dimension": 24
+    },
+    "rank_and_identities": {
+      "full": {
+        "tested": 9072,
+        "zero_lookups": 8036,
+        "nonzero_relations": 1036,
+        "total_relation_terms": 36656,
+        "longest_relation_terms": 240,
+        "longest_relation_rows": [
+          7427,
+          7428
+        ],
+        "max_abs_coefficient": 16
+      },
+      "part1_2016_inclusive_3024_exclusive": {
+        "tested": 1008,
+        "zero_lookups": 949,
+        "nonzero_relations": 59,
+        "total_relation_terms": 3142,
+        "longest_relation_terms": 139,
+        "longest_relation_rows": [
+          2169,
+          2170,
+          2171,
+          2172,
+          2173,
+          2174,
+          2175,
+          2176,
+          2177,
+          2178,
+          2179,
+          2180
+        ],
+        "max_abs_coefficient": 12
+      },
+      "free_row_rank_mod_101": 8036,
+      "raw_exterior_terms": 85150,
+      "ordered_nonzero_lookup_tsv_sha256": "06a277c85cb3da9db54114af9afeee2e4d779304c530e01f48d95a4efa0de00d"
+    },
+    "negative_controls": {
+      "wrong_leading_row_rejected": true,
+      "forward_reference_rejected": true,
+      "omitted_relation_rejected_by_mod_101_at": 2160
+    }
+  }
+}
