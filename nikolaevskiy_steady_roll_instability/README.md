@@ -8,7 +8,7 @@
 
 ## Overview
 
-Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanitsyn, and Knyazev ([arXiv:2610.39611](https://arxiv.org/abs/2610.39611)): **every** nontrivial steady roll $u_{q,r}$ of the Nikolaevskiy equation $u_t + u u_x = -\partial_x^2(r u - (1 + \partial_x^2)^2 u)$ on the near-onset strip $q \in [0.9, 1.1]$, $(1 - q^2)^2 < r \le 0.25$ is spectrally unstable in $L^2(\mathbb{R})$, completing the entire two-parameter sheet $[0.9, 1.1] \times ((1 - q^2)^2, 4]$ when combined with Theorem B of `arXiv:2610.39611`.
+Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanitsyn, and Knyazev ([arXiv:2610.39611](https://arxiv.org/abs/2610.39611)): **every** nontrivial steady roll $u_{q,r}$ in the Theorem A family of the Nikolaevskiy equation $u_t + u u_x = -\partial_x^2(r u - (1 + \partial_x^2)^2 u)$ on the near-onset strip $q \in [0.9, 1.1]$, $(1 - q^2)^2 < r \le 0.25$ is spectrally unstable in $L^2(\mathbb{R})$, completing the entire two-parameter sheet $[0.9, 1.1] \times ((1 - q^2)^2, 4]$ when combined with Theorem B of `arXiv:2610.39611`.
 
 ## Headline Results
 
@@ -27,16 +27,16 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
 | Verification Layer | What Is Established | Artifacts |
 |---|---|---|
 | **Lean 4 (`leanprover/lean4:v4.35.0`, 6/6 `--paranoid`)** | Six core analytic and algebraic theorems in [`lean/Challenge.lean`](lean/Challenge.lean) (`schur_complement_eigenvector`, `real_ivt_instability`, `cubic_routh_hurwitz_quantitative`, `minimum_modulus_zero_existence`, `nikolaevskiy_tail_spectral_gap`, `nikolaevskiy_asymptotic_invariants`), proved in 822 lines across 5 proof modules with zero `sorry` and standard axioms `{propext, Classical.choice, Quot.sound}` only. | [`lean/`](lean/) · [`receipts/comparator-paranoid.log`](receipts/comparator-paranoid.log) |
-| **Zero-dependency exact-$\mathbb{Q}$ Python stdlib checkers** | Complete PDE computer-assisted proof: Lemma 2.1 uniform $\ell^1_{1.05}$ roll contraction, all **1,920** Part 1 blow-up boxes, all **7,691** Part 2 two-dimensional affine-center boxes, all 4 global tiling/gluing audits (`17,255` internal edges + `1,515` Part 1–Part 2 boundary segments), and all **23** Table 3 point witnesses (exact `fractions.Fraction` + verified `math.isqrt`, zero IEEE-754 rounding assumptions; NumPy is used solely for untrusted floating-point witness generation in Part 2 and point witnesses). | [`src/`](src/) · [`data/`](data/) · [`SHA256SUMS.txt`](SHA256SUMS.txt) |
+| **Zero-dependency exact-$\mathbb{Q}$ Python stdlib checkers** | Rational bounds supporting the PDE proof include Lemma 2.1 uniform $\ell^1_{1.05}$ roll contraction, all **1,920** Part 1 blow-up boxes, all **7,691** Part 2 two-dimensional affine-center boxes, all 4 global tiling/gluing audits (`17,255` internal edges + `1,515` Part 1–Part 2 boundary segments), and all **23** Table 3 point witnesses (exact `fractions.Fraction` + verified `math.isqrt`, zero IEEE-754 rounding assumptions; NumPy is used solely for untrusted floating-point witness generation in Part 2 and point witnesses). | [`src/`](src/) · [`data/`](data/) · [`SHA256SUMS.txt`](SHA256SUMS.txt) |
 
-*Scope note:* Lean 4 verifies the six abstract analytic/algebraic theorems supporting Part 1, not the full PDE operator or the 9,611-box exact-$\mathbb{Q}$ cover; end-to-end verification of the headline PDE theorem relies on both the Lean 4 layer and the exact-$\mathbb{Q}$ Python stdlib verifiers.
+*Scope note:* Lean verifies six supporting statements. The Schur lemma assumes a right inverse on an abstract vector space. The gap lemma supplies scalar inequalities. The paper derives tail invertibility on a weighted Fourier domain and preconditions the tail row to apply the algebraic lemma. The Python verifiers check the box estimates. In Part 1 the positive $W$ estimate applies to the minimum-modulus argument. The real sign tests do not require it. In Part 2 the selected mode on each box witnesses instability without excluding other unstable modes.
 
 ## Repository Map
 
 - [`paper.pdf`](paper.pdf) / [`paper.tex`](paper.tex) — 11-page `amsart` manuscript (builds with zero warnings under `tectonic` and `pdflatex`).
 - [`fig_phase_diagram.pdf`](fig_phase_diagram.pdf) / [`fig_phase_diagram.png`](fig_phase_diagram.png) — two-panel hero phase diagram and $q = 1$ three-regime onset transect.
 - [`lean/`](lean/) — self-contained Lean 4 formalization (`Challenge.lean`, `src/Main.lean`, `src/Lemmas/*.lean`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `comparator.json`).
-- [`receipts/comparator-paranoid.log`](receipts/comparator-paranoid.log) — archived 6-kernel `lake comparator --paranoid` acceptance receipt (`nanoda`, `lean-default`, `leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`).
+- [`receipts/comparator-paranoid.log`](receipts/comparator-paranoid.log) — archived six-configuration `lake comparator --paranoid` acceptance receipt (`nanoda`, `lean-default`, `leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`).
 - [`src/`](src/) — pure-stdlib exact-$\mathbb{Q}$ verifiers (`part1_exact_q_proof.py`, `part2_affine_verifier.py`), parallel 2D cover/audit drivers (`part2_affine_cover.py`, `part2_run_full_cover.py`), standalone 23-point witness certifier (`certify_point_witnesses.py`), and figure generator (`make_hero_figure.py`).
 - [`data/`](data/) — serialized exact-$\mathbb{Q}$ certificates (`part1_certificate.json`, `part2_certificate.json`, `point_witnesses_certificate.json`, `pd_bubble_transect.json`).
 - [`SHA256SUMS.txt`](SHA256SUMS.txt) — cryptographic digests for every manuscript, Lean source, verifier script, and certificate artifact.
@@ -51,7 +51,7 @@ python3 src/part1_exact_q_proof.py
 python3 src/part2_run_full_cover.py
 python3 src/certify_point_witnesses.py
 
-# 3. Lean 4 six-kernel verification (leanprover/lean4:v4.35.0, requires bubblewrap on Linux/WSL)
+# 3. Lean 4 six-configuration verification (leanprover/lean4:v4.35.0, requires bubblewrap on Linux/WSL)
 cd lean
 lake exe cache get
 lake build

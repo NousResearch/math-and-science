@@ -70,9 +70,9 @@
 \begin{abstract}
 Konev, Vyazanitsyn, and Knyazev recently proved by computer-assisted analysis that nontrivial odd steady rolls of the Nikolaevskiy equation exist across the two-parameter sheet $q \in [0.9, 1.1]$, $(1-q^2)^2 < r \le 4$, and are spectrally unstable in $L^2(\R)$ for $r \in [0.25, 4]$, leaving the near-onset strip $(1-q^2)^2 < r < 0.25$ open.
 We close this strip completely with zero gap down to onset $r \to (1-q^2)^2$ and no excised neighborhood of $(1,0)$.
-On $0 < \delta \le 0.10$ ($\delta = \sqrt{r - (1-q^2)^2}$), a closed-form Banach contraction in $\ell^1_{1.05}$ and an exact infinite-dimensional $3 \times 3$ Schur complement establish instability via a one-dimensional real intermediate-value argument for $q \ge 1$ and an elementary quantitative cubic Routh--Hurwitz plus minimum-modulus argument for $q \le 1$, exposing an off-critical $O(t^{5/3})$ resonance.
+On $0 < \delta \le 0.10$ ($\delta = \sqrt{r - (1-q^2)^2}$), a closed-form Banach contraction in $\ell^1_{1.05}$ and an exact infinite-dimensional $3 \times 3$ Schur complement establish instability via a one-dimensional real intermediate-value argument for $q \ge 1$ and either the real criterion or a quantitative cubic Routh--Hurwitz and minimum-modulus argument for $q \le 1$, exposing an off-critical $O(t^{5/3})$ resonance.
 On the remaining region $r \ge (1-q^2)^2 + 0.01$ up to $r = 0.25$, exact rational affine-center two-dimensional radii-polynomial boxes tile and glue the entire sheet with zero floating-point assumptions, simultaneously uncovering a re-entrant real period-doubling instability bubble absent from the high-$r$ phase diagram.
-The analytic instability core is formally verified in Lean~4 using standard axioms only and independently accepted by six type-checking kernels.
+Six supporting results have Lean~4 proofs using standard axioms. The operator estimates and application of these results to the Fourier equations also use the analysis below and rational certificates.
 \end{abstract}
 
 \maketitle
@@ -99,7 +99,7 @@ Linearizing~\eqref{eq:nik} around the trivial state $u \equiv 0$ on Fourier mode
   g(\kappa, r) \;=\; \kappa^2\bigl(r - (1 - \kappa^2)^2\bigr).
 \end{equation}
 The zero mode $\kappa = 0$ is neutrally stable ($g(0, r) = 0$) for every $r \in \R$, while a band of finite wavenumbers around $\kappa = \pm 1$ destabilizes at $r = 0$.
-For each spatial wavenumber $q > 0$, steady $2\pi/q$-periodic odd rolls
+For each spatial wavenumber $q \in [0.9,1.1]$, steady $2\pi/q$-periodic odd rolls
 \begin{equation}\label{eq:roll-series}
   u(x) \;=\; \sum_{k=1}^{\infty} 2 a_k \sin(k q x), \qquad a = (a_k)_{k \ge 1} \in \ell^1_\nu,
 \end{equation}
@@ -127,9 +127,9 @@ We resolve Limitation~1 of~\cite{KonevVyazanitsynKnyazev2026} completely, with z
 \needspace{8\baselineskip}
 \begin{theorem}[Zero-Gap Near-Onset Spectral Instability]\label{thm:main}
 Let $\mathcal{D}_{\le 0.25} := \{(q, r) \in \R^2 : q \in [\tfrac{9}{10}, \tfrac{11}{10}],\; (1 - q^2)^2 < r \le \tfrac{1}{4}\}$.
-There is a unique continuous two-parameter family $(q, r) \mapsto a^*(q, r) \in \ell^1_{21/20}$ of nontrivial ($a_1^* > 0$) real-analytic odd steady rolls of~\eqref{eq:nik} on $\mathcal{D}_{\le 0.25}$ coinciding identically with the family of~\cite[Theorem~A]{KonevVyazanitsynKnyazev2026}.
+There is a continuous two-parameter family $(q, r) \mapsto a^*(q, r) \in \ell^1_{21/20}$ of nontrivial ($a_1^* > 0$) real-analytic odd steady rolls of~\eqref{eq:nik} on $\mathcal{D}_{\le 0.25}$ coinciding with the family of~\cite[Theorem~A]{KonevVyazanitsynKnyazev2026}.
 For every $(q, r) \in \mathcal{D}_{\le 0.25}$, there exist $\sigma \in (0, q/2]$, $\Lambda^* \in \C$ with $\RePart(\Lambda^*) > 0$, and $p^* \in \ell^1_{21/20}(\Z) \setminus \{0\}$ solving~\eqref{eq:bloch}.
-Consequently, every steady roll $u_{q,r}$ on $\mathcal{D}_{\le 0.25}$ is spectrally unstable in $L^2(\R)$.
+Consequently, every steady roll $u_{q,r}$ in this family on $\mathcal{D}_{\le 0.25}$ is spectrally unstable in $L^2(\R)$. Uniqueness in the certified neighborhoods identifies this branch. This does not classify disconnected branches.
 \end{theorem}
 
 \begin{corollary}[Complete Two-Parameter Sheet]\label{cor:full-sheet}
@@ -158,8 +158,8 @@ Theorem~\ref{thm:main} splits across the curve $\delta = \delta_0 := \frac{1}{10
 \begin{remark}[Explicit Lean~4 vs.\ Exact-$\Q$ Verification Boundary]\label{rem:boundary}
 To keep the verification story completely transparent, we separate what is checked inside Lean~4 from what is checked by standalone zero-dependency exact-$\Q$ Python verifiers:
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
-  \item \emph{Formally verified in Lean~4 (\texttt{leanprover/lean4:v4.35.0}, six-kernel \texttt{comparator --paranoid}):} All six analytic and algebraic core theorems of Part~1---the exact infinite-dimensional $3 \times 3$ Schur-complement eigenvector reduction (Theorem~\ref{thm:schur}), the 1D real IVT instability criterion (Theorem~\ref{thm:real-ivt}), the quantitative cubic Routh--Hurwitz factorization and circle lower bound (Theorem~\ref{thm:cubic-rh}), the three-line minimum-modulus complex zero theorem (Theorem~\ref{thm:minmod}), the uniform tail spectral gap $g(\kappa, r) \le -7.39$ and right half-plane resolvent lower bound (Theorem~\ref{thm:tail-gap}), and the exact even/odd similarity cancellation, two-scale asymptotic determinant/Routh--Hurwitz inequalities, and Lemma~\ref{lem:roll-desing} radii-polynomial contraction inequalities (Proposition~\ref{prop:even-odd} and~\S\ref{sec:verification}).
-  \item \emph{Verified by zero-dependency exact-$\Q$ Python stdlib checkers (\texttt{fractions.Fraction} + verified \texttt{math.isqrt} bounds):} The $1{,}920$ blow-up boxes of Part~1 (\texttt{part1\_exact\_q\_proof.py}), the $7{,}691$ two-dimensional affine-center boxes and four global tiling/gluing audits of Part~2 (\texttt{part2\_affine\_verifier.py} and \texttt{part2\_run\_full\_cover.py}), and all $23$ standalone exact-$\Q$ point witnesses (\texttt{certify\_point\_witnesses.py}: $12$ period-doubling transect points, $6$ extended-regime witnesses on $q \in [0.7, 1.3], r \le 8$, $3$ Table~1 checkpoints, and $2$ off-critical $O(t^{5/3})$ checkpoints). Floating-point NumPy routines serve solely as untrusted witness generators; every inequality in the verification path executes in exact rational arithmetic with zero IEEE-754 rounding assumptions and zero external libraries.
+  \item \emph{Proved in Lean~4 (\texttt{leanprover/lean4:v4.35.0}, six checker configurations).} The six targets concern the algebraic block reduction given a right inverse (Theorem~\ref{thm:schur}), the real IVT criterion (Theorem~\ref{thm:real-ivt}), quantitative cubic bounds (Theorem~\ref{thm:cubic-rh}), the minimum-modulus criterion (Theorem~\ref{thm:minmod}), the scalar gap and half-plane bounds (Theorem~\ref{thm:tail-gap}), and selected polynomial identities and inequalities (Table~\ref{tab:lean-map}). The Fourier domains, tail invertibility and verification of the abstract hypotheses for the PDE require additional analysis.
+  \item \emph{Verified by zero-dependency exact-$\Q$ Python stdlib checkers (\texttt{fractions.Fraction} + verified \texttt{math.isqrt} bounds):} The $1{,}920$ blow-up boxes of Part~1 (\texttt{part1\_exact\_q\_proof.py}), the $7{,}691$ two-dimensional affine-center boxes and four global tiling/gluing audits of Part~2 (\texttt{part2\_affine\_verifier.py} and \texttt{part2\_run\_full\_cover.py}), and all $23$ standalone exact-$\Q$ point witnesses (\texttt{certify\_point\_witnesses.py}: $12$ period-doubling transect points, $6$ extended-regime witnesses on $q \in [0.7, 1.3], r \le 8$, $3$ Table~1 checkpoints, and $2$ off-critical $O(t^{5/3})$ checkpoints). Floating-point computations propose witnesses and seed searches for rational bounds. The acceptance inequalities use rational arithmetic, including checks of the proposed bounds.
 \end{enumerate}
 \end{remark}
 
@@ -186,7 +186,7 @@ Parabolic transition $\delta^2 = \tau F^3$ as $(F, \delta) \to (0, 0)$ & Excised
 \section{Closed-Form Desingularized Steady Rolls on \texorpdfstring{$0 < \delta \le 0.10$}{0 < delta <= 0.10}}
 \label{sec:roll-desing}
 
-Substituting~\eqref{eq:roll-series} into the steady equation $u u_x + \partial_x^2(r u - (1 + \partial_x^2)^2 u) = 0$ yields the infinite-dimensional algebraic system $F(a; q, r) = 0$ on $\ell^1_\nu$, where
+Substituting~\eqref{eq:roll-series} into the steady equation $u u_x + \partial_x^2(r u - (1 + \partial_x^2)^2 u) = 0$ yields the infinite-dimensional algebraic system $F(a; q, r) = 0$ for $a\in\ell^1_\nu$, interpreted componentwise, where
 \begin{equation}\label{eq:roll-F}
   F_k(a; q, r) \;=\; \lambda_k(q, r) a_k + \frac{q k}{2} (a * a)_k,
   \qquad \lambda_k(q, r) := q^2 k^2\bigl((q^2 k^2 - 1)^2 - r\bigr),\quad k \ge 1,
@@ -194,9 +194,22 @@ Substituting~\eqref{eq:roll-series} into the steady equation $u u_x + \partial_x
 and $(a * b)_k := \sum_{m \in \Z} \tilde{a}_m \tilde{b}_{k-m}$ uses the odd extension $\tilde{a}_{-m} = -\tilde{a}_m$, $\tilde{a}_0 = 0$.
 By~\cite[Lemma~3.1]{KonevVyazanitsynKnyazev2026}, $\|a * b\|_\nu \le 2 \|a\|_\nu \|b\|_\nu$.
 
+\paragraph{Direction of the bifurcation.}
+For fixed $q$, write $A=a_1$ and $\mu=r-r_c(q)$. At onset
+\[
+  \lambda_k(q,r_c(q))=q^4 k^2(k^2-1)\big((k^2+1)q^2-2\big).
+\]
+Suppose these multipliers are nonzero for $k\ge2$. Divide the tail equations by $\lambda_k(q,r)$. The resulting map is analytic near $(a,\mu)=(0,0)$ since $k/\lambda_k=O(k^{-5})$ uniformly there and convolution is bounded. Its tail derivative is the identity at zero. The implicit function theorem and the quadratic terms give $a_2=-qA^2/\lambda_2(q,r)+O(A^3)$ and $\|a_{\ge3}\|_\nu=O(|A|^3)$. Now $F_1/A$ extends analytically as
+\[
+  -q^2\mu-q a_2+O(A^3)=-q^2\mu+q^2 A^2/\lambda_2(q,r)+O(A^3).
+\]
+The implicit function theorem gives $\mu=A^2/\lambda_2(q,r_c(q))+O(A^3)$. For $q\in[0.9,1.1]$ all tail multipliers are positive at onset. Outside this band, at $q=1/2$ the other candidate neutral index satisfies $k^2=7$, so no integer tail mode is neutral, and $\lambda_2=-9/16$ at onset. This branch is subcritical.
+
+\noindent We now return to $q\in[0.9,1.1]$.
+
 Set $r = r_c(q) + \delta^2$ with $\delta > 0$, so $\lambda_1(q, r) = -q^2 \delta^2$.
 Following~\cite[Lemma~5.1]{KonevVyazanitsynKnyazev2026}, introduce desingularized coordinates $a = S(\delta) x := (\delta x_1, \delta^2 x_2, \delta^2 x_3, \dots) = \delta c(x)$, where $c(x) := (x_1, \delta x_2, \delta x_3, \dots)$.
-Dividing $F_1$ by $\delta^3$ and $F_k$ ($k \ge 2$) by $\delta^2$ yields the equivalent smooth system $G(x; q, \delta) = 0$:
+Dividing $F_1$ by $\delta^3$ and $F_k$ ($k \ge 2$) by $\delta^2$ yields the equivalent componentwise system $G(x; q, \delta) = 0$:
 \begin{equation}\label{eq:roll-G}
   G_1(x) = -q^2 x_1 - q\Bigl(x_1 x_2 + \delta \sum_{m=2}^{\infty} x_m x_{m+1}\Bigr),
   \qquad
@@ -208,13 +221,13 @@ Unlike the piecewise-constant center used for $0 < \delta \le 0.55$ in~\cite{Kon
   \bar{x}(q, \delta) \;:=\; \Bigl(\bar{x}_1,\; -q,\; \frac{3 q^2 \bar{x}_1}{\lambda_3(q, r)} \delta,\; 0,\; 0,\; \dots\Bigr),
   \qquad \bar{x}_1 := \sqrt{\lambda_2(q, r)}.
 \end{equation}
-Paired with the exact block-diagonal approximate inverse
+Use the block-diagonal approximate inverse
 \begin{equation}\label{eq:A-desing}
   A(q, \delta) \;:=\; \operatorname{diag}\Bigl(J_2^{-1},\; \bigl(\lambda_k(q, r)^{-1}\bigr)_{k \ge 3}\Bigr),
   \qquad
-  J_2^{-1} = \begin{pmatrix} \frac{1}{2q^2} & \frac{1}{2q\bar{x}_1} \\ -\frac{1}{q\bar{x}_1} & 0 \end{pmatrix},
+  J_2^{-1} = \begin{pmatrix} \frac{1}{2q^2} & \frac{1}{2q\bar{x}_1} \\ -\frac{1}{q\bar{x}_1} & 0 \end{pmatrix}.
 \end{equation}
-every component of the residual $A G(\bar{x})$ is strictly $O(\delta^2)$ and every entry of $I - A\,DG(\bar{x})$ is strictly $O(\delta)$.
+The composition $AG$ extends to a smooth map on $\ell^1_\nu$ by the bounded tail multipliers $k/\lambda_k$. Every component of the residual $A G(\bar{x})$ is strictly $O(\delta^2)$ and every entry of $I - A\,DG(\bar{x})$ is strictly $O(\delta)$.
 
 \begin{lemma}[Uniform Desingularized Roll Contraction on $0 < \delta \le 0.10$]\label{lem:roll-desing}
 Fix $\nu = \frac{21}{20}$ and $\delta_0 = \frac{1}{10}$.
@@ -250,7 +263,7 @@ The exact-$\Q$ routine \texttt{certify\_lemma\_1\_1} verifies all constants and 
 
 A pivotal structural simplification of~\eqref{eq:bloch} follows immediately from substituting $\hat{u}_{\pm k} = \mp i a_k$ ($k \ge 1$):
 for $n - j = k > 0$, $-i \kappa_n \hat{u}_k = (-i)(-i)\kappa_n a_k = -\kappa_n a_k$, while for $n - j = -k < 0$, $-i \kappa_n \hat{u}_{-k} = (-i)(i)\kappa_n a_k = +\kappa_n a_k$.
-Writing $\tilde{a}$ for the odd extension of $a^*$, the entire infinite-dimensional Bloch operator $L$ on $\ell^1_\nu(\Z)$ is a \emph{purely real} matrix:
+Writing $\tilde{a}$ for the odd extension of $a^*$, the entire infinite-dimensional Bloch operator $L$ with domain $\{p:\sum_n(1+|n|)^6\nu^{|n|}|p_n|<\infty\}$ in $\ell^1_\nu(\Z)$ is a \emph{purely real} matrix:
 \begin{equation}\label{eq:L-real}
   (L p)_n \;=\; g(\kappa_n, r) p_n - \kappa_n (\tilde{a} * p)_n, \qquad n \in \Z.
 \end{equation}
@@ -262,15 +275,15 @@ Decompose $\ell^1_\nu(\Z) = \C^3 \oplus X_{\mathrm{tail}}$, where $\C^3$ indexes
   \qquad L_{\mathrm{tail}} = D_{\mathrm{tail}} + M_{\mathrm{tail}},
   \qquad D_{\mathrm{tail}} = \operatorname{diag}\bigl(g(\kappa_n, r)\bigr)_{|n| \ge 2}.
 \]
-Throughout Part~1 we choose \emph{purely linear} Floquet exponents (free of square roots):
+Part~1 uses two linear choices of Floquet exponent. At $q=1$ either choice is admissible, with the proof for its corresponding half.
 \begin{equation}\label{eq:sigma-choice}
-  \sigma(q, \delta) \;:=\; \begin{cases}
+  \sigma \;=\; \begin{cases}
     \frac{5}{2}\delta + (q - 1), & q \in [1, \frac{11}{10}],\\[2pt]
     \frac{2}{5}\delta + (1 - q), & q \in [\frac{9}{10}, 1].
   \end{cases}
 \end{equation}
 
-\begin{theorem}[Uniform Tail Spectral Gap and Right Half-Plane Resolvent; Lean~4 Verified]\label{thm:tail-gap}
+\begin{theorem}[Uniform Tail Spectral Gap and Right Half-Plane Resolvent (scalar bounds verified in Lean~4)]\label{thm:tail-gap}
 On both onset branches~\eqref{eq:sigma-choice} with $0 < \delta \le \frac{1}{10}$, every integer $|n| \ge 2$ satisfies $|\sigma + n q| \ge \frac{33}{20}$.
 For all $|\kappa| \ge \frac{33}{20}$ and $r \in [0, \frac{1}{4}]$,
 \begin{equation}\label{eq:tail-gap}
@@ -279,23 +292,34 @@ For all $|\kappa| \ge \frac{33}{20}$ and $r \in [0, \frac{1}{4}]$,
   \bigl|g(\kappa, r) - \Lambda\bigr| \;\ge\; -g(\kappa, r) + \RePart(\Lambda) \;\ge\; \frac{739}{100}
 \end{equation}
 for every $\Lambda \in \C$ with $\RePart(\Lambda) \ge 0$.
-Consequently, setting $K_{\mathrm{tail}}(\Lambda) := (D_{\mathrm{tail}} - \Lambda I)^{-1} M_{\mathrm{tail}}$, we have uniformly across the entire closed right half-plane $\RePart(\Lambda) \ge 0$:
+With $\kappa_{\min}=33/20$ and $K_{\mathrm{tail}}(\Lambda) := (D_{\mathrm{tail}} - \Lambda I)^{-1} M_{\mathrm{tail}}$ extended from the tail domain, we have uniformly across the entire closed right half-plane $\RePart(\Lambda) \ge 0$:
 \[
   \|K_{\mathrm{tail}}(\Lambda)\|_{X_{\mathrm{tail}} \to X_{\mathrm{tail}}}
   \;\le\; \frac{\kappa_{\min}}{|g(\kappa_{\min}, r)|} \cdot 2 \|a^*\|_\nu
   \;=:\; \theta_{\mathrm{tail}} \;<\; 1,
 \]
-so $L_{\mathrm{tail}} - \Lambda I = (D_{\mathrm{tail}} - \Lambda I)(I + K_{\mathrm{tail}}(\Lambda))$ is boundedly invertible on $X_{\mathrm{tail}} \subset \ell^1_{21/20}(\Z)$ with holomorphic resolvent $(L_{\mathrm{tail}} - \Lambda I)^{-1}$ on an open neighborhood of $\{\RePart(\Lambda) \ge 0\}$.
+so $L_{\mathrm{tail}} - \Lambda I = (D_{\mathrm{tail}} - \Lambda I)(I + K_{\mathrm{tail}}(\Lambda))$ is invertible from the tail domain onto $X_{\mathrm{tail}}$ with holomorphic resolvent $(L_{\mathrm{tail}} - \Lambda I)^{-1}$ on an open neighborhood of $\{\RePart(\Lambda) \ge 0\}$.
 \end{theorem}
 
-The algebraic gap and half-plane inequality~\eqref{eq:tail-gap} are proved in Lean~4 as \texttt{Nikolaevskiy\allowbreak Instability.\allowbreak nikolaevskiy\_tail\_spectral\_gap}; the Neumann-series invertibility follows immediately from $\theta_{\mathrm{tail}} \le 0.41 < 1$ on $0 < \delta \le \frac{1}{10}$.
+\begin{proof}
+Lean~4 proves the frequency bound and~\eqref{eq:tail-gap}. For the operator argument let $X_j$ denote the tail space with weight $(1+|n|)^j\nu^{|n|}$, so $X_0=X_{\mathrm{tail}}$. Write $D=D_{\mathrm{tail}}$, $M=M_{\mathrm{tail}}$ and $Q=(D-\Lambda I)^{-1}$. The gap and sixth-order growth give an isomorphism $Q:X_0\to X_6$. The odd roll has five additional polynomial weights by~\eqref{eq:roll-F}, since $k/\lambda_k=O(k^{-5})$ on its tail. Submultiplicativity of the weights and~\eqref{eq:L-real} give $M:X_1\to X_0$, $C:\C^3\to X_0$ and $B:X_0\to\C^3$ bounded.
+After convolution the multiplier $-\kappa_n/(g(\kappa_n,r)-\Lambda)$ is $O(|n|^{-5})$, so $K=QM$ extends to a bounded map $X_0\to X_5$. Its $X_0$ norm satisfies the displayed estimate since $\kappa/|g(\kappa,r)|$ decreases for $\kappa\ge33/20$. Indeed $\bar x_1\le 8.45$ and $\lambda_3>280$, so Lemma~\ref{lem:roll-desing}(ii) gives $\|a^*\|_\nu<0.91$ and $\theta_{\mathrm{tail}}\le 2(0.91)(1.65)/7.39<0.41$.
 
-\begin{theorem}[Exact Infinite-Dimensional $3 \times 3$ Schur-Complement Reduction; Lean~4 Verified]\label{thm:schur}
+For $f\in X_0$, Neumann inversion gives $w=(I+K)^{-1}Qf$ in $X_0$. Then $w=Qf-Kw\in X_5$, so $Mw\in X_0$ and $w=Q(f-Mw)\in X_6$. Thus $w$ solves the original tail equation uniquely. Inversion of bounded isomorphisms $X_6\to X_0$ is holomorphic locally, giving the asserted resolvent.
+\end{proof}
+
+\begin{theorem}[Exact Infinite-Dimensional $3 \times 3$ Schur-Complement Reduction (block algebra verified in Lean~4)]\label{thm:schur}
 Let $S(\Lambda) := L_{\mathrm{crit}} - B(L_{\mathrm{tail}} - \Lambda I)^{-1} C \in \C^{3 \times 3}$ for $\RePart(\Lambda) \ge 0$.
 If $\Lambda \in \C$ with $\RePart(\Lambda) \ge 0$ satisfies $h(\Lambda) := \det(\Lambda I_3 - S(\Lambda)) = 0$, then there exists $v_{\mathrm{crit}} \in \C^3 \setminus \{0\}$ such that $p := (v_{\mathrm{crit}}, -(L_{\mathrm{tail}} - \Lambda I)^{-1} C v_{\mathrm{crit}}) \in \ell^1_{21/20}(\Z) \setminus \{0\}$ solves the exact infinite-dimensional Bloch eigenvalue equation $(L - \Lambda I) p = 0$.
 \end{theorem}
 
-Theorem~\ref{thm:schur} is formally verified in complete generality over arbitrary complex vector spaces in Lean~4 as \texttt{NikolaevskiyInstability.schur\_complement\_eigenvector}.
+\begin{proof}
+The Lean~4 lemma \texttt{schur\_complement\_eigenvector} assumes a total endomorphism on the tail space and a right inverse for its shift. The diagonal $D$ alone is unbounded on $X_0$. At fixed $\Lambda$, multiply the tail row by $Q$ and use the lemma on $X_0$ with
+\[
+  L'_{\mathrm{tail}}=\Lambda I+I+K,\qquad C'=QC,\qquad R'=(I+K)^{-1}.
+\]
+Keep $L_{\mathrm{crit}}$ and $B$ unchanged. Then $(L'_{\mathrm{tail}}-\Lambda I)R'=I$ and $R'C'=(L_{\mathrm{tail}}-\Lambda I)^{-1}C$, so the Schur matrix is unchanged. The tail component returned by the lemma equals $-R'C'v_{\mathrm{crit}}$ by invertibility. It lies in $X_6$ by the preceding proof, so the vector solves the original Bloch equations.
+\end{proof}
 
 \subsection{Even/odd rational similarity and the \texorpdfstring{$O(t^5)$}{O(t\^{}5)} off-critical resonance}
 \label{subsec:even-odd}
@@ -321,7 +345,7 @@ eliminates both cancellation loss and all square roots simultaneously.
 \begin{proposition}[Exact Even/Odd Cancellation and Off-Critical Resonance]\label{prop:even-odd}
 Set $M_{\mathrm{model}} := D_{a_1}^{-1} P^{-1} S_{\mathrm{model}} P D_{a_1}$. Then:
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
-  \item Every entry of $M_{\mathrm{model}}$ is a pure rational function of $(q, \delta, \sigma)$ with zero square roots, and $(M_{\mathrm{model}})_{1, 0} \equiv 0$ identically (verified in Lean~4).
+  \item Every entry of $M_{\mathrm{model}}$ is a pure rational function of $(q, \delta, \sigma)$ with zero square roots, and $(M_{\mathrm{model}})_{1, 0} \equiv 0$ identically (Lean~4 verifies the zero before diagonal scaling).
   \item Writing $q = 1 + \varepsilon = 1 + \hat{\varepsilon} t$, $\delta = \hat{\delta} t$, $\sigma = \hat{\sigma} t$, every entry of $M_{\mathrm{model}}$ factors explicitly as $O(t^2)$ except $(M_{\mathrm{model}})_{0,1} = -q \hat{\delta} t$ and $(M_{\mathrm{model}})_{1,0} = 0$.
   \item The $(2, 0)$ entry factors algebraically as $(M_{\mathrm{model}})_{2, 0} = t^2 \hat{\varepsilon}\,\Phi_5 + t^3 \Psi_{20}$, where
   \[
@@ -333,15 +357,20 @@ Set $M_{\mathrm{model}} := D_{a_1}^{-1} P^{-1} S_{\mathrm{model}} P D_{a_1}$. Th
   \end{equation}
 \end{enumerate}
 \end{proposition}
-
-Notice the remarkable sign structure of~\eqref{eq:det-t5}: the $O(t^5)$ term has the exact favorable sign on \emph{both} halves of the onset neighborhood---positive on the right half ($\varepsilon > 0$), pushing $\det(S(0)) \to +\infty \cdot (\delta^2 + \varepsilon^2)^3$, and negative on the left half ($\varepsilon < 0$), pushing the Routh--Hurwitz functional $c_2 c_1 - c_0 \to -\infty \cdot (\delta^2 + \varepsilon^2)^3$.
+For the exact Schur matrix set
+\[
+  M(\Lambda):=D_{a_1}^{-1}P^{-1}S(\Lambda)P D_{a_1},\qquad
+  p_0(z):=\det(zI_3-S(0))=z^3+c_2z^2+c_1z+c_0.
+\]
+In particular $c_0=-\det S(0)$.
+The fifth-order term in~\eqref{eq:det-t5} has the sign of $\varepsilon$ for $\delta,\sigma>0$. Along rays with $\delta$ and $|\varepsilon|$ both comparable to $t\to0^+$, $\det S(0)/(\delta^2+\varepsilon^2)^3$ diverges to $+\infty$ on the right and $(c_2 c_1-c_0)/(\delta^2+\varepsilon^2)^3$ to $-\infty$ on the left. The sign alone does not imply divergence. For $\delta=t^2$, $\varepsilon=\pm t$ we have $\sigma=t+O(t^2)$, $a_1^*=6t^2+O(t^3)$ and $a_2^*=O(t^4)$. The tail correction is $O(t^4)$ since $B,C=O(t^2)$. After moving the zero mode last, $S(0)/t^2$ tends to an upper triangular matrix with diagonal entries $4,-12,-1$ up to permutation. Thus the two respective limits are $48$ and $-312$.
 Along off-critical rays $\delta \sim |\varepsilon| \sim t \to 0^+$, writing $\mu := \delta^2 + \varepsilon^2$, the cubic $\Lambda^3 \approx \pm 576\,\delta^2 |\varepsilon| \sigma^2 \sim \pm t^5$ yields unstable eigenvalues $\RePart(\Lambda^*) = \Theta(t^{5/3}) \gg \mu$. This is independently certified by our standalone exact-$\Q$ point verifier (\texttt{certify\_point\_witnesses.py}) at $(q, \delta) = (1.001, 10^{-3})$ and $(0.999, 10^{-3})$ ($\mu = 2 \times 10^{-6}$), yielding $\RePart(\Lambda^*)/\mu \ge 78.21$ (real) and $\RePart(\Lambda^*)/\mu \ge 22.66$ (complex pair), respectively.
 
 \section{Elementary Instability Criteria and Zero-Gap Closure on \texorpdfstring{$0 < \delta \le 0.10$}{0 < delta <= 0.10}}
 \label{sec:part1-proof}
 
 Because $L$ is real, $S(\Lambda)$ is real for real $\Lambda \ge 0$ and holomorphic on $\{\RePart(\Lambda) \ge 0\}$.
-We establish instability across the entire onset strip using three completely elementary criteria---avoiding contour integration, winding numbers, and Rouch\'e's theorem---all formally proved in Lean~4.
+We establish instability across the entire onset strip using three completely elementary criteria---avoiding contour integration, winding numbers, and Rouch\'e's theorem---with the bounds specified below proved in Lean~4.
 
 \begin{theorem}[1D Real IVT Instability Criterion; Lean~4 Verified]\label{thm:real-ivt}
 Let $S : [x_0, \infty) \to \R^{3 \times 3}$ ($x_0 \ge 0$) be entrywise continuous and uniformly bounded ($\sup_{t \ge x_0, i, j} |S(t)_{ij}| \le M$).
@@ -352,10 +381,10 @@ If $\det(x_0 I_3 - S(x_0)) < 0$ (in particular, $\det(S(0)) > 0$ when $x_0 = 0$)
 Set $f(t) := \det(t I_3 - S(t))$. At $T := x_0 + 6M + 2 > x_0$, each diagonal factor obeys $T - S(T)_{ii} \ge 5M + 2$, while off-diagonal products obey $|S_{ij} S_{kl}| \le M^2$ and $|S_{ij} S_{kl} S_{mn}| \le M^3$, giving $f(T) > 0$. By the intermediate value theorem on $[x_0, T]$, $f(\Lambda^*) = 0$ for some $\Lambda^* \in (x_0, T)$.
 \end{proof}
 
-On the left half ($q \in [\frac{9}{10}, 1]$), as $\tau := \delta^2 / F^3$ ($F := 1 - q$) increases from $0$ to $\infty$, the spectrum of $S(0)$ transitions from one positive and two negative real eigenvalues ($c_0 < 0$) across a $c_0 = 0$ crossing to two positive real eigenvalues, merges at an exact double real root ($\beta^2 = 4\gamma$), and splits into a complex conjugate pair in the open right half-plane.
-The following two theorems handle all three regimes---including the exact double root---uniformly without contour integration.
+On the left with $q<1$, set $F=1-q$ and $\tau=\delta^2/F^3$. Depending on the box, one can detect a real unstable root by a sign change or use a disk about a root of the frozen cubic. The latter argument also accommodates a double positive root. At $q=1$ the left choice uses $\sigma=2\delta/5$ directly.
+The following bounds require no prescribed order or number of spectral transitions.
 
-\begin{theorem}[Quantitative Cubic Routh--Hurwitz Lower Bound; Lean~4 Verified]\label{thm:cubic-rh}
+\begin{theorem}[Quantitative Cubic Routh--Hurwitz Lower Bound (see the Lean~4 scope below)]\label{thm:cubic-rh}
 Let $p_0(z) = z^3 + c_2 z^2 + c_1 z + c_0 \in \R[z]$ satisfy $c_2 > 0$ and $c_0 - c_2 c_1 > 0$, and let $\eta > 0$ satisfy
 \begin{equation}\label{eq:eta-cond}
   2 \eta \bigl((c_2 + 2\eta)^2 + \max(c_1, 0)\bigr) \;\le\; c_0 - c_2 c_1.
@@ -377,6 +406,8 @@ In Type~II ($b^2 \ge 4c$, sorted real roots $r_0 \ge r_1 \ge r_2$), $c_0 - c_2 c
 Choosing $\rho = \frac{2}{3}\RePart(z_0)$ when $|z_0 - z_1| \le \frac{1}{2}\RePart(z_0)$ (or $|v| \ge u$) and $\rho = \frac{1}{3}\RePart(z_0)$ otherwise ensures $|z - z_1| \ge \frac{1}{6}\RePart(z_0)$ (and $\ge \frac{4}{3}|v|$ when $|v| \ge u$) by the reverse triangle inequality, yielding~\eqref{eq:cubic-lb}--\eqref{eq:cubic-lb-c1pos}.
 \end{proof}
 
+The exported Lean~4 statement gives a radius $0<\rho\le 2\RePart(z_0)/3$ and the stated lower bounds, with a lower bound on $v^2$ for $c_1\ge0$. The discrete radius choices and Vieta equality above explain the construction.
+
 \begin{theorem}[Minimum Modulus Principle Complex Instability Criterion; Lean~4 Verified]\label{thm:minmod}
 Let $h : \C \to \C$ be holomorphic on the open ball $B(z_0, \rho)$ and continuous on $\bar{B}(z_0, \rho)$ with $0 < \rho < \RePart(z_0)$, let $p_0(z_0) = 0$, and suppose $L > 0$ satisfies $|p_0(z)| \ge L$ on $|z - z_0| = \rho$ and $2 |h(z) - p_0(z)| < L$ on $|z - z_0| \le \rho$.
 Then there exists $\Lambda^* \in \bar{B}(z_0, \rho)$ (hence $\RePart(\Lambda^*) \ge \RePart(z_0) - \rho > 0$) such that $h(\Lambda^*) = 0$.
@@ -393,13 +424,17 @@ Yet at the center $z_0$, $|h(z_0)| = |h(z_0) - p_0(z_0)| < L/2$, so $|g(z_0)| > 
 \label{subsec:five-charts}
 
 Using the exact resolvent identities $L_{\mathrm{tail}}^{-1} - D_{\mathrm{tail}}^{-1} = -K_0 D_{\mathrm{tail}}^{-1} + (I + K_0)^{-1} K_0^2 D_{\mathrm{tail}}^{-1}$ (where $(K_0)_{\pm 2, \pm 2} = 0$ because $\tilde{a}_0 = 0$) and $S(\Lambda) - S(0) = -\Lambda B(L_{\mathrm{tail}} - \Lambda I)^{-1} L_{\mathrm{tail}}^{-1} C$, together with exact diagonal splitting of the $\pm 2$ leading resolvent contribution under $P^{-1}(\cdot)P$, we obtain explicit entrywise upper bounds $|\Delta M_0| \le E_0$ and $|M(\Lambda) - M(0)| \le |\Lambda|\,V$ with exact powers of the blow-up radius $t$.
-Crucially, writing $c_0 - c_2 c_1 =: t^6 W$ with $W = \frac{A_{c_0}}{t} + B_{c_0} - \hat{c}_2 \hat{c}_1 \ge W_{\mathrm{lo}} > 0$ on boxes touching $t = 0$:
+The real IVT handles both right charts via $\det S(0)>0$, and part of L-B12 via $h(0)<0$ or $h(\alpha t^2)<0$ for some $\alpha>0$. On the remaining active boxes the verifier uses the minimum-modulus argument. Only on this branch do we require
+\[
+  W=\frac{c_0-c_2c_1}{t^6}=-\frac{A_{\mathrm{det}}}{t}-B_{\mathrm{det}}-\hat c_2\hat c_1\ge W_{\mathrm{lo}}>0,
+\]
+where $\det S(0)=t^5 A_{\mathrm{det}}+t^6 B_{\mathrm{det}}$ includes the error bounds, $c_2=t^2\hat c_2$, $c_1=t^4\hat c_1$ and $t>0$. On the right, for example, $\delta=t$, $\varepsilon=t/2$ gives $A_{\mathrm{det}}\to2592$ and hence $W\to-\infty$. On the minimum-modulus branch we use the following estimates.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt]
-  \item Theorem~\ref{thm:cubic-rh} yields $\RePart(z_0) \ge \gamma\,t^2 W^{1/3}$, $|z_0| \le \beta\,t^2 W^{1/3}$, and boundary lower bound $L \ge c_{\mathrm{lb}}\,t^6 W$ for explicit rational constants $\gamma, \beta, c_{\mathrm{lb}} > 0$ uniform in $W \in [W_{\mathrm{lo}}, \infty)$;
-  \item Every permutation of $\det(z I_3 - M(z)) - \det(z I_3 - M(0))$ grows at most as $|z|^3 \cdot O(t^2) = O(t^8 W)$, yielding $\sup_{|z - z_0| \le \rho} |h(z) - p_0(z)| \le C_{\mathrm{dh}}\,t^8 W$.
+  \item Theorem~\ref{thm:cubic-rh} together with the box estimates in \texttt{\_certify\_branch\_c} yields $\RePart(z_0) \ge \gamma\,t^2 W^{1/3}$, $|z_0| \le \beta\,t^2 W^{1/3}$, and boundary lower bound $L \ge c_{\mathrm{lb}}\,t^6 W$ for explicit rational constants $\gamma, \beta, c_{\mathrm{lb}} > 0$ uniform in $W \in [W_{\mathrm{lo}}, \infty)$;
+  \item On $|z-z_0|\le\rho$, the routine \texttt{bound\_dh\_scaled} expands each permutation in $\det(z I_3 - M(z)) - \det(z I_3 - M(0))$. Using the entrywise estimates and $|z|\le(5/3)\beta t^2 W^{1/3}$ gives $\sup_{|z-z_0|\le\rho}|h(z)-p_0(z)|\le C_{\mathrm{dh}}\,t^8 W$.
 \end{itemize}
-The unbounded factor $W$ cancels identically: $2\,|h - p_0| / L \le (2 C_{\mathrm{dh}} / c_{\mathrm{lb}})\,t_{\mathrm{hi}}^2 < 1$ uniformly down to $t \to 0^+$ across all five exhaustive blow-up charts (Table~\ref{tab:part1-charts}).
-On left-half Type~I boxes where $c_1 < 0$ yet $p_0(x) > 0$ on $[0, \infty)$ (ruling out Type~II), the verifier also invokes the direct Type~I sharpenings of Theorem~\ref{thm:cubic-rh} following from $|z - r| \ge c_2 + 2u$: $|p_0(z)| \ge \frac{4}{9} u v (c_2 + 2u)$ on $\rho = \frac{2}{3} u$ whenever $2 v \ge u$, and $|p_0(z)| \ge \frac{1}{18} u^2 (c_2 + 2u)$ universally.
+The potentially unbounded factor $W$ cancels, giving $2\,|h-p_0|/L\le (2 C_{\mathrm{dh}}/c_{\mathrm{lb}})\,t_{\mathrm{hi}}^2<1$ on these boxes. Table~\ref{tab:part1-charts} gives the split by chart.
+On left-half Type~I boxes where $c_1 < 0$ yet $p_0(x) > 0$ on $[0, \infty)$ (ruling out Type~II), the verifier also invokes the direct Type~I sharpenings of Theorem~\ref{thm:cubic-rh} following from $|z - r| \ge c_2 + 2u$: $|p_0(z)| \ge \frac{4}{9} u v (c_2 + 2u)$ on $\rho = \frac{2}{3} u$ whenever $2 v \ge u$, and $|p_0(z)| \ge \frac{1}{18} u^2 (c_2 + 2u)$ with the radius selected as in the proof of Theorem~\ref{thm:cubic-rh}.
 
 \begin{table}[t]
 \centering
@@ -438,10 +473,15 @@ To bridge from the analytic boundary $r = r_c(q) + \frac{1}{100}$ ($\delta = \fr
 On each two-dimensional box $B = [q_0, q_1] \times [r_0, r_1]$:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
   \item \emph{Affine roll contraction (\texttt{verify\_roll\_box\_affine\_q}).} An untrusted float Newton solver proposes dyadic affine centers $\bar{a}(u, v) = a_0 + u a_q + v a_r \in \Q^N$ ($N = 10$) and an affine approximate inverse $A_N(u, v) = A_0 + u A_q + v A_r \in \Q^{N \times N}$ obtained by implicit differentiation ($a_q = -A_0 \partial_q F_N$, $A_q = -A_0 (\partial_q DF_N) A_0$, and similarly in $r$). Because both $0$th- and $1$st-order terms of $A_N F_N$ and $I_N - A_N DF_N$ cancel inside \texttt{QJet2}, both $Y_0$ and $Z_0$ scale as $O(h^2)$, enabling certified boxes across the entire strip including near $\delta = 0.10$. The exact-$\Q$ verifier certifies $P(r_0) < 0$, $P(r_1) < 0$, and nontriviality $\min_B \bar{a}_1 - r_0/\nu > 0$ in $\ell^1_{21/20}$.
-  \item \emph{Real and complex affine Bloch certification (\texttt{verify\_bloch\_box\_affine\_q}).} Whenever period-doubling ($\sigma = q/2$) yields a real eigenvalue $\Lambda \ge 0.030$, we certify the Bloch eigenpair $(\bar{\Lambda}(u, v), \bar{p}(u, v))$ ($M \in \{6, 8\}$) in \emph{purely real} exact-$\Q$ arithmetic (exploiting~\eqref{eq:L-real} for a $4\times$ speedup and directly certifying a strictly real positive eigenvalue $\Lambda^* > 0$). Elsewhere we select a fixed rational $\sigma \in (0, q_0/2]$ and certify the complex eigenpair over $\Q[i]$ uniformly over $(q, r) \in B$ and all rolls $a^* \in \bar{B}_{r_0^{\mathrm{roll}}}(\bar{a})$, proving $\RePart(\Lambda^*) \ge \min_B \RePart(\bar{\Lambda}) - r_0^{\mathrm{Bloch}} > 0$ and $p_{n_*}^* \ne 0$.
+  \item \emph{Real and complex affine Bloch certification (\texttt{verify\_bloch\_box\_affine\_q}).} By default the generator tests $\sigma=q/2$ at the box center using a finite floating-point matrix ($M\in\{6,8\}$). It selects this mode if the eigenvalue returned with largest real part has real part at least $0.030$ and imaginary part of magnitude below $10^{-8}$. Otherwise it scores fixed candidates $\sigma=k/20$ with $1\le k\le 10$ and $\sigma\le q_0/2$. The threshold guides the search and gives no exclusion of competing modes. Both searches can yield real witnesses. The exact verifier uses $\Q$ for real witnesses and $\Q[i]$ for complex witnesses. For the selected exponent it verifies $\RePart(\Lambda^*) \ge \min_B \RePart(\bar{\Lambda}) - r_0^{\mathrm{Bloch}} > 0$ and $p_{n_*}^* \ne 0$ throughout $B$ for all rolls in $\bar{B}_{r_0^{\mathrm{roll}}}(\bar{a})$.
 \end{enumerate}
 
-Partitioning $[\frac{9}{10}, \frac{11}{10}]$ into $40$ uniform strips of width $\Delta q = \frac{1}{200}$ with lower boundary $r_{\mathrm{bot}}(q_0, q_1) \le \min_{[q_0, q_1]} r_c(q) + \frac{1}{100}$ (strictly overlapping Part~1 while remaining bounded above $\max_{[q_0, q_1]} r_c(q) + \frac{1}{500}$), adaptive exact-$\Q$ subdivision certified \textbf{7,691 two-dimensional boxes} ($3{,}160$ real period-doubling $\sigma = q/2$, $49$ other real sideband, and $4{,}482$ oscillatory complex Hopf--Bloch), certifying $\RePart(\Lambda^*) > 0$ everywhere on $\mathcal{R}_2$ (minimum certified lower bound $\ge 2.04 \times 10^{-5}$, maximum $\ge 0.56538$).
+We partition $[\frac{9}{10},\frac{11}{10}]$ into $40$ strips of width $\Delta q=1/200$. Each strip meets Part~1 since
+\[
+  \max_{[q_0,q_1]} r_c(q)+\frac{1}{500}<r_{\mathrm{bot}}(q_0,q_1)
+  \le\min_{[q_0,q_1]} r_c(q)+\frac{1}{100}.
+\]
+Only the two strips adjacent to $q=1$ attain the upper bound. Adaptive exact-$\Q$ subdivision certified \textbf{7,691 two-dimensional boxes} ($3{,}160$ real period-doubling $\sigma = q/2$, $49$ other real sideband, and $4{,}482$ oscillatory complex Hopf--Bloch), certifying $\RePart(\Lambda^*) > 0$ everywhere on $\mathcal{R}_2$ (minimum certified lower bound $\ge 2.04 \times 10^{-5}$, maximum $\ge 0.56538$).
 
 Four independent exact-$\Q$ global audits then verified global continuity and cross-checked the branch across all of $\mathcal{D}_{\le 0.25}$:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
@@ -470,7 +510,7 @@ Table~\ref{tab:pd-transect} records twelve exact-$\Q$ certified period-doubling 
 \toprule
 \multicolumn{5}{c}{\textbf{Re-Entrant Period-Doubling ($\sigma = q/2$, all strictly real)}} & \multicolumn{5}{c}{\textbf{Extended Regime, Table~1, \& Off-Critical Checkpoints}} \\
 \cmidrule(r{1.5em}){1-5} \cmidrule{6-10}
-$q$ & $r$ & $a_1^*$ & $\Lambda^* \ge$ & $r_0^{\mathrm{Bloch}} \le$ & $q$ & $r$ & $\sigma$ & $\RePart(\Lambda^*) \ge$ & Type \\
+$q$ & $r$ & $a_1^*$ (approx.) & $\Lambda^* \ge$ & $r_0^{\mathrm{Bloch}} \le$ & $q$ & $r$ & $\sigma$ & $\RePart(\Lambda^*) \ge$ & Type \\
 \midrule
 $1.00$ & $0.0032$ & $0.33935$ & $0.005290$ & $5.8 \times 10^{-16}$ & $0.70$ & $0.50$ & $0.350$ & $0.400408$ & real PD \\
 $1.00$ & $0.0040$ & $0.37939$ & $0.019486$ & $2.0 \times 10^{-15}$ & $0.80$ & $0.50$ & $0.400$ & $0.414552$ & complex \\
@@ -483,8 +523,8 @@ $1.00$ & $0.0800$ & $1.68985$ & $0.115875$ & $5.4 \times 10^{-16}$ & $1.00$ & $0
 $1.00$ & $0.1050$ & $1.93338$ & $0.026635$ & $1.8 \times 10^{-15}$ & $1.00$ & $1.00$ & $0.2875$ & $0.595374$ & complex \\
 $0.95$ & $0.0350$ & $0.78982$ & $0.052005$ & $1.6 \times 10^{-15}$ & $1.00$ & $4.00$ & $0.5000$ & $4.489324$ & complex \\
 $1.05$ & $0.0750$ & $1.81295$ & $0.347973$ & $2.2 \times 10^{-15}$ & \multicolumn{5}{l}{\emph{Off-critical $O(t^{5/3})$ checkpoints ($\delta = 10^{-3},\; \mu := \delta^2 + \varepsilon^2 = 2 \times 10^{-6}$):}} \\
-$1.10$ & $0.1400$ & $2.60413$ & $0.594548$ & $3.7 \times 10^{-15}$ & $1.001$ & $5.004 \times 10^{-6}$ & $0.0035$ & $0.000156$ & real ($\ge 78.21\mu$) \\
-\multicolumn{5}{c}{} & $0.999$ & $4.996 \times 10^{-6}$ & $0.0014$ & $0.000045$ & cpx ($\ge 22.66\mu$) \\
+$1.10$ & $0.1400$ & $2.60413$ & $0.594548$ & $3.7 \times 10^{-15}$ & $1.001$ & $5.004001 \times 10^{-6}$ & $0.0035$ & $0.000156$ & real ($\ge 78.21\mu$) \\
+\multicolumn{5}{c}{} & $0.999$ & $4.996001 \times 10^{-6}$ & $0.0014$ & $0.000045$ & cpx ($\ge 22.66\mu$) \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -492,8 +532,8 @@ $1.10$ & $0.1400$ & $2.60413$ & $0.594548$ & $3.7 \times 10^{-15}$ & $1.001$ & $
 \section{Formal Verification and Reproducible Artifacts}
 \label{sec:verification}
 
-The analytic core of Part~1 is formalized in Lean~4 (\texttt{leanprover/\allowbreak lean4:v4.35.0}, Mathlib commit \texttt{56a005855ea1}) inside the self-contained workspace \texttt{lean/} ($822$ lines across five root-closure proof modules plus $155$ lines in \texttt{Challenge.lean}).
-All six target declarations in \texttt{Challenge.lean} compile without \texttt{sorry}, depend exclusively on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, and pass \texttt{lake comparator --paranoid} with exit code~$0$ (\texttt{"Your solution is okay!"}) across all six bundled checkers: \texttt{nanoda}, \texttt{lean-default}, \texttt{leanchecker-paranoid}, \texttt{lean4lean} ($46{,}247$ declarations), \texttt{con-leche} ($46{,}250$ declarations, \texttt{--verified}), and \texttt{con-ron} ($46{,}250$ declarations, \texttt{--verified}).
+Six supporting results for Part~1 are formalized in Lean~4 (\texttt{leanprover/\allowbreak lean4:v4.35.0}, Mathlib commit \texttt{56a005855ea1}) inside the self-contained workspace \texttt{lean/} ($822$ lines across five root-closure proof modules plus $155$ lines in \texttt{Challenge.lean}).
+The solutions in \texttt{src/Main.lean} to the six specifications in \texttt{Challenge.lean} compile without \texttt{sorry}, depend exclusively on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, and pass \texttt{lake comparator --paranoid} with exit code~$0$ (\texttt{"Your solution is okay!"}) with six checker configurations, including two builds of the Lean checker. The configurations are \texttt{nanoda} (invoked twice), \texttt{lean-default}, \texttt{leanchecker-paranoid}, \texttt{lean4lean} ($46{,}247$ declarations), \texttt{con-leche} ($46{,}250$ declarations, \texttt{--verified}), and \texttt{con-ron} ($46{,}250$ declarations, \texttt{--verified}).
 
 \begin{table}[t]
 \centering
@@ -506,11 +546,11 @@ All six target declarations in \texttt{Challenge.lean} compile without \texttt{s
 \toprule
 \textbf{Paper Result} & \textbf{Lean~4 Declaration (in \texttt{Challenge.lean} / \texttt{Main.lean})} & \textbf{Proof Module} & \textbf{Lines} \\
 \midrule
-Theorem~\ref{thm:schur} & \texttt{NikolaevskiyInstability.schur\_complement\_eigenvector} & \texttt{Lemmas.SchurIVT} & $175$ \\
+Theorem~\ref{thm:schur} (block algebra) & \texttt{NikolaevskiyInstability.schur\_complement\_eigenvector} & \texttt{Lemmas.SchurIVT} & $175$ \\
 Theorem~\ref{thm:real-ivt} & \texttt{NikolaevskiyInstability.real\_ivt\_instability} & \texttt{Lemmas.SchurIVT} & (shared) \\
 Theorem~\ref{thm:minmod} & \texttt{NikolaevskiyInstability.minimum\_modulus\_zero\_existence} & \texttt{Lemmas.SchurIVT} & (shared) \\
-Theorem~\ref{thm:cubic-rh} & \texttt{NikolaevskiyInstability.cubic\_routh\_hurwitz\_quantitative} & \texttt{Lemmas.CubicRH} & $382$ \\
-Theorem~\ref{thm:tail-gap} & \texttt{NikolaevskiyInstability.nikolaevskiy\_tail\_spectral\_gap} & \texttt{Lemmas.Asymptotics} & $121$ \\
+Theorem~\ref{thm:cubic-rh} (bounds) & \texttt{NikolaevskiyInstability.cubic\_routh\_hurwitz\_quantitative} & \texttt{Lemmas.CubicRH} & $382$ \\
+Theorem~\ref{thm:tail-gap} (scalar bounds) & \texttt{NikolaevskiyInstability.nikolaevskiy\_tail\_spectral\_gap} & \texttt{Lemmas.Asymptotics} & $121$ \\
 Prop.~\ref{prop:even-odd} \& Lem.~\ref{lem:roll-desing}\textsuperscript{$\dagger$} & \texttt{NikolaevskiyInstability.nikolaevskiy\_asymptotic\_invariants} & \texttt{Lemmas.Asymptotics} & (shared) \\
 Frozen definitions & \texttt{dispSymbol}, \texttt{evenOddP}, \texttt{evenOddPInv}, \texttt{schurModel}, \texttt{realCubic} & \texttt{Lemmas.Defs} & $35$ \\
 \bottomrule
@@ -553,7 +593,7 @@ The frozen Lean specification, verified proof entry point, exact-$\Q$ verifiers,
 
 {\raggedright
 \smallskip\noindent\textbf{Independent replay.}
-Every verification kernel executes in exact rational arithmetic using only the Python~3.9+ standard library (\texttt{fractions}, \texttt{math}, \texttt{json}; run with assertions enabled, without \texttt{-O}): \texttt{python3 src/part1\_exact\_q\_proof.py} replays all $1{,}920$ Part~1 blow-up boxes in $\approx 19\,\mathrm{s}$ on a single core; \texttt{python3 src/part2\_run\_full\_cover.py} and \texttt{python3 src/certify\_point\_witnesses.py} (which use NumPy strictly for untrusted floating-point witness generation while verifying every bound through pure stdlib exact-$\Q$ checkers) replay all $7{,}691$ Part~2 boxes, four global audits, and all $23$ Table~\ref{tab:pd-transect} point witnesses; and \texttt{cd lean \&\& lake exe cache get \&\& lake build} followed by \texttt{lake comparator --paranoid} replays the complete six-kernel Lean~4 verification.
+The Python acceptance tests check rational bounds with the Python~3.9+ standard library (\texttt{fractions}, \texttt{math}, \texttt{json}; run with assertions enabled, without \texttt{-O}): \texttt{python3 src/part1\_exact\_q\_proof.py} replays all $1{,}920$ Part~1 blow-up boxes in $\approx 19\,\mathrm{s}$ on a single core; \texttt{python3 src/part2\_run\_full\_cover.py} and \texttt{python3 src/certify\_point\_witnesses.py} (which use NumPy strictly for untrusted floating-point witness generation while verifying every bound through pure stdlib exact-$\Q$ checkers) replay all $7{,}691$ Part~2 boxes, four global audits, and all $23$ Table~\ref{tab:pd-transect} point witnesses; and \texttt{cd lean \&\& lake exe cache get \&\& lake build} followed by \texttt{lake comparator --paranoid} replays the Lean~4 verification under all six configurations.
 \par}
 
 {\raggedright
