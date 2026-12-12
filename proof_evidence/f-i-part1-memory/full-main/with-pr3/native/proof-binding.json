@@ -1,0 +1,67 @@
+{
+  "comparison": "Constructor-sensitive SHA-256 expression DAGs, modulo display names of local binders; constant references retain their qualified names and universe arguments.",
+  "declaration_prefix": "_private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.",
+  "focused_archive_sha256": "5b6b6044fd86c6f922e523c40cd37fd279f6d78c3b2a23473f05420a5dbd45a0",
+  "combined_archive_sha256": "e24aa0489eaafae846bcf95a36cfea67c6b0a2b892abc80e83d49d470c3ede59",
+  "raw_sha256": {
+    "original": "3051b4bf1e59423666635bc88fb54605a146d33497b5914204b0a727c1b0ca23",
+    "pr3": "1d15067813dafee25c2a59dd01b980062695471e0beb951c7203d7b9099479de",
+    "combined": "4c8445c46d5fe08c7befd540ab5f8df3b2abdacac17e87f747660d9f6d41a4cd"
+  },
+  "theorems": {
+    "original": {
+      "small": {
+        "level_parameter_name_sha256": [],
+        "type_sha256": "1aacc8eac61bfe0d494eafe97a85d99f057468901bd0f4cc7bcebcc29e819ced",
+        "proof_value_sha256": "5f60f9927e04875e9de8309c0d1356aa56c5a403a92caf1d3d6baa0838489885",
+        "proof_including_binder_names_sha256": "007d7c4e319fe2c678742b17238635fa91865fe71a96db1a71d34282e157f565"
+      },
+      "val_enrich": {
+        "level_parameter_name_sha256": [],
+        "type_sha256": "d5c69fd7b181f8f3ec9ef848dc7b32a13696addd36632ca466e34587c703102c",
+        "proof_value_sha256": "2fac6904ee31db6180a1e9a3d5bfd57807b99b6c689aa69b55e0b90227c2819c",
+        "proof_including_binder_names_sha256": "9804e60b7f885d20a24aff2c3f4730ce526ce298810da627dc66a63f8b7ba767"
+      }
+    },
+    "pr3": {
+      "enrich_cons": {
+        "level_parameter_name_sha256": [],
+        "type_sha256": "ae4295c25aa59dd631122cb647eb60aff0b9b45a7dc8b6e41fbee08b0f0af4ba",
+        "proof_value_sha256": "403ca8b49c059133d9acbfdee294176402121da41e29a1b44ef3ea109774ac70",
+        "proof_including_binder_names_sha256": "b654dbf160de03cf41a4201912bf466e499290488016e3c2525376c1e999f564"
+      },
+      "small": {
+        "level_parameter_name_sha256": [],
+        "type_sha256": "1aacc8eac61bfe0d494eafe97a85d99f057468901bd0f4cc7bcebcc29e819ced",
+        "proof_value_sha256": "dcc7acf13776a49e5fb8a1684515489d1a7a70c5f71708fb4b24b6ebc31cd6d3",
+        "proof_including_binder_names_sha256": "ae79cff2d2b5eca8e6c85fdefd50364149104f6c260039fa8c38d77cf64517f6"
+      },
+      "val_enrich": {
+        "level_parameter_name_sha256": [],
+        "type_sha256": "d5c69fd7b181f8f3ec9ef848dc7b32a13696addd36632ca466e34587c703102c",
+        "proof_value_sha256": "5a63e8d4c17d22f7a873a8ca58c05febc7d114b7a3bc1676373bd09a748fe4c6",
+        "proof_including_binder_names_sha256": "3c7e4a85eae2afb49377beb8db9de7e23f6859c479551011c40762efacdf6564"
+      }
+    },
+    "combined": {
+      "enrich_cons": {
+        "level_parameter_name_sha256": [],
+        "type_sha256": "ae4295c25aa59dd631122cb647eb60aff0b9b45a7dc8b6e41fbee08b0f0af4ba",
+        "proof_value_sha256": "403ca8b49c059133d9acbfdee294176402121da41e29a1b44ef3ea109774ac70",
+        "proof_including_binder_names_sha256": "b654dbf160de03cf41a4201912bf466e499290488016e3c2525376c1e999f564"
+      },
+      "small": {
+        "level_parameter_name_sha256": [],
+        "type_sha256": "1aacc8eac61bfe0d494eafe97a85d99f057468901bd0f4cc7bcebcc29e819ced",
+        "proof_value_sha256": "dcc7acf13776a49e5fb8a1684515489d1a7a70c5f71708fb4b24b6ebc31cd6d3",
+        "proof_including_binder_names_sha256": "ae79cff2d2b5eca8e6c85fdefd50364149104f6c260039fa8c38d77cf64517f6"
+      },
+      "val_enrich": {
+        "level_parameter_name_sha256": [],
+        "type_sha256": "d5c69fd7b181f8f3ec9ef848dc7b32a13696addd36632ca466e34587c703102c",
+        "proof_value_sha256": "5a63e8d4c17d22f7a873a8ca58c05febc7d114b7a3bc1676373bd09a748fe4c6",
+        "proof_including_binder_names_sha256": "865e981828ec889fd58c17e5e54600fb92d29c22995d0e369457c64cd8e80b51"
+      }
+    }
+  }
+}

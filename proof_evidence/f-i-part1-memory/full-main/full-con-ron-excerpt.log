@@ -1,0 +1,16 @@
+con-ron: parse done: 67014 fold records — the file's 67014, 0 built-in prelude records synthesised; store 9794114 expression, 4017 level, 433266 name nodes t=2.371s (parse 2.371s)
+con-ron: install 0/67014 inductive Eq t=2.385s
+con-ron: install done: 67014/67014 declarations installed, 65920 checks pending; store 10361046 expression (10361046 persistent), 5037 level, 435273 name nodes t=4.159s (install 1.788s)
+con-ron: done: parse 2.371s, install 1.788s, check 414.691s, 1 worker t=418.850s
+con-ron: check 62700/65920 theorem _private.Std.Data.DTreeMap.Internal.WF.Lemmas.0.Std.DTreeMap.Internal.Impl.Ordered.distinctKeys._simp_1_1 t=180.617s
+con-ron: check 62800/65920 theorem Std.Internal.List.getValue!_eq_getValue? t=180.634s
+con-ron: check 62900/65920 theorem _private.Lemmas.DeleteTripleCodes.0.F4Sp3Sp1InstantonComplex.DeleteRank.put3_atom._proof_1_16 t=180.746s
+con-ron: check 63000/65920 theorem F4Sp3Sp1InstantonComplex.DeleteRank.codes3_spec._simp_1_4 t=190.072s
+con-ron: check 63100/65920 definition F4Sp3Sp1InstantonComplex.RelQ.rowTest t=392.814s
+con-ron: check 63200/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.cert._proof_1_41 t=396.420s
+con-ron: check 63300/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.all_pivots._proof_1_4 t=399.432s
+con-ron: check 63400/65920 theorem F4Sp3Sp1InstantonComplex.RelQ.all_pivots._proof_1_104 t=414.844s
+con-ron: check 63500/65920 theorem F4Sp3Sp1InstantonComplex.FourSyz.ins_spec._proof_1_51 t=417.592s
+con-ron: check failed at fold position 64616 t=418.850s (check 414.691s)
+con-ron: done: parse 2.371s, install 1.788s, check 414.691s, 1 worker t=418.850s
+con-ron: error: fuel exhausted: whnfCore [at theorem _private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.val_enrich, fold position 64616] (--verified) t=418.854s

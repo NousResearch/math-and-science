@@ -1,0 +1,32 @@
+{
+  "source_base": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "configuration_sha256": "48b57c3ea52bfb97517abee098d02a5e8648b5b4a1231cb3f6f8058940a4c2ac",
+  "root": "F4Sp3Sp1InstantonComplex.main_theorem",
+  "inputs": {
+    "original_challenge_sha256": "cb924bb6b5ac40e0d3ff9ebd11dab9d2ad4f0edc86964e198fbe19b7d8921367",
+    "full_solution_sha256": "2071a2cafde9a399500df642e6d7e3e431fc26f14223122c25c39b206ec1b84f"
+  },
+  "command": [
+    "/opt/audit/lean/bin/lake",
+    "comparator",
+    "--challenge-from-export",
+    "/opt/audit/eight/fi/original-main/challenge.ndjson",
+    "--solution-from-export",
+    "/opt/audit/eight/fi/part1-main/solution.ndjson",
+    "--paranoid"
+  ],
+  "accepted_by": [
+    "nanoda",
+    "Lean paranoid"
+  ],
+  "next_dispatched": "lean4lean",
+  "first_sample_observing_acceptance_utc": "2026-12-12T16:24:44.915776+00:00",
+  "prefix_bytes": 189,
+  "prefix_sha256": "fcfe3a8c41f78bf4aaf6eeb1094cc73376680c593e81ba1833eff7e54a7e4186",
+  "stdout_stderr_prefix": "Running nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean paranoid kernel on solution\nLean paranoid kernel accepts the solution\nRunning lean4lean kernel on solution\n",
+  "scope": "Live checkpoint on the full stock transaction. Final driver outcome and later checker results are recorded separately.",
+  "checked_binary_sha256": {
+    "nanoda_bin": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+    "leanchecker-paranoid": "75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f"
+  }
+}

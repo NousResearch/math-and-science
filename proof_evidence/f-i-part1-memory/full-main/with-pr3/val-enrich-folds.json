@@ -1,0 +1,26 @@
+{
+  "part1": {
+    "raw_sha256": "2071a2cafde9a399500df642e6d7e3e431fc26f14223122c25c39b206ec1b84f",
+    "fold_records": 67014,
+    "pending_phase_b": 65920,
+    "target": {
+      "symbol": "_private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.val_enrich",
+      "zero_based_install_fold": 64616,
+      "one_based_phase_b": 63525,
+      "type_expr_index": 9704610,
+      "value_expr_index": 9704774
+    }
+  },
+  "combined": {
+    "raw_sha256": "4c8445c46d5fe08c7befd540ab5f8df3b2abdacac17e87f747660d9f6d41a4cd",
+    "fold_records": 67014,
+    "pending_phase_b": 65920,
+    "target": {
+      "symbol": "_private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.val_enrich",
+      "zero_based_install_fold": 64616,
+      "one_based_phase_b": 63525,
+      "type_expr_index": 9704064,
+      "value_expr_index": 9704506
+    }
+  }
+}

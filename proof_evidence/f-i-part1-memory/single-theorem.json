@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Lemmas.FourSyzygyPart1",
+  "solution_module": "Lemmas.FourSyzygyPart1",
+  "theorem_names": [
+    "F4Sp3Sp1InstantonComplex.FourSyz.part1"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

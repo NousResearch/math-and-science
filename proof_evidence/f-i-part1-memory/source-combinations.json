@@ -1,0 +1,86 @@
+{
+  "base": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "project_sources": {
+    "3": {
+      "revision": "8a69f727c82956ed844b17b0c5f9137ded4dc877",
+      "module": "Lemmas.RelQuarticCover"
+    },
+    "122": {
+      "revision": "8a52e7f2e1ded39faf4e9f3006f182238bab7b11",
+      "module": "Lemmas.FourSyzygyPart1"
+    },
+    "124": {
+      "revision": "c66f466b2e908b945395a5d674d77438f0977121",
+      "module": "Lemmas.LowestWeight"
+    }
+  },
+  "combinations": [
+    {
+      "prs": [],
+      "closure_files": 241,
+      "closure_lines": 4605,
+      "src_lines": 5558
+    },
+    {
+      "prs": [
+        3
+      ],
+      "closure_files": 241,
+      "closure_lines": 4620,
+      "src_lines": 5573
+    },
+    {
+      "prs": [
+        122
+      ],
+      "closure_files": 241,
+      "closure_lines": 4724,
+      "src_lines": 5677
+    },
+    {
+      "prs": [
+        124
+      ],
+      "closure_files": 153,
+      "closure_lines": 3609,
+      "src_lines": 5558
+    },
+    {
+      "prs": [
+        3,
+        122
+      ],
+      "closure_files": 241,
+      "closure_lines": 4739,
+      "src_lines": 5692
+    },
+    {
+      "prs": [
+        3,
+        124
+      ],
+      "closure_files": 153,
+      "closure_lines": 3624,
+      "src_lines": 5573
+    },
+    {
+      "prs": [
+        122,
+        124
+      ],
+      "closure_files": 153,
+      "closure_lines": 3609,
+      "src_lines": 5677
+    },
+    {
+      "prs": [
+        3,
+        122,
+        124
+      ],
+      "closure_files": 153,
+      "closure_lines": 3624,
+      "src_lines": 5692
+    }
+  ]
+}

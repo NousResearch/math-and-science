@@ -1,0 +1,9 @@
+bwrap: Only the last --chdir option will take effect
+⚠ [9047/9064] Replayed Lemmas.SplitEchelon
+warning: src/Lemmas/SplitEchelon.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9064] Replayed Lemmas.Literal
+warning: src/Lemmas/Literal.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9062/9064] Replayed Lemmas.FourSyzygyTable
+info: src/Lemmas/FourSyzygyTable.lean:54:0: (1036, some 240)
+✔ [9064/9064] Built Lemmas.FourSyzygyPart1 (67s)
+Build completed successfully (9064 jobs).

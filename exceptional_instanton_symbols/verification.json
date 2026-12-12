@@ -2548,10 +2548,16 @@
       "challenge_lines": 253,
       "root_lines": 14,
       "src_files": 295,
-      "src_lines": 5558,
+      "src_lines": 5677,
       "closure_files": 241,
-      "closure_lines": 4605,
+      "closure_lines": 4724,
       "packaged_modules": 249,
+      "part1_replay": {
+        "path": "proof_evidence/f-i-part1-memory/README.md",
+        "original_source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+        "original_module_sha256": "cdae718e8438fb51caa7403093762e4c15e05a4f4c464b85ca8e1449bb6438cf",
+        "scope": "The recorded source counts and archived checker runs refer to earlier proof sources. The focused Part1 export and new compilation metrics are recorded separately."
+      },
       "packaged_files_sha256": {
         "Challenge.lean": "c7f7f0f80eb20ee96a56c8558913e94a9c52fdba2066465b9a062ff7b1c74919",
         "comparator.json": "48b57c3ea52bfb97517abee098d02a5e8648b5b4a1231cb3f6f8058940a4c2ac",
@@ -2673,7 +2679,7 @@
         "src/Lemmas/FourSyzygyMerge.lean": "f552a9407ac9df22562a13d3f8d11aa13e6adc8e0724de786b1bd3b9d88a37dc",
         "src/Lemmas/FourSyzygyMiddle.lean": "e290083a5679ed8d17caccfba10db58dfc2f43b4437d49f7afb2b98847fb1f49",
         "src/Lemmas/FourSyzygyPart0.lean": "fdef4d3941159f960707b1032fb6e7e34c7a8e1d42f6a3494302895c6efd330e",
-        "src/Lemmas/FourSyzygyPart1.lean": "cdae718e8438fb51caa7403093762e4c15e05a4f4c464b85ca8e1449bb6438cf",
+        "src/Lemmas/FourSyzygyPart1.lean": "963178a2e087490aeedc5255f0affbe48a2977f520c23c9bbe67acc6819684fb",
         "src/Lemmas/FourSyzygyPart2.lean": "4075c5c793ff2fc034174b1ef6e1dbe104b5bed55094710b1bb22935154d4885",
         "src/Lemmas/FourSyzygyPart2a.lean": "bfe46b147a7aaba7c08ec7494e1cdc81f73cd3e431ae761d41948b7f153001e7",
         "src/Lemmas/FourSyzygyPart2cd.lean": "7fe5b3e4e80b76f7553860597c10daf278a122928591f507aa34e02320074496",
