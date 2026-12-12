@@ -2548,9 +2548,9 @@
       "challenge_lines": 253,
       "root_lines": 14,
       "src_files": 295,
-      "src_lines": 5558,
+      "src_lines": 5677,
       "closure_files": 241,
-      "closure_lines": 4605,
+      "closure_lines": 4724,
       "packaged_modules": 249,
       "part1_replay": {
         "path": "proof_evidence/f-i-part1-memory/README.md",
