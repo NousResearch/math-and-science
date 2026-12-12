@@ -1,0 +1,30 @@
+{
+  "input_release": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "inputs_sha256": {
+    "data/part1_certificate.json": "0b7c2debf8fc926428409a100d5556a66e55874a692050fa8bdb9b657da64f3a",
+    "data/part2_certificate.json": "5c15d30a3e20e75bc02ff08538f0d0207cb5560077f5accdf1a9b7371cd68047",
+    "data/point_witnesses_certificate.json": "9fd8fd996a1fa50cfc390f9f97f7169bced7d0f9f9819be2357fce91272e4592"
+  },
+  "command": "python3 src/replay_affine_archive.py --gmp --progress",
+  "python": "3.14.10",
+  "gmpy2": "2.3.2",
+  "replay_source_sha256": "9363ff461810c72d3dc2a7c5c75b857cf8c7be896de5bf5d66410f6c8b6b6701",
+  "results": {
+    "alternate_pivots": 12,
+    "boxes": {
+      "oscillatory": 4482,
+      "period-doubling": 3160,
+      "sideband": 49
+    },
+    "min_growth": {
+      "oscillatory": "2842135407/1099511627776",
+      "period-doubling": "17292453/274877906944",
+      "sideband": "955054459/549755813888"
+    },
+    "min_oscillation_frequency": "140044319903624607945278151/1934281311383406679529881600",
+    "onset_segments": 1515,
+    "points": 23,
+    "sha256_local_bounds": "3695c6b2653d8c6dbf002c3355560b7a24adab7545bba3994a975309b9a9f228",
+    "shared_edges": 17255
+  }
+}

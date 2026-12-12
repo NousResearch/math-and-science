@@ -5,25 +5,26 @@ Covers the ENTIRE region:
 in parallel across CPU workers, certifying on every box:
   - Steady roll existence, local uniqueness, continuity, nontriviality in l^1_{21/20} (exact Q)
   - Unstable Bloch eigenpair with Re(Lambda*) > 0 in l^1_{21/20}(Z) (exact Q; real mode whenever PD/real!)
-Then runs 4 independent exact-Q global audits:
+Then runs four independent exact-Q cover audits and cross-checks:
   1. Exact rational tiling & zero-gap area coverage check.
   2. Exact-Q internal edge-gluing check on EVERY adjacent vertical & horizontal box pair.
   3. Exact-Q Part 1 <-> Part 2 gluing check along r = (1 - q^2)^2 + 1/100 into r1^{Part1} = 2/5.
-  4. Exact-Q Part 2 <-> Theorem A gluing check at (q, r) = (1, 1/4) (Table 1 a1 = 2.9600, rho >= 0.029).
+  4. Table 1 first-mode cross-check at (q, r) = (1, 1/4) (a1 = 2.9600, rho >= 0.029).
 """
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
-import math
-import os
+import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from fractions import Fraction
 from pathlib import Path
 
-from part2_affine_cover import certify_affine_box
-from part2_affine_verifier import QI, q_sqrt_lb, q_sqrt_ub, q_ub
+from part2_affine_verifier import QI, q_sqrt_lb, q_sqrt_ub
+from replay_output import DEFAULT_OUTPUT_DIR, PART1_CERTIFICATE, write_json_atomically
 
 
 NU = Fraction(21, 20)
@@ -45,6 +46,8 @@ def max_rc_on_interval(q0: Fraction, q1: Fraction) -> Fraction:
 
 def cover_strip(args: tuple[int, str, str]) -> dict:
     """Worker: adaptively cover strip [q0, q1] x [r_bot, 1/4] with certified exact-Q 2D affine boxes!"""
+    from part2_affine_cover import certify_affine_box
+
     strip_idx, q0_s, q1_s = args
     q0, q1 = Fraction(q0_s), Fraction(q1_s)
     # Choose exact clean r_bot <= min_{q in [q0, q1]} r_c(q) + 1/100 (and strictly > max r_c(q) + 1/400 so roll is well away from bifurcation!):
@@ -154,9 +157,15 @@ def l1_nu_diff(a1: list[Fraction], a2: list[Fraction], nu: Fraction = NU) -> Fra
     return total
 
 
-def audit_tiling_and_gluing(strips: list[dict], part1_cert_path: Path) -> dict:
-    """Run all 4 exact-Q global audits on the completed box cover!"""
-    print("\n=== RUNNING 4 INDEPENDENT EXACT-Q GLOBAL AUDITS ===")
+def audit_tiling_and_gluing(strips: list[dict], part1_cert_path: Path, *, certified_onset: dict | None = None) -> dict:
+    """Run the exact-Q global audits and Table 1 cross-check."""
+    part1_cert_bytes = part1_cert_path.read_bytes()
+    part1_cert = json.loads(part1_cert_bytes.decode("utf-8"))
+    if certified_onset is not None:
+        for key in ("r1","C_r"):
+            if Fraction(part1_cert["lemma_1_1_roll"][key]) != certified_onset[key]:
+                raise ValueError(f"Part 1 roll constant {key} differs from its fresh proof")
+    print("\n=== RUNNING EXACT-Q COVER AUDITS AND CROSS-CHECKS ===")
     strips_sorted = sorted(strips, key=lambda s: s["strip"])
     all_boxes: list[dict] = []
 
@@ -249,7 +258,6 @@ def audit_tiling_and_gluing(strips: list[dict], part1_cert_path: Path) -> dict:
     print(f"  [Audit 2] EXACT INTERNAL GLUING VERIFIED: {edge_checks} shared edges checked, max (||da||+r0)/r1 = {float(max_gluing_ratio):.4f} (< 1.0)!")
 
     # 3. Exact-Q Part 1 <-> Part 2 Gluing Check along r = (1 - q^2)^2 + 1/100 (delta = 1/10)!
-    part1_cert = json.loads(part1_cert_path.read_text(encoding="utf-8"))
     r1_part1 = Fraction(part1_cert["lemma_1_1_roll"]["r1"])  # = 2/5
     delta = Fraction(1, 10)
     delta2 = Fraction(1, 100)
@@ -319,7 +327,7 @@ def audit_tiling_and_gluing(strips: list[dict], part1_cert_path: Path) -> dict:
             p1_checks += 1
     print(f"  [Audit 3] EXACT PART 1 <-> PART 2 GLUING VERIFIED: {p1_checks} boundary segments, max min(ratio_x, ratio_a) = {float(max_p1_ratio):.4f} (< 1.0)!")
 
-    # 4. Exact-Q Part 2 <-> Theorem A (arXiv:2610.39611 Table 1) Gluing Check at (q, r) = (1, 1/4)!
+    # 4. First-mode and radius cross-check against Theorem A's Table 1 at (1, 1/4).
     #    Theorem A gives uniqueness radius rho >= 0.029 around a^{KVK}(1, 1/4), with Table 1 a1 = 2.9600 +- 1e-4!
     pt_boxes = [
         b for b in all_boxes
@@ -333,7 +341,7 @@ def audit_tiling_and_gluing(strips: list[dict], part1_cert_path: Path) -> dict:
     a1_val = a_at_1_025[0]
     assert abs(a1_val - Fraction(296, 100)) < Fraction(1, 1000)
     assert r0_ref < Fraction(1, 100)  # << 0.029!
-    print(f"  [Audit 4] EXACT PART 2 <-> THEOREM A GLUING VERIFIED at (1, 1/4): a1 = {float(a1_val):.6f} (Table 1: 2.9600), r0 = {float(r0_ref):.2e} << rho_KVK = 0.029!")
+    print(f"  [Audit 4] TABLE 1 CROSS-CHECK PASSED at (1, 1/4): cover a1 = {float(a1_val):.6f} (Table 1: 2.9600), cover r0 = {float(r0_ref):.2e} << rho_KVK = 0.029!")
 
     return {
         "tiling_verified": True,
@@ -342,15 +350,57 @@ def audit_tiling_and_gluing(strips: list[dict], part1_cert_path: Path) -> dict:
         "max_internal_gluing_ratio": float(max_gluing_ratio),
         "part1_part2_segments_checked": p1_checks,
         "max_part1_part2_ratio": float(max_p1_ratio),
+        "part1_certificate_sha256": hashlib.sha256(part1_cert_bytes).hexdigest(),
         "a1_at_1_025": float(a1_val),
         "r0_at_1_025": float(r0_ref),
     }
 
 
-def run_full_part2(n_strips: int = 40, workers: int = 40):
+def load_checkpoint(
+    checkpoint_path: Path, task: tuple[int, str, str], source_sha256: dict[str, str]
+) -> dict | None:
+    """Use completed local results for this source and the same strip bounds."""
+    try:
+        checkpoint = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError) as err:
+        print(f"  Ignoring unreadable checkpoint {checkpoint_path.name}: {err}", flush=True)
+        return None
+    if (
+        isinstance(checkpoint, dict)
+        and checkpoint.get("source_sha256") == source_sha256
+        and checkpoint.get("ok") is True
+        and checkpoint.get("strip") == task[0]
+        and checkpoint.get("q") == list(task[1:])
+        and isinstance(checkpoint.get("boxes"), list)
+        and checkpoint.get("count") == len(checkpoint["boxes"]) > 0
+        and all(isinstance(box, dict) and box.get("verified") is True for box in checkpoint["boxes"])
+    ):
+        return checkpoint
+    print(f"  Ignoring incompatible checkpoint {checkpoint_path.name}", flush=True)
+    return None
+
+
+def run_full_part2(
+    n_strips: int = 40,
+    workers: int = 40,
+    *,
+    fresh: bool = False,
+    output_dir: Path = DEFAULT_OUTPUT_DIR,
+    part1_certificate: Path | None = None,
+) -> bool:
     t_start = time.monotonic()
-    root = Path(__file__).resolve().parent.parent
-    ckpt_dir = root / "data" / "part2_strips"
+    src = Path(__file__).resolve().parent
+    part1_path = part1_certificate if part1_certificate is not None else output_dir / PART1_CERTIFICATE
+    if not part1_path.is_file():
+        print(
+            f"Part 1 result missing at {part1_path}. Run Part 1 with the same --output-dir "
+            "or supply --part1-certificate.",
+            file=sys.stderr,
+        )
+        return False
+    ckpt_dir = output_dir / "part2_strips"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
     q_min, q_max = Fraction(9, 10), Fraction(11, 10)
@@ -359,15 +409,21 @@ def run_full_part2(n_strips: int = 40, workers: int = 40):
         (i, str(q_min + i * dq), str(q_min + (i + 1) * dq))
         for i in range(n_strips)
     ]
+    source_sha256 = {
+        name: hashlib.sha256((src / name).read_bytes()).hexdigest()
+        for name in ("part2_run_full_cover.py", "part2_affine_cover.py", "part2_affine_verifier.py")
+    }
 
     strips: list[dict] = []
     todo_tasks = []
-    for t in all_tasks:
-        p = ckpt_dir / f"strip_{t[0]:02d}.json"
-        if p.exists():
-            strips.append(json.loads(p.read_text(encoding="utf-8")))
+    for task in all_tasks:
+        checkpoint_path = ckpt_dir / f"strip_{task[0]:02d}.json"
+        checkpoint = None if fresh else load_checkpoint(checkpoint_path, task, source_sha256)
+        if checkpoint is not None:
+            strips.append(checkpoint)
         else:
-            todo_tasks.append(t)
+            todo_tasks.append(task)
+    cached_boxes = sum(st["count"] for st in strips)
 
     print(
         f"=== PART 2 FULL PARALLEL EXACT-Q COVER: {n_strips} strips "
@@ -382,7 +438,8 @@ def run_full_part2(n_strips: int = 40, workers: int = 40):
             for fut in as_completed(futs):
                 res = fut.result()
                 if res["ok"]:
-                    (ckpt_dir / f"strip_{res['strip']:02d}.json").write_text(json.dumps(res), encoding="utf-8")
+                    res["source_sha256"] = source_sha256
+                    write_json_atomically(ckpt_dir / f"strip_{res['strip']:02d}.json", res)
                     strips.append(res)
                     if len(strips) % 5 == 0 or len(strips) == n_strips:
                         tot = sum(s["count"] for s in strips)
@@ -405,18 +462,22 @@ def run_full_part2(n_strips: int = 40, workers: int = 40):
     n_cpx = len(all_boxes) - n_real
     min_re_lb = min(Fraction(b["re_lambda_lb"]) for b in all_boxes)
     max_re_lb = max(Fraction(b["re_lambda_lb"]) for b in all_boxes)
+    if min_re_lb <= 0:
+        print(f"ABORT: cover has a nonpositive stored eigenvalue lower bound ({min_re_lb})")
+        return False
+
+    audit = audit_tiling_and_gluing(strips, part1_path)
+    computed_boxes = len(all_boxes) - cached_boxes
 
     print(
         f"\n=== COVER COMPLETE in {elapsed_cover:.2f}s ===\n"
-        f"  Total certified 2D boxes: {len(all_boxes)} (real PD: {n_pd}, other real: {n_real - n_pd}, complex Hopf-Bloch: {n_cpx})\n"
-        f"  Global certified Re(Lambda*) on R_2: min >= {float(min_re_lb):.5f} > 0, max >= {float(max_re_lb):.4f}"
+        f"  Total 2D boxes: {len(all_boxes)} (real PD: {n_pd}, other real: {n_real - n_pd}, complex Hopf-Bloch: {n_cpx})\n"
+        f"  Locally verified in this run: {computed_boxes}, read from matching checkpoints: {cached_boxes}\n"
+        f"  Box Re(Lambda*) lower bounds on R_2: min {float(min_re_lb):.5f} > 0, max {float(max_re_lb):.4f}"
     )
 
-    root = Path(__file__).resolve().parent.parent
-    audit = audit_tiling_and_gluing(strips, root / "data" / "part1_certificate.json")
-
-    # Save compact, self-contained certificate JSON:
-    out_path = root / "data" / "part2_certificate.json"
+    # The compact result contains bounds and geometry for the cover audits.
+    out_path = output_dir / "part2_certificate.json"
     cert = {
         "part": "part2_exact_q_2d_box_cover",
         "domain": {"q": ["9/10", "11/10"], "r_bot": "r_c(q) + 1/100", "r_top": "1/4", "nu": "21/20"},
@@ -428,19 +489,37 @@ def run_full_part2(n_strips: int = 40, workers: int = 40):
         "min_re_lambda_lb": str(min_re_lb),
         "max_re_lambda_lb": str(max_re_lb),
         "elapsed_cover_s": round(elapsed_cover, 2),
+        "local_verification": {
+            "verified_in_this_run": computed_boxes,
+            "read_from_checkpoints": cached_boxes,
+            "source_sha256": source_sha256,
+        },
         "audits": audit,
         "strips": [
             {"strip": st["strip"], "q": st["q"], "r_bot": st["r_bot"], "r_top": st["r_top"], "count": st["count"]}
             for st in sorted(strips, key=lambda s: s["strip"])
         ],
         "boxes": all_boxes,
-        "verified": True,
+        "verified": cached_boxes == 0,
     }
-    out_path.write_text(json.dumps(cert), encoding="utf-8")
-    print(f"\nSaved Part 2 certificate -> {out_path} ({out_path.stat().st_size / 1e6:.2f} MB)")
+    write_json_atomically(out_path, cert)
+    print(f"\nSaved Part 2 cover result -> {out_path} ({out_path.stat().st_size / 1e6:.2f} MB)")
     return True
 
 
 if __name__ == "__main__":
-    ok = run_full_part2(n_strips=40, workers=40)
+    parser = argparse.ArgumentParser(description="Generate and audit the exact-Q Part 2 cover.")
+    parser.add_argument("--fresh", action="store_true", help="Recompute every strip from scratch.")
+    parser.add_argument(
+        "--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR,
+        help=f"Write generated results and checkpoints here (default: {DEFAULT_OUTPUT_DIR}).",
+    )
+    parser.add_argument(
+        "--part1-certificate", type=Path,
+        help=f"Read Part 1 gluing inputs here (default: {PART1_CERTIFICATE} in the output directory).",
+    )
+    args = parser.parse_args()
+    ok = run_full_part2(
+        fresh=args.fresh, output_dir=args.output_dir, part1_certificate=args.part1_certificate,
+    )
     raise SystemExit(0 if ok else 1)

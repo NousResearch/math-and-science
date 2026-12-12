@@ -522,7 +522,7 @@ Frozen definitions & \texttt{dispSymbol}, \texttt{evenOddP}, \texttt{evenOddPInv
 \end{table}
 
 \smallskip\noindent\textbf{Cryptographic artifact ledger (SHA-256).}
-The frozen Lean specification, verified proof entry point, exact-$\Q$ verifiers, and serialized certificate receipts carry the following exact SHA-256 digests:
+The following table reproduces the digests reported in the original release. The reconstruction receipt records the tracked-byte digests used for the new box and point replay.
 
 \begin{center}
 \footnotesize
@@ -552,6 +552,9 @@ The frozen Lean specification, verified proof entry point, exact-$\Q$ verifiers,
 \end{center}
 
 {\raggedright
+\smallskip\noindent\textbf{Reconstruction from the published inputs.}
+The command \texttt{python3 -S src/replay\_affine\_archive.py} verifies all $7{,}691$ original boxes at their stated frequencies and cutoffs, rebuilding the missing preconditioners, normalized eigenvectors and tangents in rational arithmetic. Fresh local enclosures give $\RePart\Lambda>0.0000629$ throughout the covered boxes and $\operatorname{Im}\Lambda>0.0724012$ for the $4{,}482$ oscillatory boxes. The four global checks use the reconstructed roll radii. The point replay verifies the 23 reported growth floors and radius ceilings about fresh centers, including the twelve displayed first-mode rounding intervals. The extended-parameter results are local point witnesses. The per-box bounds can differ from the original reported values.\par
+
 \smallskip\noindent\textbf{Independent replay.}
 Every verification kernel executes in exact rational arithmetic using only the Python~3.9+ standard library (\texttt{fractions}, \texttt{math}, \texttt{json}; run with assertions enabled, without \texttt{-O}): \texttt{python3 src/part1\_exact\_q\_proof.py} replays all $1{,}920$ Part~1 blow-up boxes in $\approx 19\,\mathrm{s}$ on a single core; \texttt{python3 src/part2\_run\_full\_cover.py} and \texttt{python3 src/certify\_point\_witnesses.py} (which use NumPy strictly for untrusted floating-point witness generation while verifying every bound through pure stdlib exact-$\Q$ checkers) replay all $7{,}691$ Part~2 boxes, four global audits, and all $23$ Table~\ref{tab:pd-transect} point witnesses; and \texttt{cd lean \&\& lake exe cache get \&\& lake build} followed by \texttt{lake comparator --paranoid} replays the complete six-kernel Lean~4 verification.
 \par}
