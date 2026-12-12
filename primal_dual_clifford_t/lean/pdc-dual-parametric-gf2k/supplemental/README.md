@@ -38,3 +38,16 @@ lake env lean -j1 -M4200 -s 32768 supplemental/PackedChunk10.lean
 Require exit status zero for each command. Each final `#print axioms` should report exactly `propext`, `Classical.choice` and `Quot.sound`. These supplement the separately configured comparator targets. The commands above check the additional corollaries with the pinned Lean kernel.
 
 The proofs first evaluate the original `checkTripartite` and `sliceTable` on the frozen target. For each nonzero mask `a`, bit `r * k + c` of `bits a` supplies entry `(r,c)` of a proposed left inverse over GF(2). The original `checkInvWitness` checks the inverse product against the identity matrix. The proof breaks its mask range into groups of at most four for `decide +kernel` and proves that their concatenation is the entire range. Finally, `nodiv_bool_of_invWitness` supplies the no-zero-divisors premise for the universal theorem.
+
+## Linux comparator replay
+
+The Linux arm64 comparator exported both unconditional lower-bound corollaries from its independent Challenge and Solution. Its process exited 0 after 4615.3 seconds. The transcript records 6 distinct checker acceptances (nanoda, Lean paranoid, lean4lean, con-leche, con-ron, Lean default). [Transcript](comparator/comparator-paranoid.log) · [Run information](comparator/replay.json)
+
+From this supplemental directory, choose a new destination and run the following commands with the pinned Linux toolchain, Mathlib cache and bubblewrap available. The preparation script verifies the SHA-256 of all 15 source and configuration inputs before writing the workspace. The original release workspaces retain their separate comparator configurations.
+
+```sh
+python3 comparator/prepare.py /tmp/pdc-lower-replay
+cd /tmp/pdc-lower-replay
+lake exe cache get
+lake comparator --paranoid
+```

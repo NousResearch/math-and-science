@@ -1,0 +1,107 @@
+{
+  "kind": "Independent lower-bound corollaries for the frozen GF extension targets at degrees 9 and 10",
+  "frozen_source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "named_theorems": [
+    "Degree9Lower.frozen_lower",
+    "Degree10Lower.frozen_lower"
+  ],
+  "workspace_files_sha256": {
+    "Challenge.lean": "31f3c6661646ced37f3150ffdaeb8d170d67e5cf95a4333763509b1a7df90295",
+    "comparator.json": "2e405ec71d3d7e9baa58d22e78ae7a6bfd6d357aa2db9813aa3b7540984d35f9",
+    "lake-manifest.json": "59b2f9ae1db0d080a4af6152249a8abfcdbd4924328de397311d75d3f793c07b",
+    "lakefile.toml": "da59057ed49eeeb26228362b5b958be9c362c11c9c84d947ea161d7a0c65b647",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "src/Lemmas/ConcreteGF.lean": "b73521a82a6aaf774ccac3ebbfc8bb894f2af56080f87318eb302a2a94a1111e",
+    "src/Lemmas/Defs.lean": "47be5d29cf5231384407395e9e7ad34888b73c20aff420b6ac2ba155708690d2",
+    "src/Lemmas/Init.lean": "feb81db4e7fe88dd77ce7c50887e24dd03401271c4169a1b33b47286f67be83d",
+    "src/Lemmas/ParametricCore.lean": "7da332aee6c32218a83956fd09a7bd4fa9522a9f04d6e2024270e5b637c8b834",
+    "src/LowerChallenge.lean": "18ad165a1a4d5929985f55500e91134a5a6aa3cf1bb9cf6aed3c5f278e1d69b3",
+    "src/LowerSolution.lean": "8de541d893666785b715455253dd75571b003837cba38da8ee3fb7c508dd4a4d",
+    "src/Main.lean": "414bd4e4daa239fb81bd861d02b2a3a92889c605647b57753deb02fa027d804b",
+    "src/PackedChunk10.lean": "ebfbb9b172539b977c76a6a8635135bb66b4aa71e873de79fcbf53982ec5464e",
+    "src/PackedChunk9.lean": "c39753ab3e34f34daf490b5e7390cd01a24d9a3abb25c1ccb6754bc2901159b1",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "initial_parallel_build": {
+    "cgroup_max_mib": 2450,
+    "systemd_result": [
+      "Result=oom-kill",
+      "ExecMainStatus=15",
+      "MemoryPeak=2569011200"
+    ],
+    "stage": "Concurrent LowerSolution compilation",
+    "kernel_verdict": null
+  },
+  "sequential_build": {
+    "cgroup_max_mib": 3000,
+    "cgroup_swap_max_mib": 512,
+    "cpu_affinity": "3-4",
+    "commands": [
+      [
+        "lake",
+        "build",
+        "+PackedChunk9"
+      ],
+      [
+        "lake",
+        "build",
+        "+PackedChunk10"
+      ]
+    ],
+    "sandbox": "bubblewrap with ordinary unshare-all",
+    "compiled_modules": {
+      "Degree9Lower.frozen_lower": {
+        "exit": 0,
+        "elapsed_sec": 1581.03,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "log_sha256": "67186edd2eb76f4efde82bbb0f96e9895fab41bb13632ec564a680b944e6297d"
+      },
+      "Degree10Lower.frozen_lower": {
+        "exit": 0,
+        "elapsed_sec": 521.17,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "log_sha256": "b4c707253f8f5080fa1dedbadd3eaca9da5eb343e50120cccf26efcd541a0182"
+      }
+    }
+  },
+  "comparator": {
+    "command": [
+      "lake",
+      "comparator",
+      "--paranoid"
+    ],
+    "target_exports": {
+      "challenge": {
+        "bytes": 1152634,
+        "sha256": "af34e727fccccac5f3893ef3a29ac112c4213410bedf45df60af5d4886dcaa08"
+      },
+      "solution": {
+        "bytes": 115412577,
+        "sha256": "efeda5d6522475a6584b77a992fe9b44789d1831e87b0c40d43fec3661337146"
+      }
+    },
+    "used_external_exports": false,
+    "log_sha256": "c28f13221977d26dbd5ea0c482c359b5a114e0ee75d439d6b76f076ef3f21773",
+    "outer_resource_limit_changes": "The two module builds and three checker implementations used a 3000 MiB memory / 512 MiB swap cgroup. After the second successful nanoda configuration, at entry to con-leche, raised the outer cgroup to 5000 MiB memory / 1536 MiB swap. No checker arguments or builtin limits changed.",
+    "accepted": [
+      "nanoda",
+      "Lean paranoid",
+      "lean4lean",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "rejected": [],
+    "named_in_both_exports": true,
+    "exit": 0,
+    "elapsed_sec": 4615.31
+  }
+}

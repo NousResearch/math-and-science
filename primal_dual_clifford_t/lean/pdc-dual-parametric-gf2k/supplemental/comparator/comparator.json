@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LowerChallenge",
+  "solution_module": "LowerSolution",
+  "theorem_names": [
+    "Degree9Lower.frozen_lower",
+    "Degree10Lower.frozen_lower"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}
