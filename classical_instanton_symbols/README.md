@@ -23,6 +23,8 @@ Across three classical compact symmetric-space families of fixed symmetric-space
 
    proved via phased quaternionic unitary orbit reduction, complexification of the quadratic generators, two-color exterior straightening onto $\mathbb{C}[s,t]_k \otimes (\Lambda^k E / L \Lambda^{k-2} E)$, Hard Lefschetz injectivity and middle-degree surjectivity, and a division-free two-diagonal Koszul lift.
 
+The [complex-covector calculation](cii_complex_cohomology.md) computes the type C II cohomology at each tensor rank, with exact checks on the original complexified quadratic generators.
+
 ### Scope and Formalization Boundaries
 
 - **Flat-space real symbols:** All four theorems are unconditional linear-algebraic results for nonzero real covectors on $V = T_o(G/H)$. They do not address curved-space torsion/curvature integrability, global deformation cohomology, analytical indices, or arbitrary complex covectors.
