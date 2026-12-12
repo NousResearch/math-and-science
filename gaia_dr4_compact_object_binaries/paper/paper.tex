@@ -149,7 +149,15 @@ Our coupled dynamical mass is $m_2 = \mathbf{1.351^{+0.070}_{-0.071}\,M_\odot}$ 
   \frac{r_{p,\mathrm{out}}}{a_{\mathrm{in,max}}} = 2.8\left[(1+q_{\mathrm{out}})\frac{1+e_{\mathrm{out}}}{\sqrt{1-e_{\mathrm{out}}}}\right]^{2/5},
   \label{eq:ma}
 \end{equation}
-limits any coplanar prograde inner binary to $a_{\rm in,max} = 6.55\,R_\odot$ and $P_{\rm in,max} = 40.1\text{ h} = 1.67\text{ d}$ (hypothetical circular equal-mass \citealt{Peters1964} merger timescale $t_{\rm GW} \approx 447\text{ Gyr}$ at $a_{\rm in,max}$ using exact coefficient $3.2114\times 10^8\text{ Gyr}$). \textbf{Honest multiplicity boundary:} under the published Mamajek v2022.04.16 sequence, a $0.90\,M_\odot$ WD + $0.38\,M_\odot$ M-dwarf at $m_{2,16\%}=1.28\,M_\odot$ gives $f_{\rm tot}\approx 0.014$ (omitting WD light), and a separate near-median-total-mass ($1.35\,M_\odot$) $0.90\,M_\odot$ WD + $0.45\,M_\odot$ M-dwarf example gives $f_{\rm tot}\approx 0.027$---both below $q_{95}(f\mid l\ge 0)=0.0352$ before adding WD light. Thus a tight dark WD+WD pair ($0.68+0.68\,M_\odot$) or a tight WD+cool-M pair ($P_{\rm in}\lesssim 1.7\text{ d}$) remains fully viable alongside a single ONe white dwarf or low-mass neutron star. High-resolution optical/NIR spectroscopy around the upcoming periastron (\textbf{2027-01-06 UTC}) will sharpen $m_1$ and test for faint red/UV excess.
+evaluated at the central parameters in Table~\ref{tab:impostor}, gives $a_{\rm in,max} = 6.55\,R_\odot$ and $P_{\rm in,max} = 40.1\text{ h} = 1.67\text{ d}$ (hypothetical circular equal-mass \citealt{Peters1964} merger timescale $t_{\rm GW} \approx 447\text{ Gyr}$ at $a_{\rm in,max}$ using exact coefficient $3.2114\times 10^8\text{ Gyr}$). Kepler's third law for both orbits converts Eq.~\eqref{eq:ma} into a threshold in period,
+\[
+  P_{\rm in,crit} = \frac{P_{\rm out}}{2.8^{3/2}}\,
+  (1+q_{\rm out})^{-1/10}(1-e_{\rm out})^{9/5}(1+e_{\rm out})^{-3/5},
+  \qquad q_{\rm out}=m_1/m_2,
+\]
+where $m_1$ is the visible outer star's mass and $m_2$ is the putative inner pair's total mass. Evaluating this expression on the 4\,000 paired $(P,e,m_1,m_2)$ draws gives a median of $1.67$~d and a 16th--84th percentile range of $1.53$--$1.82$~d. These percentiles propagate outer-orbit and mass uncertainties within the adopted model. The empirical classification itself carries additional uncertainty near the boundary \citep{Vynatheya2022}.
+
+\textbf{Honest multiplicity boundary:} under the published Mamajek v2022.04.16 sequence, a $0.90\,M_\odot$ WD + $0.38\,M_\odot$ M-dwarf at $m_{2,16\%}=1.28\,M_\odot$ gives $f_{\rm tot}\approx 0.014$ (omitting WD light), and a separate near-median-total-mass ($1.35\,M_\odot$) $0.90\,M_\odot$ WD + $0.45\,M_\odot$ M-dwarf example gives $f_{\rm tot}\approx 0.027$---both below $q_{95}(f\mid l\ge 0)=0.0352$ before adding WD light. Thus a tight dark WD+WD pair ($0.68+0.68\,M_\odot$) or a tight WD+cool-M pair ($P_{\rm in}\lesssim 1.7\text{ d}$) remains fully viable alongside a single ONe white dwarf or low-mass neutron star. High-resolution optical/NIR spectroscopy around the upcoming periastron (\textbf{2027-01-06 UTC}) will sharpen $m_1$ and test for faint red/UV excess.
 
 \begin{figure}[t]
   \centering
@@ -186,7 +194,7 @@ Four isolated high-SNR FGK dwarfs ($A_G \le 0.09$ adopted, zero Gaia neighbors $
 \begin{itemize}
   \item \textbf{\texttt{3723361785181985280}} (K1V, $b=+65.6^\circ$, $\varpi_{\rm zp}/\sigma_\varpi=43.9$, $\mathrm{IPD}_{\rm amp}=0.104$, Gaia \texttt{VARIABLE}): 63 clean transits (1 outlier clipped at $5.73\sigma$ pre-clip, $\chi^2_{\nu,\rm AL}=1.20$) yield $P=647.1^{+2.4}_{-2.3}\text{ d}$, $e=0.264$, $m_2=1.631^{+0.107}_{-0.096}\,M_\odot$ ($P(>1.40)=99.3\%$).
   \item \textbf{\texttt{3715719801411960320}} (G5V, $b=+65.5^\circ$, $27.7\sigma$ parallax, $\mathrm{IPD}_{\rm amp}=0.154$, Gaia \texttt{VARIABLE}): 48/48 transits ($\chi^2_{\nu,\rm AL}=1.21$) yield $P=1139.9^{+9.5}_{-9.4}\text{ d}$, $e=0.614$, $m_2=1.600^{+0.189}_{-0.153}\,M_\odot$ ($P(>1.40)=91.0\%$, $P(>2.00)=3.0\%$). Its elevated IPD amplitude warrants high-resolution imaging alongside spectroscopy.
-  \item \textbf{\texttt{5382685703794320768}} (G5V, $b=+18.4^\circ$, $20.4\sigma$ parallax, $\mathrm{IPD}_{\rm amp}=0.008$): 98/98 transits ($\chi^2_{\nu,\rm AL}=0.72$) yield $P=313.8\pm 1.5\text{ d}$, $e=0.545$, $a_{\rm in,max}=26.0\,R_\odot$ ($P_{\rm in,max}=12.0\text{ d}$), $m_2=1.637^{+0.355}_{-0.236}\,M_\odot$, and our largest predicted astrometry-only RV amplitude ($K_{1,\rm pred}=32.7\text{ km s}^{-1}$, $2K_1\approx 65\text{ km s}^{-1}$).
+  \item \textbf{\texttt{5382685703794320768}} (G5V, $b=+18.4^\circ$, $20.4\sigma$ parallax, $\mathrm{IPD}_{\rm amp}=0.008$): 98/98 transits ($\chi^2_{\nu,\rm AL}=0.72$) yield $P=313.8\pm 1.5\text{ d}$, $e=0.545$, $a_{\rm in,max}=26.0\,R_\odot$ ($P_{\rm in,max}=12.0\text{ d}$ at the central parameters, with a draw-wise 16th--84th percentile range of $4.28$--$20.32\text{ d}$), $m_2=1.637^{+0.355}_{-0.236}\,M_\odot$, and our largest predicted astrometry-only RV amplitude ($K_{1,\rm pred}=32.7\text{ km s}^{-1}$, $2K_1\approx 65\text{ km s}^{-1}$).
   \item \textbf{\texttt{5400670862165771008}} (K1V, $b=+22.2^\circ$, $17.3\sigma$ parallax, $\mathrm{IPD}_{\rm amp}=0.041$): 86/86 transits ($\chi^2_{\nu,\rm AL}=0.76$) yield $P=423.6\pm 1.9\text{ d}$, $e=0.331$, $m_2=1.605^{+0.328}_{-0.248}\,M_\odot$, $K_{1,\rm pred}=23.1\text{ km s}^{-1}$.
 \end{itemize}
 
@@ -263,6 +271,7 @@ We executed an independent raw-epoch search and coupled Campbell-prior MCMC audi
 \bibitem[Peters(1964)]{Peters1964} Peters, P.~C.\ 1964, \textit{Gravitational Radiation and the Motion of Two Point Masses}, \textit{Physical Review}, 136, B1224.
 \bibitem[Shahaf et al.(2023)]{Shahaf2023} Shahaf, S., Bashi, D., Mazeh, T., et al.\ 2023, \textit{Triage of the Gaia DR3 astrometric orbits -- I. A sample of binaries with probable compact companions}, \textit{MNRAS}, 518, 2991.
 \bibitem[Shariat et al.(2026)]{Shariat2026} Shariat, C., Yamaguchi, N., El-Badry, K., \& Maccarone, T.~J.\ 2026, \textit{Gaia neutron stars: demographics, birth rates, and connections to other neutron star populations}, arXiv:2610.00454.
+\bibitem[Vynatheya et al.(2022)]{Vynatheya2022} Vynatheya, P., Hamers, A.~S., Mardling, R.~A., \& Bellinger, E.~P.\ 2022, \textit{Algebraic and machine learning approach to hierarchical triple-star stability}, \textit{MNRAS}, 516, 4146.
 \bibitem[Yan et al.(2024)]{Yan2024} Yan, H., Zhao, J., Shi, W., et al.\ 2024, \textit{The search for DA double white dwarf binary candidates from SDSS DR14}, \textit{A\&A}, 684, A103.
 \end{thebibliography}
 }
