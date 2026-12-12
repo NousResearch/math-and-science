@@ -1,0 +1,2119 @@
+{
+  "archived_checker_binary_sha256": null,
+  "archived_export_sha256": null,
+  "dependency_sets": {
+    "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e": {
+      "Cli": {
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      "LeanSearchClient": {
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      "Qq": {
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      "aesop": {
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      "batteries": {
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      "importGraph": {
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      "mathlib": {
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "url": "https://github.com/leanprover-community/mathlib4"
+      },
+      "plausible": {
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      "proofwidgets": {
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      }
+    }
+  },
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "workspaces": [
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "CartanClassicalInstantonSymbols.universal_Q1_criterion",
+          "CartanClassicalInstantonSymbols.bdi_2q_obstruction",
+          "CartanClassicalInstantonSymbols.aiii_p2_p3_obstruction",
+          "CartanClassicalInstantonSymbols.cii_1q_complete_classification"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "e1d5f508777dcaa232df2e3ffd7cf2aeda269442bb84cfafab800a515bc80c1f",
+        "comparator.json": "2526cd915bc620e056f9ab0632037a1dea2a87043cb32859135f6e3f401880d6",
+        "lake-manifest.json": "a32a4956b48ae0fc8ee781d24ac9fee9bb6d6adad41c0b3e207b332113843710",
+        "lakefile.toml": "82291f5e864281e677110262537886dcef0bed2322133e587d844d520ff35fec",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "f2c109761fed3cda54b8ab65ba26a047a5a542d8a1ebf41b92c6156bf5a35a9b"
+      },
+      "git_tree": "eb775e3965f361a56474271630df18f9d6967164",
+      "historical": {
+        "readme_matching_root_digests": [
+          "Challenge.lean",
+          "src/Main.lean"
+        ],
+        "runs": [
+          {
+            "evidence": "prose_only",
+            "line": 54,
+            "mode": "plain",
+            "reported_checkers": [
+              "Lean default",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "classical_instanton_symbols/README.md"
+          },
+          {
+            "evidence": "raw",
+            "line": 55,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "Lean default",
+              "Lean paranoid",
+              "con-leche",
+              "con-ron",
+              "lean4lean",
+              "nanoda"
+            ],
+            "reported_exit": null,
+            "source": "classical_instanton_symbols/README.md",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "classical_instanton_symbols/receipts/comparator-paranoid.log",
+              "sha256": "e0475829ff811187e84da2fde36a2756df1ba9b632f6c9303a13ba509fabb598"
+            }
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "classical_instanton_symbols/lean"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "AlmostAllDetFactorL12.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "4b59adf4691882c65b7b2460564d373e9324624b62f60e904ecfdeeec19fd351",
+        "comparator.json": "c4a2d2c4c768937195cee5fd70355bb977a750c8b26195ecadb819821809de3c",
+        "lake-manifest.json": "d6cdd8202e851055b7643fead3d6341cccdd2a5ef695e5a7131f9bcc7d6e071d",
+        "lakefile.toml": "30ca5bd26621faff4fd7ab5e36933f9bc79d0fab5f4a960cb5952b192f39da75",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "cda78859b7ca4ad6ed6738792558142f9b264c977336c7fa67bde17328b8812d"
+      },
+      "git_tree": "6a3893e47c874e4aa916898a8893882fbb5814e9",
+      "historical": {
+        "readme_matching_root_digests": [
+          "Challenge.lean",
+          "src/Main.lean"
+        ],
+        "runs": [
+          {
+            "evidence": "prose_only",
+            "line": 94,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "Lean default",
+              "Lean paranoid",
+              "con-leche",
+              "con-ron",
+              "lean4lean",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "deterministic_factoring_l12_almost_all/README.md"
+          }
+        ]
+      },
+      "release_readme_registry_url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000058&version=1",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "deterministic_factoring_l12_almost_all/lean"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "E6Sp4InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "200bdeb1cbba841cc7a4162a1a633e1a61351344a3b87f08940174c91cd65b8d",
+        "comparator.json": "109945ebadfae87ff55c98093e9c1029f67cd312573331fe083ce0240c714076",
+        "lake-manifest.json": "f4ee2dba611a1512f73586e94b4f432cedab9d866b6457c1b290a532b150bd84",
+        "lakefile.toml": "e4f32504fdb7090ac1d85e576022cf009ff68c1774566117230dc863229e647c",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "65635f9a516bea90cd81d690539f32ef65d5e8791b6b28ab2e9853c5ff7bd9a5"
+      },
+      "git_tree": "9d09a7056bca890fc9eb6cbf455000d5fbe116f9",
+      "historical": {
+        "case": "E I",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": false,
+            "reported_exit": null,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "started_without_verdict"
+                ],
+                "lean4lean": [
+                  "rejected"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": false,
+              "path": "exceptional_instanton_symbols/receipts/E-I-paranoid.log",
+              "sha256": "f570dee4f87d7463908edbeec9eb74da387c0cad87bb3b4f39cf02d7edeeb0aa"
+            }
+          },
+          {
+            "evidence": "raw",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_exit": 0,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "exceptional_instanton_symbols/receipts/E-I-plain.log",
+              "sha256": "b03d31af519ea640799900147ea10dabb5fb8c526a1793d6c844ad2919f0179f"
+            }
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/e6-sp4-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "E6Su6Sp1InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "c0cf34d3edc1acc4b3859eb1f8bcbd9fcbef0e9d1d781539ce7b36186bab35fd",
+        "comparator.json": "8509aa6736b00dc7b7edb569750efaa6c47cd2adca6c807a0a36b9885897bc48",
+        "lake-manifest.json": "e5b35f697e353e1c0e698d6beb76fcb437e3ab8640d84f3f0a1991247a9500c6",
+        "lakefile.toml": "b337c293440ab04dad6269f3163ea41540885c19fb39713ce25abd7731a99d51",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "aafeb904f96f312f7e8f71d1c0ab26e41b9cc7e96eeb55fb8ef4796c82fe3feb"
+      },
+      "git_tree": "53f790d5d4bab6dc8b87d034d784393dad3e6e9f",
+      "historical": {
+        "case": "E II",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": true,
+            "reported_exit": 0,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "exceptional_instanton_symbols/receipts/E-II-paranoid.log",
+              "sha256": "15e2681effc88e1dc7bae98a605d74836f61300760e190f8f1bc918484434338"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/e6-su6-sp1-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "E6InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "560d587a8a4302e003eb0495558b51e1d3dca748133de7700072ff2c5b1881d0",
+        "comparator.json": "a958724ec54a5f4557776e469509bb68b1f4c77919251042056c018e171fa6d1",
+        "lake-manifest.json": "7b269a0e6d1f0d86df04dd94579a3e027fc16b4d73f23462864be006f0efb85c",
+        "lakefile.toml": "0dbefecbe451f45ac410613fd0728552fc3074c97f734e91fceb0df9d44882c6",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "e962d43623504533ea9a0d443a4871257cac1908d772161413b9151c198ecbef"
+      },
+      "git_tree": "370c11165f1d7485e68986878d27ebb6b04014ad",
+      "historical": {
+        "case": "E VII",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": true,
+            "reported_exit": 0,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "exceptional_instanton_symbols/receipts/E-VII-paranoid.log",
+              "sha256": "30d15880a98ab58bf6f7b6bd791c93ff6007ccf3fccdf67c0b25f22748419410"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/e6-u1-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "E7Spin12Sp1InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "3bdcb10afb1b1378878ebeaf7f3442643b79a0f47cc39e08e046a1a26c21b403",
+        "comparator.json": "faa4f612074882cbe0d636b1fc19053c90a3e951ef5f5e33e6f24feb08c8681d",
+        "lake-manifest.json": "f65d915406aa72a410760a70b826eab4c699c1d06ae4bbe41192fc30bcf205ed",
+        "lakefile.toml": "c823422d1a4143835afaec57c709de508fd6ab246fdce3da5291252626ba7924",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "8081d949abd19b518df7b131a57450e7c332fc027b03d74dc1b5536bac1cd847"
+      },
+      "git_tree": "c0d4f05737cb55271d16c1e6e5fce22f5384fa24",
+      "historical": {
+        "case": "E VI",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": false,
+            "reported_exit": 1,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "rejected"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": false,
+              "path": "exceptional_instanton_symbols/receipts/E-VI-paranoid.log",
+              "sha256": "ffc3ba8ce68aa4c94632dca7fbaf28abcfe70de30c10dab9f4ba8a395b440224"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {
+              "nanoda": "accepted"
+            },
+            "reported_exit": 1,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 2,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/e7-spin12-sp1-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "E7Su8InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "7d3608b3cfbffeeed2570f98c68e4da8c3829e16389411d3a63a018926e98388",
+        "comparator.json": "36809867cadd5135ed1a71e1184f79ea3897f5ffa713de5a4d5771444b05e71c",
+        "lake-manifest.json": "86d272da5b510bc3994bbc2e0dd252658c6bc85287433859cca45daa08494f55",
+        "lakefile.toml": "bae7a01f29227b12d192b809048e3e50c0a2b95a522139a5cdc1a22c827f5de4",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "c32f9f5bc200b4af27efc0ceeada620081ca395f6927102a5b40a993a7d6ee7c"
+      },
+      "git_tree": "b3a1db753c30456ebd95ca5f61dbc0186c9f8484",
+      "historical": {
+        "case": "E V",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": true,
+            "reported_exit": 0,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "exceptional_instanton_symbols/receipts/E-V-paranoid.log",
+              "sha256": "319fad0be6c0e37ffe11b2571a670906fa7c984a42d41231b00137178c1d66bc"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/e7-su8-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "E8E7Sp1InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "b8e0e8ad57233a5d45ff98573caab1803ab7b13d5ffe0d9290f9b0eda1dae0bf",
+        "comparator.json": "3b1dc4a87b96e417a9ae2d79514bc1592fa3bbed7d3c890b2920f0cc9a5790ef",
+        "lake-manifest.json": "80ef6faeefab842a7bdec85618605a34ebebbed6effd5fd4ee4f5c1715db35df",
+        "lakefile.toml": "ef7505abe265759c407b9c6096231061b235dbd151a9eaf4467a5c227c09cc6e",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "f23a510b0ff80d09f343943c010f4d82e4a31d5b2d80044f6ded9fd92c31a2fd"
+      },
+      "git_tree": "75b3fa369a66951469fbb7443326134055256d19",
+      "historical": {
+        "case": "E IX",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_exit": 0,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "exceptional_instanton_symbols/receipts/E-IX-plain.log",
+              "sha256": "e28c6275667162481bc29d0d9932abe025d30aaf04d44a8c7c761a71e028da00"
+            }
+          },
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": false,
+            "reported_exit": null,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "started_without_verdict"
+                ],
+                "nanoda": [
+                  "accepted"
+                ]
+              },
+              "final_success_marker": false,
+              "path": "exceptional_instanton_symbols/receipts/E-IX-paranoid.log",
+              "sha256": "360d27bacf72d442a7d6baeb162c95fe2bf82c9006876f0348c294fee11c60c3"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {
+              "nanoda": "accepted"
+            },
+            "reported_exit": null,
+            "run_index": 2,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/e8-e7-sp1-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "E8So16InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "c7b63051046768debe398e7a4084bf6db4ce07a5b01abb081b33d1a68301e261",
+        "comparator.json": "583a50319cace03bf527b77f84b806a9618dfd3b010409e42f1154bf20bc08e7",
+        "lake-manifest.json": "9d5b49a84f2334b0756e1c88063a4c73171068049d84457cfc7bb0999194e9b4",
+        "lakefile.toml": "d103976f5cfbadc6029d04b28d54098697a015f7d73b06126c4f6ec8816eb9bc",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "bf9a18c3bd15217a6fd1aed417a2bf95cde7e81b20caad7215b758d38e6a444d"
+      },
+      "git_tree": "c14e2dacf4a31aaa67002b854d4e28fa5f69fdbf",
+      "historical": {
+        "case": "E VIII",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_exit": 1,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "rejected"
+                ]
+              },
+              "final_success_marker": false,
+              "path": "exceptional_instanton_symbols/receipts/E-VIII-plain.log",
+              "sha256": "1ac5df04a9c68661e1bd7e1c282f9e69ef3231449d805b297a4ef05517458341"
+            }
+          },
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": false,
+            "reported_exit": 1,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "started_without_verdict"
+                ],
+                "lean4lean": [
+                  "rejected"
+                ],
+                "nanoda": [
+                  "rejected",
+                  "rejected"
+                ]
+              },
+              "final_success_marker": false,
+              "path": "exceptional_instanton_symbols/receipts/E-VIII-paranoid.log",
+              "sha256": "97d6776c5189c6b184e884b16bfac3e4aac48560ce5ce8a26d4c5ea57100e7dc"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "paranoid",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {
+              "nanoda": "rejected"
+            },
+            "reported_exit": null,
+            "run_index": 2,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "rejected"
+            },
+            "reported_exit": 1,
+            "run_index": 3,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "rejected"
+            },
+            "reported_exit": 1,
+            "run_index": 4,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "rejected"
+            },
+            "reported_exit": 1,
+            "run_index": 5,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": "E-VIII-paranoid.log ran on the packaged source (Lean paranoid accepted; nanoda hit default thread stack limit under bwrap --clearenv; lean4lean timed out). Earlier plain runs (E-VIII-plain.log, Lean default accepted) predate removal of an unused declaration in Model.lean; Challenge.lean and src/Main.lean are unchanged."
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "F4InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "be1868ddc66a315708d01ecdff0a53aabc32069c5c87dd793d9d62b221e9b665",
+        "comparator.json": "346c48d29bde38848e93b5cd9e4ecb3cb1998bde8306f55cce23ae32bcd995bd",
+        "lake-manifest.json": "cfc45b96f929ea445d832451b6f1f44f21bb41d484f91b5f2c8a1b9b4d10e15c",
+        "lakefile.toml": "4f17d289e08a9b612c8f95977d541d8e6498a0c6bcfb18e82712359f7e7558af",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "6572f40ab9078e8363e76f308de0c3d042d2521ab056cdfa1971de57be85bdb9"
+      },
+      "git_tree": "6031d476b4391cbfbdbd3ef9c9f2e96a3172b1c1",
+      "historical": {
+        "case": "E IV",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": true,
+            "reported_exit": 0,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "exceptional_instanton_symbols/receipts/E-IV-paranoid.log",
+              "sha256": "bf3d3d79ebac61fe048c11bc2e930ecf454204463c507d8cea5bc7d7b1b192ad"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "paranoid",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "Lean paranoid": "accepted",
+              "con-leche": "accepted",
+              "con-ron": "accepted",
+              "lean4lean": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 2,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {},
+            "reported_exit": null,
+            "run_index": 3,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 4,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/f4-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "F4Sp3Sp1InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "c7f7f0f80eb20ee96a56c8558913e94a9c52fdba2066465b9a062ff7b1c74919",
+        "comparator.json": "48b57c3ea52bfb97517abee098d02a5e8648b5b4a1231cb3f6f8058940a4c2ac",
+        "lake-manifest.json": "d5a75f046ab044dc88ca351302018dc23fad5723a9aecc94c89b2908cee9e39d",
+        "lakefile.toml": "72c1317e6058899492ccf9161eb98bad8d9fa1ac8df38e34dda40e3517693e14",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "b1033c41e34e088dc85be53d7296c3bbd809999fd40058abf7a3d545859e2b31"
+      },
+      "git_tree": "724742f1da02c4de6220c1f4e9a5a143d404f7f9",
+      "historical": {
+        "case": "F I",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_exit": 0,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "exceptional_instanton_symbols/receipts/F-I-plain.log",
+              "sha256": "4ffcb519aa8c65ab7df01406513e6767a3bc09561977f9e1e92a36b4d0572e48"
+            }
+          },
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": false,
+            "reported_exit": 1,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "rejected"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "rejected"
+                ],
+                "con-ron": [
+                  "rejected"
+                ],
+                "lean4lean": [
+                  "rejected"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": false,
+              "path": "exceptional_instanton_symbols/receipts/F-I-paranoid.log",
+              "sha256": "0d41537a7ca645d52f03378b0b30240279d955db7ce73b5bc228e13228a7d72c"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {},
+            "reported_exit": 1,
+            "run_index": 2,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {},
+            "reported_exit": 1,
+            "run_index": 3,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": false,
+            "reported_checker_verdicts": {},
+            "reported_exit": 1,
+            "run_index": 4,
+            "source": "exceptional_instanton_symbols/verification.json"
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 5,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "F4Spin9InstantonObstruction.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "4c8b98a3a646d70cce44a8438788a8649ac5ede710620c6828e48581404aa59b",
+        "comparator.json": "9d0446d9704b74bdfae609ec889aad3b2a1426b00047d22d9eded72d243d96c9",
+        "lake-manifest.json": "e2d9316d21b0d4ba20e12b818dc69234cc05ea504046926195e0de6d18722b24",
+        "lakefile.toml": "01569d26568430083bb52cf51035b735d250a3d047eff9b333094e9c7418398e",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "87283bfc431dcc4e8a8bad0e308f999270cf3369853be54a7d69c893426b37b8"
+      },
+      "git_tree": "53633cd5fc80b2f4fb0541e325728faa6e3bf0c7",
+      "historical": {
+        "case": "F II",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": true,
+            "reported_exit": 0,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "exceptional_instanton_symbols/receipts/F-II-paranoid.log",
+              "sha256": "7607d89c1a610eb040a95b1c1eed0fca9435542f095b4807b7b7a82dd01e8ea8"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/f4-spin9-instanton-obstruction"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "G2So4InstantonObstruction.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "d14ad066ed724ed59ac429a2555f7c7ac20f249a5f27ccce2ef769be9fb6e3cd",
+        "comparator.json": "c893da2d2d20630203f018c0a8280db9e235d12b435d493e057efc649644116d",
+        "lake-manifest.json": "eb893a6aa37ba5801af483b1526ee8ed3c1869fc13cc467dba268c26118dc14e",
+        "lakefile.toml": "d9a2cb231558fc4bd4e5bc83e4958a32089985310aee90cde33539e71f6becfa",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "987dd12c59532298b7d98186ddd7b96046d6f4de735550c792d7e39e85ddc9dc"
+      },
+      "git_tree": "58f04cb9a28f449fb35b00f38e6ba5626f17dae6",
+      "historical": {
+        "case": "G",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": true,
+            "reported_exit": 0,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "exceptional_instanton_symbols/receipts/G-paranoid.log",
+              "sha256": "0a1b0c3676f7aaaf7f917eab5863286529415ccf10e48a9da4895fcd32b4684c"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/g2-so4-instanton-obstruction"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "Spin10InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "42531df173d61d80f1751cf274f213b9a61f777d7ce10eb2547bdb8492c53a17",
+        "comparator.json": "fa47404161eaf190ba39645631d8093653ba3acdf8002be78b18dd2b03276ff6",
+        "lake-manifest.json": "942dd3d499b3d4d2959027210394444f05751da27b966086cab9424b05af3df1",
+        "lakefile.toml": "d1c89fdd1d0b937e4a2fe470039ae13e950fa4762f163711c27c29e7222c3175",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "a4ff2c2fb1c6be126f367b0b7c01f4bc856b4a95ce0a96777063cdfeb6b7c79a"
+      },
+      "git_tree": "f26c2329dba3dc52f89d3e0b1f1e66ba7d34f852",
+      "historical": {
+        "case": "E III",
+        "manifest_root_hashes_match": true,
+        "runs": [
+          {
+            "evidence": "raw",
+            "mode": "paranoid",
+            "reported_accepted": false,
+            "reported_exit": 1,
+            "run_index": 0,
+            "source": "exceptional_instanton_symbols/verification.json",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "rejected"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": false,
+              "path": "exceptional_instanton_symbols/receipts/E-III-paranoid.log",
+              "sha256": "1e779eb50f01c6f3ad90434a4ee00f7c5284b6be210fdcdbf8e04dcf8e25afb0"
+            }
+          },
+          {
+            "evidence": "manifest_only",
+            "mode": "plain",
+            "reported_accepted": true,
+            "reported_checker_verdicts": {
+              "Lean default": "accepted",
+              "nanoda": "accepted"
+            },
+            "reported_exit": 0,
+            "run_index": 1,
+            "source": "exceptional_instanton_symbols/verification.json"
+          }
+        ],
+        "source": "exceptional_instanton_symbols/verification.json",
+        "source_note": null
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "exceptional_instanton_symbols/lean/spin10-u1-instanton-elliptic-complex"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "F4InstantonComplex.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "be1868ddc66a315708d01ecdff0a53aabc32069c5c87dd793d9d62b221e9b665",
+        "comparator.json": "346c48d29bde38848e93b5cd9e4ecb3cb1998bde8306f55cce23ae32bcd995bd",
+        "lake-manifest.json": "cfc45b96f929ea445d832451b6f1f44f21bb41d484f91b5f2c8a1b9b4d10e15c",
+        "lakefile.toml": "4f17d289e08a9b612c8f95977d541d8e6498a0c6bcfb18e82712359f7e7558af",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "6572f40ab9078e8363e76f308de0c3d042d2521ab056cdfa1971de57be85bdb9"
+      },
+      "git_tree": "f1c94754ff4d3372b4804cbef9a8c85c1b909120",
+      "historical": {
+        "readme_matching_root_digests": [
+          "Challenge.lean",
+          "src/Main.lean"
+        ],
+        "runs": [
+          {
+            "evidence": "prose_only",
+            "line": 53,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "Lean default",
+              "Lean paranoid",
+              "con-leche",
+              "con-ron",
+              "lean4lean",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "f4_instanton_elliptic_complex/README.md"
+          },
+          {
+            "evidence": "prose_only",
+            "line": 54,
+            "mode": "plain",
+            "reported_checkers": [
+              "Lean default",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "f4_instanton_elliptic_complex/README.md"
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "f4_instanton_elliptic_complex/lean"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "MSRDFullBlocksDim4.msrd_full_blocks_dim4_m2"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "3b11bfa851ad12449046f4a3dcc75f99b9aca2d1810b41a598ffd22ae38ef21d",
+        "comparator.json": "19fa275e3442ac7d79b63af554acc0809cab8382b5d9e2c050ee223ead9a262a",
+        "lake-manifest.json": "b80577c9ddd46afa28eed729c0f811f8e599dfd3251f4e9e779b0ed9643ede7a",
+        "lakefile.toml": "05f7db43d7055c03d5a5093df9809c0be97d7852bce20d8e14403a917b9768d7",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "074752c3ca8d46109fd67b32bfd5d6d4bd559fbbedf8d2c1208513069c8d329a"
+      },
+      "git_tree": "fec81c37b003930a8b4d579086a0f70ad92f6641",
+      "historical": {
+        "readme_matching_root_digests": [
+          "Challenge.lean",
+          "src/Main.lean"
+        ],
+        "runs": [
+          {
+            "evidence": "prose_only",
+            "line": 47,
+            "mode": "plain",
+            "reported_checkers": [
+              "Lean default",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "msrd_full_blocks_dim4_m2/README.md"
+          }
+        ]
+      },
+      "release_readme_registry_url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000043&version=1",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "msrd_full_blocks_dim4_m2/lean"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "NikolaevskiyInstability.schur_complement_eigenvector",
+          "NikolaevskiyInstability.real_ivt_instability",
+          "NikolaevskiyInstability.cubic_routh_hurwitz_quantitative",
+          "NikolaevskiyInstability.minimum_modulus_zero_existence",
+          "NikolaevskiyInstability.nikolaevskiy_tail_spectral_gap",
+          "NikolaevskiyInstability.nikolaevskiy_asymptotic_invariants"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "9a274f9e3a99865b1a08c1d4647a451491d238ddf9d8ceb755c66a831772861f",
+        "comparator.json": "2f49546388db36248a77e9d19b39f9131f49fac4b62730530c7d59642f0edf54",
+        "lake-manifest.json": "e0d09ea0f6c126810fe6a7a31004a3e112068c7d8152e06677ed9fd814c9252a",
+        "lakefile.toml": "5184ad7003cc363c41c28404f66554edff9b2c2af7ef15a512a64ac25a828ae9",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "100b3f2dabd871df7f15ed4bff17f8d170cb6bc5c097622810f1395d240ed851"
+      },
+      "git_tree": "f20771693547e7446ac39d51115722a56440f7e7",
+      "historical": {
+        "matching_checksum_entries": {
+          "paths": [
+            "lean/Challenge.lean",
+            "lean/src/Main.lean",
+            "receipts/comparator-paranoid.log"
+          ],
+          "source": "nikolaevskiy_steady_roll_instability/SHA256SUMS.txt"
+        },
+        "readme_matching_root_digests": [],
+        "runs": [
+          {
+            "evidence": "raw",
+            "line": 39,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "Lean default",
+              "Lean paranoid",
+              "con-leche",
+              "con-ron",
+              "lean4lean",
+              "nanoda"
+            ],
+            "reported_exit": null,
+            "source": "nikolaevskiy_steady_roll_instability/README.md",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "nikolaevskiy_steady_roll_instability/receipts/comparator-paranoid.log",
+              "sha256": "06db22d5cca10692e8bed69ed201d9ec28d32b3a703fd2d0696d8d8d873b12e6"
+            }
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "nikolaevskiy_steady_roll_instability/lean"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "PostSethAttentionSpreadBarrier.spread_bounded_gap_embedding_barrier"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "96ac3a60855b27aa4403fda9b07972a29028a69862d75daeda5b5fe93301a94d",
+        "comparator.json": "3363738eca010f97bca85b24c8f6ea26d49be1a3ffb7906b13e2d1300f9f9fc3",
+        "lake-manifest.json": "e7f80a0c69edc088fee92907bcf5adfb7812cc35dbd46efd3b2bf6c95597570f",
+        "lakefile.toml": "9009510f631052f76bb6d40fa77d98de05fb0374799e158280aead6b1c894c6a",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "b6ac09a20c91a749f19ecff77dc76ea61d36da5e29840270cbfd757743cbe87d"
+      },
+      "git_tree": "e98959a39b041643142df24c7177a0fd7437934d",
+      "historical": {
+        "readme_matching_root_digests": [
+          "Challenge.lean",
+          "src/Main.lean"
+        ],
+        "runs": [
+          {
+            "evidence": "prose_only",
+            "line": 68,
+            "mode": "plain",
+            "reported_checkers": [
+              "Lean default",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "post_seth_attention_spread_barrier/README.md"
+          },
+          {
+            "evidence": "raw",
+            "line": 69,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "Lean default",
+              "Lean paranoid",
+              "con-leche",
+              "con-ron",
+              "lean4lean",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "post_seth_attention_spread_barrier/README.md",
+            "transcript": {
+              "both_exports_name_targets": true,
+              "checker_invocations": {
+                "Lean default": [
+                  "accepted"
+                ],
+                "Lean paranoid": [
+                  "accepted"
+                ],
+                "con-leche": [
+                  "accepted"
+                ],
+                "con-ron": [
+                  "accepted"
+                ],
+                "lean4lean": [
+                  "accepted"
+                ],
+                "nanoda": [
+                  "accepted",
+                  "accepted"
+                ]
+              },
+              "final_success_marker": true,
+              "path": "post_seth_attention_spread_barrier/receipts/comparator-paranoid.log",
+              "sha256": "1b9a2ebd7504b32411b5f9b9be57383a3bd4bcd029a718cd94187d514f1d47c9"
+            }
+          }
+        ]
+      },
+      "release_readme_registry_url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000030&version=1",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "post_seth_attention_spread_barrier/lean"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "gf2p4_beyond_isotropy_lower_bound",
+          "gf2p5_beyond_isotropy_lower_bound"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "e1fda1ac4c135846b0ea2d99455e1ed8210499adbf60fc1063fa619314494488",
+        "comparator.json": "f0a2a39d2ea5ac01b7fe2517a8899a1a4211547bffd94a41f928c88ffe54e9a0",
+        "lake-manifest.json": "dd82b55ab85491a28e9f56d5191f0cbfe329ccbd90acc62f286ad2cdbe50439b",
+        "lakefile.toml": "3c86ce610fff92024c99f9a1d499c456d4715be4f9f4c352956d501c7205f389",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "b3f2f419c1979e35892a96c018eb86fb5143f5de4029b34f84cd0bd0483c9018"
+      },
+      "git_tree": "bb21bb15dc188a8978f202d91bd24c87ff8b2217",
+      "historical": {
+        "runs": [
+          {
+            "evidence": "manifest_only",
+            "manifest_root_hashes_match": true,
+            "mode": "plain",
+            "reported_checkers": [
+              "nanoda",
+              "Lean default"
+            ],
+            "reported_exit": 0,
+            "reported_status": "accepted",
+            "source": "primal_dual_clifford_t/results/dual_verified_report.json",
+            "verification_id": 56
+          },
+          {
+            "also_reported_in": "primal_dual_clifford_t/results/milestone0_summary.json",
+            "evidence": "manifest_only",
+            "manifest_root_hashes_match": true,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "nanoda",
+              "Lean default",
+              "Lean paranoid",
+              "lean4lean",
+              "con-leche",
+              "con-ron"
+            ],
+            "reported_exit": 0,
+            "reported_status": "accepted",
+            "source": "primal_dual_clifford_t/results/dual_verified_report.json",
+            "verification_id": 57
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "primal_dual_clifford_t/lean/pdc-dual-beyond-iso"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "PdcParametricGF.gf2k_universal_seven_k_lower_bound",
+          "PdcParametricGF.gf2k_universal_seven_k_plus_one_ge16",
+          "PdcParametricGF.gf2p2_beyond_iso",
+          "PdcParametricGF.gf2p3_beyond_iso",
+          "PdcParametricGF.gf2p4_beyond_iso",
+          "PdcParametricGF.gf2p5_beyond_iso",
+          "PdcParametricGF.gf2p6_beyond_iso"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "31f3c6661646ced37f3150ffdaeb8d170d67e5cf95a4333763509b1a7df90295",
+        "comparator.json": "3ee12e42d0282ccd05e6f419b2525ac7b3353495ab7ededd2d813a1925de02aa",
+        "lake-manifest.json": "59b2f9ae1db0d080a4af6152249a8abfcdbd4924328de397311d75d3f793c07b",
+        "lakefile.toml": "0a44113024649da538f93a570c321bc08e663e5502213d093e80da4339be6360",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "414bd4e4daa239fb81bd861d02b2a3a92889c605647b57753deb02fa027d804b"
+      },
+      "git_tree": "b44aee0b49a95d66e2f23aa6fe1b564a1c476552",
+      "historical": {
+        "runs": [
+          {
+            "evidence": "manifest_only",
+            "manifest_root_hashes_match": true,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "nanoda",
+              "Lean default",
+              "Lean paranoid",
+              "lean4lean",
+              "con-leche",
+              "con-ron"
+            ],
+            "reported_exit": 0,
+            "source": "primal_dual_clifford_t/results/milestone0_summary.json",
+            "verification_id": 85
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "primal_dual_clifford_t/lean/pdc-dual-parametric-gf2k"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "mod5_4_lower_bound",
+          "tof_4_lower_bound",
+          "gf2p4_lower_bound",
+          "gf2p5_lower_bound",
+          "ham15_low_lower_bound",
+          "qcla_adder_10_lower_bound"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "ace398924104dc58f70a62adf4c05250a9a93f1d5d2e04a3c0d2988ab5e6a55c",
+        "comparator.json": "075b9871441531b200729bc14a4fa855c502d5d87edf5f8eb8ad06fca1e18b7a",
+        "lake-manifest.json": "e717dddc4bb33ca57ee44b123c1fab0a4e1b9a149d6431e69b9267f4013f65ab",
+        "lakefile.toml": "0e09bdbddf181b0bc9a7aba83e1ed8fbb9463ed622564edf0adfa48aaa196c5d",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "edc28e6e45a1c65302160e656451ad56f43a1f1b8f4facdf24cc8db92e1f7882"
+      },
+      "git_tree": "b21a37dc449117553421d6aad2c01a3e74040c9b",
+      "historical": {
+        "runs": [
+          {
+            "evidence": "manifest_only",
+            "manifest_root_hashes_match": true,
+            "mode": "plain",
+            "reported_checkers": [
+              "nanoda",
+              "Lean default"
+            ],
+            "reported_exit": 0,
+            "reported_status": "accepted",
+            "source": "primal_dual_clifford_t/results/dual_verified_report.json",
+            "verification_id": 53
+          },
+          {
+            "also_reported_in": "primal_dual_clifford_t/results/milestone0_summary.json",
+            "evidence": "manifest_only",
+            "manifest_root_hashes_match": true,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "nanoda",
+              "Lean default",
+              "Lean paranoid",
+              "lean4lean",
+              "con-leche",
+              "con-ron"
+            ],
+            "reported_exit": 0,
+            "reported_status": "accepted",
+            "source": "primal_dual_clifford_t/results/dual_verified_report.json",
+            "verification_id": 54
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "primal_dual_clifford_t/lean/pdc-dual-starter6"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "PdcDualRecords.hamming_15_high_block8_lower_bound",
+          "PdcDualRecords.qcla_mod_7_block2_lower_bound"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "f566b8829ca7b27952fece126248101c76f6a19b32627f05b347724b5c16fd5b",
+        "comparator.json": "c949fdfbbe8df00a0ed75b31c141372e63b77c4dc0a845153481f4fb52830483",
+        "lake-manifest.json": "f35d9572df61debeb5a491f70c26b0bba5c9f95174351bc854411d07d40e06be",
+        "lakefile.toml": "d0f176cdd50a205de75f9c9b48c8134c461c0c9b25299bc2d6cacb1edd9d49e2",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "0eb73b68b0d44ab1187dcb96721a97eda724104d594b86d3dcea4936aefd576e"
+      },
+      "git_tree": "9d570e5604938230ab29ad81f4880ab41561f607",
+      "historical": {
+        "runs": [
+          {
+            "evidence": "manifest_only",
+            "manifest_root_hashes_match": true,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "nanoda",
+              "Lean default",
+              "Lean paranoid",
+              "lean4lean",
+              "con-leche",
+              "con-ron"
+            ],
+            "reported_exit": 0,
+            "source": "primal_dual_clifford_t/results/milestone0_summary.json",
+            "verification_id": 83
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "primal_dual_clifford_t/lean/pdc-dual-world-records"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "PdcPrimalGFExt.gf2p9_primal_upper_bound",
+          "PdcPrimalGFExt.gf2p10_primal_upper_bound"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "ef37ef5e790461ae5deb167ace49d442fb557d6a980565d0bbd43e393b911410",
+        "comparator.json": "93fbd52fc01c241faa38a8d0a4711567369a42b938ae771666ee8e335321f345",
+        "lake-manifest.json": "903aa2ba1237182fefbc2918af4458915c690303fa16dc1a63c6ed3e64b21c09",
+        "lakefile.toml": "86060aff96fc669b6001ca8f46490c084168bf953001ecfd9fe3c8e4a345a765",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "5e1c644d169eb089e8bac124dea49597f0339510233beb18ef85d70f09c08657"
+      },
+      "git_tree": "0a4dc3ce63e6808ed3486b1d3939c24159d8fbd0",
+      "historical": {
+        "runs": [
+          {
+            "evidence": "manifest_only",
+            "manifest_root_hashes_match": true,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "nanoda",
+              "Lean default",
+              "Lean paranoid",
+              "lean4lean",
+              "con-leche",
+              "con-ron"
+            ],
+            "reported_exit": 0,
+            "source": "primal_dual_clifford_t/results/milestone0_summary.json",
+            "verification_id": 84
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "primal_dual_clifford_t/lean/pdc-primal-gf-extensions"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "PdcPrimal.mod5_4_upper_bound",
+          "PdcPrimal.tof_4_upper_bound",
+          "PdcPrimal.gf2p4_mult_upper_bound",
+          "PdcPrimal.gf2p5_mult_upper_bound",
+          "PdcPrimal.ham15_low_upper_bound",
+          "PdcPrimal.qcla_adder_10_upper_bound",
+          "PdcPrimal.hamming_15_high_block8_upper_bound",
+          "PdcPrimal.qcla_mod_7_block2_upper_bound"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "c4deec182a7aee438065219fee56434446297a7393789fe6bd728107fdf28e3a",
+        "comparator.json": "7d6b2bdf13077601663192f37e5291d9762fe32b15dc42a10ffa96d4e6973285",
+        "lake-manifest.json": "02c80be3da2b318a29a9a6fa4dc2455dc093de558db7b28a7fc78f92236cbef3",
+        "lakefile.toml": "21bc4eb6432fb7f7eff0423624c41ffd4fb2ca81da4a99b37a7434235aaefb0e",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "ce115a8889aabd1e2c3c351f9cdb900125cddb1ac48d54e038951c2420c391b0"
+      },
+      "git_tree": "85c70f8088e79f17960dc64606cdc939f424c3c7",
+      "historical": {
+        "runs": [
+          {
+            "evidence": "manifest_only",
+            "manifest_root_hashes_match": true,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "nanoda",
+              "Lean default",
+              "Lean paranoid",
+              "lean4lean",
+              "con-leche",
+              "con-ron"
+            ],
+            "reported_exit": 0,
+            "source": "primal_dual_clifford_t/results/milestone0_summary.json",
+            "verification_id": 68
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "primal_dual_clifford_t/lean/pdc-primal-records"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "RendezvousKSets.main_theorem"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "d30403002d89363a114a87304d5c80d2227fe589b03f5bbcab44e7bc2bb6a5b9",
+        "comparator.json": "77b54d3c51a3d13e17d84637206919691189edf6df2189c997084d125ad59091",
+        "lake-manifest.json": "a9d67b053b4c1a3d4f19c9ec61a271dfdec247c57c62d6c463fda71183a8a215",
+        "lakefile.toml": "21147f09e50a155abf93848b24de11faa34d15463d33a4f00e7ba4f44b46aa64",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "85683c3bfaccf8175d3511c4342bedbe77e78b43cc9f0134a647dbdee4a4f534"
+      },
+      "git_tree": "361e0a31cb6e1a17eb9a2547a4b077e6fa1a86ec",
+      "historical": {
+        "readme_matching_root_digests": [
+          "Challenge.lean",
+          "src/Main.lean"
+        ],
+        "runs": [
+          {
+            "evidence": "prose_only",
+            "line": 58,
+            "mode": "paranoid",
+            "reported_checkers": [
+              "Lean default",
+              "Lean paranoid",
+              "con-leche",
+              "con-ron",
+              "lean4lean",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "rendezvous_k_sets/README.md"
+          }
+        ]
+      },
+      "release_readme_registry_url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000041&version=1",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "rendezvous_k_sets/lean"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "SpectralTuranIcosahedron.icosahedron_spectral_turan"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "1c07e7ffd78efaefef780a4f0768ca7e53a76375d47f0d52465323ffc29217bd",
+        "comparator.json": "774f92ea3f008ae77460d8761e5407a6feda0de7f1c8186fc919935b16dae8e3",
+        "lake-manifest.json": "6b29effd413d02b52d95096f44fcdaab337a5d3083086f5c30be8860b1cbf7b3",
+        "lakefile.toml": "31c3106dafe3d0f2eef50b8d03b223f7b853cff94ba041e51df501d836c13e57",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "d729bdc18717f4e667402aa66757ef26aa6c078b72d87c9aaf7b7b4c0532b00e"
+      },
+      "git_tree": "360b3d24c7004d010fe82a374ed4688a33763a3d",
+      "historical": {
+        "readme_matching_root_digests": [
+          "Challenge.lean",
+          "src/Main.lean"
+        ],
+        "runs": [
+          {
+            "evidence": "prose_only",
+            "line": 49,
+            "mode": "plain",
+            "reported_checkers": [
+              "Lean default",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "spectral_turan_icosahedron/README.md"
+          }
+        ]
+      },
+      "release_readme_registry_url": null,
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "spectral_turan_icosahedron/lean"
+    },
+    {
+      "comparator": {
+        "challenge_module": "Challenge",
+        "enable_nanoda": true,
+        "permitted_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "solution_module": "Main",
+        "theorem_names": [
+          "SpectralWegner3Sqrt2.spectral_wegner_3_over_sqrt2"
+        ]
+      },
+      "dependency_set": "0ca5f8c4c205ea19599ed1a45d0c51d5829fb75c283b3fb96b070821bbdfe46e",
+      "files_sha256": {
+        "Challenge.lean": "964d5ee4192ba5efc73f8d0b8a24b6d6594355110ae5f2a242e65b459bdb3a6c",
+        "comparator.json": "f09f9bf57eb7857ae23b316b1077b2675efd47f08c3904a25a3534de1a9ba3cf",
+        "lake-manifest.json": "5bf540602f2f74ac16d2c12da1ed22e52b930d4af55a4b834ecaa6f8035bfa13",
+        "lakefile.toml": "d911ddbbc0535b38bfd34b8d88ea17b50ec18e28efa8d10461c2c4e0a4b40bb9",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "src/Main.lean": "e541a4342ac0d803d1876cabfe8da9bc4dc59bb4c0a98562f2f7611344034ffc"
+      },
+      "git_tree": "e67d026e28b325d1c6c960ef1bb732640fb848a2",
+      "historical": {
+        "readme_matching_root_digests": [
+          "Challenge.lean",
+          "src/Main.lean"
+        ],
+        "runs": [
+          {
+            "evidence": "prose_only",
+            "line": 43,
+            "mode": "plain",
+            "reported_checkers": [
+              "Lean default",
+              "nanoda"
+            ],
+            "reported_exit": 0,
+            "source": "spectral_wegner_3_over_sqrt2/README.md"
+          }
+        ]
+      },
+      "release_readme_registry_url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000040&version=1",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "workspace": "spectral_wegner_3_over_sqrt2/lean"
+    }
+  ]
+}
