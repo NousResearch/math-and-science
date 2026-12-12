@@ -1,4 +1,4 @@
-"""Check the real dimension claims of the frozen E VIII model with Python 3.9+."""
+"""Check real dimensions and the first two symbol ranks of the frozen E VIII model with Python 3.9+."""
 from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import combinations
@@ -119,6 +119,29 @@ def find_kernel(rows):
             return lift
     raise ValueError("The lifted vector does not vanish on all original integer rows")
 
+def check_kernel_components(kernel, shifts):
+    """Verify that S = (B_8 + B_10) B_0^{-1} is skew with S^T S = 4 I."""
+    destinations = [None] * 128
+    coefficients = [0] * 128
+    for key, vector in enumerate(kernel):
+        source = key ^ shifts[0]
+        first = vector[0]
+        require(abs(first) == 1, "B_0 must be a signed permutation")
+        column = Counter()
+        for g in (8, 10):
+            # Since first is ±1, it equals its own inverse.
+            column[key ^ shifts[g]] += vector[g] * first
+        nonzero = [(i, value) for i, value in column.items() if value]
+        require(len(nonzero) == 1, "Expected one nonzero entry per column of S")
+        destination, value = nonzero[0]
+        require(abs(value) == 2, "Expected S column of squared length four")
+        destinations[source] = destination
+        coefficients[source] = value
+    require(set(destinations) == set(range(128)), "Columns of S have overlapping support")
+    for i, j in enumerate(destinations):
+        require(destinations[j] == i and coefficients[j] == -coefficients[i],
+                "Opposite entries of S must have opposite signs")
+
 def main():
     for filename, expected in SOURCE_HASHES.items():
         actual = sha256((PROJECT / filename).read_bytes()).hexdigest()
@@ -142,17 +165,20 @@ def main():
     lengths = Counter(gram[g, g] for g in range(120))
     require(lengths == {64: 8, 32: 112}, f"Unexpected squared lengths: {lengths}")
 
+    kernel = []
     rank_three = 0
     for key in range(128):
         rows = wedge_rows(key, forms, shifts)
         require(len(rows) == 2247, f"Unexpected number of rows in block {key}")
-        find_kernel(rows)
+        kernel.append(find_kernel(rows))
         rank_three += 119
     dims = (len(forms), comb(128, 2) - len(forms), rank_three, comb(128, 3) - rank_three)
     require(dims == (120, 8008, 15232, 326144), f"Unexpected dimensions: {dims}")
+    check_kernel_components(kernel, shifts)
     print("120 orthogonal two-forms; squared lengths 64 (8 forms) and 32 (112 forms)")
     print("128 wedge blocks; each has 119 independent rows modulo 1009 and an exact integer null vector")
     print("dim so16Subspace, Q2, W3, Q3:", *dims)
+    print("S is skew with S^T S = 4 I; ranks d0, d1 at every nonzero real covector: 1 127")
 
 if __name__ == "__main__":
     main()
