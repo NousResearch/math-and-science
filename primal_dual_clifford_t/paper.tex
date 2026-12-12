@@ -454,7 +454,14 @@ ATQ Tensor Key & $m$ & $\rho$ & $L_{\mathrm{iso}}$ & ATQ \cite{ruiz2025atq} & Fa
 \raggedright\scriptsize{\textsuperscript{$\dagger$} Initialized from audited valid $K$-branch finite-field multiplication matrices~\cite{vartodd2026} mapped via exact $\mathrm{GL}(3k,\F_2)$ isomorphism onto DeepMind's coordinate basis, polished with our solver, and verified in Lean~4 plus executable OpenQASM~2.0 grounding.}
 \end{table}
 
-Table~\ref{tab:headline-frontier} consolidates the complete certified primal--dual frontier across all thirteen headline benchmarks, with every interval boundary backed by a $6/6$ paranoid Lean~4 certificate.
+Table~\ref{tab:headline-frontier} lists thirteen fixed-signature intervals.
+The six release workspaces directly certify eleven lower and ten upper endpoints.
+For degrees $9$ and $10$, the lower bounds $63$ and $70$ apply the universal
+theorem to the respective frozen tensors after checking its hypotheses.
+For degrees $2$, $3$ and $6$, the upper bounds $17$, $29$ and $77$ come from the
+two frozen target lists themselves and an AlphaTensor-Quantum witness, respectively.
+The accompanying \texttt{receipts/endpoint-evidence.md} identifies each declaration
+or witness and links subsequent formalizations.
 
 \begin{table}[htbp]
 \centering
