@@ -1,0 +1,709 @@
+Pinned upstream 0cd09ee741e400dbb8fa2f08b53485259d3eca32 | deterministic_factoring_l12_almost_all/lean
+Command: lake comparator --paranoid
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Built Challenge (28s)
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:126:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, AlmostAllDetFactorL12.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9331] Built Lemmas.WindowFourierPlancherel (12s)
+warning: src/Lemmas/WindowFourierPlancherel.lean: imports `Mathlib.Analysis.Fourier.LpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/WindowFourierPlancherel.lean: imports `Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9331] Built Lemmas.ChartSecondMoment (45s)
+warning: src/Lemmas/ChartSecondMoment.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9331] Built Lemmas.MachineModel (45s)
+warning: src/Lemmas/MachineModel.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9050/9331] Built Lemmas.CofactorLift (59s)
+warning: src/Lemmas/CofactorLift.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9051/9331] Built Lemmas.FloorCellDensity (60s)
+warning: src/Lemmas/FloorCellDensity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9052/9331] Built Lemmas.QuarticFibers (24s)
+warning: src/Lemmas/QuarticFibers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9053/9331] Built Lemmas.SquareFibers (58s)
+warning: src/Lemmas/SquareFibers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9054/9331] Built Lemmas.ShiftCorrelation (39s)
+warning: src/Lemmas/ShiftCorrelation.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9055/9331] Built Lemmas.TraceMoment (26s)
+warning: src/Lemmas/TraceMoment.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9056/9331] Built Lemmas.FloorMixing (36s)
+warning: src/Lemmas/FloorMixing.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9057/9331] Built Lemmas.WindowOuterLinf (26s)
+warning: src/Lemmas/WindowOuterLinf.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9058/9331] Built Lemmas.RootSaturation (31s)
+warning: src/Lemmas/RootSaturation.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9059/9331] Built Lemmas.TentPowerRemoval (18s)
+warning: src/Lemmas/TentPowerRemoval.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9060/9331] Built Lemmas.StripResidueShift (27s)
+warning: src/Lemmas/StripResidueShift.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9061/9331] Built Lemmas.ZeroFreeDiskLogDeriv (18s)
+warning: src/Lemmas/ZeroFreeDiskLogDeriv.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9062/9331] Built Lemmas.LCenterLower (21s)
+warning: src/Lemmas/LCenterLower.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9063/9331] Built Lemmas.AbelHalfPlane (17s)
+warning: src/Lemmas/AbelHalfPlane.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9064/9331] Built Lemmas.WeightFactor (12s)
+warning: src/Lemmas/WeightFactor.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9065/9331] Built Lemmas.LPartialSum (21s)
+warning: src/Lemmas/LPartialSum.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9066/9331] Built Lemmas.LambertAnnularRigidity (15s)
+warning: src/Lemmas/LambertAnnularRigidity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9067/9331] Built Lemmas.LambertPairJet (12s)
+warning: src/Lemmas/LambertPairJet.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9068/9331] Built Lemmas.LambertLaurentPoleRemoval (14s)
+warning: src/Lemmas/LambertLaurentPoleRemoval.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9069/9331] Built Lemmas.LambertCubicTransfer (10s)
+warning: src/Lemmas/LambertCubicTransfer.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9070/9331] Built Lemmas.TateCoordinateOfCubic (12s)
+warning: src/Lemmas/TateCoordinateOfCubic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9071/9331] Built Lemmas.HasseOfTateCoordinate (9.6s)
+warning: src/Lemmas/HasseOfTateCoordinate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9072/9331] Built Lemmas.IndexFrobenius (8.0s)
+warning: src/Lemmas/IndexFrobenius.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/IndexFrobenius.lean:6:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9073/9331] Built Lemmas.IndexPoleInjective (12s)
+warning: src/Lemmas/IndexPoleInjective.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9074/9331] Built Lemmas.CMCommonPlace (11s)
+warning: src/Lemmas/CMCommonPlace.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9075/9331] Built Lemmas.LambertCoordinate (9.2s)
+warning: src/Lemmas/LambertCoordinate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9076/9331] Built Lemmas.ArithmeticMacros (9.3s)
+warning: src/Lemmas/ArithmeticMacros.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9077/9331] Built Lemmas.BinaryStackModel (12s)
+warning: src/Lemmas/BinaryStackModel.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9078/9331] Built Statements (13s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9079/9331] Built Lemmas.FloorResidue (9.3s)
+warning: src/Lemmas/FloorResidue.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9080/9331] Built Lemmas.CMSpecializeRoots (9.3s)
+✔ [9081/9331] Built Lemmas.SamplerFourier (14s)
+✔ [9082/9331] Built Lemmas.LambertSliceJet (10s)
+✔ [9083/9331] Built Lemmas.ZetaRegGrowth (14s)
+✔ [9084/9331] Built Lemmas.NonprincipalGrowth (14s)
+✔ [9085/9331] Built Lemmas.ShortMarkedRoot (9.8s)
+✔ [9086/9331] Built Lemmas.CMModel (8.8s)
+✔ [9087/9331] Built Lemmas.TraceCoefficient (13s)
+✔ [9088/9331] Built Lemmas.StackBlockSyntax (8.0s)
+✔ [9089/9331] Built Lemmas.LatticeJSeparation (12s)
+✔ [9090/9331] Built Lemmas.CMPairedRoots (12s)
+✔ [9091/9331] Built Lemmas.LStripLogDeriv (9.2s)
+✔ [9092/9331] Built Lemmas.SignedTwistOrbit (9.4s)
+⚠ [9093/9331] Built Lemmas.LambertDiscPrincipalPart (14s)
+warning: src/Lemmas/LambertDiscPrincipalPart.lean:15:255: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/LambertDiscPrincipalPart.lean:15:255: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/LambertDiscPrincipalPart.lean:36:382: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/LambertDiscPrincipalPart.lean:36:389: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/LambertDiscPrincipalPart.lean:36:385: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/LambertDiscPrincipalPart.lean:36:389: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9094/9331] Built Lemmas.StackBlockLinks (13s)
+✔ [9095/9331] Built Lemmas.CuspSeriesIntegral (10s)
+✔ [9096/9331] Built Lemmas.TentKernelDecay (9.5s)
+✔ [9097/9331] Built Lemmas.CMComplexReduction (13s)
+✔ [9098/9331] Built Lemmas.SignedMassOfResidues (11s)
+✔ [9099/9331] Built Lemmas.LambertLaurentCoordinates (8.8s)
+✔ [9100/9331] Built Lemmas.StackBlockExecution (11s)
+✔ [9101/9331] Built Lemmas.CuspNormalizedDeltaSeries (7.5s)
+✔ [9102/9331] Built Lemmas.CuspPoleDescent (8.8s)
+✔ [9103/9331] Built Lemmas.TentPoleRemoval (7.2s)
+✔ [9104/9331] Built Lemmas.TriangularMellin (6.9s)
+✔ [9105/9331] Built Lemmas.TentVertical (10s)
+✔ [9106/9331] Built Lemmas.LambertLaurentNumerator (11s)
+✔ [9107/9331] Built Lemmas.StackStreamFold (12s)
+✔ [9108/9331] Built Lemmas.CuspWeightZero (10s)
+⚠ [9109/9331] Built Lemmas.CuspNormalizedBranchSeries (12s)
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:78:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:82:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:82:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:85:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:85:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:78:25: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:82:25: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:82:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:85:25: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/CuspNormalizedBranchSeries.lean:85:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9110/9331] Built Lemmas.WindowRefLower (8.2s)
+✔ [9111/9331] Built Lemmas.TentHorizontal (13s)
+✔ [9112/9331] Built Lemmas.StackBinaryHorner (7.6s)
+⚠ [9113/9331] Built Lemmas.LambertLaurentQuotient (13s)
+warning: src/Lemmas/LambertLaurentQuotient.lean:17:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/LambertLaurentQuotient.lean:17:121: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/LambertLaurentQuotient.lean:23:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/LambertLaurentQuotient.lean:23:152: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9114/9331] Built Lemmas.TentRightLine (13s)
+✔ [9115/9331] Built Lemmas.StackBlockFrame (11s)
+✔ [9116/9331] Built Lemmas.CuspProductHolomorphic (19s)
+✔ [9117/9331] Built Lemmas.TentRightIntegr (11s)
+✔ [9118/9331] Built Lemmas.StackRippleTable (4.2s)
+✔ [9119/9331] Built Lemmas.LambertDiscOfOverlap (14s)
+✔ [9120/9331] Built Lemmas.StackMultiplicationCopy (4.8s)
+⚠ [9121/9331] Built Lemmas.StackBinaryAddition (4.6s)
+warning: src/Lemmas/StackBinaryAddition.lean:17:128: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/StackBinaryAddition.lean:18:128: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/StackBinaryAddition.lean:17:128: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/StackBinaryAddition.lean:18:128: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9122/9331] Built Lemmas.CuspProductAssembly (8.5s)
+✔ [9123/9331] Built Lemmas.PrimeTent (9.1s)
+✔ [9124/9331] Built Lemmas.CuspWeightLaws (4.6s)
+✔ [9125/9331] Built Lemmas.LambertShear (9.2s)
+✔ [9126/9331] Built Lemmas.CuspTruncatedNorm (4.9s)
+⚠ [9127/9331] Built Lemmas.StackBinarySubtraction (9.0s)
+warning: src/Lemmas/StackBinarySubtraction.lean:9:129: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/StackBinarySubtraction.lean:9:129: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9128/9331] Built Lemmas.WindowIntervalEnergy (4.5s)
+✔ [9129/9331] Built Lemmas.SpectralPrimeSampler (8.4s)
+✔ [9130/9331] Built Lemmas.CuspPolynomialNorm (4.1s)
+✔ [9131/9331] Built Lemmas.CuspBranchTransport (8.3s)
+✔ [9132/9331] Built Lemmas.WindowSpectralZones (9.0s)
+✔ [9133/9331] Built Lemmas.CMSplitCharacter (3.7s)
+✔ [9134/9331] Built Lemmas.CuspAnalyticNorm (8.5s)
+✔ [9135/9331] Built Lemmas.LambertChartCoordinates (8.8s)
+✔ [9136/9331] Built Lemmas.CMSplitParameters (7.4s)
+✔ [9137/9331] Built Lemmas.SamplerSigns (7.9s)
+⚠ [9138/9331] Built Lemmas.StackDivisionWords (4.5s)
+warning: src/Lemmas/StackDivisionWords.lean:16:132: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [S, wr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9139/9331] Built Lemmas.StackCountedLoop (7.8s)
+✔ [9140/9331] Built Lemmas.CuspTransportT (7.5s)
+✔ [9141/9331] Built Lemmas.WindowMidEnergy (4.5s)
+✔ [9142/9331] Built Lemmas.WindowAtomMass (9.0s)
+⚠ [9143/9331] Built Lemmas.LambertChartRows (5.8s)
+warning: src/Lemmas/LambertChartRows.lean:31:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/LambertChartRows.lean:38:122: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/LambertChartRows.lean:31:80: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/LambertChartRows.lean:38:122: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9144/9331] Built Lemmas.CMSplitMass (9.8s)
+✔ [9145/9331] Built Lemmas.SLUnaryConst (9.9s)
+✔ [9146/9331] Built Lemmas.StackDivisionDigit (4.7s)
+⚠ [9147/9331] Built Lemmas.CuspRotatedSeries (11s)
+warning: src/Lemmas/CuspRotatedSeries.lean:44:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9148/9331] Built Lemmas.StackMultiplicationDigit (8.0s)
+✔ [9149/9331] Built Lemmas.CMSelfBranch (8.7s)
+✔ [9150/9331] Built Lemmas.SLLoop (4.6s)
+✔ [9151/9331] Built Lemmas.StackBinarySuccessor (7.4s)
+⚠ [9152/9331] Built Lemmas.CuspFourierBranchParameters (6.6s)
+warning: src/Lemmas/CuspFourierBranchParameters.lean: imports `Mathlib.RingTheory.RootsOfUnity.Complex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9153/9331] Built Lemmas.CuspTransportS (4.9s)
+✔ [9154/9331] Built Lemmas.StackFirstHit (6.9s)
+✔ [9155/9331] Built Lemmas.WindowFourierCount (7.5s)
+✔ [9156/9331] Built Lemmas.WindowBadAtomBound (5.6s)
+✔ [9157/9331] Built Lemmas.CMSplitPrimeRoot (7.4s)
+✔ [9158/9331] Built Lemmas.SLUnaryCopy (5.3s)
+⚠ [9159/9331] Built Lemmas.LambertAlgebraicCubic (9.7s)
+warning: src/Lemmas/LambertAlgebraicCubic.lean:27:67: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/LambertAlgebraicCubic.lean:31:79: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9160/9331] Built Lemmas.SLUnaryLift (7.7s)
+✔ [9161/9331] Built Lemmas.StackDivision (6.9s)
+✔ [9162/9331] Built Lemmas.CuspDiscRemainder (4.8s)
+✔ [9163/9331] Built Lemmas.CuspProductInvariance (5.9s)
+✔ [9164/9331] Built Lemmas.CuspFourierPairExpand (9.4s)
+✔ [9165/9331] Built Lemmas.StackMultiplication (8.7s)
+✔ [9166/9331] Built Lemmas.CMIdealOrbit (6.8s)
+✔ [9167/9331] Built Lemmas.LambertComplexCubic (4.8s)
+✔ [9168/9331] Built Lemmas.SLUnaryPow (4.7s)
+✔ [9169/9331] Built Lemmas.SLUnaryLength (4.9s)
+✔ [9170/9331] Built Lemmas.WindowPhysicalFourier (11s)
+✔ [9171/9331] Built Lemmas.StackMultiplicationFrame (6.6s)
+✔ [9172/9331] Built Lemmas.CuspDiagonalFourier (6.8s)
+✔ [9173/9331] Built Lemmas.StackDivisionGCD (11s)
+✔ [9174/9331] Built Lemmas.CuspDiscRootData (7.4s)
+✔ [9175/9331] Built Lemmas.LambertRegularCubic (5.3s)
+✔ [9176/9331] Built Lemmas.CMHighOfMoment (10s)
+✔ [9177/9331] Built Lemmas.WindowAtomsFourier (5.3s)
+✔ [9178/9331] Built Lemmas.SLBinaryKernel (5.6s)
+✔ [9179/9331] Built Lemmas.CuspPolynomialFourier (12s)
+✔ [9180/9331] Built Lemmas.LambertTateCoordinate (7.8s)
+✔ [9181/9331] Built Lemmas.WindowFourierInversion (7.7s)
+✔ [9182/9331] Built Lemmas.CMHighOfPositive (8.0s)
+✔ [9183/9331] Built Lemmas.CuspProductFourier (7.4s)
+✔ [9184/9331] Built Lemmas.ScalarHasseResidue (7.6s)
+✔ [9185/9331] Built Lemmas.SLBinary (15s)
+✔ [9186/9331] Built Lemmas.WindowQuantitative (9.3s)
+✔ [9187/9331] Built Lemmas.CuspSubtraction (5.6s)
+✔ [9188/9331] Built Lemmas.CMHighSeparation (13s)
+✔ [9189/9331] Built Lemmas.WindowParameterGeometry (5.5s)
+✔ [9190/9331] Built Lemmas.IndexProductLimit (7.5s)
+✔ [9191/9331] Built Lemmas.CMDoubleBranch (7.5s)
+✔ [9192/9331] Built Lemmas.WindowFactorialBudget (10s)
+✔ [9193/9331] Built Lemmas.CMIdealFactors (8.9s)
+⚠ [9194/9331] Built Lemmas.IndexProductMonic (9.0s)
+warning: src/Lemmas/IndexProductMonic.lean:36:79: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at H
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/Lemmas/IndexProductMonic.lean:47:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Monic, hlead]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [9195/9331] Built Lemmas.IndexEvaluationPairs (11s)
+✔ [9196/9331] Built Lemmas.WinScalarErr (7.1s)
+✔ [9197/9331] Built Lemmas.WinScalarMargins (4.6s)
+⚠ [9198/9331] Built Lemmas.WinScalarAtoms (10s)
+warning: src/Lemmas/WinScalarAtoms.lean:42:81: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/WinScalarAtoms.lean:43:179: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/WinScalarAtoms.lean:42:77: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/WinScalarAtoms.lean:42:81: Unused tactic linter: `positivity` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/WinScalarAtoms.lean:43:175: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/WinScalarAtoms.lean:43:179: Unused tactic linter: `ring_nf at *` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9199/9331] Built Lemmas.CMIdealFamily (4.5s)
+✔ [9200/9331] Built Lemmas.IndexEvalFaithful (4.2s)
+✔ [9201/9331] Built Lemmas.WinScalarZones (8.8s)
+⚠ [9202/9331] Built Lemmas.IndexCoeffPlace (8.8s)
+warning: src/Lemmas/IndexCoeffPlace.lean:7:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/Lemmas/IndexCoeffPlace.lean:11:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/Lemmas/IndexCoeffPlace.lean:23:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9203/9331] Built Lemmas.CMResidueFamily (4.7s)
+✔ [9204/9331] Built Lemmas.WindowScalarWitness (5.2s)
+✔ [9205/9331] Built Lemmas.SmoothWindows (3.3s)
+✔ [9206/9331] Built Lemmas.IndexBranchReduction (7.4s)
+✔ [9207/9331] Built Lemmas.BadDivisorCount (5.6s)
+✔ [9208/9331] Built Lemmas.MarkedTranslate (5.8s)
+✔ [9209/9331] Built Lemmas.MarkedScale (5.9s)
+✔ [9210/9331] Built Lemmas.IndexBranchCertificate (4.9s)
+✔ [9211/9331] Built Lemmas.MarkedOrbitMax (4.1s)
+✔ [9212/9331] Built Lemmas.IndexBranchPacket (4.7s)
+✔ [9213/9331] Built Lemmas.MarkedMassBound (2.8s)
+⚠ [9214/9331] Built Lemmas.IndexFIdentity (6.0s)
+warning: src/Lemmas/IndexFIdentity.lean:19:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/Lemmas/IndexFIdentity.lean:24:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9215/9331] Built Lemmas.IndexCSeries (6.9s)
+warning: src/Lemmas/IndexCSeries.lean:13:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/Lemmas/IndexCSeries.lean:18:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9216/9331] Built Lemmas.IndexCShape (3.1s)
+warning: src/Lemmas/IndexCShape.lean:9:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/IndexCShape.lean:21:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9217/9331] Built Lemmas.IndexEisensteinSeries (3.6s)
+warning: src/Lemmas/IndexEisensteinSeries.lean:13:188: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/IndexEisensteinSeries.lean:16:187: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/IndexEisensteinSeries.lean:13:188: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/IndexEisensteinSeries.lean:16:187: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/IndexEisensteinSeries.lean:24:208: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/IndexEisensteinSeries.lean:25:216: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/IndexEisensteinSeries.lean:24:208: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/IndexEisensteinSeries.lean:25:216: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9218/9331] Built Lemmas.IndexHasseTerms (46s)
+✔ [9219/9331] Built Lemmas.IndexCoordinateRelations (8.0s)
+⚠ [9220/9331] Built Lemmas.IndexCIdentity (6.4s)
+warning: src/Lemmas/IndexCIdentity.lean:34:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9221/9331] Built Lemmas.IndexPrimeProducts (3.1s)
+✔ [9222/9331] Built Lemmas.CMResidues (4.0s)
+✔ [9223/9331] Built Lemmas.SignedMass (2.4s)
+✔ [9224/9331] Built Lemmas.MarkedFibers (3.2s)
+✔ [9225/9331] Built Lemmas.ChartHit (4.6s)
+✔ [9226/9331] Built Lemmas.GuardedDoubling (7.4s)
+✔ [9227/9331] Built Lemmas.GuardedReduction (7.4s)
+✔ [9228/9331] Built Lemmas.GuardedScalarProduct (7.4s)
+✔ [9229/9331] Built Lemmas.GuardedMarkedOrder (7.8s)
+✔ [9230/9331] Built Lemmas.GuardedHalfConstruction (8.1s)
+✔ [9231/9331] Built Lemmas.GuardedLift (8.2s)
+✔ [9232/9331] Built Lemmas.GuardedTargetData (6.5s)
+✔ [9233/9331] Built Lemmas.GuardedFold (3.7s)
+✔ [9234/9331] Built Lemmas.GuardedKernel (5.2s)
+⚠ [9235/9331] Built Lemmas.GuardedBody (7.4s)
+warning: src/Lemmas/GuardedBody.lean:27:43: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hr
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [9236/9331] Built Lemmas.StackGuardRegisters (7.4s)
+✔ [9237/9331] Built Lemmas.GuardedInitialData (7.6s)
+⚠ [9238/9331] Built Lemmas.GuardedSplitter (5.4s)
+warning: src/Lemmas/GuardedSplitter.lean:48:165: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9239/9331] Built Lemmas.SearchSource (5.0s)
+✔ [9240/9331] Built Lemmas.StackGuardCurve (5.3s)
+⚠ [9241/9331] Built Lemmas.SourceExceptionBudgetCounts (10s)
+warning: src/Lemmas/SourceExceptionBudgetCounts.lean: imports `Mathlib.NumberTheory.Harmonic.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9242/9331] Built Lemmas.SearchWitness (10s)
+⚠ [9243/9331] Built Lemmas.AbsorbRuntime (10s)
+warning: src/Lemmas/AbsorbRuntime.lean:45:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/AbsorbRuntime.lean:45:74: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9244/9331] Built Lemmas.SourceExceptionBudgetCutoff (12s)
+✔ [9245/9331] Built Lemmas.StackSearchOrder (7.7s)
+✔ [9246/9331] Built Lemmas.StackGuardTrial (17s)
+✔ [9247/9331] Built Lemmas.SearchFloorHit (7.7s)
+✔ [9248/9331] Built Lemmas.SourceExceptionBudgetAbsorb (7.4s)
+✔ [9249/9331] Built Lemmas.SamplerSliceCount (8.7s)
+✔ [9250/9331] Built Lemmas.StackGuardSearch (9.9s)
+✔ [9251/9331] Built Lemmas.SLSearchOrder (7.0s)
+✔ [9252/9331] Built Lemmas.SLSearchLatch (7.0s)
+✔ [9253/9331] Built Lemmas.SLInitWidth (7.0s)
+✔ [9254/9331] Built Lemmas.SamplerChartSlice (9.7s)
+✔ [9255/9331] Built Lemmas.SLSearchFrame (8.3s)
+✔ [9256/9331] Built Lemmas.SLInitPortable (8.3s)
+✔ [9257/9331] Built Lemmas.SamplerFixedPrime (8.1s)
+⚠ [9258/9331] Built Lemmas.SourceExceptionBudgetSampler (8.5s)
+warning: src/Lemmas/SourceExceptionBudgetSampler.lean:44:92: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Lemmas/SourceExceptionBudgetSampler.lean:38:19: Unused tactic linter: `norm_num at h₂` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/SourceExceptionBudgetSampler.lean:44:88: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/SourceExceptionBudgetSampler.lean:44:92: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9259/9331] Built Lemmas.SLSearchSyntax (7.5s)
+✔ [9260/9331] Built Lemmas.SamplerFailureBudget (7.5s)
+⚠ [9261/9331] Built Lemmas.SLInitPortableCode (8.6s)
+warning: src/Lemmas/SLInitPortableCode.lean:36:60: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: src/Lemmas/SLInitPortableCode.lean:45:187: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: src/Lemmas/SLInitPortableCode.lean:45:183: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9262/9331] Built Lemmas.SourceExceptionBudgetParameters (13s)
+✔ [9263/9331] Built Lemmas.SLCore (9.0s)
+✔ [9264/9331] Built Lemmas.SLSearchScan (9.0s)
+⚠ [9265/9331] Built Lemmas.SLInitPortableTrace (8.9s)
+warning: src/Lemmas/SLInitPortableTrace.lean:18:106: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/SLInitPortableTrace.lean:18:131: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/SLInitPortableTrace.lean:18:106: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/SLInitPortableTrace.lean:18:131: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9266/9331] Built Lemmas.SLInitPortableFit (9.1s)
+✔ [9267/9331] Built Lemmas.SLTrialInverse (9.2s)
+✔ [9268/9331] Built Lemmas.SLSearchFactor (9.3s)
+✔ [9269/9331] Built Lemmas.SourceExceptionBudgetFinish (15s)
+✔ [9270/9331] Built Lemmas.SLInitControl (13s)
+✔ [9271/9331] Built Lemmas.SLCost (24s)
+✔ [9272/9331] Built Lemmas.SLSearchLeaf (15s)
+✔ [9273/9331] Built Lemmas.SLTrialCurve (21s)
+✔ [9274/9331] Built Lemmas.SLSearchTrials (12s)
+✔ [9275/9331] Built Lemmas.SLInitSqrt (14s)
+✔ [9276/9331] Built Lemmas.SourceExceptions (24s)
+✔ [9277/9331] Built Lemmas.SLCompiler (24s)
+✔ [9278/9331] Built Lemmas.SLInit (13s)
+✔ [9279/9331] Built Lemmas.SLSearch (13s)
+✔ [9280/9331] Built Lemmas.SLTrialScalar (19s)
+✔ [9281/9331] Built Lemmas.SLSearchCorrect (13s)
+✔ [9282/9331] Built Lemmas.SLInitTrace (26s)
+✔ [9283/9331] Built Lemmas.SLInitTicks (13s)
+✔ [9284/9331] Built Lemmas.SLTrialBody (13s)
+✔ [9285/9331] Built Lemmas.SLInitFit (9.7s)
+✔ [9286/9331] Built Lemmas.SLTrialPreCheck (9.3s)
+✔ [9287/9331] Built Lemmas.SLSearchLift (9.7s)
+✔ [9288/9331] Built Lemmas.SLSearchFull (6.9s)
+✔ [9289/9331] Built Lemmas.SLTrial (7.5s)
+✔ [9290/9331] Built Lemmas.SLSearchEmit (6.3s)
+✔ [9291/9331] Built Lemmas.SLTrialMeasure (6.1s)
+✔ [9292/9331] Built Lemmas.SLSearchShared (6.7s)
+✔ [9293/9331] Built Lemmas.SLTrialLoops (6.9s)
+✔ [9294/9331] Built Lemmas.SLExactProgram (10s)
+✔ [9295/9331] Built Lemmas.SLSearchPriceCore (10s)
+✔ [9296/9331] Built Lemmas.SLTrialWork (10s)
+✔ [9297/9331] Built Lemmas.SLSearchPriceScan (8.8s)
+✔ [9298/9331] Built Lemmas.SLTrialInvWidth (9.3s)
+✔ [9299/9331] Built Lemmas.SLSearchPriceInit (8.9s)
+✔ [9300/9331] Built Lemmas.SLSearchPriceLift (7.7s)
+⚠ [9301/9331] Built Lemmas.SLSearchPriceLeaf (7.6s)
+warning: src/Lemmas/SLSearchPriceLeaf.lean:54:85: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/SLSearchPriceLeaf.lean:54:103: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/SLSearchPriceLeaf.lean:56:85: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/SLSearchPriceLeaf.lean:56:103: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/Lemmas/SLSearchPriceLeaf.lean:57:56: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9302/9331] Built Lemmas.SLSearchPriceTrials (5.9s)
+✔ [9303/9331] Built Lemmas.SLTrialStartWidth (31s)
+⚠ [9304/9331] Built Lemmas.SLSearchPrice (5.8s)
+warning: src/Lemmas/SLSearchPrice.lean:8:78: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/SLSearchPrice.lean:42:83: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Lemmas/SLSearchPrice.lean:43:84: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9305/9331] Built Lemmas.SLChecksWidth (5.1s)
+✔ [9306/9331] Built Lemmas.SLSearchPricePoly (4.8s)
+✔ [9307/9331] Built Lemmas.SLChordWidth (11s)
+✔ [9308/9331] Built Lemmas.SLSearchPriceExact (5.4s)
+✔ [9309/9331] Built Lemmas.SLDblWidth (14s)
+✔ [9310/9331] Built Lemmas.SLMachineOutput (5.5s)
+✔ [9311/9331] Built Lemmas.SLCurveBounds (4.5s)
+✔ [9312/9331] Built Lemmas.SLWidthReduction (5.9s)
+✔ [9313/9331] Built Lemmas.SLWidthABI (5.9s)
+✔ [9314/9331] Built Lemmas.SLCurveCert19 (7.4s)
+✔ [9315/9331] Built Lemmas.SLScalarCert19 (7.3s)
+✔ [9316/9331] Built Lemmas.SLRowsCert19 (7.4s)
+✔ [9317/9331] Built Lemmas.SLStartCore19 (7.5s)
+⚠ [9318/9331] Built Lemmas.SLRowsReduction (3.0s)
+warning: src/Lemmas/SLRowsReduction.lean:41:36: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9319/9331] Built Lemmas.SLTickCert19 (11s)
+✔ [9320/9331] Built Lemmas.StaticStackSource (3.4s)
+✔ [9321/9331] Built Lemmas.FrozenMachine (3.7s)
+✔ [9322/9331] Built Lemmas.StackTapeTransport (2.7s)
+✔ [9323/9331] Built Lemmas.StackTapeCore (2.9s)
+⚠ [9324/9331] Built Lemmas.StackTapeBits (2.8s)
+warning: src/Lemmas/StackTapeBits.lean:32:17: This simp argument is unused:
+  List.getElem?_eq_getElem h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lemmas/StackTapeBits.lean:33:17: This simp argument is unused:
+  List.getElem?_eq_none (by omega : (binEncode n).length ≤ z.toNat)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9325/9331] Built Lemmas.StackTapeInput (3.5s)
+✔ [9326/9331] Built Lemmas.StackTapeOutput (2.6s)
+✔ [9327/9331] Built Lemmas.RunForSimulation (2.2s)
+✔ [9328/9331] Built Lemmas.UniformRun (2.1s)
+✔ [9329/9331] Built Lemmas.ExceptionAssembly (2.1s)
+✔ [9330/9331] Built Main (2.2s)
+Build completed successfully (9331 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, AlmostAllDetFactorL12.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 88660 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 88663 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 88663 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

@@ -4,6 +4,7 @@ These records cover fresh invocations on the frozen release at [0cd09ee](https:/
 
 | Workspace | Mode | Observed result | Record and transcript |
 |---|---|---|---|
+| `deterministic_factoring_l12_almost_all/lean` | paranoid | 6 checkers accepted (exit 0) | [Record](../deterministic_factoring_l12_almost_all/receipts/replays-0cd09ee/comparator-paranoid.json) · [Log](../deterministic_factoring_l12_almost_all/receipts/replays-0cd09ee/comparator-paranoid.log) |
 | `msrd_full_blocks_dim4_m2/lean` | paranoid | 6 checkers accepted (exit 0) | [Record](../msrd_full_blocks_dim4_m2/receipts/replays-0cd09ee/comparator-paranoid.json) · [Log](../msrd_full_blocks_dim4_m2/receipts/replays-0cd09ee/comparator-paranoid.log) |
 | `rendezvous_k_sets/lean` | paranoid | 6 checkers accepted (exit 0) | [Record](../rendezvous_k_sets/receipts/replays-0cd09ee/comparator-paranoid.json) · [Log](../rendezvous_k_sets/receipts/replays-0cd09ee/comparator-paranoid.log) |
 | `spectral_wegner_3_over_sqrt2/lean` | paranoid | 6 checkers accepted (exit 0) | [Record](../spectral_wegner_3_over_sqrt2/receipts/replays-0cd09ee/comparator-paranoid.json) · [Log](../spectral_wegner_3_over_sqrt2/receipts/replays-0cd09ee/comparator-paranoid.log) |
