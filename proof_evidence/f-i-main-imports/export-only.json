@@ -1,0 +1,373 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "target": "F4Sp3Sp1InstantonComplex.main_theorem",
+  "release_binary_sha256": {
+    "lake": "3c36a30874edda465d5c0ca9da80d738cb9162bae54bd8d6395b8217fd89503e",
+    "lean": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+    "leanexport": "51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2",
+    "leanchecker": "525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c",
+    "leanchecker-paranoid": "75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f"
+  },
+  "stock_export_roots": [
+    "Quot",
+    "Quot.mk",
+    "Quot.lift",
+    "Quot.ind",
+    "F4Sp3Sp1InstantonComplex.main_theorem",
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "Nat.add",
+    "Nat.sub",
+    "Nat.mul",
+    "Nat.pow",
+    "Nat.gcd",
+    "Nat.div",
+    "Nat.mod",
+    "Nat.beq",
+    "Nat.ble",
+    "Nat.land",
+    "Nat.lor",
+    "Nat.xor",
+    "Nat.shiftLeft",
+    "Nat.shiftRight",
+    "String.ofList",
+    "Char.ofNat",
+    "List",
+    "eagerReduce",
+    "Nat",
+    "String",
+    "String.mk",
+    "Char",
+    "optParam",
+    "autoParam",
+    "semiOutParam",
+    "outParam"
+  ],
+  "reference_full_export_sha256": "2071a2cafde9a399500df642e6d7e3e431fc26f14223122c25c39b206ec1b84f",
+  "source_delta": "src/Lemmas/LowestWeight.lean",
+  "candidate_source_sha256": "bcd3b211e9d60e8945a78fb42814e60d46d123e8f1bfc8509e4685e305426d9c",
+  "recovered_after_later_stage": {
+    "driver_sha256": "efe7c4e23e6dc4107536141831cd03fe38afead1682f0b39fd7b5706921bd0a7",
+    "reason": "The checker driver had entered the final comparison step when the guest headroom guard stopped the overlapping lane. Each preceding stage required exit zero and matching output before it permitted the next stage. Independent transfer and comparison verified both full streams. Per-subprocess wall times were held in memory and are unavailable.",
+    "bounded_stop": {
+      "utc": "2026-12-12T15:50:27.549387+00:00",
+      "low_sample_count": 3,
+      "MemAvailable": 3821436,
+      "SwapFree": 19810640,
+      "reason": "Protect active primary checker on guest headroom below 4 GiB for three 2-second samples or below 2 GiB once."
+    }
+  },
+  "checks": {
+    "leanchecker": {
+      "exit": 0,
+      "command": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--tmpfs",
+        "/home",
+        "--tmpfs",
+        "/root",
+        "--tmpfs",
+        "/tmp",
+        "--dir",
+        "/tmp/home",
+        "--setenv",
+        "HOME",
+        "/tmp/home",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--unshare-all",
+        "--die-with-parent",
+        "--chdir",
+        "/opt/audit/eight/fi/imports",
+        "lake",
+        "env",
+        "leanchecker",
+        "--verbose",
+        "Lemmas.LowestWeight",
+        "Lemmas.SplitRankOne",
+        "Lemmas.SplitRankTwo",
+        "Lemmas.SymbolBounds",
+        "Lemmas.Forward",
+        "Main"
+      ],
+      "stdout_stderr": "replaying Main\nreplaying Lemmas.Forward\nreplaying Lemmas.SymbolBounds\nreplaying Lemmas.SplitRankTwo\nreplaying Lemmas.SplitRankOne\nreplaying Lemmas.LowestWeight\n",
+      "transcript_sha256": "0f510f1ee6662394cbeeef5fd1c6f92e55adde06899cca3cbcc6720cff48f580",
+      "exit_evidence": "Driver accepts only exit zero and these six names before proceeding."
+    },
+    "leanchecker-paranoid": {
+      "exit": 0,
+      "command": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--tmpfs",
+        "/home",
+        "--tmpfs",
+        "/root",
+        "--tmpfs",
+        "/tmp",
+        "--dir",
+        "/tmp/home",
+        "--setenv",
+        "HOME",
+        "/tmp/home",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--unshare-all",
+        "--die-with-parent",
+        "--chdir",
+        "/opt/audit/eight/fi/imports",
+        "lake",
+        "env",
+        "leanchecker-paranoid",
+        "--verbose",
+        "Lemmas.LowestWeight",
+        "Lemmas.SplitRankOne",
+        "Lemmas.SplitRankTwo",
+        "Lemmas.SymbolBounds",
+        "Lemmas.Forward",
+        "Main"
+      ],
+      "stdout_stderr": "replaying Main\nreplaying Lemmas.Forward\nreplaying Lemmas.SymbolBounds\nreplaying Lemmas.SplitRankTwo\nreplaying Lemmas.SplitRankOne\nreplaying Lemmas.LowestWeight\n",
+      "transcript_sha256": "0f510f1ee6662394cbeeef5fd1c6f92e55adde06899cca3cbcc6720cff48f580",
+      "exit_evidence": "Driver accepts only exit zero and these six names before proceeding."
+    }
+  },
+  "fresh_export": {
+    "command": [
+      "bwrap",
+      "--ro-bind",
+      "/",
+      "/",
+      "--tmpfs",
+      "/home",
+      "--tmpfs",
+      "/root",
+      "--tmpfs",
+      "/tmp",
+      "--dir",
+      "/tmp/home",
+      "--setenv",
+      "HOME",
+      "/tmp/home",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--unshare-all",
+      "--die-with-parent",
+      "--chdir",
+      "/opt/audit/eight/fi/imports",
+      "lake",
+      "env",
+      "leanexport",
+      "Main",
+      "--",
+      "Quot",
+      "Quot.mk",
+      "Quot.lift",
+      "Quot.ind",
+      "F4Sp3Sp1InstantonComplex.main_theorem",
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "Nat.add",
+      "Nat.sub",
+      "Nat.mul",
+      "Nat.pow",
+      "Nat.gcd",
+      "Nat.div",
+      "Nat.mod",
+      "Nat.beq",
+      "Nat.ble",
+      "Nat.land",
+      "Nat.lor",
+      "Nat.xor",
+      "Nat.shiftLeft",
+      "Nat.shiftRight",
+      "String.ofList",
+      "Char.ofNat",
+      "List",
+      "eagerReduce",
+      "Nat",
+      "String",
+      "String.mk",
+      "Char",
+      "optParam",
+      "autoParam",
+      "semiOutParam",
+      "outParam"
+    ],
+    "located_module": ".lake/build/lib/lean/Main.olean",
+    "module_olean_sha256": "ce4535682c7fe755f050216a717b8df991b606cffa8a2e8320e34eca3003ccea",
+    "bytes": 550480114,
+    "sha256": "6450a591355ccf2dade1bf11c3093652050d2b6b45183ac1754244705c789b3b",
+    "reference_bytes": 550480114,
+    "byte_for_byte_equal": false,
+    "first_difference": 493840660,
+    "compression": "zstd level 1",
+    "compressed_bytes": 85565964,
+    "compressed_sha256": "59dcc97099a70a96ef9f1607217abf47c0eff3cc8a2302131b82a2908ab25464",
+    "transcript_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit_evidence": "The original driver checks located module, successful exporter/compressor exit, and verified decompression before beginning type comparison."
+  },
+  "exhaustive_full_stream_difference": {
+    "part1_sha256": "2071a2cafde9a399500df642e6d7e3e431fc26f14223122c25c39b206ec1b84f",
+    "imports_sha256": "6450a591355ccf2dade1bf11c3093652050d2b6b45183ac1754244705c789b3b",
+    "ndjson_lines": 10298404,
+    "raw_bytes": 550480114,
+    "first_differing_line_and_zero_byte": [
+      9232952,
+      493840660
+    ],
+    "last_differing_line": 9232952,
+    "different_lines_by_record_type": {
+      "in/str => in/str": 1
+    },
+    "sum_per_line_differing_bytes": 1,
+    "sample_differences": {
+      "in/str => in/str": [
+        [
+          9232952,
+          "{\"in\":402743,\"str\":{\"pre\":402742,\"str\":\"_proof_1_2\"}}",
+          "{\"in\":402743,\"str\":{\"pre\":402742,\"str\":\"_proof_1_3\"}}"
+        ]
+      ]
+    }
+  },
+  "incomplete_linux_type_pass": {
+    "verdict": null,
+    "transcript_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "The guest guard stopped the concurrent lane while checking the distinct export. No Linux result for this type pass."
+  },
+  "export_receipt_utc": "2026-12-12T15:51:59.166796+00:00",
+  "bounded_overlap": {
+    "unit": "eight-fi-imports-limited",
+    "began": "2026-12-12T15:40:41.104980+00:00",
+    "ended": "2026-12-12T15:50:29.595785+00:00",
+    "supervisor_exit": 0,
+    "measured_stop": {
+      "utc": "2026-12-12T15:50:27.549387+00:00",
+      "low_sample_count": 3,
+      "MemAvailable": 3821436,
+      "SwapFree": 19810640,
+      "reason": "Protect active primary checker on guest headroom below 4 GiB for three 2-second samples or below 2 GiB once."
+    },
+    "command": [
+      "sudo",
+      "systemd-run",
+      "--collect",
+      "--wait",
+      "--quiet",
+      "--pipe",
+      "--uid=lima",
+      "--gid=lima",
+      "--unit=eight-fi-imports-limited",
+      "--property=CPUQuota=95%",
+      "--property=CPUWeight=10",
+      "--property=IOWeight=10",
+      "--property=Nice=10",
+      "--property=MemoryMax=3G",
+      "--property=MemorySwapMax=32M",
+      "/bin/sh",
+      "-ec",
+      "python3 /opt/audit/eight/guest-fi-main.py imports && python3 /opt/audit/eight/fi-part1/check-imports.py"
+    ],
+    "full_receipt": false,
+    "resource_request": {
+      "cpu_quota": "95% of one core",
+      "memory_max_bytes": 3221225472,
+      "swap_max_bytes": 33554432,
+      "cpu_weight": 10,
+      "io_weight": 10,
+      "nice": 10
+    },
+    "timing_scope": "Opportunistic parallel stage. See overlap.jsonl for the precise intervals of the primary stock comparator.",
+    "systemd_accounting": [
+      {
+        "__REALTIME_TIMESTAMP": "1797090627644390",
+        "CPU_USAGE_NSEC": "352229712000",
+        "MEMORY_PEAK": "6442450944",
+        "MEMORY_SWAP_PEAK": "134217728",
+        "MESSAGE": "eight-fi-imports-limited.service: Consumed 5min 52.229s CPU time, 6G memory peak, 128M memory swap peak."
+      }
+    ],
+    "measurements": {
+      "file": "overlap.jsonl.gz",
+      "compressed_sha256": "2016a5d2c14e147d7b560cd6dd345d10ab01209d7b88cc2b8a599b4f0e1314f0",
+      "raw_sha256": "c326d1038f3cdf698ab1bdbbd64e1481bafe114a771c632660a832eae5d48e78",
+      "samples": 294
+    },
+    "in_place_cap_change": {
+      "utc": "2026-12-12T15:43:03.254442+00:00",
+      "guest_mem_available_kib": 13473740,
+      "scope": "Same active low-priority, one-core process. The dynamic headroom guard remains active.",
+      "reason": "Bounded cgroup file-cache pressure while guest had more than 8 GiB available",
+      "before": {
+        "memory.max": "3221225472",
+        "memory.current": "3063578624",
+        "memory.swap.max": "33554432",
+        "memory.swap.current": "5468160",
+        "memory.events": "low 0\nhigh 0\nmax 326449\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 101572608\nfile 2712907776\nkernel 245424128\nkernel_stack 163840\npagetables 22933504\nsec_pagetables 0\npercpu 2688\nsock 0\nvmalloc 0\nshmem 0\nfile_mapped 752939008\nfile_dirty 602112\nfile_writeback 0\nswapcached 0\nanon_thp 69206016\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 105095168\ninactive_file 801525760\nactive_file 1911271424\nunevictable 0\nslab_reclaimable 219417480\nslab_unreclaimable 2834976\nslab 222252456\nworkingset_refault_anon 1352\nworkingset_refault_file 15775367\nworkingset_activate_anon 0\nworkingset_activate_file 2302239\nworkingset_restore_anon 0\nworkingset_restore_file 2301452\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgpromote_success 0\npgscan 23788320\npgsteal 17046237\npgscan_kswapd 0\npgscan_direct 23786656\npgscan_khugepaged 1664\npgsteal_kswapd 0\npgsteal_direct 17045173\npgsteal_khugepaged 1064\npgfault 2350529\npgmajfault 900393\npgrefill 16008\npgactivate 5238278\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 59\nthp_fault_alloc 408\nthp_collapse_alloc 5\nthp_swpout 6\nthp_swpout_fallback 1\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0",
+        "memory.pressure": "some avg10=10.20 avg60=14.01 avg300=5.62 total=20551744\nfull avg10=9.46 avg60=13.85 avg300=5.58 total=20444423",
+        "io.stat": "253:0 rbytes=5513216 wbytes=31940608 rios=1346 wios=4732 dbytes=0 dios=0\n254:0 rbytes=72493785088 wbytes=7720960 rios=1365875 wios=13 dbytes=0 dios=0",
+        "cpu.stat": "usage_usec 45195604\nuser_usec 8418311\nsystem_usec 36777293\nnice_usec 8288000\nnr_periods 1421\nnr_throttled 18\nthrottled_usec 373659\nnr_bursts 0\nburst_usec 0"
+      },
+      "after": {
+        "memory.max": "6442450944",
+        "memory.current": "3063975936",
+        "memory.swap.max": "134217728",
+        "memory.swap.current": "5468160",
+        "memory.events": "low 0\nhigh 0\nmax 326449\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 101572608\nfile 2713444352\nkernel 245420032\nkernel_stack 163840\npagetables 22933504\nsec_pagetables 0\npercpu 2688\nsock 0\nvmalloc 0\nshmem 0\nfile_mapped 752939008\nfile_dirty 602112\nfile_writeback 0\nswapcached 0\nanon_thp 69206016\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 105099264\ninactive_file 802156544\nactive_file 1911271424\nunevictable 0\nslab_reclaimable 219418080\nslab_unreclaimable 2834976\nslab 222253056\nworkingset_refault_anon 1352\nworkingset_refault_file 15775498\nworkingset_activate_anon 0\nworkingset_activate_file 2302239\nworkingset_restore_anon 0\nworkingset_restore_file 2301452\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgpromote_success 0\npgscan 23788320\npgsteal 17046237\npgscan_kswapd 0\npgscan_direct 23786656\npgscan_khugepaged 1664\npgsteal_kswapd 0\npgsteal_direct 17045173\npgsteal_khugepaged 1064\npgfault 2350530\npgmajfault 900393\npgrefill 16008\npgactivate 5238278\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 59\nthp_fault_alloc 408\nthp_collapse_alloc 5\nthp_swpout 6\nthp_swpout_fallback 1\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0",
+        "memory.pressure": "some avg10=10.20 avg60=14.01 avg300=5.62 total=20551744\nfull avg10=9.46 avg60=13.85 avg300=5.58 total=20444423",
+        "io.stat": "253:0 rbytes=5513216 wbytes=31940608 rios=1346 wios=4732 dbytes=0 dios=0\n254:0 rbytes=72494321664 wbytes=7720960 rios=1365983 wios=13 dbytes=0 dios=0",
+        "cpu.stat": "usage_usec 45199795\nuser_usec 8419091\nsystem_usec 36780703\nnice_usec 8288000\nnr_periods 1422\nnr_throttled 18\nthrottled_usec 373659\nnr_bursts 0\nburst_usec 0"
+      },
+      "first_compilation_pid_before_change": 41287,
+      "pids_at_followup": [
+        {
+          "pid": "41201",
+          "comm": "sh"
+        },
+        {
+          "pid": "41202",
+          "comm": "python3"
+        },
+        {
+          "pid": "41359",
+          "comm": "bwrap"
+        },
+        {
+          "pid": "41360",
+          "comm": "bwrap"
+        },
+        {
+          "pid": "41361",
+          "comm": "lake"
+        },
+        {
+          "pid": "41446",
+          "comm": "lean"
+        }
+      ],
+      "followup_utc": "2026-12-12T15:43:18.233568+00:00"
+    }
+  },
+  "host_verified_archived_export": {
+    "compressed_sha256": "59dcc97099a70a96ef9f1607217abf47c0eff3cc8a2302131b82a2908ab25464",
+    "compressed_bytes": 85565964,
+    "restored_sha256": "6450a591355ccf2dade1bf11c3093652050d2b6b45183ac1754244705c789b3b",
+    "restored_bytes": 550480114
+  }
+}
