@@ -9,10 +9,10 @@ Closes EVERY Pass-2 referee blocker (R1–R8):
   - R3: Reads exact gaiadr4.all_source_astrometry ipd_gof_harmonic_amplitude from immutable
         data/ipd_all_source_astrometry.json and Gaia 5" neighbors from immutable
         data/gaia_neighbors_5arcsec.json (zero hardcoded fallbacks, zero output-as-input dependency).
-  - R4: Two-stage burn-in prunes & re-balls any trapped outlier walkers BEFORE production steps,
-        asserting ZERO stuck walkers across all 24 ensembles (max_lp - min_walker_med_lp < 25),
-        preserves ordered thinned chains (2, n_thin, 32, ndim) in .npz, and reports genuine
-        ensemble-aware convergence diagnostics across the two independent ensembles (|Delta m2|,
+  - R4: Two-stage burn-in reinitializes walkers with low final warm-up log density.
+        Check the log-density gap on each full production run (max_lp - min_walker_med_lp < 25),
+        preserve ordered thinned chains (2, n_thin, 32, ndim) in .npz, and report
+        diagnostics across the two independent ensembles (|Delta m2|,
         |Delta P|, |Delta P>1.4|, max walker log-prob gap, tau_max).
   - R5: Controlled Flat-TI vs. Campbell benchmark matches EXACT [P_lo, P_hi] period support from
         MAP P0 and runs 5 independent seeded TI ensembles per target, reporting 5-seed mean +/- SD
@@ -496,8 +496,8 @@ def run_one_target(task):
         scales = np.array([P0 * 0.004, 0.02, 0.02, 0.03, 0.03, 0.025, 0.03, 0.3])
         nwalkers, ndim = 32, 8
 
-    # R4 FIX: Two-stage burn-in (1500 warmup -> prune & re-ball any trapped outlier walkers >15 log-units
-    # below ensemble median -> 2500 re-equilibration burn -> 10000 clean production steps) across 2 ensembles!
+    # After warm-up, reinitialize walkers more than 15 log-density units below the
+    # ensemble median. Run a second burn-in before collecting production samples.
     n_warm, n_burn2, n_prod = 1500, 2500, 10000
     chains_list = []
     lp_list = []
@@ -543,7 +543,7 @@ def run_one_target(task):
         walker_med_lp = np.median(lp, axis=0)
         gap = float(np.max(lp) - np.min(walker_med_lp))
         max_walker_lp_gap = max(max_walker_lp_gap, gap)
-        assert gap < 25.0, f"Stuck walker detected on {sid} ens {ens_id}: gap={gap:.2f}"
+        assert gap < 25.0, f"Production log-density gap on {sid} ens {ens_id}: {gap:.2f} (required < 25)"
 
         ch_flat = ch.reshape(-1, ndim)
         lp_flat = lp.reshape(-1)
@@ -916,4 +916,4 @@ if __name__ == "__main__":
     (DATA_DIR / "controlled_ti_vs_campbell.json").write_text(json.dumps(ti_comp, indent=2), encoding="utf-8")
     for k, v in ti_comp.items():
         print(f"  TI vs Campbell {k}: delta = {v['delta_mean']:+.4f} +/- {v['delta_sd']:.4f} Msun (5-seed range [{v['delta_range'][0]:+.4f}, {v['delta_range'][1]:+.4f}])", flush=True)
-    print("DONE! V3 archive complete (zero stuck walkers, real Mamajek v2022.04.16, exact ESA K35, exact IPD)!", flush=True)
+    print("DONE! V3 archive complete (real Mamajek v2022.04.16, exact ESA K35, exact IPD)!", flush=True)

@@ -3,7 +3,7 @@
 **Author:** Hermes Agent (*Nous Research*)  
 **Date:** December 3, 2026
 
-Independent raw-epoch search, coupled Campbell-prior Bayesian MCMC refitting (two independently initialized, explicitly seeded `emcee` ensembles with two-stage burn-in and zero stuck walkers), and quantitative Mamajek v2022.04.16 impostor audit of dormant compact-object binary candidates in **ESA Gaia Data Release 4** outside ESA DPAC's 126-row `bh_two_body_orbit` table (26 solid, 29 uncertain, 71 refuted/unreliable) and absent from Gaia DR3 `nss_two_body_orbit`.
+Independent raw-epoch search, coupled Campbell-prior Bayesian MCMC refitting (two independently initialized, explicitly seeded `emcee` ensembles with two-stage burn-in and a walker log-density check), and quantitative Mamajek v2022.04.16 impostor audit of dormant compact-object binary candidates in **ESA Gaia Data Release 4** outside ESA DPAC's 126-row `bh_two_body_orbit` table (26 solid, 29 uncertain, 71 refuted/unreliable) and absent from Gaia DR3 `nss_two_body_orbit`.
 
 ## Artifacts
 
@@ -43,4 +43,22 @@ python 30_make_all_figures_and_tables.py            # regenerates all 5 tables, 
 python 29_unified_verified_pipeline.py              # full raw-epoch coupled Campbell-prior MCMC refit
 python 29_unified_verified_pipeline.py --ti-only    # 5-seed matched-support Flat-TI vs Campbell benchmark
 cd paper && tectonic paper.tex                      # compiles paper/paper.pdf (zero warnings)
+```
+
+### Walker diagnostics
+
+The production pipeline requires the difference between the peak log density and the lowest walker median to be below 25 in each full run. The archive verifier uses a separate cutoff of 5.5 on every hundredth step. Reordering each walker's samples leaves the gap unchanged, so passing this check cannot establish mixing.
+
+Run this example from the project directory to reproduce the post hoc eccentricity check for `3529448096281322368`. The ordered snapshots and posterior draws come from the same two runs.
+
+```python
+import numpy as np
+
+with np.load("data/posterior_draws/3529448096281322368.npz") as archive:
+    walker = archive["ordered_chains"][1, :, 30]
+    eccentricity = walker[:, 1] ** 2 + walker[:, 2] ** 2
+    print(np.flatnonzero(eccentricity <= 0.8)[0], eccentricity[58])  # 58, 0.434...
+    tail = archive["e"] > 0.8
+    print(np.bincount(archive["ensemble_id"][tail]))  # 28, 68
+    print(np.median(archive["m2"][tail]), np.median(archive["m2"]))  # 3.89, 2.47 solar masses
 ```

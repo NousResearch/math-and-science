@@ -6,7 +6,7 @@ Verifies every explicitly listed invariant across the release archive:
      plus AST verification that `run_one_target` passes unmodified `Om_rad_s`.
   2. Exact recomputation of published quantiles and tails (`m2_q`, `P_gt_1p40`,
      `P_gt_2p00`, `plx_zp_q`, `plx_snr`, `K1_kms_q`, `l_zp` limits) directly from
-     archived `.npz` draw arrays, plus ordered-chain zero-stuck-walker checks.
+     archived `.npz` draw arrays, plus log-density gap checks on the thinned chains.
   3. Exact AL and RV mask counts, lengths, AND epoch identity:
      - AL mask verified via recomputed ESA K35 and coupled MAP AL chi2 on `al_mask`.
      - RV mask verified via recomputed coupled MAP RV chi2 and RMS on `rv_mask`
@@ -265,7 +265,7 @@ def verify_all(data_dir: Path = DATA, paper_dir: Path = PAPER, root_dir: Path = 
         assert oc.shape[0] == 2 and oc.shape[2] == 32 and olp.shape[:3] == oc.shape[:3], f"Bad ordered chain shape on {sid}"
         for ei in range(2):
             gap = float(np.max(olp[ei]) - np.min(np.median(olp[ei], axis=0)))
-            assert gap < 5.5, f"Stuck walker in {sid} ens {ei}: gap={gap:.3f}"
+            assert gap < 5.5, f"Thinned log-density gap on {sid} ens {ei}: {gap:.3f} (required < 5.5)"
 
         m2_d = npz["m2"]
         assert len(m2_d) == 4000 and float(np.median(m2_d)) > 0.5, f"Corrupt/zeroed m2 array on {sid}"
