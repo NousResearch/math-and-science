@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "PdcPrimalGFExt.gf2p2_primal_upper_bound",
+    "PdcPrimalGFExt.gf2p3_primal_upper_bound",
+    "PdcPrimalGFExt.gf2p6_primal_upper_bound"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}
