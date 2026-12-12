@@ -818,9 +818,12 @@ def _run_ti_one_target(args):
         r = w_c - X9 @ b9
         return -0.5 * (float(np.sum(r * r * iv)) + float(np.sum(np.log(var))) + 2.0 * float(np.sum(np.log(np.diag(L9)))))
 
-    deltas, meds_ti = [], []
+    deltas, meds_ti, seeds = [], [], []
     for s_idx in range(5):
-        rng = np.random.default_rng(20267000 + 31 * s_idx + (sid % 997))
+        draw_seed = 20267000 + 31 * s_idx + (sid % 997)
+        sampler_seed = 20268000 + 37 * s_idx + (sid % 997)
+        seeds.append({"draw": draw_seed, "sampler": sampler_seed})
+        rng = np.random.default_rng(draw_seed)
         p0 = np.array([P0, math.sqrt(e0) * math.cos(om0), math.sqrt(e0) * math.sin(om0), lam0_0, -4.5])
         sc = np.array([P0 * 0.004, 0.02, 0.02, 0.03, 0.3])
         pos = p0 + sc * rng.normal(size=(24, 5))
@@ -828,7 +831,7 @@ def _run_ti_one_target(args):
             while not np.isfinite(lp_ti(pos[wi])):
                 pos[wi] = p0 + 0.3 * sc * rng.normal(size=5)
         smp = emcee.EnsembleSampler(24, 5, lp_ti)
-        smp._random = np.random.RandomState(20268000 + 37 * s_idx + (sid % 997))
+        smp._random = np.random.RandomState(sampler_seed)
         smp.run_mcmc(pos, 3000, progress=False)
         fl = smp.get_chain(discard=800, thin=5, flat=True)
         S = fl[rng.choice(len(fl), size=min(2000, len(fl)), replace=False)]
@@ -855,6 +858,7 @@ def _run_ti_one_target(args):
     return str(sid), {
         "prior_P_bounds": [P_lo, P_hi],
         "m2_campbell_med": round(med_cb, 4),
+        "seeds": seeds,
         "m2_flat_ti_5seeds": meds_ti,
         "delta_ti_minus_campbell_5seeds": deltas,
         "delta_mean": round(float(np.mean(deltas)), 4),

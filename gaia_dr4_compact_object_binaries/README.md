@@ -38,6 +38,7 @@ All 8 astrometry-only systems are candidates requiring spectroscopic follow-up (
 
 ```bash
 # Requires numpy, scipy, emcee, astropy, matplotlib, pyarrow, pillow
+python test_release_integrity.py                   # validates inventory, seed, and per-draw checks
 python 31_verify_paper_consistency.py --self-test   # verifies live archive + 24/24 adversarial mutations
 python 30_make_all_figures_and_tables.py            # regenerates all 5 tables, 5 figures & SHA-256 manifest
 python 29_unified_verified_pipeline.py              # full raw-epoch coupled Campbell-prior MCMC refit
