@@ -1,0 +1,109 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "workspace": "exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex",
+  "mode": "plain",
+  "command": [
+    "lake",
+    "comparator"
+  ],
+  "theorem_names": [
+    "F4Sp3Sp1InstantonComplex.main_theorem"
+  ],
+  "input_digests": {
+    "tracked_files_verified": 254,
+    "challenge_sha256": "c7f7f0f80eb20ee96a56c8558913e94a9c52fdba2066465b9a062ff7b1c74919",
+    "main_sha256": "b1033c41e34e088dc85be53d7296c3bbd809999fd40058abf7a3d545859e2b31",
+    "config_sha256": "48b57c3ea52bfb97517abee098d02a5e8648b5b4a1231cb3f6f8058940a4c2ac",
+    "lake_manifest_sha256": "d5a75f046ab044dc88ca351302018dc23fad5723a9aecc94c89b2908cee9e39d"
+  },
+  "dependency_commits": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "exit": null,
+  "timeout": false,
+  "elapsed_sec": 3292.9,
+  "distinct_accepted": [],
+  "distinct_rejected": [],
+  "exported_modules": 1,
+  "all_names_in_emitted_exports": true,
+  "last_completed_or_started_stage": "Building Main",
+  "full_acceptance": false,
+  "transcript_sha256": "4a6f62c866b75410113f56a092e23bd81faf9b222f16a5641caae4e3104fe931",
+  "resource_settings": {
+    "MemoryHigh": "3000M",
+    "MemoryMax": "3650M",
+    "MemorySwapMax": "512M",
+    "CPUWeight": 10,
+    "Nice": 15,
+    "AllowedCPUs": "0-2"
+  },
+  "initial_allowance_seconds": null,
+  "extended_allowance_seconds": null,
+  "historical_note": null,
+  "historical_comparator_records": [
+    {
+      "mode": "plain",
+      "exit": 0,
+      "transcript": "receipts/F-I-plain.log"
+    },
+    {
+      "mode": "paranoid",
+      "exit": 1,
+      "transcript": "receipts/F-I-paranoid.log"
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 1,
+      "transcript": null
+    },
+    {
+      "mode": "plain",
+      "exit": 0,
+      "transcript": null
+    }
+  ],
+  "scheduling_note": "The run was paused during the final Clifford replay. Its initial cgroup memory high/max/swap limits were 3000/3650/512 MiB. Its swap allowance was raised to 2048 MiB while paused. After the Clifford suite finished, the memory high/max limits were raised to 5400/6200 MiB and CPU weight to 35.",
+  "local_stop": {
+    "requested": "Full original F I stock plain comparator",
+    "full_main_local_modules": 241,
+    "focused_modules": 35,
+    "focused_modules_already_built": 14,
+    "full_local_traces_before_stop": 22,
+    "reason": "The stock comparator exported the frozen Challenge. During the full Main build, a parked unrelated module used ~1.9 GiB RAM and ~1.7 GiB swap. We stopped this invocation before kernel checks to focus on the private declaration identified by the archived failures; the cache is reused in a separate targeted build.",
+    "theorem": [
+      "F4Sp3Sp1InstantonComplex.main_theorem"
+    ],
+    "memory_pressure_at_decision": [
+      "some avg10=36.93 avg60=32.64 avg300=20.04 total=527110064",
+      "full avg10=35.34 avg60=31.01 avg300=18.96 total=482765307"
+    ]
+  },
+  "systemd_run_wrapper_exit": 0,
+  "exit_note": "systemctl stop terminated the service before the comparator returned a verdict. The systemd-run wrapper then exited zero. No comparator exit is asserted.",
+  "diagnostic_excerpt": []
+}

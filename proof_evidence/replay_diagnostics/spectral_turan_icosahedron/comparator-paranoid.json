@@ -1,0 +1,75 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "workspace": "spectral_turan_icosahedron/lean",
+  "mode": "paranoid",
+  "command": [
+    "lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "theorem_names": [
+    "SpectralTuranIcosahedron.icosahedron_spectral_turan"
+  ],
+  "input_digests": {
+    "tracked_files_verified": 95,
+    "challenge_sha256": "1c07e7ffd78efaefef780a4f0768ca7e53a76375d47f0d52465323ffc29217bd",
+    "main_sha256": "d729bdc18717f4e667402aa66757ef26aa6c078b72d87c9aaf7b7b4c0532b00e",
+    "config_sha256": "774f92ea3f008ae77460d8761e5407a6feda0de7f1c8186fc919935b16dae8e3",
+    "lake_manifest_sha256": "6b29effd413d02b52d95096f44fcdaab337a5d3083086f5c30be8860b1cbf7b3"
+  },
+  "dependency_commits": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "exit": -15,
+  "timeout": true,
+  "elapsed_sec": 1516.3,
+  "distinct_accepted": [],
+  "distinct_rejected": [],
+  "exported_modules": 1,
+  "all_names_in_emitted_exports": true,
+  "last_completed_or_started_stage": "Building Main",
+  "full_acceptance": false,
+  "transcript_sha256": "a165ec422f4fd57d0026a0f055ae7c4f159ba83cc7016492c7ac10f255a07151",
+  "resource_settings": null,
+  "initial_allowance_seconds": 1200,
+  "extended_allowance_seconds": 2400,
+  "adaptive_local_scheduling": [
+    {
+      "project": "spectral_turan_icosahedron/lean",
+      "kind": "extended_live_invocation",
+      "initial_elapsed_sec": 1031,
+      "observed_build_lines": 13,
+      "counter": 9059,
+      "kernel_stage": false,
+      "method": "Compiler and checker continue normally; only the local timeout supervisor is paused.",
+      "time_unix": 1797042761.0
+    },
+    {
+      "project": "spectral_turan_icosahedron/lean",
+      "kind": "resume_timeout_supervisor",
+      "elapsed_sec": 1515,
+      "observed_build_lines": 13,
+      "counter": 9059,
+      "kernel_stage": false,
+      "time_unix": 1797043245.1
+    }
+  ],
+  "allowance_note": "The initial 20-minute stopwatch was extended while the original comparator continued to make progress. Local scheduling events document the actual elapsed time.",
+  "local_stop_reason": "After exporting the frozen Challenge, the Main build reached Lake counter 9059/9134. The local supervisor stopped the invocation after 25 minutes and more than eight minutes without another completed local module. Some compiler workers were deliberately staggered or paused while concurrent source-bound checker runs occupied memory. The transcript contains no solution export or kernel verdict.",
+  "diagnostic_excerpt": []
+}

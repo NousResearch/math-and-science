@@ -1,0 +1,37 @@
+Pinned upstream 0cd09ee741e400dbb8fa2f08b53485259d3eca32 | exceptional_instanton_symbols/lean/f4-sp3-sp1-instanton-elliptic-complex
+Command: lake comparator
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Built Challenge (308s)
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:226:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, F4Sp3Sp1InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9289] Built Statements (413s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9289] Built Lemmas.SplitEchelon (413s)
+warning: src/Lemmas/SplitEchelon.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9289] Built Lemmas.SplitSparseDual (413s)
+warning: src/Lemmas/SplitSparseDual.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9050/9289] Built Lemmas.Literal (415s)
+warning: src/Lemmas/Literal.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9051/9289] Built Lemmas.Frozen (205s)
+✔ [9052/9289] Built Lemmas.SplitSparseCheck (207s)
+✔ [9053/9289] Built Lemmas.Quadratic (207s)
+✔ [9054/9289] Built Lemmas.CoordDims (1465s)
+✔ [9055/9289] Built Lemmas.Chain (1487s)
+✔ [9056/9289] Built Lemmas.RealQuotient (1528s)
+✔ [9057/9289] Built Lemmas.Tail (1564s)
+✔ [9058/9289] Built Lemmas.SplitDefs (1587s)
+✔ [9059/9289] Built Lemmas.First (145s)
+✔ [9060/9289] Built Lemmas.Gap (137s)
+✔ [9061/9289] Built Lemmas.SplitSuccRows (39s)
+✔ [9062/9289] Built Lemmas.SplitSparseRestrict (54s)
+✔ [9063/9289] Built Lemmas.DeleteEquiv (54s)
+✔ [9064/9289] Built Lemmas.CoordinateComplexification (47s)
+⚠ [9065/9289] Built Lemmas.AltCF (324s)
+warning: src/Lemmas/AltCF.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/AltCF.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9066/9289] Built Lemmas.WedgeRange (324s)
+✔ [9067/9289] Built Lemmas.ScaleReal (445s)

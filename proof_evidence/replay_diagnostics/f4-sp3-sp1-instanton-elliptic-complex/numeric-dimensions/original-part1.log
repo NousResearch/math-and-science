@@ -1,0 +1,12 @@
+⚠ [9047/9064] Replayed Lemmas.SplitEchelon
+warning: src/Lemmas/SplitEchelon.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9064] Replayed Lemmas.Literal
+warning: src/Lemmas/Literal.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9062/9064] Replayed Lemmas.FourSyzygyTable
+info: src/Lemmas/FourSyzygyTable.lean:54:0: (1036, some 240)
+✖ [9064/9064] Building Lemmas.FourSyzygyPart1 (3692s)
+trace: .> LEAN_PATH=/opt/audit/eight/fi/original/.lake/packages/Cli/.lake/build/lib/lean:/opt/audit/eight/fi/original/.lake/packages/batteries/.lake/build/lib/lean:/opt/audit/eight/fi/original/.lake/packages/Qq/.lake/build/lib/lean:/opt/audit/eight/fi/original/.lake/packages/aesop/.lake/build/lib/lean:/opt/audit/eight/fi/original/.lake/packages/proofwidgets/.lake/build/lib/lean:/opt/audit/eight/fi/original/.lake/packages/importGraph/.lake/build/lib/lean:/opt/audit/eight/fi/original/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/opt/audit/eight/fi/original/.lake/packages/plausible/.lake/build/lib/lean:/opt/audit/eight/fi/original/.lake/packages/mathlib/.lake/build/lib/lean:/opt/audit/eight/fi/original/.lake/build/lib/lean /opt/audit/lean/bin/lean /opt/audit/eight/fi/original/src/Lemmas/FourSyzygyPart1.lean -o /opt/audit/eight/fi/original/.lake/build/lib/lean/Lemmas/FourSyzygyPart1.olean -i /opt/audit/eight/fi/original/.lake/build/lib/lean/Lemmas/FourSyzygyPart1.ilean -c /opt/audit/eight/fi/original/.lake/build/ir/Lemmas/FourSyzygyPart1.c --setup /opt/audit/eight/fi/original/.lake/build/ir/Lemmas/FourSyzygyPart1.setup.json --json
+error: Lean exited with code 143
+Some required targets logged failures:
+- Lemmas.FourSyzygyPart1
+error: build failed

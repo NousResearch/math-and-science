@@ -1,0 +1,172 @@
+{
+  "target": "E8So16InstantonComplex.main_theorem",
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "export_sha256": {
+    "challenge": "e1b478bcf1f0d7c908ec205965e9e742e0024d83118425a5f9ac7590e0eba32e",
+    "solution": "ad3b308042d3c4550debb66810488d3babbdc45406ba15db9cad3eada990b96b"
+  },
+  "binary_sha256": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8",
+  "bubblewrap_sha256": "b3b829e18a7d43ee589dc37e351cb9480ff7301b493d8227b8c754294638b976",
+  "command": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/",
+    "/",
+    "--tmpfs",
+    "/home",
+    "--tmpfs",
+    "/root",
+    "--tmpfs",
+    "/run/user",
+    "--tmpfs",
+    "/tmp",
+    "--dir",
+    "/tmp/home",
+    "--dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--clearenv",
+    "--tmpfs",
+    "/run",
+    "--tmpfs",
+    "/var",
+    "--ro-bind",
+    "/opt/audit/out/gap-exports/exceptional_instanton_symbols/solution.ndjson",
+    "/tmp/tmp.XXcqDTTg",
+    "--ro-bind",
+    "/opt/audit/lean/bin/con-ron",
+    "/opt/audit/lean/bin/con-ron",
+    "--ro-bind",
+    "/opt/audit/lean",
+    "/opt/audit/lean",
+    "--setenv",
+    "LEAN_ABORT_ON_PANIC",
+    "1",
+    "--setenv",
+    "HOME",
+    "/tmp/home",
+    "--unshare-all",
+    "--die-with-parent",
+    "--new-session",
+    "--chdir",
+    "/tmp",
+    "--",
+    "/opt/audit/lean/bin/con-ron",
+    "--verified",
+    "--jobs=1",
+    "--progress=1",
+    "/tmp/tmp.XXcqDTTg"
+  ],
+  "guest_in_use_by": "con-ron",
+  "cpu_quota_percent": 100,
+  "process_memory_max": null,
+  "process_swap_max": null,
+  "guest_guard": "SIGTERM to checker after 3 consecutive 10s samples with <384 MiB guest MemAvailable and <1 GiB guest SwapFree",
+  "began_utc": "2026-12-12T14:32:27.577945+00:00",
+  "ended_utc": "2026-12-12T14:51:22.425579+00:00",
+  "elapsed_s": 1134.847,
+  "direct_checker_exit": 2,
+  "transcript_sha256": "3826c7fb608b42304af4915be43147f80fec343591f3218f94eb1cc7cf8e75e0",
+  "transcript_bytes": 10506399,
+  "measurements_sha256": "4f8dc16ebf48e1b3b7ab1031cb9711c4e53d0ad4f41e7fd84c7150c4b5efd84a",
+  "systemd_accounting": {
+    "timestamp_us": "1797087082449723",
+    "MEMORY_PEAK": "14998024192",
+    "MEMORY_SWAP_PEAK": "4850290688",
+    "CPU_USAGE_NSEC": "1124377896000",
+    "MESSAGE": "eight-e8-con-ron-full.service: Consumed 18min 44.377s CPU time, 13.9G memory peak, 4.5G memory swap peak."
+  },
+  "resource_samples": 114,
+  "output_lines": 129680,
+  "peak_sampled_checker_rss_kib": 13807364,
+  "peak_sampled_checker_rss_plus_swap_kib": 16221148,
+  "output_summary": [
+    "con-ron: check 62918/65649 theorem E8So16InstantonComplex.QuarticSparse.scan_eq._simp_1_6 t=405.088s",
+    "con-ron: check 62919/65649 theorem E8So16InstantonComplex.QuarticSparse.scan_eq t=405.090s",
+    "con-ron: check 62920/65649 theorem E8So16InstantonComplex.QuarticSparse.scan_rank t=405.094s",
+    "con-ron: check 62921/65649 theorem E8So16InstantonComplex.QuarticSparse.p269._proof_1 t=405.094s",
+    "con-ron: check 62922/65649 definition E8So16InstantonComplex.QuarticSparse.p269 t=405.094s",
+    "con-ron: check 62923/65649 theorem _private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1 t=1134.579s",
+    "con-ron: check failed at fold position 64008 t=1134.647s (check 1130.266s)",
+    "con-ron: done: parse 2.396s, install 1.985s, check 1130.266s, 1 worker t=1134.647s",
+    "con-ron: declined: arena: expr constructor at capacity",
+    " [at theorem _private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1, fold position 64008] (--verified) t=1134.669s"
+  ],
+  "configuration": "Direct one-worker verified-mode checker with progress stride one. The parent stock comparator matched the original Challenge and checked its allowed axioms.",
+  "resource_envelope": {
+    "guest_ram_kib": 15330060,
+    "configured_swap_gib": 19,
+    "swap_devices": "8 GiB zstd zram and 11 GiB disk swap in three files",
+    "standalone_cpu_allocation": "100% of one core, no concurrent heavy job",
+    "cgroup_memory_cap": null,
+    "cgroup_swap_cap": null,
+    "extra_observer": "An unchanged raw-output byte count over 40 minutes, in combination with <10% user CPU, <=16 MiB RSS+swap range, >=35% full I/O stalls and >=100 major faults/s, permits a controlled stop."
+  },
+  "separate_pressure_observations_sha256": "ebeaa17e6268bba0685520c835f2d946343981ee4640a2607f7a9e0809c26fb0",
+  "published_sample_archives": {
+    "con-ron-full-samples.jsonl.gz": "dfedada1bb0ceee7030df61c4a6847a434dca0d630404bd19be865e7fd4ecc22",
+    "con-ron-full-stalled-pressure.jsonl.gz": "a61ccd195fa2708c210fae206eeca069dd16eba549c363a61a00adead66157f3"
+  },
+  "verified_check_order": [
+    "Validated 66,751 installations, 65,649 pending records and 62,923 emitted check records.",
+    "Last reported check: theorem _private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1",
+    "Single worker: 62,922 preceding successes, reported failure at installation position 64,008, 2,726 unvisited checks."
+  ],
+  "order_reconstruction": "All emitted heartbeat records match the sequentially installed, phase-B-eligible declaration queue, omitting the 15 primitive Nat operations. The single worker reports a completed step even when it declines. This run's final heartbeat names the explicitly declined declaration.",
+  "longest_reported_check_intervals": [
+    {
+      "reported_step": 62923,
+      "kind": "theorem",
+      "name": "_private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1",
+      "seconds_since_previous_heartbeat": 729.485
+    },
+    {
+      "reported_step": 62869,
+      "kind": "theorem",
+      "name": "E8So16InstantonComplex.QuarticSparse.full217._proof_1_1",
+      "seconds_since_previous_heartbeat": 108.776
+    },
+    {
+      "reported_step": 60783,
+      "kind": "theorem",
+      "name": "_private.Lemmas.FockSymmetry.0.E8So16InstantonComplex.active._proof_1_1",
+      "seconds_since_previous_heartbeat": 35.241
+    },
+    {
+      "reported_step": 61115,
+      "kind": "theorem",
+      "name": "_private.Lemmas.XorCoordinates.0.E8So16InstantonComplex.parity._proof_1_1",
+      "seconds_since_previous_heartbeat": 34.81
+    },
+    {
+      "reported_step": 61333,
+      "kind": "theorem",
+      "name": "_private.Lemmas.TwoSupport.0.E8So16InstantonComplex.hits_all._proof_1_1",
+      "seconds_since_previous_heartbeat": 14.871
+    }
+  ],
+  "last_reported_record": {
+    "step": 62923,
+    "total": 65649,
+    "name": "_private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1",
+    "t_s": 1134.579
+  },
+  "terminal_interpretation": {
+    "verdict": "declined",
+    "reason": "arena: expr constructor at capacity",
+    "fold_position": 64008,
+    "preceding_successes": 62922,
+    "declined_step": 62923,
+    "unvisited_checks": 2726,
+    "native_limit": "2^27 rows per constructor, per tier. The diagnostic does not specify the precise constructor or tier.",
+    "local_guard_stop": false
+  },
+  "private_raw_archive": {
+    "compression": "zstd level 1",
+    "sha256": "2a48947c55775be7e7fb49272a2a7175db763153e9f40380cfc80859ffea115e",
+    "bytes": 1469341
+  },
+  "published_output": "con-ron-full-excerpt.log",
+  "excerpt_recipe": "First two lines, phase completion lines, then last twenty lines, in order. The raw SHA covers the whole unmodified transcript."
+}

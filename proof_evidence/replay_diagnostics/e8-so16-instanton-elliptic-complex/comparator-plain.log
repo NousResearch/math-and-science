@@ -1,0 +1,10 @@
+Pinned upstream 0cd09ee741e400dbb8fa2f08b53485259d3eca32 | exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex
+Command: lake comparator
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Built Challenge (61s)
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:158:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8So16InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main

@@ -1,0 +1,41 @@
+Pinned upstream 0cd09ee741e400dbb8fa2f08b53485259d3eca32 | spectral_turan_icosahedron/lean
+Command: lake comparator --paranoid
+Resolving dependencies
+Building Challenge
+⚠ [934/935] Built Challenge (21s)
+warning: src/../Challenge.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:54:8: declaration uses `sorry`
+Build completed successfully (935 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SpectralTuranIcosahedron.icosahedron_spectral_turan, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9046/9097] Built Lemmas.FrozenDefinitions (9.4s)
+warning: src/Lemmas/FrozenDefinitions.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/FrozenDefinitions.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/FrozenDefinitions.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9047/9097] Built Statements (133s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9131] Built Lemmas.CliqueBoxCollision (148s)
+warning: src/Lemmas/CliqueBoxCollision.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9050/9134] Built Lemmas.CliqueBoxJensen (161s)
+warning: src/Lemmas/CliqueBoxJensen.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9051/9134] Built Lemmas.FiniteCutoff (190s)
+warning: src/Lemmas/FiniteCutoff.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9052/9134] Built Lemmas.IcoBase (187s)
+warning: src/Lemmas/IcoBase.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9053/9134] Built Lemmas.OrdWeightedLeaf (77s)
+warning: src/Lemmas/OrdWeightedLeaf.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9054/9134] Built Lemmas.SecularRoot (73s)
+warning: src/Lemmas/SecularRoot.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9055/9134] Built Lemmas.MultipartiteCompare (34s)
+✔ [9056/9134] Built Lemmas.BenchmarkPartition (46s)
+✔ [9057/9134] Built Lemmas.SecularFamily (58s)
+⚠ [9058/9134] Built Lemmas.Saturation (497s)
+warning: src/Lemmas/Saturation.lean:16:40: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lemmas/Saturation.lean:16:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [9059/9134] Built Lemmas.MomentCutQuadratic (623s)

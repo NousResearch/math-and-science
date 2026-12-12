@@ -1,0 +1,94 @@
+Pinned upstream 0cd09ee741e400dbb8fa2f08b53485259d3eca32 | exceptional_instanton_symbols/lean/e8-so16-instanton-elliptic-complex
+Command: lake comparator
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Replayed Challenge
+warning: src/../Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:158:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, E8So16InstantonComplex.main_theorem, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9225] Built Lemmas.OrbitRankSemi (1.6s)
+warning: src/Lemmas/OrbitRankSemi.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9225] Built Lemmas.SparseRank (5.1s)
+warning: src/Lemmas/SparseRank.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9225] Built Lemmas.Model (7.5s)
+warning: src/Lemmas/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9050/9225] Built Statements (12s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9051/9225] Built Lemmas.SparseIntegerRows (10s)
+✔ [9052/9225] Built Lemmas.TupleDimension (8.6s)
+✔ [9053/9225] Built Lemmas.WedgeSquare (13s)
+✔ [9054/9225] Built Lemmas.SymbolLinear (15s)
+✔ [9055/9225] Built Lemmas.ProjectedRank (14s)
+✔ [9056/9225] Built Lemmas.ForwardExact (16s)
+✔ [9057/9225] Built Lemmas.Gram (125s)
+✔ [9058/9225] Built Lemmas.DualExact (127s)
+✔ [9059/9225] Built Lemmas.SparseReplay (200s)
+✔ [9060/9225] Built Lemmas.Gap (207s)
+✔ [9061/9225] Built Lemmas.ProjectedComplex (98s)
+✔ [9062/9225] Built Lemmas.RealQuadraticDimensions (116s)
+✔ [9063/9225] Built Lemmas.FockSymmetry (1271s)
+✔ [9064/9225] Built Lemmas.SplitModel (27s)
+✔ [9065/9225] Built Lemmas.OrbitMask (10s)
+✔ [9066/9225] Built Lemmas.ScalarExtension (11s)
+✔ [9067/9225] Built Lemmas.TwoBlockAssembly (13s)
+✔ [9068/9225] Built Lemmas.AlternatingCoordinates (15s)
+✔ [9069/9225] Built Lemmas.OrbitDiag (7.2s)
+✔ [9070/9225] Built Lemmas.AxisCokernel (8.8s)
+✔ [9071/9225] Built Lemmas.PullForms (4.6s)
+✔ [9072/9225] Built Lemmas.TwoSupport (43s)
+✔ [9073/9225] Built Lemmas.ExtIdeal (37s)
+✔ [9074/9225] Built Lemmas.CompactChange (48s)
+✔ [9075/9225] Built Lemmas.Hamming (195s)
+✔ [9076/9225] Built Lemmas.IdealColumns (359s)
+✔ [9077/9225] Built Lemmas.RanksTwo (433s)
+✔ [9078/9225] Built Lemmas.RealSplitTransport (508s)
+✔ [9079/9225] Built Lemmas.ExposedRank (405s)
+✔ [9080/9225] Built Lemmas.WeightBlocks (337s)
+✔ [9081/9225] Built Lemmas.QuadraticContainment (323s)
+✔ [9082/9225] Built Lemmas.CubicEntries (276s)
+✔ [9083/9225] Built Lemmas.XorCoordinates (1479s)
+✔ [9084/9225] Built Lemmas.QuarticEntry (760s)
+✔ [9085/9225] Built Lemmas.QuarticBlocks (28s)
+✔ [9086/9225] Built Lemmas.AxisSparseMatrix (30s)
+✔ [9087/9225] Built Lemmas.QuarticOrbitCount (807s)
+✔ [9088/9225] Built Lemmas.QuarticFourRep (27s)
+✔ [9089/9225] Built Lemmas.QuarticSmallRepsEnum (28s)
+✔ [9090/9225] Built Lemmas.QuarticSparseColumns (27s)
+✔ [9091/9225] Built Lemmas.QuarticDeletedThree (4.0s)
+✔ [9092/9225] Built Lemmas.QuarticSupport (22s)
+✔ [9093/9225] Built Lemmas.AxisCharacter (42s)
+✔ [9094/9225] Built Lemmas.AxisSkew (6.0s)
+✔ [9095/9225] Built Lemmas.QuarticSparseKeys (13s)
+✔ [9096/9225] Built Lemmas.AxisTranslation (20s)
+✔ [9097/9225] Built Lemmas.CubicRepColumns (28s)
+✔ [9098/9225] Built Lemmas.QuarticSparseEntries (18s)
+✔ [9099/9225] Built Lemmas.AxisSymmetry (10s)
+✔ [9100/9225] Built Lemmas.CubicRepBridge (4.1s)
+⚠ [9101/9225] Built Lemmas.MonomialBlocks (2.0s)
+warning: src/Lemmas/MonomialBlocks.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9102/9225] Built Lemmas.CompactForms (4.0s)
+warning: src/Lemmas/CompactForms.lean:32:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/CompactForms.lean:32:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9103/9225] Built Lemmas.QuarticSparseBridge (5.0s)
+✔ [9104/9225] Built Lemmas.QuarticXorRank (2.9s)
+✔ [9105/9225] Built Lemmas.RealSplit (2.9s)
+✔ [9106/9225] Built Lemmas.CubicRepKernel (6.1s)
+✔ [9107/9225] Built Lemmas.QuarticSparseTwentyTwo (15s)
+✔ [9108/9225] Built Lemmas.QuarticSparseTwentySeven (23s)
+✔ [9109/9225] Built Lemmas.QuarticSparseTwentyEight (23s)
+✔ [9110/9225] Built Lemmas.QuarticSparseCached (35s)
+✔ [9111/9225] Built Lemmas.ModeSwap (21s)
+✔ [9112/9225] Built Lemmas.QuarticSparseSixteen (44s)
+✔ [9113/9225] Built Lemmas.QuarticSparseTrim (9.8s)
+✔ [9114/9225] Built Lemmas.QuarticSparseSeventyOne (32s)
+✔ [9115/9225] Built Lemmas.QuarticSparseNinety (235s)
+✔ [9116/9225] Built Lemmas.QuarticSparseScan (479s)
+✔ [9117/9225] Built Lemmas.ModeSwapEntries (500s)
+✔ [9118/9225] Built Lemmas.QuarticSparseTwoSeventeen (1182s)
+✔ [9119/9225] Built Lemmas.QuarticSwapRank (697s)

@@ -1,0 +1,119 @@
+{
+  "scope": "Two reduced source workspaces; only the shared audit_val_enrich wrapper was configured. The full F I theorem is outside this replay.",
+  "toolchain": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "configured_name": "F4Sp3Sp1InstantonComplex.RelQ.audit_val_enrich",
+  "source": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "pr_head": "8a69f727c82956ed844b17b0c5f9137ded4dc877",
+  "same_challenge_sha256": "cac148480f2b6328bf118c6e5c9650aaa8948e51483177da98762905c69658b8",
+  "original": {
+    "binding": "original-binding.json",
+    "solution_export": "6c83dd723297097397000f56c40a81268044ce58a5c4a8cc50c6e63beb71ac57",
+    "prefix_replay": {
+      "command": [
+        "lake",
+        "comparator",
+        "--paranoid"
+      ],
+      "exit": 143,
+      "seconds": 817.92,
+      "accepted": [
+        "nanoda"
+      ],
+      "log": "original-paranoid-local-stop.log",
+      "sha256": "769aeb90a483cd36ddbbca5ef9dbde9825475fce7927502e497c0de122e43752",
+      "local_interruption": {
+        "scope": "Stock original reduced-source lake comparator --paranoid",
+        "status": "Explicit local SIGTERM to the comparator and its active checker",
+        "reason": "The two exact direct checkers had already failed at this original private theorem, excluding six-checker acceptance. Contending jobs caused 59.94% full memory pressure over 10 seconds. The active earlier checker received no verdict.",
+        "active_checker": "Lean paranoid",
+        "checker_elapsed_seconds": 811.28,
+        "checker_cpu_seconds": 195.75,
+        "direct_results_completed_before_stop": [
+          "lean4lean",
+          "con-ron"
+        ],
+        "previous_stock_accepted": [
+          "nanoda"
+        ],
+        "memory_status_at_stop": [
+          "some avg10=39.82 avg60=31.68 avg300=16.75 total=923022720",
+          "full avg10=27.70 avg60=22.47 avg300=12.83 total=847023024"
+        ],
+        "verdict_lean_paranoid": null
+      }
+    },
+    "direct_checks": {
+      "lean4lean": {
+        "args": [
+          "--import",
+          "original-Main.ndjson"
+        ],
+        "mode": "bundled checker, default verified mode for con-leche/con-ron",
+        "exit": 1,
+        "result": "deep recursion",
+        "declaration": "_private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.val_enrich",
+        "elapsed_sec": 5.37,
+        "outer_memory_limit_mib": 900,
+        "outer_swap_limit_mib": 256,
+        "log": "original-direct-lean4lean.log",
+        "log_sha256": "17415dfb0344ad7c9b80c213010b72f4004fb8f1bbc2dfc5ca2da9cc2ee5a15f"
+      },
+      "con-ron": {
+        "args": [
+          "original-Main.ndjson"
+        ],
+        "mode": "bundled checker, default verified mode for con-leche/con-ron",
+        "exit": 3,
+        "result": "whnfCore fuel exhausted at fold position 1482",
+        "declaration": "_private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.val_enrich",
+        "elapsed_sec": 22.3,
+        "outer_memory_limit_mib": 1000,
+        "outer_swap_limit_mib": 256,
+        "log": "original-direct-con-ron.log",
+        "log_sha256": "89ced6f6a4a107aa1101467ec18c3f3d8a1290481296d9ed3fde2d66d91bd622"
+      },
+      "con-leche": {
+        "args": [
+          "original-Main.ndjson"
+        ],
+        "mode": "bundled checker, default verified mode for con-leche/con-ron",
+        "exit": 3,
+        "result": "whnfCore fuel exhausted at fold position 1482",
+        "declaration": "_private.Lemmas.RelQuarticCover.0.F4Sp3Sp1InstantonComplex.RelQ.val_enrich",
+        "elapsed_sec": 41.04,
+        "outer_memory_limit_mib": 1000,
+        "outer_swap_limit_mib": 256,
+        "log": "original-direct-con-leche.log",
+        "log_sha256": "a5a61437495424bfbdeb0037fc5b3025d988407035a71db3b8e699ed0d596ecf"
+      }
+    }
+  },
+  "pr3": {
+    "binding": "pr3-binding.json",
+    "solution_export": "40d45d7915232a4db89219889ec1a8c5b636d34b37e56c60b83f9d5156b8b3ab",
+    "command": [
+      "lake",
+      "comparator",
+      "--paranoid"
+    ],
+    "exit": 0,
+    "seconds": 18.28,
+    "accepted": [
+      "nanoda",
+      "Lean paranoid",
+      "lean4lean",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "both_exports_name_wrapper": true,
+    "log": "pr3-paranoid.log",
+    "log_sha256": "c1ce20452cdbb2c5699056a7b2a2785536d527268f50875872c37651dc9ef23f"
+  }
+}

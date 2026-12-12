@@ -1,0 +1,23 @@
+⚠ [9046/9063] Replayed Lemmas.SplitEchelon
+warning: src/Lemmas/SplitEchelon.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9063] Replayed Lemmas.Literal
+warning: src/Lemmas/Literal.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9054/9063] Built Lemmas.WeightCert (294s)
+✔ [9055/9063] Built Lemmas.SplitPairRows (40s)
+✔ [9056/9066] Built Lemmas.RelQuarticData (3.4s)
+✔ [9057/9066] Built Lemmas.SplitTripleRows (3.2s)
+✔ [9058/9066] Built Lemmas.RelQuarticReplay (11s)
+✔ [9060/9067] Built Lemmas.SplitRankGen (2.7s)
+✔ [9062/9069] Built Lemmas.SplitRankReplay (1.9s)
+⚠ [9063/9069] Replayed Lemmas.AltCF
+warning: src/Lemmas/AltCF.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/AltCF.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9065/9072] Built Lemmas.FourSyzygyRows (4.1s)
+✔ [9068/9081] Built Lemmas.FourSyzygyAnti (2.4s)
+✔ [9076/9081] Built Lemmas.RelQuarticOrbit (2.4s)
+✔ [9078/9081] Built Lemmas.RelQuarticReps (1.0s)
+✔ [9079/9081] Built Lemmas.RelQuarticFiltered (1.0s)
+ℹ [9080/9081] Built Lemmas.RelQuarticWitness (14s)
+info: src/Lemmas/RelQuarticWitness.lean:56:0: (8036, 1093, [6820, 596, 596, 24])
+✔ [9081/9081] Built Lemmas.RelQuarticCover (28s)
+Build completed successfully (9081 jobs).

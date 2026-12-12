@@ -1,0 +1,24 @@
+con-ron: parse done: 66751 fold records — the file's 66751, 0 built-in prelude records synthesised; store 9858127 expression, 4219 level, 436513 name nodes t=2.396s (parse 2.396s)
+con-ron: install 0/66751 inductive Eq t=2.410s
+con-ron: install done: 66751/66751 declarations installed, 65649 checks pending; store 10433231 expression (10433231 persistent), 5238 level, 438535 name nodes t=4.381s (install 1.985s)
+con-ron: done: parse 2.396s, install 1.985s, check 1130.266s, 1 worker t=1134.647s
+con-ron: check 62908/65649 theorem E8So16InstantonComplex.QuarticSparse.scan.eq_2 t=405.082s
+con-ron: check 62909/65649 theorem E8So16InstantonComplex.QuarticSparse.trimmed.eq_2 t=405.082s
+con-ron: check 62910/65649 theorem List.find?.eq_2 t=405.083s
+con-ron: check 62911/65649 theorem List.find?_map t=405.085s
+con-ron: check 62912/65649 theorem List.find?_nil t=405.085s
+con-ron: check 62913/65649 theorem _private.Mathlib.Data.List.Find.0.List.find?_congr._proof_1_1 t=405.085s
+con-ron: check 62914/65649 theorem _private.Mathlib.Data.List.Find.0.List.find?_congr._proof_1_3 t=405.087s
+con-ron: check 62915/65649 theorem List.find?_congr t=405.087s
+con-ron: check 62916/65649 theorem E8So16InstantonComplex.QuarticSparse.scan_eq._simp_1_4 t=405.087s
+con-ron: check 62917/65649 theorem E8So16InstantonComplex.QuarticSparse.kill_ok t=405.088s
+con-ron: check 62918/65649 theorem E8So16InstantonComplex.QuarticSparse.scan_eq._simp_1_6 t=405.088s
+con-ron: check 62919/65649 theorem E8So16InstantonComplex.QuarticSparse.scan_eq t=405.090s
+con-ron: check 62920/65649 theorem E8So16InstantonComplex.QuarticSparse.scan_rank t=405.094s
+con-ron: check 62921/65649 theorem E8So16InstantonComplex.QuarticSparse.p269._proof_1 t=405.094s
+con-ron: check 62922/65649 definition E8So16InstantonComplex.QuarticSparse.p269 t=405.094s
+con-ron: check 62923/65649 theorem _private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1 t=1134.579s
+con-ron: check failed at fold position 64008 t=1134.647s (check 1130.266s)
+con-ron: done: parse 2.396s, install 1.985s, check 1130.266s, 1 worker t=1134.647s
+con-ron: declined: arena: expr constructor at capacity
+ [at theorem _private.Lemmas.QuarticSparseTwoSixtyNine.0.E8So16InstantonComplex.QuarticSparse.checked._proof_1_1, fold position 64008] (--verified) t=1134.669s

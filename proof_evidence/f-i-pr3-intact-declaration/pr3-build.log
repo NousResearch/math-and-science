@@ -1,0 +1,11 @@
+⚠ [9047/9081] Replayed Lemmas.SplitEchelon
+warning: src/Lemmas/SplitEchelon.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9081] Replayed Lemmas.Literal
+warning: src/Lemmas/Literal.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9066/9081] Replayed Lemmas.AltCF
+warning: src/Lemmas/AltCF.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Lemmas/AltCF.lean: imports `Mathlib.LinearAlgebra.Alternating.Uncurry.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9080/9081] Replayed Lemmas.RelQuarticWitness
+info: src/Lemmas/RelQuarticWitness.lean:56:0: (8036, 1093, [6820, 596, 596, 24])
+✔ [9081/9081] Built Lemmas.RelQuarticCover (3.5s)
+Build completed successfully (9081 jobs).

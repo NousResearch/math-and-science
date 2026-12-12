@@ -1,0 +1,27 @@
+⚠ [9047/9129] Replayed Lemmas.Literal
+warning: src/Lemmas/Literal.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9061/9129] Replayed Lemmas.SplitEchelon
+warning: src/Lemmas/SplitEchelon.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9068/9129] Replayed Lemmas.DeleteTripleCodes
+warning: src/Lemmas/DeleteTripleCodes.lean:19:32: This simp argument is unused:
+  key3_eq (hb := by omega) (hc := by omega) (hy := by omega) (hz := hz)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [atom, kp hz, kp (hyz.trans hz)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9079/9129] Replayed Lemmas.DelFourRows
+warning: src/Lemmas/DelFourRows.lean:19:115: Unused tactic linter: `contradiction` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9088/9129] Replayed Lemmas.Grading
+warning: src/Lemmas/Grading.lean:24:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lemmas/Grading.lean:24:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [9112/9129] Replayed Lemmas.DelFour0CoreC1b
+info: src/Lemmas/DelFour0CoreC1b.lean:7:0: F4Sp3Sp1InstantonComplex.DelFour.d0CoreC1b : Witness (Submodule.map (erase 0) C4a) 527 530 165
+✔ [9129/9129] Built Lemmas.DelFour0Lower (2.5s)
+Build completed successfully (9129 jobs).

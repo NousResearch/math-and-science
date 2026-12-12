@@ -1,0 +1,25 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "compiled_module": "Lemmas.FourSyzygyTable",
+  "qualified_definition": "F4Sp3Sp1InstantonComplex.FourSyz.T",
+  "compiled_olean_digest": "1fb2bddd44632f79e1df2d56f9a50548f5a521de8c6f36c0a8b5418662550e9c",
+  "compiled_olean_bytes": 1350760,
+  "source_sha256": {
+    "FourSyzygyTable.lean": "870749b4f795e0dc96e7dc7f13a1dc783e09a1009caa27faf0acdc319faad366",
+    "FourSyzygyReplay.lean": "be6107e5a48ab13a6d7190b1bd621cdfccef4d5178db2b78e42ad9e8743e2e8b",
+    "FourSyzygyAnti.lean": "d2b24f35f0673dc50a1284dd79461ec1bb6b318fa6b34c96b8bb3b82dabbaa8e",
+    "FourSyzygyRows.lean": "8600a1493d52d40045cbb721e0c08209d05873fa74814603eec3b328431ecb19",
+    "SplitRankGen.lean": "5fd1a088eee14e4b647de84e7f0aec8f039bdcfe40479afa649e36fb68caf6a4"
+  },
+  "decompressed_tsv_sha256": "06a277c85cb3da9db54114af9afeee2e4d779304c530e01f48d95a4efa0de00d",
+  "decompressed_tsv_bytes": 358089,
+  "compressed_tsv_sha256": "05c7fdd39eba30b35acace3b697621e40705ec7028e644fe77749c7035c8b9a1",
+  "compressed_tsv_bytes": 169784,
+  "extractor_sha256": "47253635dbe871c92c4a8dfdc9ec80476d4bb42f94c21f7edb6bbfc14d5ca5fc",
+  "checker_sha256": "e80446c68a233770142c900484c4697d6d18fc468859891a4e78e298a5a09aa9",
+  "numeric_result_sha256": "c023aead346ccf9846243d427e9856453d4b278ea15ab7675818bd84159e1e71",
+  "rank_helper_sha256": "83b11e46d711127f02ee3ec2908d8a1d488a099511b477e5d074a65db122dfab",
+  "frozen_linux_lean": "4.35.0",
+  "host_extraction": "Release Lean 4.35.0 Lean.readModuleData, reading the single Linux-produced compiled module; no imported project dependency evaluation.",
+  "rank_helper_public_commit": "e354d3afd2bf9bade76c24b1b44fae50b3298d8e"
+}

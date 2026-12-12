@@ -1,0 +1,91 @@
+{
+  "source_commit": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "workspace": "spectral_wegner_3_over_sqrt2/lean",
+  "mode": "paranoid",
+  "command": [
+    "lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "theorem_names": [
+    "SpectralWegner3Sqrt2.spectral_wegner_3_over_sqrt2"
+  ],
+  "input_digests": {
+    "tracked_files_verified": 68,
+    "challenge_sha256": "964d5ee4192ba5efc73f8d0b8a24b6d6594355110ae5f2a242e65b459bdb3a6c",
+    "main_sha256": "e541a4342ac0d803d1876cabfe8da9bc4dc59bb4c0a98562f2f7611344034ffc",
+    "config_sha256": "f09f9bf57eb7857ae23b316b1077b2675efd47f08c3904a25a3534de1a9ba3cf",
+    "lake_manifest_sha256": "5bf540602f2f74ac16d2c12da1ed22e52b930d4af55a4b834ecaa6f8035bfa13"
+  },
+  "dependency_commits": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "exit": 0,
+  "timeout": false,
+  "elapsed_sec": 2097.9,
+  "distinct_accepted": [
+    "nanoda",
+    "Lean paranoid",
+    "lean4lean",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "distinct_rejected": [],
+  "exported_modules": 2,
+  "all_names_in_emitted_exports": true,
+  "last_completed_or_started_stage": "Your solution is okay!",
+  "full_acceptance": true,
+  "transcript_sha256": "c7a3dbb18437ef90754530a3faf18145a382e005d0b9d2c1fd72d0f683d74357",
+  "resource_settings": null,
+  "initial_allowance_seconds": 1200,
+  "extended_allowance_seconds": 2400,
+  "stock_export_hashes": {
+    "challenge": {
+      "sha256": "7b4c408753760d02f664875e9f2c241ae6ef8a34bf45646b1501c88703027946",
+      "bytes": 43485804
+    },
+    "solution": {
+      "sha256": "cd2657d8a9ab8b52a4eaa1e6496dbabfc233a2172c05b70d8ee251775e76dfa1",
+      "bytes": 133367805
+    }
+  },
+  "adaptive_local_scheduling": [
+    {
+      "project": "spectral_wegner_3_over_sqrt2/lean",
+      "kind": "extended_live_invocation",
+      "initial_elapsed_sec": 1068,
+      "observed_build_lines": 20,
+      "counter": 9066,
+      "kernel_stage": false,
+      "method": "Compiler and checker continue normally; only the local timeout supervisor is paused.",
+      "time_unix": 1797040699.2
+    },
+    {
+      "project": "spectral_wegner_3_over_sqrt2/lean",
+      "kind": "resume_timeout_supervisor",
+      "elapsed_sec": 2098,
+      "observed_build_lines": 62,
+      "counter": 9108,
+      "kernel_stage": true,
+      "time_unix": 1797041729.5
+    }
+  ],
+  "allowance_note": "The initial 20-minute stopwatch was extended while the original comparator continued to make progress. Local scheduling events document the actual elapsed time.",
+  "diagnostic_excerpt": []
+}

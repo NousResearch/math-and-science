@@ -1,0 +1,39 @@
+{
+  "domain": 9072,
+  "structural_zero_tips": 8036,
+  "populated_relations": 1036,
+  "integer_coordinates_in_relations": 36656,
+  "max_terms": 240,
+  "greatest_rows": [
+    7427,
+    7428
+  ],
+  "expensive_segment": {
+    "begin_inclusive": 2016,
+    "end_exclusive": 3024,
+    "zero": 949,
+    "nonzero": 59,
+    "max_terms": 139,
+    "greatest_rows": [
+      2169,
+      2170,
+      2171,
+      2172,
+      2173,
+      2174,
+      2175,
+      2176,
+      2177,
+      2178,
+      2179,
+      2180
+    ]
+  },
+  "violations": 0,
+  "negative_control": {
+    "index": 2160,
+    "changed_pivot_coefficient_from": 4,
+    "changed_to": 5,
+    "nonzero_residual_coordinates": 10
+  }
+}
