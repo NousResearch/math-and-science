@@ -1,4 +1,4 @@
-# Exact E VIII dimensions and first two symbol ranks
+# Exact E VIII dimensions and symbol ranks
 
 Run `python3 e8_dimensions.py` from this directory with Python 3.9 or later. The script uses the standard library and checks the SHA-256 digests of the packaged E VIII model and challenge before reconstructing the integer Fock matrices in `so16FockEntry` and `so16Entry`. It verifies the four real dimensions in the first conjuncts of `main_theorem` and the ranks of $d_0$ and $d_1$ at every nonzero real covector. The spectral gap, existence and homogeneity of the middle symbol, and exactness at every nonzero covector require separate proofs. [Packaged model](lean/e8-so16-instanton-elliptic-complex/src/Lemmas/Model.lean) · [Frozen statement](lean/e8-so16-instanton-elliptic-complex/Challenge.lean) · [Dimension checker](e8_dimensions.py)
 
@@ -18,6 +18,16 @@ For $u\ne0$, the vectors $y=B_0u$ and $Sy=(B_8+B_{10})u$ are nonzero and orthogo
 
 Fix $\xi\ne0$. If $h=\xi\wedge\eta$ belongs to $H$, then $W(\xi\otimes h)=0$, so $h=0$. Orthogonal projection onto $Q_2=H^\perp$ is therefore injective on $\xi\wedge V$. The map $\eta\mapsto\xi\wedge\eta$ has kernel $\mathbb R\xi$, giving $\operatorname{rank}d_1(\xi)=127$. Since $d_0(\xi)$ sends $1$ to $\xi$, its rank is one. The remaining uniform rank bounds in the model concern $d_2$ and $d_3$.
 
+## Second symbol on the 128 coordinate lines
+
+Run `python3 e8_dimensions.py --coordinate-rank` to verify that $d_2(\xi)$ has rank 7,881 at each basis covector and on its nonzero real multiples. Write $H=\operatorname{span}\{\omega_g\}$ and let $\pi$ retain the triple coordinates avoiding index zero. The span $E=e_0\wedge\Lambda^2$ has dimension $\binom{127}{2}=8001$ and is the kernel of $\pi$. Since $e_0\wedge H\subset W_3$, wedging $Q_2=H^\perp$ and projecting to $Q_3$ has the same image as projecting $E$ to $Q_3$. Consequently
+
+$$\operatorname{rank}d_2(e_0)=8001-\dim W_3+\operatorname{rank}(\pi|_{W_3}).$$
+
+The checker discards triples containing index zero and finds 15,112 independent rows across the XOR blocks modulo 1009. This gives rank at least $8001-15232+15112=7881$. The opposite bound follows from $d_2(e_0)d_1(e_0)=0$ and the rank 127 of $d_1(e_0)$ established above. Indeed, wedging $e_0\wedge v$ again gives zero, and subtracting its $H$ component before the second wedge contributes only to $W_3$. Thus $\operatorname{rank}d_2(e_0)\le\dim Q_2-127=7881$.
+
+To transfer this calculation, write $M_g$ for the skew matrix of $\omega_g$. The script checks that $M_0$ and the six sums $M_g+M_{g+2}$ for $g=8,12,16,20,24,28$ act as signed permutations of the basis. For each transformation it verifies that the induced action on every $\omega_g$ is another generator up to sign. These orthogonal transformations therefore preserve $H$, $W_3$, and their orthogonal complements. The script enumerates the orbit of the line through $e_0$ and verifies that it contains all 128 coordinate lines. The rank assertion for arbitrary nonzero real covectors remains a separate part of `RealBounds`.
+
 ## Conditional Lean replay of the final argument
 
 The following replay checks what follows from the conjunction `RealDims ∧ RealBounds` in the packaged model. It produces a separate theorem named `E8So16InstantonComplex.main_from_rank_and_dimension_bounds`. Its conclusion is the full conclusion of the frozen `main_theorem`. The conjunction is an explicit hypothesis of the generated theorem. In the original project, `real_bounds_dims` must prove it. [Frozen Main](lean/e8-so16-instanton-elliptic-complex/src/Main.lean) · [Original rank theorem](lean/e8-so16-instanton-elliptic-complex/src/Lemmas/RealBounds.lean)
@@ -36,4 +46,4 @@ python3 e8_conditional.py > "$scratch/Conditional.lean"
 )
 ```
 
-A successful replay exits with status zero and reports `'E8So16InstantonComplex.main_from_rank_and_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]`. This result certifies the implication. The integer checker above independently certifies the four dimensions and the first two ranks. The remaining mathematical hypotheses are $\operatorname{rank}d_2(\xi)\ge7881$ and $\operatorname{rank}d_3(\xi)\ge318263$ for every nonzero real $\xi$. The two checks have separate roles from the six-kernel comparator for the unconditional frozen theorem.
+A successful replay exits with status zero and reports `'E8So16InstantonComplex.main_from_rank_and_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]`. This result certifies the implication. The integer checker independently certifies the four dimensions and the first two ranks. With `--coordinate-rank`, it also certifies the rank of $d_2$ on the 128 coordinate lines. The remaining mathematical hypotheses are $\operatorname{rank}d_2(\xi)\ge7881$ and $\operatorname{rank}d_3(\xi)\ge318263$ for every nonzero real $\xi$. The two checks have separate roles from the six-kernel comparator for the unconditional frozen theorem.

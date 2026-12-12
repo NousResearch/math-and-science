@@ -1,4 +1,5 @@
-"""Check real dimensions and the first two symbol ranks of the frozen E VIII model with Python 3.9+."""
+"""Check the real dimensions and symbol ranks of the frozen E VIII model with Python 3.9+."""
+import argparse
 from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import combinations
@@ -70,21 +71,21 @@ def two_form(g):
             f"Generator {g} is not skew-symmetric")
     return {(r, c): v for (r, c), v in matrix.items() if r < c}
 
-def wedge_rows(key, forms, shifts):
+def wedge_rows(key, forms, shifts, *, avoid=None):
     """Rows of the block with i XOR a XOR b equal to key."""
     rows = defaultdict(dict)
     for g, form in enumerate(forms):
         i = key ^ shifts[g]
         for (a, b), v in form.items():
-            if i == a or i == b:
+            if i == a or i == b or (avoid is not None and avoid in (i, a, b)):
                 continue
             triple = tuple(sorted((i, a, b)))
             require(triple[0] ^ triple[1] ^ triple[2] == key, "Inconsistent block index")
             rows[triple][g] = -v if a < i < b else v
     return rows.values()
 
-def find_kernel(rows):
-    """Recover an exact null vector after certifying 119 independent modular rows."""
+def modular_pivots(rows, target):
+    """Collect up to target independent rows over the prime field."""
     pivots = {}
     for entries in rows:
         row = dict(entries)
@@ -104,8 +105,13 @@ def find_kernel(rows):
                     row[j] = new
                 else:
                     row.pop(j, None)
-        if len(pivots) == 119:
+        if len(pivots) == target:
             break
+    return pivots
+
+def find_kernel(rows):
+    """Recover an exact null vector after certifying 119 independent modular rows."""
+    pivots = modular_pivots(rows, 119)
     free = set(range(120)) - pivots.keys()
     require(len(free) == 1, f"Found only {len(pivots)} modular pivots")
     vector = [0] * 120
@@ -142,7 +148,61 @@ def check_kernel_components(kernel, shifts):
         require(destinations[j] == i and coefficients[j] == -coefficients[i],
                 "Opposite entries of S must have opposite signs")
 
-def main():
+def signed_action(forms, generators):
+    """Read a sum of skew matrices as a signed permutation of the covector basis."""
+    action = {}
+    for g in generators:
+        for (a, b), value in forms[g].items():
+            require(abs(value) == 1 and a not in action and b not in action,
+                    f"Generator sum {generators} is not a signed permutation")
+            action[a] = (b, -value)
+            action[b] = (a, value)
+    require(len(action) == 128, f"Incomplete signed permutation from {generators}")
+    return action
+
+def check_coordinate_orbit(forms):
+    signed_forms = {frozenset((pair, sign * v) for pair, v in form.items())
+                    for form in forms for sign in (1, -1)}
+    actions = []
+    for generators in [(0,)] + [(g, g + 2) for g in range(8, 32, 4)]:
+        action = signed_action(forms, generators)
+        for form in forms:
+            image = {}
+            for (a, b), value in form.items():
+                i, s = action[a]
+                j, t = action[b]
+                if i < j:
+                    image[i, j] = s * t * value
+                else:
+                    image[j, i] = -s * t * value
+            require(frozenset(image.items()) in signed_forms,
+                    f"Generator sum {generators} fails to preserve the two-form family")
+        actions.append(action)
+    seen, pending = {0}, [0]
+    while pending:
+        i = pending.pop()
+        for action in actions:
+            j, _ = action[i]
+            if j not in seen:
+                seen.add(j)
+                pending.append(j)
+    require(len(seen) == 128, f"Only {len(seen)} coordinate lines are in the orbit")
+
+def check_coordinate_rank(forms, shifts, rank_three):
+    check_coordinate_orbit(forms)
+    projected_lower = 0
+    for key in range(128):
+        rows = wedge_rows(key, forms, shifts, avoid=0)
+        # The deleted zero-coordinate columns specify a convenient pivot quota.
+        # Only pivots actually found contribute to the final lower bound.
+        target = 119 - shifts.count(key)
+        projected_lower += len(modular_pivots(rows, target))
+    rank_lower = comb(127, 2) - rank_three + projected_lower
+    require(rank_lower == 7881, f"Coordinate d2 rank lower bound was {rank_lower}")
+    print("Projected wedge rank at e_0 is at least", projected_lower)
+    print("Rank d2 on all 128 coordinate lines: 7881")
+
+def main(*, coordinate_rank=False):
     for filename, expected in SOURCE_HASHES.items():
         actual = sha256((PROJECT / filename).read_bytes()).hexdigest()
         require(actual == expected, f"Unexpected source digest for {filename}: {actual}")
@@ -180,5 +240,11 @@ def main():
     print("dim so16Subspace, Q2, W3, Q3:", *dims)
     print("S is skew with S^T S = 4 I; ranks d0, d1 at every nonzero real covector: 1 127")
 
+    if coordinate_rank:
+        check_coordinate_rank(forms, shifts, rank_three)
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--coordinate-rank", action="store_true",
+                        help="also certify the d2 rank on all coordinate lines")
+    main(coordinate_rank=parser.parse_args().coordinate_rank)
