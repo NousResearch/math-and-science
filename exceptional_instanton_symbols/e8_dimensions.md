@@ -1,0 +1,9 @@
+# Exact E VIII dimension check
+
+Run `python3 e8_dimensions.py` from this directory with Python 3.9 or later. The script uses the standard library and checks the SHA-256 digests of the packaged E VIII model and challenge before reconstructing the integer Fock matrices in `so16FockEntry` and `so16Entry`. It verifies the four real dimensions in the first conjuncts of `main_theorem`. The spectral gap, existence and homogeneity of the middle symbol, and exactness at every nonzero covector require separate proofs. [Packaged model](lean/e8-so16-instanton-elliptic-complex/src/Lemmas/Model.lean) · [Frozen statement](lean/e8-so16-instanton-elliptic-complex/Challenge.lean) · [Dimension checker](e8_dimensions.py)
+
+The 120 reconstructed matrices are skew-symmetric. Their upper triangles give 120 two-forms $h_g$. The integer Gram matrix of these forms is diagonal, with eight entries equal to 64 and 112 equal to 32. Thus their real span has dimension 120 and its orthogonal complement $Q_2$ has dimension $\binom{128}{2}-120=8008$.
+
+For each $g$, all nonzero coordinates $(a,b)$ of $h_g$ have the same bitwise exclusive-or $a\mathbin{\mathrm{xor}}b=\delta_g$. In the wedge matrix with columns $e_i\wedge h_g$, every nonzero entry of such a column has row index $(r,s,t)$ with $r\mathbin{\mathrm{xor}}s\mathbin{\mathrm{xor}}t=i\mathbin{\mathrm{xor}}\delta_g$. Grouping by that value gives 128 disjoint blocks. Each block has one column for each $g$ and 2,247 nonzero rows.
+
+In every block the checker finds 119 independent rows modulo the prime 1009. A nonzero minor modulo 1009 gives the same rank lower bound over the reals. The checker also lifts a modular null vector to a nonzero integer vector and verifies its product against every original integer row. The 120-column block therefore has real rank exactly 119. Summing the block ranks gives $\dim W_3=128\cdot119=15232$ and $\dim Q_3=\binom{128}{3}-15232=326144$.

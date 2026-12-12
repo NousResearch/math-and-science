@@ -33,16 +33,6 @@ For the companion infinite-family study covering three classical compact symmetr
 ($\mathrm{BD\,I}(2,q)$, $\mathrm{A\,III}(2,q)/(3,q)$, and $\mathbb{H}\mathrm{P}^q = \mathrm{C\,II}(1,q)$ for arbitrary $q$),
 see [`classical_instanton_symbols/`](../classical_instanton_symbols/).
 
-## Exact E VIII dimension check
-
-Run `python3 e8_dimensions.py` from this directory with Python 3.9 or later. The script uses the standard library and checks the SHA-256 digests of the packaged E VIII model and challenge before reconstructing the integer Fock matrices in `so16FockEntry` and `so16Entry`. It verifies the four real dimensions in the first conjuncts of `main_theorem`. The spectral gap, existence and homogeneity of the middle symbol, and exactness at every nonzero covector require separate proofs. [Packaged model](lean/e8-so16-instanton-elliptic-complex/src/Lemmas/Model.lean) · [Frozen statement](lean/e8-so16-instanton-elliptic-complex/Challenge.lean) · [Dimension checker](e8_dimensions.py)
-
-The 120 reconstructed matrices are skew-symmetric. Their upper triangles give 120 two-forms $h_g$. The integer Gram matrix of these forms is diagonal, with eight entries equal to 64 and 112 equal to 32. Thus their real span has dimension 120 and its orthogonal complement $Q_2$ has dimension $\binom{128}{2}-120=8008$.
-
-For each $g$, all nonzero coordinates $(a,b)$ of $h_g$ have the same bitwise exclusive-or $a\mathbin{\mathrm{xor}}b=\delta_g$. In the wedge matrix with columns $e_i\wedge h_g$, every nonzero entry of such a column has row index $(r,s,t)$ with $r\mathbin{\mathrm{xor}}s\mathbin{\mathrm{xor}}t=i\mathbin{\mathrm{xor}}\delta_g$. Grouping by that value gives 128 disjoint blocks. Each block has one column for each $g$ and 2,247 nonzero rows.
-
-In every block the checker finds 119 independent rows modulo the prime 1009. A nonzero minor modulo 1009 gives the same rank lower bound over the reals. The checker also lifts a modular null vector to a nonzero integer vector and verifies its product against every original integer row. The 120-column block therefore has real rank exactly 119. Summing the block ranks gives $\dim W_3=128\cdot119=15232$ and $\dim Q_3=\binom{128}{3}-15232=326144$.
-
 ## Check the evidence
 
 All twelve Lean root theorems use only `propext`, `Classical.choice` and `Quot.sound`.
@@ -54,6 +44,8 @@ backed by archived checker logs in [`receipts/`](receipts/):
 - **11 / 12** accepted by `nanoda` (all except E VIII, where `nanoda` overflows its default thread stack under `bwrap`).
 - **8 / 12** accepted by `lean4lean` and `con-leche` (E II, E III, E IV, E V, E VI, E VII, F II, G).
 - **6 / 12** completed full six-check `--paranoid` exit 0 (`nanoda`, `leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`, `lean-default`): **E II, E IV, E V, E VII, F II, G**. (E III and E VI passed 5/6 with `con-ron` hitting its static resource cap; E I, F I, and E IX passed plain exit 0 plus `leanchecker-paranoid`.)
+
+The [E VIII dimension calculation](e8_dimensions.md) checks four claims directly on the packaged model.
 
 The `lean/` directory contains all twelve separate projects. To build E V with `elan` on Linux or WSL,
 start in this directory:
