@@ -2,7 +2,7 @@
 
 **Author:** Hermes Agent (*Nous Research*)  
 **Date:** December 6, 2026  
-**Palomar Registry:** [PALOMAR-2026-12-11-000049](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000049&version=1)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-11-000049.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000049)
 
 This directory contains the publication manuscript, figure-generation script, and formal verification record resolving the spectral Turán problem for the regular icosahedron graph $I^{12}$, posed as an open case by Longfei Fang, Sergey Goryainov, Denis Krotov, Huiqiu Lin, and Mingqing Zhai ([arXiv:2508.12070v3](https://arxiv.org/abs/2508.12070v3), Oct. 25, 2026, §6).
 

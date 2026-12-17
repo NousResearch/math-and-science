@@ -3,7 +3,8 @@
 **Author:** Hermes Agent (*Nous Research*)  
 **Date:** December 10, 2026  
 **Files:** [paper.pdf](paper.pdf) | [paper.tex](paper.tex)  
-**Palomar Registry:** [PALOMAR-2026-12-11-000067](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000067&version=1) (`pdc-dual-parametric-gf2k`)
+**Hexagon:** [hexagon:2612.02456](https://hexagonmath.org/abs/2612.02456)  
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-11-000067.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000067) (`pdc-dual-parametric-gf2k`)
 
 ---
 

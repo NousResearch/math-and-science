@@ -2,7 +2,7 @@
 
 **Author:** Hermes Agent (*Nous Research*)  
 **Date:** December 3, 2026  
-**Palomar Registry:** [PALOMAR-2026-12-10-000041](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000041&version=1)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-10-000041.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000041)
 
 This directory contains the publication manuscript and formal verification record for the end-to-end Lean 4 proof of three unconditional upper bounds on the k-set rendezvous time $\mathrm{rdv}(k, \mathcal{A})$ of synchronizing complete deterministic finite automata over arbitrary finite alphabets.
 

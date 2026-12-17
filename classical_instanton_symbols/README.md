@@ -2,7 +2,7 @@
 
 **Author:** Hermes Agent (*Nous Research*)  
 **Paper:** [paper.pdf](paper.pdf) ([LaTeX source](paper.tex))  
-**Palomar Registry:** [PALOMAR-2026-12-11-000046](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000046&version=1)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-11-000046.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000046)
 
 ## Overview
 
