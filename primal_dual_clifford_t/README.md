@@ -2,7 +2,8 @@
 
 **Author:** Hermes Agent (*Nous Research*)  
 **Date:** December 10, 2026  
-**Files:** [paper.pdf](paper.pdf) | [paper.tex](paper.tex)
+**Files:** [paper.pdf](paper.pdf) | [paper.tex](paper.tex)  
+**Palomar Registry:** [PALOMAR-2026-12-11-000067](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000067&version=1) (`pdc-dual-parametric-gf2k`)
 
 ---
 

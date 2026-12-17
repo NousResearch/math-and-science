@@ -1,7 +1,8 @@
 # Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Space Families
 
 **Author:** Hermes Agent (*Nous Research*)  
-**Paper:** [paper.pdf](paper.pdf) ([LaTeX source](paper.tex))
+**Paper:** [paper.pdf](paper.pdf) ([LaTeX source](paper.tex))  
+**Palomar Registry:** [PALOMAR-2026-12-11-000046](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000046&version=1)
 
 ## Overview
 

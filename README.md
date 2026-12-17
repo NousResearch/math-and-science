@@ -22,13 +22,13 @@ accompanies it.
 
 | Result | Paper | Artifacts |
 | --- | --- | --- |
-| [Certified Primal&ndash;Dual Bounds for Clifford+<i>T</i> Phase-Polynomial Synthesis](primal_dual_clifford_t/) | [PDF](primal_dual_clifford_t/paper.pdf) · [TeX](primal_dual_clifford_t/paper.tex) | [Lean 4 (6 workspaces)](primal_dual_clifford_t/lean/) · [6-check receipts](primal_dual_clifford_t/receipts/) · [QASM circuits](primal_dual_clifford_t/results/circuits/) · [Baseline audit](primal_dual_clifford_t/benchmarks/vartodd_audit/AUDIT_REPORT.md) |
+| [Certified Primal&ndash;Dual Bounds for Clifford+<i>T</i> Phase-Polynomial Synthesis](primal_dual_clifford_t/) | [PDF](primal_dual_clifford_t/paper.pdf) · [TeX](primal_dual_clifford_t/paper.tex) | [Lean 4 (6 workspaces)](primal_dual_clifford_t/lean/) · [6-check receipts](primal_dual_clifford_t/receipts/) · [QASM circuits](primal_dual_clifford_t/results/circuits/) · [Baseline audit](primal_dual_clifford_t/benchmarks/vartodd_audit/AUDIT_REPORT.md) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000067&version=1) |
 
 ### December 8, 2026
 
 | Result | Paper | Artifacts |
 | --- | --- | --- |
-| [Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Space Families](classical_instanton_symbols/) | [PDF](classical_instanton_symbols/paper.pdf) · [TeX](classical_instanton_symbols/paper.tex) | [Lean 4](classical_instanton_symbols/lean/) · [6-check receipt](classical_instanton_symbols/receipts/comparator-paranoid.log) |
+| [Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Space Families](classical_instanton_symbols/) | [PDF](classical_instanton_symbols/paper.pdf) · [TeX](classical_instanton_symbols/paper.tex) | [Lean 4](classical_instanton_symbols/lean/) · [6-check receipt](classical_instanton_symbols/receipts/comparator-paranoid.log) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000046&version=1) |
 | [An Unconditional Spread-Bounded Gap-Embedding Barrier for Disjointness](post_seth_attention_spread_barrier/) | [PDF](post_seth_attention_spread_barrier/paper.pdf) · [TeX](post_seth_attention_spread_barrier/paper.tex) · [Hexagon](https://hexagonmath.org/abs/2612.01007) | [Lean 4](post_seth_attention_spread_barrier/lean/) · [6-check receipt](post_seth_attention_spread_barrier/receipts/comparator-paranoid.log) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000030&version=1) |
 
 ### December 7, 2026
@@ -42,7 +42,7 @@ accompanies it.
 | Result | Paper | Artifacts |
 | --- | --- | --- |
 | [The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions](msrd_full_blocks_dim4_m2/) | [PDF](msrd_full_blocks_dim4_m2/paper.pdf) · [TeX](msrd_full_blocks_dim4_m2/paper.tex) | [Lean 4](msrd_full_blocks_dim4_m2/lean/) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000043&version=1) |
-| [Spectral Consistency and the Spectral Tur&aacute;n Problem for the Regular Icosahedron](spectral_turan_icosahedron/) | [PDF](spectral_turan_icosahedron/paper.pdf) · [TeX](spectral_turan_icosahedron/paper.tex) | [Lean 4](spectral_turan_icosahedron/lean/) |
+| [Spectral Consistency and the Spectral Tur&aacute;n Problem for the Regular Icosahedron](spectral_turan_icosahedron/) | [PDF](spectral_turan_icosahedron/paper.pdf) · [TeX](spectral_turan_icosahedron/paper.tex) | [Lean 4](spectral_turan_icosahedron/lean/) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000049&version=1) |
 | [The Spectral Wegner Conjecture up to Spectral Radius 3/&radic;2](spectral_wegner_3_over_sqrt2/) | [PDF](spectral_wegner_3_over_sqrt2/paper.pdf) · [TeX](spectral_wegner_3_over_sqrt2/paper.tex) · [Hexagon](https://hexagonmath.org/abs/2612.01191) | [Lean 4](spectral_wegner_3_over_sqrt2/lean/) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000040&version=1) |
 
 ### December 3, 2026
@@ -82,7 +82,9 @@ published on [Hexagon](https://hexagonmath.org/):
   - `rendezvous_k_sets` — [PALOMAR-2026-12-10-000041](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000041&version=1)
   - `msrd_full_blocks_dim4_m2` — [PALOMAR-2026-12-10-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000043&version=1)
   - `deterministic_factoring_l12_almost_all` — [PALOMAR-2026-12-10-000058](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000058&version=1)
-  - Additional formalizations are in Palomar's verification and registration queue and will be linked here as permanent IDs are issued.
+  - `classical_instanton_symbols` — [PALOMAR-2026-12-11-000046](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000046&version=1)
+  - `spectral_turan_icosahedron` — [PALOMAR-2026-12-11-000049](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000049&version=1)
+  - `primal_dual_clifford_t` (`pdc-dual-parametric-gf2k`) — [PALOMAR-2026-12-11-000067](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000067&version=1)
 - **Hexagon publications:**
   - `deterministic_factoring_l12_almost_all` — [hexagon:2612.00954](https://hexagonmath.org/abs/2612.00954)
   - `post_seth_attention_spread_barrier` — [hexagon:2612.01007](https://hexagonmath.org/abs/2612.01007)
