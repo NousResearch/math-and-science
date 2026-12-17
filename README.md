@@ -12,6 +12,12 @@ accompanies it.
 
 ## Results
 
+### December 16, 2026
+
+| Result | Paper | Artifacts |
+| --- | --- | --- |
+| [The Rectangular-Square Dichotomy Between Negativity and Partial-Transpose Trace Distance to the PPT Set](ppt_distance_negativity_dichotomy/) | [PDF](ppt_distance_negativity_dichotomy/paper.pdf) · [TeX](ppt_distance_negativity_dichotomy/paper.tex) | [Lean 4 (8 modules, 274 queries)](ppt_distance_negativity_dichotomy/lean/) · [Exact checks &amp; replay](ppt_distance_negativity_dichotomy/repro_manifest.json) · [Replay receipt](ppt_distance_negativity_dichotomy/receipts/lean-replay.log) |
+
 ### December 11, 2026
 
 | Result | Paper | Artifacts |

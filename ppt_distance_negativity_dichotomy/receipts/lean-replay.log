@@ -1,0 +1,14 @@
+Exact scalar and matrix checks passed.
+Antisymmetric coefficient identities passed.
+Source, theorem, table and edition hashes match.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+NousLib.BipartitePartialTranspose 22 checked
+NousLib.BipartitePinchingRepair 16 checked
+Rectangles 49 checked
+TwoQubit 76 checked
+Comparison 24 checked
+Gap 17 checked
+Squares 51 checked
+SharpGap 19 checked
+274 module-qualified queries passed
